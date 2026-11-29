@@ -288,6 +288,18 @@ python3 tools/verify-signed-packages.py \
   --report-dir /outside/source/new-package-report
 ```
 
+If you used strict-policy preparation, pass the prepared ZIP as
+`--original` and add `--regenerated-images`. That mode requires an input
+without generated `IMAGES/` or `OTA/*.img` members and the exact 11 image
+and map files produced by the pinned signer. It refuses missing files,
+unexpected additions and other removals. Use the same prepared ZIP for
+the APEX filesystem comparison below. Keep the original native target-files
+ZIP with the signing inputs for provenance. The historical control removed the
+image entries from a reviewed prepared ZIP and rehashed all 6,114 retained
+members. Its public-key audit matched all 103 standalone APK, 31 APEX and
+23 embedded APK results from the earlier audit. The native `user` build
+still needs its own audit. [Archive and package verification](../manifests/148a63d-regenerated-image-signing-audit.json)
+
 It checks intended API-34 APK certificates, APEX container/payload signatures,
 embedded payload keys and content hashes/hashtrees, preserved packages and
 non-signature APK entry contents, including licenses and services metadata.
@@ -316,10 +328,12 @@ Both tools label unpinned inputs as internal consistency only, and neither prove
 hardware acceptance, raw-image AVB, installation or restoration. They implement
 the current bounded Jarvis2 artifact layout, not a universal untrusted-image API.
 
-The supported rehearsal profile explicitly records the five prebuilt vendor/ODM/
-module reference images dropped by the pinned signing tool; unexpected archive
-changes fail. Its output is not a complete target-files/OTA artifact. Preserve
-unchanged reference inputs for subsequent complete-chain/image validation.
+The archive audit records the five prebuilt vendor, ODM and module image
+references needed for subsequent complete-chain validation. The historical
+image-bearing input drops those five members and the `IMAGES/` directory entry.
+The strict-policy flow removes those members at preparation time. Its audit
+checks the regenerated file list, while the image inspector and AVB audit
+verify the actual files. Keep the unchanged stock references separately.
 
 Both promoted commands were executed against the private rehearsal under 1 GiB
 RAM, 3 GiB swap and one CPU. The package command also passed with an invalid

@@ -1,5 +1,20 @@
 # Development ledger
 
+## 2026-11-29 — image regeneration and package signing audit
+
+- Added an explicit package audit mode for an image-free prepared
+  target-files input. The signer must add exactly the reviewed 11 image and
+  map entries. Extra, missing, empty and stale entries fail the audit.
+- Removed the generated image entries from a historical prepared ZIP and
+  verified the hashes and Unix attributes of all 6,114 retained members.
+  The package audit reproduced the previous results for 103 standalone APKs,
+  31 APEX containers and 23 embedded APKs. The subsequent APEX filesystem
+  verifier accepted the pinned package report.
+  [Archive and package verification](../manifests/148a63d-regenerated-image-signing-audit.json)
+- The host suite passed 257 Python tests, eight Java checks, the AVB fixture
+  and source privacy review. The native `user` output and hardware
+  qualification are pending.
+
 ## 2026-11-29 — Debian 12 Vendor preflight
 
 - Rebuilt the EROFS 1.8.6 tools three times from the checked source tarball on

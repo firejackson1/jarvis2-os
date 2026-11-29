@@ -316,6 +316,9 @@ publication by this policy decision alone.
 - [x] Build the native policy checksums and installed mappings, then repeat
   overlay staging and signing preparation using those fresh inputs.
   [Native input verification](../manifests/148a63d-strict-policy-image-rehearsal.json)
+- [x] Verify the package audit's image regeneration mode with an image-free
+  historical preparation and its reviewed signed archive. Match the prior
+  APK and APEX verification results. [Archive and package verification](../manifests/148a63d-regenerated-image-signing-audit.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

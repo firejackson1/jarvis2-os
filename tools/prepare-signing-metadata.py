@@ -235,6 +235,11 @@ def strict_policy_replacements(source, overlay_path):
     return replacements
 
 
+def generated_image_members(names):
+    return {name for name in names if name.startswith('IMAGES/') or
+            (name.startswith('OTA/') and name.endswith('.img'))}
+
+
 def prepare(input_path, output_path, tools, *, strict_policy_overlay=None):
     input_path, output_path = Path(input_path), Path(output_path)
     if input_path.is_symlink() or not input_path.is_file():
@@ -251,8 +256,7 @@ def prepare(input_path, output_path, tools, *, strict_policy_overlay=None):
             if ROOT in output_path.resolve().parents:
                 raise ValueError('Prepared target-files must stay outside the repository')
             policy = strict_policy_replacements(source, Path(strict_policy_overlay))
-            stale_images = {name for name in source.namelist() if name.startswith('IMAGES/') or
-                            (name.startswith('OTA/') and name.endswith('.img'))}
+            stale_images = generated_image_members(source.namelist())
         apk_rows = parse_metadata(source.read('META/apkcerts.txt'))
         apex_rows = parse_metadata(source.read('META/apexkeys.txt'), apex=True)
         if 'META/misc_info.txt' not in source.namelist():

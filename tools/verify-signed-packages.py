@@ -127,11 +127,51 @@ def expected_package_counts(original_names, public_count):
          'embedded_resigned':21,'embedded_shim_preserved':2}
 
 
+STOCK_REFERENCE_IMAGES = ('vendor.img', 'odm.img', 'system_dlkm.img',
+                          'vendor_dlkm.img', 'odm_dlkm.img')
+REGENERATED_IMAGE_MEMBERS = {
+ 'IMAGES/' + name for name in (
+  'boot.img', 'dtbo.img', 'init_boot.img', 'product.img', 'product.map',
+  'super_empty.img', 'system.img', 'system.map', 'system_ext.img',
+  'system_ext.map', 'unsparse_super_empty.img',
+ )
+}
+
+
+def archive_entry_differential(original, signed, *, regenerated_images=False):
+ before = set(original.namelist())
+ after = set(signed.namelist())
+ removed, added = before - after, after - before
+ if regenerated_images:
+  if _PREPARER.generated_image_members(before):
+   raise ValueError('Regenerated image audit requires an image-free prepared archive')
+  expected_removed = set()
+  expected_added = REGENERATED_IMAGE_MEMBERS
+ else:
+  expected_removed = {'IMAGES/'} | {'IMAGES/' + name for name in STOCK_REFERENCE_IMAGES}
+  expected_added = set()
+ if removed != expected_removed or added != expected_added:
+  raise ValueError(f'Unexpected signed archive entry differential: removed {sorted(removed)}, added {sorted(added)}')
+ for name in expected_added:
+  info = signed.getinfo(name)
+  if info.file_size <= 0 or stat.S_IFMT(info.external_attr >> 16) not in (0, stat.S_IFREG):
+   raise ValueError('Regenerated image member must be a nonempty regular entry: ' + name)
+ return {
+  'removed': sorted(removed), 'added': sorted(added),
+  'allowed_removed': sorted(expected_removed), 'expected_added': sorted(expected_added),
+  'regenerated_images': regenerated_images,
+  'explanation': 'The pinned signer rebuilds the supported image set; five prebuilt-only stock images '
+                 'still require separate verified references. Archive membership proves no image integrity.',
+ }
+
+
 def main():
  os.umask(0o077)
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('--signed',type=Path,required=True)
  parser.add_argument('--original',type=Path,required=True)
+ parser.add_argument('--regenerated-images', action='store_true',
+                     help='Audit the exact signer output from image-free strict-policy preparation')
  parser.add_argument('--public-materials',type=Path,required=True)
  parser.add_argument('--role-map',type=Path,required=True)
  parser.add_argument('--trusted-public-inventory-sha256')
@@ -144,7 +184,7 @@ def main():
  (a.report_dir/'logs').mkdir(mode=0o700)
  (a.report_dir/'tmp').mkdir(mode=0o700)
  env=verification_environment(a.jdk,a.host,a.soong_host,a.report_dir/'tmp')
- report={'status':'running','full_target_files_complete':False,'dropped_stock_reference_images':['vendor.img','odm.img','system_dlkm.img','vendor_dlkm.img','odm_dlkm.img'],'reference_image_requirement':'Preserve and independently verify unchanged original reference inputs; signed package rehearsal is not a complete OTA/full-image artifact.','started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'signed_archive':str(a.signed),'original_archive':str(a.original),'public_materials':str(a.public_materials),'android_verification_api':34,'public_keys':[],'standalone_apks':[],'apexes':[],'embedded_apks':[],'preserved':[],'content_comparison_exclusion':'Only top-level JAR MANIFEST.MF, .SF/.RSA/.DSA/.EC, and reserved SIG-* signing artifacts; all other META-INF entries compared.', 'limitations':['Caller must authenticate the original baseline and role-map policy independently; a public-key inventory pin authenticates neither artifact nor policy.','Bounded known-artifact verifier with focused content tests; not a universal untrusted-input schema validation suite.','No blanket file exclusions apply to native APK signature or APEX payload AVB verification. APEX integrity/intended signer verification does not establish equality of every non-APK payload filesystem file or its metadata to the original.','Package/APEX verification only; final raw image AVB chain, hardware trust, installation, restore and OTA trust are NOT established.']}
+ report={'status':'running','full_target_files_complete':False,'dropped_stock_reference_images':list(STOCK_REFERENCE_IMAGES),'reference_image_requirement':'Preserve and independently verify unchanged original reference inputs; signed package rehearsal is not a complete OTA/full-image artifact.','started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'signed_archive':str(a.signed),'original_archive':str(a.original),'public_materials':str(a.public_materials),'android_verification_api':34,'public_keys':[],'standalone_apks':[],'apexes':[],'embedded_apks':[],'preserved':[],'content_comparison_exclusion':'Only top-level JAR MANIFEST.MF, .SF/.RSA/.DSA/.EC, and reserved SIG-* signing artifacts; all other META-INF entries compared.', 'limitations':['Caller must authenticate the original baseline and role-map policy independently; a public-key inventory pin authenticates neither artifact nor policy.','Bounded known-artifact verifier with focused content tests; not a universal untrusted-input schema validation suite.','No blanket file exclusions apply to native APK signature or APEX payload AVB verification. APEX integrity/intended signer verification does not establish equality of every non-APK payload filesystem file or its metadata to the original.','Package/APEX verification only; final raw image AVB chain, hardware trust, installation, restore and OTA trust are NOT established.']}
  def save():
   p=a.report_dir/'report.tmp'
   p.write_text(json.dumps(report,indent=2)+'\n');p.replace(a.report_dir/'report.json')
@@ -211,10 +251,8 @@ def main():
   with zipfile.ZipFile(a.original) as original,zipfile.ZipFile(a.signed) as signed:
    _PREPARER.validate_archive(original);_PREPARER.validate_archive(signed)
    old_names,new_names=set(original.namelist()),set(signed.namelist())
-   allowed_removed={'IMAGES/','IMAGES/vendor.img','IMAGES/odm.img','IMAGES/system_dlkm.img','IMAGES/vendor_dlkm.img','IMAGES/odm_dlkm.img'}
-   removed,added=old_names-new_names,new_names-old_names
-   report['archive_entry_differential']={'removed':sorted(removed),'added':sorted(added),'allowed_removed':sorted(allowed_removed),'explanation':'Pinned signer skips all IMAGES/ and these 5 prebuilt-only foundation partitions lack trees/build flags for regeneration; package audit only, target-files completeness NOT established.'}
-   if len(new_names)!=len(signed.namelist()) or added or removed!=allowed_removed:raise ValueError('Unexpected signed archive entry differential')
+   report['archive_entry_differential'] = archive_entry_differential(
+    original, signed, regenerated_images=a.regenerated_images)
    package=lambda n:n.endswith(('.apk','.apk.gz','.apex','.capex'))
    if {n for n in old_names if package(n)}!={n for n in new_names if package(n)}:raise ValueError('Package identities changed')
    apk_rows=rows(original.read('META/apkcerts.txt'));apex_rows=rows(original.read('META/apexkeys.txt'),apex=True)

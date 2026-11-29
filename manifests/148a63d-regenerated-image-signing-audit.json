@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "historical_product_source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "historical_signed_archive_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+  "fixture_image_free_sha256": "9928fef06bc8abf416104108ac33562a9d789e4b03195c31dd7c2e423d0cee67",
+  "image_free_members_verified": 6114,
+  "regenerated_names_reviewed": [
+    "IMAGES/boot.img",
+    "IMAGES/dtbo.img",
+    "IMAGES/init_boot.img",
+    "IMAGES/product.img",
+    "IMAGES/product.map",
+    "IMAGES/super_empty.img",
+    "IMAGES/system.img",
+    "IMAGES/system.map",
+    "IMAGES/system_ext.img",
+    "IMAGES/system_ext.map",
+    "IMAGES/unsparse_super_empty.img"
+  ],
+  "signer_counts": {
+    "public_keys": 78,
+    "standalone_apks": 103,
+    "standalone_resigned": 102,
+    "apexes": 31,
+    "apex_payloads_verified": 30,
+    "embedded_apks": 23,
+    "embedded_resigned": 21,
+    "embedded_shim_preserved": 2
+  },
+  "matches_prior_package_checks": true,
+  "pinned_apex_proof_accepted": true,
+  "native_user_target_files_verified": false,
+  "performed_signing": false,
+  "device_contacted": false
+}

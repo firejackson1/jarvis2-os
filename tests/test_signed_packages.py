@@ -98,4 +98,38 @@ class InventoryProfileTests(unittest.TestCase):
   for counts in [release,legacy]:
    self.assertEqual((31,30,23,21,2),(counts['apexes'],counts['apex_payloads_verified'],counts['embedded_apks'],counts['embedded_resigned'],counts['embedded_shim_preserved']))
 
+class RegeneratedImageTests(unittest.TestCase):
+ def setUp(self):
+  self.base = {'SYSTEM/app/Example.apk': b'app', 'META/misc_info.txt': b'metadata'}
+  generated = ('boot.img', 'dtbo.img', 'init_boot.img', 'product.img', 'product.map',
+               'super_empty.img', 'system.img', 'system.map', 'system_ext.img',
+               'system_ext.map', 'unsparse_super_empty.img')
+  self.signed = {**self.base, **{'IMAGES/' + name: b'data' for name in generated}}
+
+ def compare(self, old, new, regenerated=True):
+  with zipfile.ZipFile(io.BytesIO(archive(old))) as before:
+   with zipfile.ZipFile(io.BytesIO(archive(new))) as after:
+    return module.archive_entry_differential(before, after, regenerated_images=regenerated)
+
+ def test_exact_regenerated_set_and_legacy_policy(self):
+  result = self.compare(self.base, self.signed)
+  self.assertEqual(sorted(set(self.signed) - set(self.base)), result['added'])
+  self.assertEqual([], result['removed'])
+  with self.assertRaises(ValueError):
+   self.compare(self.base, self.signed, regenerated=False)
+
+ def test_missing_extra_and_stale_entries_are_rejected(self):
+  for old, new in [
+   (self.base, {k: v for k, v in self.signed.items() if k != 'IMAGES/system.img'}),
+   (self.base, {**self.signed, 'IMAGES/vendor.img': b'extra'}),
+   (self.base, {**self.signed, 'SYSTEM/app/Extra.apk': b'app'}),
+   (self.base, {**self.signed, 'IMAGES/system.img': b''}),
+   ({**self.base, 'OTA/stale.img': b'stale'}, {**self.signed, 'OTA/stale.img': b'stale'}),
+   ({**self.base, 'IMAGES/': b''}, self.signed),
+   ({**self.base, 'SYSTEM/extra.xml': b'old'}, self.signed),
+  ]:
+   with self.subTest(result=set(new) ^ set(self.signed)), self.assertRaises(ValueError):
+    self.compare(old, new)
+
+
 if __name__=='__main__':unittest.main()
