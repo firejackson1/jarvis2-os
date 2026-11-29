@@ -38,7 +38,7 @@ Brotli decoder library (`libbrotli1` on Debian/Ubuntu). Read
 [Raw image AVB assembly](docs/AVB_IMAGE_ASSEMBLY.md),
 [Offline candidate packaging](docs/CANDIDATE_PACKAGING.md),
 [Experimental recovery writer](docs/CANDIDATE_INSTALLATION.md),
-[Known issues and validation limits](docs/KNOWN_ISSUES.md) and
+[Hardware validation matrix and known issues](docs/KNOWN_ISSUES.md) and
 [Development ledger](docs/DEVELOPMENT.md) before assembling images.
 
 Private keys, pre-authorized debugging identities, owner settings, firmware,

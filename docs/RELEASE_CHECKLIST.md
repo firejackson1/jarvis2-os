@@ -262,6 +262,9 @@ publication by this policy decision alone.
 
 - [ ] Publish buildable source, patch provenance, license notices and any required corresponding source; review redistribution rights for proprietary blobs.
 - [ ] Prepare installation/upgrade/rollback instructions, known issues and tested hardware matrix.
+- [x] Publish the `148a63d` [hardware validation matrix and known issues](KNOWN_ISSUES.md).
+  Record the exact offline results, earlier hardware results, and current
+  installation and rollback gaps.
 - [ ] Include versioned artifacts, checksums, signing details and accurate experimental labels.
 - [x] Stage the earlier candidate's eight private payloads and two metadata
   files. Verify the exact local set against the independently pinned

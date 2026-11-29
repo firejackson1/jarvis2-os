@@ -2405,3 +2405,12 @@ without private scripts, server access or an AI operator.
   the superseded receipt pin. A fresh run of the documented recipient
   workflow reproduced the seven images and the expected AVB report.
   Source privacy and all 222 host tests passed.
+
+- Updated the public hardware matrix for the staged `148a63d` build. The
+  matrix tracks the exact host preflight separately from the earlier slot-A
+  engineering and ARM64 RAM Recovery results. Confirmed the staged ZIP's
+  embedded validation page still matches its packaging input at `cb9334e`
+  (page SHA-256 `c260c4b331b0c96672cc0b412022ddaaa039d5842da786d47f74ae4c5abe67da`).
+  The revised public page leaves the pinned ZIP unchanged. Local document
+  links, all 222 host tests with the pinned AVB fixture and eight Java checks
+  passed. Live install, rollback and distribution review remain open.

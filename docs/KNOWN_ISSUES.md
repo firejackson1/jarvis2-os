@@ -1,14 +1,25 @@
 # Jarvis2 developer preview contents and validation
 
-The current neutral developer-preview candidate targets the unlocked 2026 onn
-4K Pro Jarvis2, US stock build 15640252. Android 14 userspace is ARM32 on a
-64-bit stock kernel. The binary candidate remains private while installation,
-recovery, rollback and distribution checks are pending.
+The privately staged candidate is `jarvis2.148a63dfe989`. It targets the
+unlocked US 2026 onn 4K Pro Jarvis2, stock build 15640252. Android 14 userspace
+is ARM32 on an ARM64 stock kernel. Installation, recovery, rollback and
+distribution checks are pending.
 
-The private r2 archive also retains older build-number and date properties
-in `system_ext` and `product`. The updated payload files and AVB signatures
-passed their offline checks. The build identity must come from a fresh output
-tree before publication. [Identity audit](../manifests/neutral-r2-build-identity.json)
+The earlier r2 build retained stale build properties in `system_ext` and
+`product`. The producing `148a63d` build verified the new identity in all three
+userspace partitions. An independent clean compile and comparison are still
+pending. This page supersedes the validation page embedded in the staged ZIP,
+which remains pinned to its historical packaging inputs.
+[Current build and hashes](CURRENT_REPRODUCTION.md)
+
+## Hardware validation matrix
+
+| Target | Observed result | Qualification still needed |
+| --- | --- | --- |
+| Exact private `148a63d` ROM with locally assembled ARM32 LCARS | Host preflight reproduced all seven images and verified 13 AVB bindings. Saved slot A fit passed. | Fresh Recovery partition and snapshot capture, hardware key acceptance, fresh setup, installed Recovery, and repeatable install and rollback. [Host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight) |
+| Earlier slot A engineering trials on the US unit | Owner verified Home, remote focus and Select. Enabling the accessibility service after clean setup restored the Bluetooth hold and widget double-press. | Repeat setup, remote pairing and shortcut activation on `148a63d`. [Activation gap](PERSISTENT_FEATURES.md#clean-install-remote-service-activation-gap) |
+| Separate ARM64 RAM Recovery on the US unit with a directly connected SanDisk | Owner verified HDMI, physical-button navigation, reboot to Android and USB Linux desktop. An earlier no-drive run timed out with Recovery still active. | Installed LCARS USB Linux support, recovery-owned Bluetooth input and stock power-on USB boot. [Recovery audit](PERSISTENT_FEATURES.md#installed-recovery-audit) |
+| Slot B, locked devices and other firmware variants | Saved slot B metadata lacked allocated logical foundation. The staged ROM targets the US firmware listed above. | No qualified fallback through slot B. Compatibility with a locked device, other stock builds, or Canadian `jarvis2_row` is unverified. [Test target](DEVICE.md#developer-preview-test-target) |
 
 ## Included in the candidate
 
@@ -45,14 +56,16 @@ release receipt to identify the exact build.
 ## Installation and recovery limits
 
 The ZIP is a raw-image package for offline validation. The LCARS image must be
-reconstructed locally from the matching stock OTA. Signer continuity and a
-file-backed install/rollback rehearsal passed. Key acceptance and restoration on
-physical hardware still need verification for this exact payload.
+reconstructed locally from the matching stock OTA. The staged candidate's AVB
+chain and saved fit passed. The earlier file-backed install and rollback
+rehearsals are recorded separately. The exact package still needs key acceptance,
+install and restoration on physical hardware.
+[Restore evidence](RESTORE_PLAN.md)
 
-The ROM has no LineageOS Updater client or sideload OTA payload. The r2 system
-declares the 2026-11-01 Android security patch level. The required stock
-foundation declares 2026-06-01. These are the declarations read from the
-reviewed files. The audits did not verify the individual security fixes.
+The ROM has no LineageOS Updater client or sideload OTA payload. The earlier
+r2 audit read the declared security patch levels as 2026-11-01 for Android
+and 2026-06-01 for the stock foundation. That audit read build properties
+and left individual security fixes unverified.
 
 The r2 `userdebug` policy keeps `su` and `backuptool` permissive. The
 offline merge with stock vendor and ODM compiles with Android's boot flags.
