@@ -28,6 +28,14 @@ apply independently.
   linkfiles. Extract the exact embedded GKI configuration from both
   the certified Google image and the verified stock OTA. The configurations
   match byte for byte. [Source and config receipt](../manifests/kernel-gki-14657224-source-config.json)
+- [x] Verify that the local GKI build generates the shipped configuration
+  and kernel banner. [Build command and readback](KERNEL_SOURCE_PROVENANCE.md#build-and-compare-the-core-kernel)
+- [x] Reproduce both stock GKI payloads and the reference symbol map from
+  the public Google ELF. Verify all 15 stock GKI module signatures with
+  the certificate embedded in that kernel.
+  [CI artifact comparison](KERNEL_SOURCE_PROVENANCE.md#compare-against-the-google-ci-artifacts)
+- [ ] Finish the local GKI build and compare the decoded and compressed
+  kernel payloads against the shipped checksums.
 - [x] Recreate the exact GKI core and build-source archive twice, rehash
   every tracked blob and verify the matching generated configuration.
   Add the archive to the private trial delivery and recheck all 42 files.
@@ -36,6 +44,9 @@ apply independently.
   archive. Inventory the 158 distinct vendor-side module files and verify
   that the trial reconstructs its vendor module ramdisk from local stock.
   [Stock module provenance](../manifests/15640252-stock-module-provenance.json)
+- [x] Match the stock module import CRCs to the published kernel exports
+  and stock peer modules. Check the duplicate provider against stock
+  dependency metadata. [Stock module ABI](KERNEL_SOURCE_PROVENANCE.md#stock-module-symbol-versions)
 - [x] Verify and stage the 18 selected native source trees and the two WebView
   source inputs against r2. The rest of the ROM source and rights review stays
   open. [Userspace source review](USERSPACE_NOTICES.md#selected-native-source-materials-for-neutral-r2)

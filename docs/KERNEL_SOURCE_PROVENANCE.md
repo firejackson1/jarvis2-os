@@ -52,14 +52,82 @@ toolchain projects. See [the scoped receipt](../manifests/kernel-gki-14657224-pr
 for URLs and identities. A separate fresh workspace checked out all 20
 projects at the pinned detached commits, verified Git object connectivity
 and resolved all four manifest linkfiles. The pinned Clang and LLD binaries
-report the versions recorded in the embedded configuration. Local compilation
-and corresponding-source delivery remain open.
+report the versions recorded in the embedded configuration. The complete
+local image comparison and vendor-module source review remain open.
 [Source and configuration receipt](../manifests/kernel-gki-14657224-source-config.json)
 
 The pinned Kleaf wrapper accepted `--config=release` with the CI manifest
 and analyzed `//common:kernel_aarch64_dist`. The analysis loaded 56 packages
 and configured 87,746 targets with zero build actions. A local build must
 still reproduce the compressed and decoded kernel hashes.
+
+## Build and compare the core kernel
+
+Use a clean Git checkout of the pinned manifest. Set `kernel_src` to that
+checkout and `preview_src` to the Jarvis2 source repository, both as absolute
+paths. The active independent build uses the invocation below.
+
+```bash
+set -euo pipefail
+umask 077
+work=$(mktemp -d)
+manifest="$preview_src/manifests/kernel-gki-14657224.xml"
+printf '%s  %s\n' 5e5ec3a1e82e9883da4e572132bad06114fe221808863f60b312fadde1351339 \
+  "$manifest" | sha256sum -c --strict -
+cd "$kernel_src"
+test "$(git -C common rev-parse HEAD)" = 3d26c188ef7e87e52ea1fa0092db760a55e2ae4c
+test "$(git -C common show -s --format=%ct HEAD)" = 1767477160
+export BUILD_NUMBER=14657224 SOURCE_DATE_EPOCH=1767477160 LC_ALL=C TZ=UTC
+tools/bazel --batch --output_root="$work/bazel" --host_jvm_args=-Xmx2048m \
+  run --config=release --repo_manifest="$manifest" --jobs=2 --make_jobs=2 \
+  --local_ram_resources=4096 --loading_phase_threads=2 --symlink_prefix="$work/bazel-" \
+  //common:kernel_aarch64_dist -- --dist_dir="$work/dist"
+sh common/scripts/extract-ikconfig "$work/dist/Image" >"$work/dist.config"
+cd "$work"
+sha256sum -c --strict <<'JARVIS2_GKI_EXPECTED'
+fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444  dist/Image
+d9ef1096d33fe9f431f4d0cb54f5604a57f5f2fd41b2b86e7c9d499b1571dbae  dist/Image.lz4
+01f6290d3728b6a034c0cca7102cab710ef4c3f324fe087d2cb108fad496d902  dist.config
+JARVIS2_GKI_EXPECTED
+```
+
+During the local build, the generated 191,297-byte `.config` matched
+the configuration extracted from the pinned stock image. The banner
+assembled from `compile.h` and `utsrelease.h` appeared exactly once
+in the stock image and had SHA-256
+`034badd7849f251f8b2bcd909e176d9dab9853773ffe54245e055f814c5745f0`.
+It contains the expected kernel release, compiler identity and UTC
+timestamp. The complete `Image` and `Image.lz4` checks require a
+finished link.
+
+The `--local_ram_resources` value informs Bazel's scheduler. The full
+LTO link in this build reached nearly 11 GiB of resident memory by itself.
+Allow enough memory for the linker, the Bazel JVM and any jobs running
+on the same host.
+
+### Compare against the Google CI artifacts
+
+[Google CI build 14657224](https://ci.android.com/builds/submitted/14657224/kernel_aarch64/latest)
+provides the reference ELF, symbol map and exported symbol versions.
+These were downloaded from that build and verified locally.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `vmlinux` | `6db29e3e9b09c8f96e4e6654803603f24599b371fabf59a394db5ec249b92101` |
+| `System.map` | `23f92dba39e3678b9b549835b87d5acae36572f444be29e86dd7876ee37dc4d1` |
+| `vmlinux.symvers` | `831dfa48be042a2ea541cae9549776d827ee0562967c2058556e233a9da7309d` |
+
+Running the pinned Kbuild object-copy and LZ4 commands on the Google
+ELF reproduced both the decoded and compressed stock payloads. The
+pinned `mksysmap` script also reproduced the complete Google symbol
+map using the same ELF.
+
+The reference image's embedded module-signing certificate is 1,357
+bytes, with SHA-256
+`8ca0310f67330b77b46be1d85a4911f2e96bdac32bec27ab99bc4a8104bfe869`.
+The local build generated a different public key and compiled its
+certificate into the linker input. The final comparison must account
+for this known build-time input and check for any further differences.
 
 ## Recover the exact embedded kernel configuration
 
@@ -157,6 +225,13 @@ release and its pinned source manifest.
 [Google GKI module staging archive](https://ci.android.com/builds/submitted/14657224/kernel_aarch64/latest/raw/system_dlkm_staging_archive.tar.gz)
 [Module inventory and image pins](../manifests/15640252-stock-module-provenance.json)
 
+The public certificate extracted from the stock GKI verified the
+detached signatures on all 15 exact modules. The locally generated
+certificate failed all 15 checks, and changing one byte of the signed
+content failed with the stock certificate. These are offline signature
+checks. Kernel module loading and vendor-module compatibility remain
+separate tests.
+
 The same OTA has 108 vendor modules in `vendor_dlkm` and 52 in the
 `vendor_boot` platform ramdisk. Two files appear byte-for-byte in both
 places, giving 158 distinct vendor-side files. The Google archive has none
@@ -170,6 +245,54 @@ recipient's verified stock OTA. Preflight preserved that ramdisk byte for
 byte, including all 52 modules. The trial ROM ZIP carries no stock boot,
 vendor boot or module partition image.
 [Local Recovery reconstruction](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)
+
+### Stock module symbol versions
+
+Re-extracted the three stock module sets and verified every module hash
+against the inventory. All 173 distinct files contain an ARM64
+`__versions` table and share the GKI module-feature suffix in
+`vermagic`. In the pinned Linux source, the versioned module check
+skips the kernel release prefix and compares that suffix.
+[Pinned module loader](https://android.googlesource.com/kernel/common/+/3d26c188ef7e87e52ea1fa0092db760a55e2ae4c/kernel/module.c#1317)
+
+The 16,329 import records have matching CRCs in the audited artifacts.
+Of those, 11,698 match the published GKI exports and 4,631 match CRC
+relocations in stock peer modules. One `media_sync.ko` import has
+two matching providers. The stock `modules.dep` names
+`amlogic-dvb-demux.ko` as its dependency. Six Bluetooth USB export CRC
+relocations refer to undefined symbols and have no consumers in this
+inventory. This is a static check. Runtime load order, module loading
+and vendor source review remain separate.
+[Module ABI receipt](../manifests/15640252-module-abi.json)
+
+Reproduce the ABI check with the verified stock extraction, the pinned
+kernel checkout and the Jarvis2 source repository. The commands below
+assume Bash, curl, GNU cpio and `fsck.erofs`. Run extraction as an
+ordinary host user in a fresh scratch directory.
+
+```bash
+set -euo pipefail
+umask 077
+work=$(mktemp -d)
+curl --fail --location --output "$work/vmlinux.symvers" \
+  'https://ci.android.com/builds/submitted/14657224/kernel_aarch64/latest/raw/vmlinux.symvers'
+mkdir "$work/system_dlkm" "$work/vendor_dlkm" "$work/vendor_boot_platform_ramdisk"
+for image in system_dlkm vendor_dlkm; do
+  fsck.erofs --extract="$work/$image" "$stock/$image.img"
+done
+python3 "$kernel_src/tools/mkbootimg/unpack_bootimg.py" \
+  --boot_img "$stock/vendor_boot.img" --out "$work/vendor-boot"
+(
+  cd "$work/vendor_boot_platform_ramdisk"
+  "$kernel_src/prebuilts/kernel-build-tools/linux-x86/bin/lz4" \
+    -d -q -c "$work/vendor-boot/vendor_ramdisk00" \
+    | cpio --quiet -id --no-absolute-filenames --no-preserve-owner '*.ko'
+)
+python3 "$preview_src/tools/verify-stock-module-abi.py" "$work" "$work/vmlinux.symvers"
+```
+
+The verifier checks the pinned symbol table, module hashes, the
+duplicate provider and the total number of matching import CRCs.
 
 To verify the 15 GKI module matches, use the `system_dlkm.img` from
 the verified [stock OTA extraction](STOCK_FOUNDATION.md). Set `stock` to the

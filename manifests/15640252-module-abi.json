@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "scope": "Static symbol-version comparison of exact stock GKI and vendor modules",
+  "stock_module_inventory_sha256": "7ccc1f7e43d84c01824d2fb402f742935015fbc557d6945abb8bca4d378b698b",
+  "reference": {
+    "google_build_id": 14657224,
+    "vmlinux_symvers_sha256": "831dfa48be042a2ea541cae9549776d827ee0562967c2058556e233a9da7309d",
+    "vmlinux_export_count": 6871
+  },
+  "module_entries": {
+    "system_dlkm": 15,
+    "vendor_boot_platform_ramdisk": 52,
+    "vendor_dlkm": 108
+  },
+  "distinct_module_files": 173,
+  "distinct_files_with_version_tables": 173,
+  "distinct_files_with_matching_vermagic_suffix": 173,
+  "deduplicated_import_records": {
+    "matched_core_crc": 11698,
+    "matched_single_peer_crc": 4630,
+    "matched_multiple_peer_crcs": 1,
+    "unresolved": 0,
+    "crc_conflicts": 0
+  },
+  "multiple_peer_candidates": {
+    "consumer": "media_sync.ko",
+    "symbol": "demux_get_pcr",
+    "crc": "0xf1e424e1",
+    "providers": ["aml_hardware_dmx.ko", "amlogic-dvb-demux.ko"],
+    "stock_dependency": "amlogic-dvb-demux.ko",
+    "vendor_modules_dep_sha256": "b3f42e21810268fe5fa7a5091db4f5ff54711dc1ba377ee20586e2ab894830ba"
+  },
+  "export_crc_relocations_with_undefined_crc_symbol": {
+    "module": "btmtk_usb.ko",
+    "count": 6,
+    "required_by_imports_in_this_inventory": false
+  },
+  "wrong_crc_control_rejected": true,
+  "kernel_module_load_tested": false,
+  "vendor_corresponding_source_verified": false
+}
