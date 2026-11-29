@@ -2835,3 +2835,14 @@ without private scripts, server access or an AI operator.
   [Host loader results](../manifests/148a63d-recovery-bluetooth-loader.json).
   All 232 host tests and eight Java checks passed. Runtime namespaces,
   service registration, controller setup and pairing remain open.
+
+- Isolated Bluetooth library discovery by executable path in the ARM32
+  linker fixture. The HAL and manager used the signed Android library,
+  and all six existing Recovery programs linked with their prior search
+  paths. Removing the alternate library reproduced the missing symbol.
+- The NDK probe loaded the local Realtek library and resolved its vendor
+  interface only in the Bluetooth namespace. The documented C source
+  rebuilt byte for byte. The host fixture used no physical devices.
+  [Namespace and lookup evidence](../manifests/148a63d-recovery-bluetooth-namespace.json).
+  All 232 host tests and eight Java checks passed. HIDL registration and
+  hardware initialization and pairing remain open.

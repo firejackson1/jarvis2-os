@@ -284,10 +284,77 @@ Recovery, ADB, Fastbootd, the two recovery HALs and the Binder service
 manager, passed their linker checks in both fixtures.
 [Host loader evidence](../manifests/148a63d-recovery-bluetooth-loader.json)
 
-The fixture supplied explicit search paths to the linker. Real Recovery
-namespaces, HIDL registration, the Realtek library's dynamic load,
-controller initialization and Bluetooth HID pairing remain unverified.
-[Pinned Bionic linker source](https://github.com/LineageOS/android_bionic/blob/442faf6e7583037dfffdd49425f8659f6a3e3694/linker/linker_main.cpp)
+### Isolated Bluetooth namespace and vendor library lookup
+
+A follow-up QEMU fixture selected libraries by executable path through
+Bionic's linker configuration. It ran with a cleared environment.
+The Bluetooth HAL and the HIDL manager resolved `libhidlbase.so` from
+`/recovery-bluetooth/lib`. The six existing Recovery programs linked with
+their original search section. No existing program listed a library from
+the Bluetooth directory. Removing the separate `libhidlbase.so` reproduced
+the manager's missing-symbol error.
+[Namespace and load evidence](../manifests/148a63d-recovery-bluetooth-namespace.json)
+
+The ARM32 probe loaded the local stock RTL8852BS vendor library and resolved
+`BLUETOOTH_VENDOR_LIB_INTERFACE` in the Bluetooth section. The same probe
+in the Recovery section was refused. It only looked up the interface.
+Actual HIDL service registration, controller initialization and Bluetooth HID
+pairing remain unverified.
+
+The fixture used the ARM32 providers listed in the two manifests above.
+It placed the Android `libhidlbase.so` and the stock `libbt-vendor_rtl.so`
+in the Bluetooth library directory and placed the HAL and manager binaries
+in the corresponding executable directory. The original `/system/lib`
+copy of `libhidlbase.so` stayed in place. The following file was used as
+`/linkerconfig/ld.config.txt` inside the disposable emulated filesystem.
+
+```ini
+dir.bluetooth = /recovery-bluetooth/bin
+dir.recovery = /system/bin
+
+[bluetooth]
+namespace.default.isolated = true
+namespace.default.search.paths = /recovery-bluetooth/lib:/system/lib:/system/lib/hw:/vendor/lib:/vendor/lib/hw:/apex/com.android.runtime/lib/bionic
+namespace.default.permitted.paths = /recovery-bluetooth:/system:/vendor:/apex/com.android.runtime
+
+[recovery]
+namespace.default.isolated = true
+namespace.default.search.paths = /system/lib:/system/lib/hw:/vendor/lib:/vendor/lib/hw
+namespace.default.permitted.paths = /system:/vendor
+```
+
+The probe was built from the following source with the pinned NDK r23
+`armv7a-linux-androideabi31-clang`, using
+`-O2 -Wall -Wextra -Werror -fPIE -pie -Wl,--build-id=sha1 -ldl`.
+It ran as an ordinary executable in each test section, with a read-only
+filesystem and no physical device mappings.
+
+```c
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <stdio.h>
+
+int main(void) {
+    void* library = dlopen("libbt-vendor_rtl.so", RTLD_NOW | RTLD_LOCAL);
+    if (library == NULL) {
+        fprintf(stderr, "dlopen: %s\n", dlerror());
+        return 2;
+    }
+
+    const char* name = "BLUETOOTH_VENDOR_LIB_INTERFACE";
+    void* interface = dlsym(library, name);
+    Dl_info origin;
+    if (interface == NULL || dladdr(interface, &origin) == 0) {
+        fprintf(stderr, "vendor interface unavailable\n");
+        return 3;
+    }
+
+    printf("%s resolved from %s\n", name, origin.dli_fname);
+    return 0;
+}
+```
+
+[Pinned Bionic linker configuration source](https://github.com/LineageOS/android_bionic/blob/442faf6e7583037dfffdd49425f8659f6a3e3694/linker/linker_config.cpp)
 
 ## Remote alias blocker
 

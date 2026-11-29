@@ -1,0 +1,77 @@
+{
+  "bluetooth_vendor_lookup": {
+    "called_vendor_interface": false,
+    "exit_status": 0,
+    "provider": "/recovery-bluetooth/lib/libbt-vendor_rtl.so",
+    "resolved_export": "BLUETOOTH_VENDOR_LIB_INTERFACE"
+  },
+  "boot_or_pairing_tested": false,
+  "clear_environment_no_ld_library_path": true,
+  "emulated_bluetooth_programs": {
+    "recovery-bluetooth/bin/bluetooth-hal": {
+      "exit_status": 0,
+      "libhidlbase": "/recovery-bluetooth/lib/libhidlbase.so",
+      "sha256": "29da61ccbf2529c327988469e7355d664541998db3bdcc0f211df00e3717af61"
+    },
+    "recovery-bluetooth/bin/hwservicemanager": {
+      "exit_status": 0,
+      "libhidlbase": "/recovery-bluetooth/lib/libhidlbase.so",
+      "sha256": "9e153323b8f5c674fe5c321c1d7557ab0903f3303727906df1730b640f40abb5"
+    }
+  },
+  "emulated_recovery_programs": {
+    "system/bin/adbd": {
+      "exit_status": 0,
+      "libhidlbase": null,
+      "sha256": "87ccc20cc92251dea4db9b8de21e04c4c96199f4eab31badab3a006fa39f223a"
+    },
+    "system/bin/fastbootd": {
+      "exit_status": 0,
+      "libhidlbase": "/system/lib/libhidlbase.so",
+      "sha256": "156a64a7f73ecba0f780ca31ac5ddbc6ccce3ceab0fb969fa2a24891b5ae9d34"
+    },
+    "system/bin/hw/android.hardware.boot-service_recovery": {
+      "exit_status": 0,
+      "libhidlbase": "/system/lib/libhidlbase.so",
+      "sha256": "ba1e092016174a3bfd79c420af7c107c7bae28f4a6051f5a7ce8b6406211d288"
+    },
+    "system/bin/hw/android.hardware.fastboot-service.amlogic_recovery": {
+      "exit_status": 0,
+      "libhidlbase": "/system/lib/libhidlbase.so",
+      "sha256": "70cfc266091cbe00eed79ae2d00892876214fe9f9d5e9aa8f7630d689279fa7e"
+    },
+    "system/bin/recovery": {
+      "exit_status": 0,
+      "libhidlbase": "/system/lib/libhidlbase.so",
+      "sha256": "f00298bd52b06740ed46ba04e81bd8aa8d12bbb2e29d22c059c630a76667242c"
+    },
+    "system/bin/servicemanager": {
+      "exit_status": 0,
+      "libhidlbase": null,
+      "sha256": "b8725b860a390d98a801e2c3055cedb21f3fe746905d1df755e8c86cd4427efc"
+    }
+  },
+  "format": 1,
+  "hardware_contacted": false,
+  "hidl_service_registration_tested": false,
+  "isolated_bluetooth_libhidlbase_sha256": "b7d883ab2f0b7d3cf69defd73ccf71fb743c35fff7642b9a4ea7ce3a74db5eea",
+  "linker_config_sha256": "b2d26ecc0f311d8a107ccecc3d929d4de0eb6d5a35374ba5bbc4640f520e6039",
+  "manager_missing_alternate_control": {
+    "error": "missing android::hardware::isHidlSupported()",
+    "exit_status": 1
+  },
+  "native_probe_c_sha256": "db89ee2fe4f939f375eea250f99a6291e7e86eed6f097a376ff3c2ceb1fec2fa",
+  "native_probe_elf_sha256": "7c1e81112cf4375961ae06e5a2e0623d7d6bbff82c69dfe7069420b0f1da5993",
+  "ndk_revision": "19ac7e4eded12adb99d4f613490dde6dd0e72664",
+  "original_recovery_libhidlbase_sha256": "bdb323ffe5859bc7593a2b351e05985023855583ad8b06df07adc05ea5e977c3",
+  "prior_loader_receipt_sha256": "efbfb949a50fc02e5bf700c6886b54229552a520dd43cb61cdfdea05de48937f",
+  "qemu_arm_sha256": "94f4d938a299230026c759b348a5c8f8eaf05969ee5d7a6819598de8c6d342bb",
+  "read_only_fixture": true,
+  "recovery_image_modified": false,
+  "rtl_vendor_lib_sha256": "c11af7b339807929155f0bd167d079bc0b0714deb98bb917f2288f34ae751339",
+  "scope": "Offline namespace and vendor dlopen checks, exact LCARS Recovery inputs",
+  "unrelated_recovery_vendor_lookup": {
+    "error": "libbt-vendor_rtl.so not found",
+    "exit_status": 2
+  }
+}
