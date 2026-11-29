@@ -92,6 +92,16 @@ virtualization-device access and isolated app access to temporary APK files.
 Those behaviors still need runtime qualification before a policy change ships.
 [Platform grant control receipt](../manifests/148a63d-platform-policy-controls.json)
 
+The stock comparison isolated the mixed-policy differences. `ppp`, `racoon`
+and `mtp` lose stock core-domain membership. The new aconfig labels fall
+inside the stock vendor-init grant targets, and the mixed mapping adds
+`vendor_apex_metadata_file` to the stock vendor-config grant target. The
+TV tuner HAL's stock network membership intersects the candidate TCP, UDP
+and raw IP socket restrictions. A scratch run narrowed the three vendor-init
+grants and cleared the four aconfig assertions. The other 12 assertions
+still fail in that run, and the staged ROM retains its original policy.
+[Stock grant attribution](../manifests/148a63d-stock-grant-attribution.json)
+
 The saved slot A layout fit all seven target and restore images. A saved slot B
 view had no allocated logical foundation, so it cannot serve as a verified
 fallback. Both slots share userdata and logical partition metadata. A read-only

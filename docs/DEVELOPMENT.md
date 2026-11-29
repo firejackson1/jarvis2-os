@@ -2513,3 +2513,13 @@ without private scripts, server access or an AI operator.
   [Platform grant control receipt](../manifests/148a63d-platform-policy-controls.json).
   All 222 host tests and eight Java checks passed. The changes ran only
   in temporary compiler inputs and need runtime tests before integration.
+
+- Traced all 16 remaining strict SELinux assertions to the exact mixed
+  and stock policy inputs. Eight involve legacy VPN/MTP domain labels and
+  platform shell execution, four involve new aconfig labels, three involve
+  the TV tuner HAL's socket classes, and one involves crosvm's mapped access
+  to vendor APEX metadata. A scratch-only reduction of three stock
+  vendor-init grants cleared all four aconfig cases and added zero failures.
+  [Stock grant attribution](../manifests/148a63d-stock-grant-attribution.json).
+  All 222 host tests and eight Java checks passed. The ROM still has the
+  original policy and needs a hardware install and restore test.

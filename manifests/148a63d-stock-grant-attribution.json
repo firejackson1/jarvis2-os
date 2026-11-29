@@ -1,0 +1,1199 @@
+{
+  "assertions": {
+    "plat_pub_versioned.cil:6007": {
+      "assertion_source": "base_typeattr_270_34_0",
+      "assertion_target": "core_data_file_type",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_types": [
+            "ppp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "ppp"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "create",
+            "lock",
+            "open",
+            "rename",
+            "setattr",
+            "unlink",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_pub_versioned.cil:9757",
+          "source": "ppp_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "file",
+          "matching_source_types": [
+            "racoon"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "racoon"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "create",
+            "lock",
+            "open",
+            "rename",
+            "setattr",
+            "unlink",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_pub_versioned.cil:10258",
+          "source": "racoon_34_0",
+          "target": "vpn_data_file_34_0"
+        }
+      ],
+      "group": "legacy_vpn_mtp_and_system_exec"
+    },
+    "plat_pub_versioned.cil:6020": {
+      "assertion_source": "base_typeattr_270_34_0",
+      "assertion_target": "base_typeattr_273_34_0",
+      "grants": [
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "mtp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "mtp"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "search"
+          ],
+          "site": "plat_pub_versioned.cil:9547",
+          "source": "mtp_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "ppp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "ppp"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "add_name",
+            "lock",
+            "open",
+            "remove_name",
+            "search",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:9756",
+          "source": "ppp_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "racoon"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "racoon"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "add_name",
+            "lock",
+            "open",
+            "remove_name",
+            "search",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:10259",
+          "source": "racoon_34_0",
+          "target": "vpn_data_file_34_0"
+        }
+      ],
+      "group": "legacy_vpn_mtp_and_system_exec"
+    },
+    "plat_pub_versioned.cil:6032": {
+      "assertion_source": "base_typeattr_279_34_0",
+      "assertion_target": "base_typeattr_280_34_0",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_type_count": 119,
+          "matching_target_types": [
+            "shell_exec"
+          ],
+          "permissions": [
+            "execute"
+          ],
+          "site": "plat_sepolicy.cil:21502",
+          "source": "base_typeattr_720",
+          "target": "shell_exec"
+        },
+        {
+          "class": "file",
+          "matching_source_type_count": 119,
+          "matching_target_types": [
+            "toolbox_exec"
+          ],
+          "permissions": [
+            "execute"
+          ],
+          "site": "plat_sepolicy.cil:21503",
+          "source": "base_typeattr_720",
+          "target": "toolbox_exec"
+        },
+        {
+          "class": "file",
+          "matching_source_type_count": 59,
+          "matching_target_types": [
+            "shell_exec"
+          ],
+          "permissions": [
+            "execute_no_trans"
+          ],
+          "site": "plat_sepolicy.cil:33419",
+          "source": "jarvis2_diagnostic_base_typeattr_720_shell_exec",
+          "target": "shell_exec"
+        },
+        {
+          "class": "file",
+          "matching_source_type_count": 59,
+          "matching_target_types": [
+            "toolbox_exec"
+          ],
+          "permissions": [
+            "execute_no_trans"
+          ],
+          "site": "plat_sepolicy.cil:33422",
+          "source": "jarvis2_diagnostic_base_typeattr_720_toolbox_exec",
+          "target": "toolbox_exec"
+        },
+        {
+          "class": "file",
+          "matching_source_types": [
+            "ppp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "ppp"
+          ],
+          "matching_target_types": [
+            "system_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "system_file"
+          ],
+          "permissions": [
+            "execute",
+            "execute_no_trans"
+          ],
+          "site": "plat_pub_versioned.cil:9755",
+          "source": "ppp_34_0",
+          "target": "system_file_34_0"
+        },
+        {
+          "class": "file",
+          "matching_source_types": [
+            "racoon"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "racoon"
+          ],
+          "matching_target_types": [
+            "system_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "system_file"
+          ],
+          "permissions": [
+            "execute",
+            "execute_no_trans"
+          ],
+          "site": "plat_pub_versioned.cil:10257",
+          "source": "racoon_34_0",
+          "target": "system_file_34_0"
+        }
+      ],
+      "group": "legacy_vpn_mtp_and_system_exec"
+    },
+    "plat_pub_versioned.cil:6037": {
+      "assertion_source": "base_typeattr_279_34_0",
+      "assertion_target": "base_typeattr_287_34_0",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_type_count": 119,
+          "matching_target_types": [
+            "shell_exec"
+          ],
+          "permissions": [
+            "execute",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_sepolicy.cil:21502",
+          "source": "base_typeattr_720",
+          "target": "shell_exec"
+        },
+        {
+          "class": "file",
+          "matching_source_type_count": 119,
+          "matching_target_types": [
+            "toolbox_exec"
+          ],
+          "permissions": [
+            "execute",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_sepolicy.cil:21503",
+          "source": "base_typeattr_720",
+          "target": "toolbox_exec"
+        },
+        {
+          "class": "file",
+          "matching_source_type_count": 59,
+          "matching_target_types": [
+            "shell_exec"
+          ],
+          "permissions": [
+            "execute_no_trans"
+          ],
+          "site": "plat_sepolicy.cil:33419",
+          "source": "jarvis2_diagnostic_base_typeattr_720_shell_exec",
+          "target": "shell_exec"
+        },
+        {
+          "class": "file",
+          "matching_source_type_count": 59,
+          "matching_target_types": [
+            "toolbox_exec"
+          ],
+          "permissions": [
+            "execute_no_trans"
+          ],
+          "site": "plat_sepolicy.cil:33422",
+          "source": "jarvis2_diagnostic_base_typeattr_720_toolbox_exec",
+          "target": "toolbox_exec"
+        },
+        {
+          "class": "file",
+          "matching_source_types": [
+            "ppp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "ppp"
+          ],
+          "matching_target_types": [
+            "system_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "system_file"
+          ],
+          "permissions": [
+            "execute",
+            "execute_no_trans",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_pub_versioned.cil:9755",
+          "source": "ppp_34_0",
+          "target": "system_file_34_0"
+        },
+        {
+          "class": "file",
+          "matching_source_types": [
+            "racoon"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "racoon"
+          ],
+          "matching_target_types": [
+            "system_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "system_file"
+          ],
+          "permissions": [
+            "execute",
+            "execute_no_trans",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_pub_versioned.cil:10257",
+          "source": "racoon_34_0",
+          "target": "system_file_34_0"
+        }
+      ],
+      "group": "legacy_vpn_mtp_and_system_exec"
+    },
+    "plat_sepolicy.cil:11709 from system/sepolicy/public/hal_neverallows.te:38": {
+      "assertion_source": "base_typeattr_458",
+      "assertion_target": "domain",
+      "grants": [
+        {
+          "class": "udp_socket",
+          "matching_source_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types": [
+            "hal_tv_tuner_default"
+          ],
+          "permissions": [
+            "append",
+            "bind",
+            "connect",
+            "create",
+            "getattr",
+            "getopt",
+            "ioctl",
+            "lock",
+            "map",
+            "read",
+            "setattr",
+            "setopt",
+            "shutdown",
+            "write"
+          ],
+          "site": "plat_sepolicy.cil:14242",
+          "source": "netdomain",
+          "target": "self"
+        },
+        {
+          "class": "udp_socket",
+          "matching_source_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "hal_tv_tuner_default"
+          ],
+          "permissions": [
+            "append",
+            "bind",
+            "connect",
+            "create",
+            "getattr",
+            "getopt",
+            "ioctl",
+            "lock",
+            "map",
+            "read",
+            "setattr",
+            "setopt",
+            "shutdown",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:9549",
+          "source": "netdomain",
+          "target": "self"
+        }
+      ],
+      "group": "tuner_hal_socket_classes"
+    },
+    "plat_sepolicy.cil:11710 from system/sepolicy/public/hal_neverallows.te:38": {
+      "assertion_source": "base_typeattr_458",
+      "assertion_target": "domain",
+      "grants": [
+        {
+          "class": "rawip_socket",
+          "matching_source_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types": [
+            "hal_tv_tuner_default"
+          ],
+          "permissions": [
+            "append",
+            "bind",
+            "connect",
+            "create",
+            "getattr",
+            "getopt",
+            "ioctl",
+            "lock",
+            "map",
+            "read",
+            "setattr",
+            "setopt",
+            "shutdown",
+            "write"
+          ],
+          "site": "plat_sepolicy.cil:14243",
+          "source": "netdomain",
+          "target": "self"
+        },
+        {
+          "class": "rawip_socket",
+          "matching_source_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "hal_tv_tuner_default"
+          ],
+          "permissions": [
+            "append",
+            "bind",
+            "connect",
+            "create",
+            "getattr",
+            "getopt",
+            "ioctl",
+            "lock",
+            "map",
+            "read",
+            "setattr",
+            "setopt",
+            "shutdown",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:9550",
+          "source": "netdomain",
+          "target": "self"
+        }
+      ],
+      "group": "tuner_hal_socket_classes"
+    },
+    "plat_sepolicy.cil:11715 from system/sepolicy/public/hal_neverallows.te:54": {
+      "assertion_source": "base_typeattr_459",
+      "assertion_target": "domain",
+      "grants": [
+        {
+          "class": "tcp_socket",
+          "matching_source_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types": [
+            "hal_tv_tuner_default"
+          ],
+          "permissions": [
+            "accept",
+            "append",
+            "bind",
+            "connect",
+            "create",
+            "getattr",
+            "getopt",
+            "ioctl",
+            "listen",
+            "lock",
+            "map",
+            "read",
+            "setattr",
+            "setopt",
+            "shutdown",
+            "write"
+          ],
+          "site": "plat_sepolicy.cil:14241",
+          "source": "netdomain",
+          "target": "self"
+        },
+        {
+          "class": "tcp_socket",
+          "matching_source_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types": [
+            "hal_tv_tuner_default"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "hal_tv_tuner_default"
+          ],
+          "permissions": [
+            "accept",
+            "append",
+            "bind",
+            "connect",
+            "create",
+            "getattr",
+            "getopt",
+            "ioctl",
+            "listen",
+            "lock",
+            "map",
+            "read",
+            "setattr",
+            "setopt",
+            "shutdown",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:9548",
+          "source": "netdomain",
+          "target": "self"
+        }
+      ],
+      "group": "tuner_hal_socket_classes"
+    },
+    "plat_sepolicy.cil:21136 from system/sepolicy/private/crosvm.te:128": {
+      "assertion_source": "crosvm",
+      "assertion_target": "base_typeattr_704",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_types": [
+            "crosvm"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "crosvm"
+          ],
+          "matching_target_types": [
+            "vendor_apex_metadata_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [],
+          "permissions": [
+            "getattr",
+            "map",
+            "open",
+            "read"
+          ],
+          "site": "plat_pub_versioned.cil:5560",
+          "source": "domain",
+          "target": "vendor_configs_file_34_0"
+        }
+      ],
+      "group": "crosvm_vendor_apex_metadata"
+    },
+    "plat_sepolicy.cil:21962 from system/sepolicy/private/domain.te:814": {
+      "assertion_source": "base_typeattr_762",
+      "assertion_target": "aconfig_storage_metadata_file",
+      "grants": [
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "vendor_init"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "vendor_init"
+          ],
+          "matching_target_types": [
+            "aconfig_storage_metadata_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [],
+          "permissions": [
+            "add_name",
+            "create",
+            "getattr",
+            "ioctl",
+            "open",
+            "read",
+            "relabelfrom",
+            "remove_name",
+            "rmdir",
+            "search",
+            "setattr",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:10970",
+          "source": "vendor_init_34_0",
+          "target": "base_typeattr_564_34_0"
+        },
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "vendor_init"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "vendor_init"
+          ],
+          "matching_target_types": [
+            "aconfig_storage_metadata_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [],
+          "permissions": [
+            "relabelto"
+          ],
+          "site": "plat_pub_versioned.cil:10981",
+          "source": "vendor_init_34_0",
+          "target": "base_typeattr_568_34_0"
+        }
+      ],
+      "group": "vendor_init_aconfig_metadata"
+    },
+    "plat_sepolicy.cil:21967 from system/sepolicy/private/domain.te:815": {
+      "assertion_source": "base_typeattr_762",
+      "assertion_target": "aconfig_storage_metadata_file",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_types": [
+            "vendor_init"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "vendor_init"
+          ],
+          "matching_target_types": [
+            "aconfig_storage_metadata_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [],
+          "permissions": [
+            "create",
+            "relabelfrom",
+            "setattr",
+            "unlink",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:10976",
+          "source": "vendor_init_34_0",
+          "target": "base_typeattr_565_34_0"
+        }
+      ],
+      "group": "vendor_init_aconfig_metadata"
+    },
+    "plat_sepolicy.cil:29511 from system/sepolicy/private/system_server.te:1533": {
+      "assertion_source": "base_typeattr_962",
+      "assertion_target": "aconfig_storage_flags_metadata_file",
+      "grants": [
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "vendor_init"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "vendor_init"
+          ],
+          "matching_target_types": [
+            "aconfig_storage_flags_metadata_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [],
+          "permissions": [
+            "add_name",
+            "create",
+            "getattr",
+            "ioctl",
+            "open",
+            "read",
+            "relabelfrom",
+            "remove_name",
+            "rmdir",
+            "search",
+            "setattr",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:10970",
+          "source": "vendor_init_34_0",
+          "target": "base_typeattr_564_34_0"
+        },
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "vendor_init"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "vendor_init"
+          ],
+          "matching_target_types": [
+            "aconfig_storage_flags_metadata_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [],
+          "permissions": [
+            "relabelto"
+          ],
+          "site": "plat_pub_versioned.cil:10981",
+          "source": "vendor_init_34_0",
+          "target": "base_typeattr_568_34_0"
+        }
+      ],
+      "group": "vendor_init_aconfig_metadata"
+    },
+    "plat_sepolicy.cil:29516 from system/sepolicy/private/system_server.te:1534": {
+      "assertion_source": "base_typeattr_962",
+      "assertion_target": "aconfig_storage_flags_metadata_file",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_types": [
+            "vendor_init"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "vendor_init"
+          ],
+          "matching_target_types": [
+            "aconfig_storage_flags_metadata_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [],
+          "permissions": [
+            "create",
+            "open",
+            "read",
+            "relabelfrom",
+            "setattr",
+            "unlink",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:10976",
+          "source": "vendor_init_34_0",
+          "target": "base_typeattr_565_34_0"
+        }
+      ],
+      "group": "vendor_init_aconfig_metadata"
+    },
+    "plat_sepolicy.cil:8908 from system/sepolicy/public/domain.te:806": {
+      "assertion_source": "base_typeattr_287",
+      "assertion_target": "core_data_file_type",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_types": [
+            "ppp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "ppp"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "create",
+            "lock",
+            "open",
+            "rename",
+            "setattr",
+            "unlink",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_pub_versioned.cil:9757",
+          "source": "ppp_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "file",
+          "matching_source_types": [
+            "racoon"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "racoon"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "create",
+            "lock",
+            "open",
+            "rename",
+            "setattr",
+            "unlink",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_pub_versioned.cil:10258",
+          "source": "racoon_34_0",
+          "target": "vpn_data_file_34_0"
+        }
+      ],
+      "group": "legacy_vpn_mtp_and_system_exec"
+    },
+    "plat_sepolicy.cil:8933 from system/sepolicy/public/domain.te:830": {
+      "assertion_source": "base_typeattr_287",
+      "assertion_target": "base_typeattr_290",
+      "grants": [
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "mtp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "mtp"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "search"
+          ],
+          "site": "plat_pub_versioned.cil:9547",
+          "source": "mtp_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "ppp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "ppp"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "add_name",
+            "lock",
+            "open",
+            "remove_name",
+            "search",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:9756",
+          "source": "ppp_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "dir",
+          "matching_source_types": [
+            "racoon"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "racoon"
+          ],
+          "matching_target_types": [
+            "vpn_data_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "vpn_data_file"
+          ],
+          "permissions": [
+            "add_name",
+            "lock",
+            "open",
+            "remove_name",
+            "search",
+            "write"
+          ],
+          "site": "plat_pub_versioned.cil:10259",
+          "source": "racoon_34_0",
+          "target": "vpn_data_file_34_0"
+        }
+      ],
+      "group": "legacy_vpn_mtp_and_system_exec"
+    },
+    "plat_sepolicy.cil:8973 from system/sepolicy/public/domain.te:909": {
+      "assertion_source": "base_typeattr_296",
+      "assertion_target": "base_typeattr_297",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_types": [
+            "ppp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "ppp"
+          ],
+          "matching_target_types": [
+            "system_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "system_file"
+          ],
+          "permissions": [
+            "execute",
+            "execute_no_trans"
+          ],
+          "site": "plat_pub_versioned.cil:9755",
+          "source": "ppp_34_0",
+          "target": "system_file_34_0"
+        },
+        {
+          "class": "file",
+          "matching_source_types": [
+            "racoon"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "racoon"
+          ],
+          "matching_target_types": [
+            "system_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "system_file"
+          ],
+          "permissions": [
+            "execute",
+            "execute_no_trans"
+          ],
+          "site": "plat_pub_versioned.cil:10257",
+          "source": "racoon_34_0",
+          "target": "system_file_34_0"
+        }
+      ],
+      "group": "legacy_vpn_mtp_and_system_exec"
+    },
+    "plat_sepolicy.cil:8998 from system/sepolicy/public/domain.te:978": {
+      "assertion_source": "base_typeattr_296",
+      "assertion_target": "base_typeattr_304",
+      "grants": [
+        {
+          "class": "file",
+          "matching_source_types": [
+            "ppp"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "ppp"
+          ],
+          "matching_target_types": [
+            "system_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "system_file"
+          ],
+          "permissions": [
+            "execute",
+            "execute_no_trans",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_pub_versioned.cil:9755",
+          "source": "ppp_34_0",
+          "target": "system_file_34_0"
+        },
+        {
+          "class": "file",
+          "matching_source_types": [
+            "racoon"
+          ],
+          "matching_source_types_also_granted_in_stock": [
+            "racoon"
+          ],
+          "matching_target_types": [
+            "system_file"
+          ],
+          "matching_target_types_also_granted_in_stock": [
+            "system_file"
+          ],
+          "permissions": [
+            "execute",
+            "execute_no_trans",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "site": "plat_pub_versioned.cil:10257",
+          "source": "racoon_34_0",
+          "target": "system_file_34_0"
+        }
+      ],
+      "group": "legacy_vpn_mtp_and_system_exec"
+    }
+  },
+  "assertions_by_group": {
+    "crosvm_vendor_apex_metadata": 1,
+    "legacy_vpn_mtp_and_system_exec": 8,
+    "tuner_hal_socket_classes": 3,
+    "vendor_init_aconfig_metadata": 4
+  },
+  "baseline_log_sha256": "11982b9d4498285d0e5ec999e8953d868014ddab7508e62474733d1bda3cdb79",
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "device_contacted": false,
+  "format": 1,
+  "full_offline_analysis_sha256": "d788e2a4f5a57ef510dbcc151fb0e5a3e9c10298aba7937771386e0288ddc006",
+  "mixed_inputs": {
+    "product/product_sepolicy.cil": {
+      "bytes": 69,
+      "sha256": "681a2ea1da07092555e7e55686becdbffe8127e6d767a6703cadd1694d0304de"
+    },
+    "system/mapping/34.0.cil": {
+      "bytes": 156182,
+      "sha256": "1ff6ec6b8a7ea75c15416c2d26cd7552876ff9a956e242d1739fc014a9ea244f"
+    },
+    "system/mapping/34.0.compat.cil": {
+      "bytes": 156,
+      "sha256": "1cb1bee70a89479ef053fb3f4c496cf1cb2dbb740f97c8ba794931e317e3cc8f"
+    },
+    "system/plat_sepolicy.cil": {
+      "bytes": 2211866,
+      "sha256": "e9be668922e3c3673df19a0fc1ef887351673596ceecc71c876229557bc6ad68"
+    },
+    "system_ext/mapping/34.0.compat.cil": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_ext/system_ext_sepolicy.cil": {
+      "bytes": 96445,
+      "sha256": "e0fec130368447bff829d9196bfa764408cc2be2a5c2c1241f9ae9e1f0be7bf0"
+    },
+    "vendor/plat_pub_versioned.cil": {
+      "bytes": 959174,
+      "sha256": "d83432557d92f845a285fd1f10adb0aa3f831eb1f1b5d18f0999e060e8b45955"
+    },
+    "vendor/vendor_sepolicy.cil": {
+      "bytes": 436472,
+      "sha256": "45b8590e8b2b75ea6a6a109c7d4714c715eaeedcb76f182695cd7a09222e4ab4"
+    }
+  },
+  "prior_control_sha256": "e5577bb0e6414933da170e2de9fead169215ae05d9db4bafd3a0b77a28ee6375",
+  "scope": "Offline comparison of strict SELinux assertion intersections in the mixed user-policy replay with the exact stock split inputs.",
+  "selected_type_membership": {
+    "coredomain": {
+      "mtp": {
+        "mixed": false,
+        "stock": true
+      },
+      "ppp": {
+        "mixed": false,
+        "stock": true
+      },
+      "racoon": {
+        "mixed": false,
+        "stock": true
+      }
+    },
+    "file_type": {
+      "aconfig_storage_flags_metadata_file": {
+        "mixed": true,
+        "stock": false
+      },
+      "aconfig_storage_metadata_file": {
+        "mixed": true,
+        "stock": false
+      }
+    },
+    "netdomain": {
+      "hal_tv_tuner_default": {
+        "mixed": true,
+        "stock": true
+      }
+    },
+    "vendor_configs_file_34_0": {
+      "vendor_apex_metadata_file": {
+        "mixed": true,
+        "stock": false
+      },
+      "vendor_configs_file": {
+        "mixed": true,
+        "stock": true
+      }
+    }
+  },
+  "shipping_policy_changed": false,
+  "stock_inputs": {
+    "product/etc/selinux/product_sepolicy.cil": {
+      "bytes": 24797,
+      "sha256": "26b4acc6eed83345dedc31bff8500eb85f8c696a71a49f5ebb1c75a6618f8125"
+    },
+    "system/system/etc/selinux/mapping/34.0.cil": {
+      "bytes": 209898,
+      "sha256": "cd235de61572c5ac780f62ce34daf1b14906d31655246f8679159721a4c2fd00"
+    },
+    "system/system/etc/selinux/plat_sepolicy.cil": {
+      "bytes": 2135171,
+      "sha256": "4ef1914e10f9c8751da8560c1ae83ba410d54191898493f8a5a985b5bdd9003b"
+    },
+    "system_ext/etc/selinux/mapping/34.0.cil": {
+      "bytes": 424,
+      "sha256": "39bccdb6d45a23fec2c0f57ec832285456d246f7e1f61a24f4d7609b8a97cb7e"
+    },
+    "system_ext/etc/selinux/system_ext_sepolicy.cil": {
+      "bytes": 28590,
+      "sha256": "c6488bcd2adf11c66268ba4173327f26b830ef926529a557d5babfb1a7ddaeb4"
+    },
+    "vendor/etc/selinux/plat_pub_versioned.cil": {
+      "bytes": 959174,
+      "sha256": "d83432557d92f845a285fd1f10adb0aa3f831eb1f1b5d18f0999e060e8b45955"
+    },
+    "vendor/etc/selinux/vendor_sepolicy.cil": {
+      "bytes": 436472,
+      "sha256": "45b8590e8b2b75ea6a6a109c7d4714c715eaeedcb76f182695cd7a09222e4ab4"
+    }
+  },
+  "stock_reference_compiled_with_zero_strict_assertions": true,
+  "vendor_init_counterfactual": {
+    "assertion_declarations_preserved": true,
+    "cleared_assertions": [
+      "plat_sepolicy.cil:21962 from system/sepolicy/private/domain.te:814",
+      "plat_sepolicy.cil:21967 from system/sepolicy/private/domain.te:815",
+      "plat_sepolicy.cil:29511 from system/sepolicy/private/system_server.te:1533",
+      "plat_sepolicy.cil:29516 from system/sepolicy/private/system_server.te:1534"
+    ],
+    "comparison": "Scratch-only narrowing of three vendor_init grants for two candidate aconfig labels.",
+    "establishes_compatibility_with_unchanged_stock_inputs": false,
+    "new_assertions": [],
+    "production_stock_inputs_unchanged": true,
+    "remaining_assertion_count": 12,
+    "removed_from_grant_targets": [
+      "aconfig_storage_metadata_file",
+      "aconfig_storage_flags_metadata_file"
+    ]
+  }
+}
