@@ -183,6 +183,10 @@ publication by this policy decision alone.
   and reference userspace images. Replay the reference `init_boot` from
   the baseline and the archived build properties.
   [Partition readback evidence](../manifests/148a63d-independent-baseline-readback.json)
+- [x] Account for the archived `services.jar` and ART profile changes.
+  Reproduce the JAR with six archived DEX string changes and the profile
+  with three validated DEX ZIP checksums.
+  [Baseline readback](CURRENT_REPRODUCTION.md#independent-baseline-archive-readback)
 - [ ] Finish the independent compile, verify its EROFS readback and compare its
   unsigned target-files archive with the producing build.
 - [x] Initialize the exact public manifest in a fresh Repo workspace and

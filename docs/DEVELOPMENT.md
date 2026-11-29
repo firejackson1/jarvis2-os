@@ -3466,3 +3466,13 @@ without private scripts, server access or an AI operator.
   and non-debuggable defaults. [Static decisions](../manifests/148a63d-recovery-installer-access.json).
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
   offline AVB fixture and the source privacy audit.
+
+## 2026-11-29 — archived services DEX and ART profile
+
+- Replayed the full archived producing `services.jar` by replacing six DEX
+  strings, then regenerating DEX signatures and ZIP checksums.
+- Verified the three DEX ZIP checksums against the corresponding ART profile
+  records. Substituting those checksums reproduced the whole archived profile.
+  Wrong checksum and corrupted method data controls failed verification.
+  [Hashes and scope](../manifests/148a63d-independent-baseline-readback.json).
+  The clean source rebuild and exact archive comparison remain open.

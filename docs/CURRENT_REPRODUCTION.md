@@ -334,6 +334,19 @@ classpath checksum from the three DEX entries in each archive's
 `services.jar`. Exact archive comparison of the nine-patch rebuild still
 includes these fields. [Baseline readback receipt](../manifests/148a63d-independent-baseline-readback.json)
 
+The two archived `services.jar` files differ in six strings across three DEX
+members. Three strings reference the generated ProtoLog class and three
+carry R8 map identifiers. Substituting the archived producing strings and
+regenerating the DEX signatures and ZIP checksums reproduced the entire
+producing JAR in memory.
+
+The matching `services.jar.prof` files differ in the three DEX ZIP checksums.
+Updating those 12 bytes from the producing JAR reproduced the entire
+88,329-byte ART profile. The descriptor, class and method sections match.
+Corrupted DEX bindings and method data were rejected. These tests explain
+differences between archived artifacts. The source rebuild still needs to
+reproduce the full target-files archive.
+
 The exact System, SystemExt and Product images contain 6,027 compared
 paths. Of those, 31 regular files differ, which matches the three
 target-files ZIP groups. The raw inode check includes all three roots.

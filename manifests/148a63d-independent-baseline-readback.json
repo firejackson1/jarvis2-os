@@ -46,6 +46,50 @@
       "ELF GNU build ID"
     ]
   },
+  "services_jar_replay": {
+    "baseline_sha256": "62a4c09b819461bea4cee6623fc41a507f4be3c630a03c99ef2d5744d40b843e",
+    "producing_sha256": "68c174b0a6105fa316878088682f5fd7570fcdf1a76f6015a1ba0638bd7de5d7",
+    "replayed_sha256": "68c174b0a6105fa316878088682f5fd7570fcdf1a76f6015a1ba0638bd7de5d7",
+    "dex_string_edits": {
+      "generated_protolog_names": 3,
+      "r8_map_identifiers": 3
+    },
+    "baseline_protolog_generation_id": 1839166464,
+    "producing_protolog_generation_id": 1947119501,
+    "used_archived_producing_strings": true,
+    "replay_receipt_sha256": "583ff1b189a07337704c7d716e9ebee3a4d7a94e2a1a0f785204be1e19b9016a"
+  },
+  "services_profile_replay": {
+    "baseline_sha256": "a78c34dbfe4e776b8dfdabbe5bf5d602648d2a127ef699f33a460af086370683",
+    "producing_sha256": "c15072b088a7d8f0ec402c4541250ab6e0249d339cbcc7a0f78817a68a70c7df",
+    "replayed_sha256": "c15072b088a7d8f0ec402c4541250ab6e0249d339cbcc7a0f78817a68a70c7df",
+    "profile_bytes": 88329,
+    "updated_dex_zip_checksums": {
+      "classes2.dex": {
+        "profile_offset": 78,
+        "baseline_zip_crc32": "8cfca1e4",
+        "producing_zip_crc32": "2908033e"
+      },
+      "classes.dex": {
+        "profile_offset": 117,
+        "baseline_zip_crc32": "e4159082",
+        "producing_zip_crc32": "1e917bd4"
+      },
+      "classes3.dex": {
+        "profile_offset": 143,
+        "baseline_zip_crc32": "ea156075",
+        "producing_zip_crc32": "572b10d8"
+      }
+    },
+    "changed_bytes": 12,
+    "matching_non_dex_profile_sections": [
+      "extra_descriptors",
+      "classes",
+      "methods"
+    ],
+    "corrupted_bindings_and_methods_rejected": true,
+    "replay_receipt_sha256": "02fbf680696faa62d3aad393335589e89c84dd431fed6d9d9167b679c2b68119"
+  },
   "hardware_contacted": false,
   "release_signing_performed": false,
   "release_archive_reproduction_complete": false,
