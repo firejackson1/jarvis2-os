@@ -356,6 +356,24 @@ int main(void) {
 
 [Pinned Bionic linker configuration source](https://github.com/LineageOS/android_bionic/blob/442faf6e7583037dfffdd49425f8659f6a3e3694/linker/linker_config.cpp)
 
+### HIDL Binder startup prerequisites
+
+The stock GKI enables Binder IPC and binderfs, with device names
+`binder,hwbinder,vndbinder`. The signed Android init script mounts binderfs,
+maps all three devices and starts their service managers. Stock Recovery
+and the signed LCARS trial have identical init scripts here. They mount
+binderfs and map `/dev/binder` for the ordinary service manager. Their init
+script has no equivalent alias or service start for HIDL.
+[Stock kernel Binder ABI](https://android.googlesource.com/kernel/common/+/3d26c188ef7e87e52ea1fa0092db760a55e2ae4c/include/uapi/linux/android/binder.h)
+
+An isolated run started the signed manager under ARM32 QEMU. In five-second
+negative controls, the manager opened `/dev/hwbinder` and reported a missing
+path or a read-only file. It opened a disposable writable regular file but
+the `BINDER_VERSION` ioctl returned `ENOTTY`. A physical Recovery trial
+must verify the actual node, its SELinux label, the Binder version handshake
+and service registration before checking controller initialization.
+[Init and startup evidence](../manifests/148a63d-recovery-hwbinder.json)
+
 ## Remote alias blocker
 
 Do not persist the live keylayout by itself. Native policy consumes POWER and

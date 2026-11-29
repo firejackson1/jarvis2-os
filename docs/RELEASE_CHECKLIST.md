@@ -644,6 +644,9 @@ publication by this policy decision alone.
 - [x] Verify separate Bluetooth library lookup in an ARM32 fixture, preserve
   six Recovery linker checks and resolve the stock Realtek vendor interface.
   [Namespace checks](../manifests/148a63d-recovery-bluetooth-namespace.json)
+- [x] Compare Android and Recovery Binder startup and verify that the
+  HIDL manager reaches the required device and version handshake in
+  bounded host controls. [Binder prerequisites](../manifests/148a63d-recovery-hwbinder.json)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

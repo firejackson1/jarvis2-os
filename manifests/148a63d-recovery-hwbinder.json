@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "hardware_contacted": false,
+  "hidl_registration_tested": false,
+  "live_recovery_hwbinder_verified": false,
+  "namespace_receipt_sha256": "da7b57f550e06089e2c1a2b18c42d0363357e6ac65eddd521df7725b26899495",
+  "no_physical_binder_device_mapped": true,
+  "scope": "Signed LCARS Trial and Android init inventory plus three offline HIDL startup controls",
+  "signed_android_init": {
+    "binderfs_aliases": [
+      "/dev/binder",
+      "/dev/hwbinder",
+      "/dev/vndbinder"
+    ],
+    "init_sha256": "e1444b40b404111b1004272fb14ec95ce854630076c8a00a2c0643f00eab7bf6",
+    "mounts_binderfs": true,
+    "starts_hidl_service_manager": true,
+    "starts_standard_service_manager": true,
+    "starts_vendor_service_manager": true
+  },
+  "signed_android_system_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+  "signed_hidl_manager_sha256": "9e153323b8f5c674fe5c321c1d7557ab0903f3303727906df1730b640f40abb5",
+  "signed_trial_recovery_init": {
+    "binderfs_aliases": [
+      "/dev/binder"
+    ],
+    "init_sha256": "4fc1aa07617985184663607cf58e635db6d0c5c8a9c11145201382eaab3c5a35",
+    "mounts_binderfs": true,
+    "starts_hidl_service_manager": false,
+    "starts_standard_service_manager": true,
+    "starts_vendor_service_manager": false
+  },
+  "signed_vendor_boot_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703",
+  "startup_controls": {
+    "missing_path": {
+      "bounded_timeout_exit": 124,
+      "hwbinder_observation": "openat(AT_FDCWD,\"/dev/hwbinder\",O_RDWR|O_LARGEFILE|O_CLOEXEC) = -1 errno=2"
+    },
+    "regular_read_only_file": {
+      "bounded_timeout_exit": 124,
+      "hwbinder_observation": "openat(AT_FDCWD,\"/dev/hwbinder\",O_RDWR|O_LARGEFILE|O_CLOEXEC) = -1 errno=30"
+    },
+    "regular_writable_file": {
+      "binder_version_errno": 25,
+      "binder_version_ioctl": "0xc0046209",
+      "bounded_timeout_exit": 124,
+      "hwbinder_observation": "openat(AT_FDCWD,\"/dev/hwbinder\",O_RDWR|O_LARGEFILE|O_CLOEXEC) = 3"
+    }
+  },
+  "stock_gki_binder_config": {
+    "CONFIG_ANDROID_BINDERFS": "y",
+    "CONFIG_ANDROID_BINDER_DEVICES": "\"binder,hwbinder,vndbinder\"",
+    "CONFIG_ANDROID_BINDER_IPC": "y"
+  },
+  "stock_gki_config_sha256": "01f6290d3728b6a034c0cca7102cab710ef4c3f324fe087d2cb108fad496d902",
+  "stock_recovery_init": {
+    "binderfs_aliases": [
+      "/dev/binder"
+    ],
+    "init_sha256": "4fc1aa07617985184663607cf58e635db6d0c5c8a9c11145201382eaab3c5a35",
+    "mounts_binderfs": true,
+    "starts_hidl_service_manager": false,
+    "starts_standard_service_manager": true,
+    "starts_vendor_service_manager": false
+  }
+}

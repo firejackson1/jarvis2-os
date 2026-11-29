@@ -2846,3 +2846,13 @@ without private scripts, server access or an AI operator.
   [Namespace and lookup evidence](../manifests/148a63d-recovery-bluetooth-namespace.json).
   All 232 host tests and eight Java checks passed. HIDL registration and
   hardware initialization and pairing remain open.
+
+- Compared Binder startup in the pinned stock kernel, signed Android
+  system, stock Recovery and signed LCARS recovery. The Recovery init
+  supports ordinary Binder and never declares the HIDL manager or alias.
+- Ran the signed HIDL manager in the isolated ARM32 fixture. It reached
+  the hwbinder device open and rejected a writable regular placeholder
+  at the Binder version handshake. No real binder device was mapped.
+  [HIDL Binder prerequisite evidence](../manifests/148a63d-recovery-hwbinder.json).
+  All 232 host tests and eight Java checks passed. Live Binder startup,
+  controller registration and pairing remain unverified.
