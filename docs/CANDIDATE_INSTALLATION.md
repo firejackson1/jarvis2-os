@@ -362,6 +362,20 @@ dependencies export all 117 required dynamic symbols. Actual execution
 and device-mapper behavior in LCARS still require hardware qualification.
 [Exact helper and rollback receipt](../manifests/neutral-r2-rollback-matrix.json)
 
+For the prepared **148a63d** image, use the same extraction command with
+system image SHA-256
+`cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e`.
+The ARM32 helper has the same digest as above. A fresh extraction from the
+signed ROM reproduced it.
+
+In an isolated ARM emulator, the exact helper ran `help` from `/tmp`
+with the signed Recovery shell trial's linker and shared libraries.
+`list devices` reached `/dev/device-mapper` and returned the expected error
+because no mapper device was attached. Removing `libbase.so` in a separate
+control failed at the linker. On-device staging, SELinux permission and
+mapper enumeration remain to be tested.
+[Signed Recovery helper readback](../manifests/148a63d-recovery-dmctl-startup.json)
+
 The separate guarded ARM64 RAM recovery uses an ARM64 `dmctl` linked against
 its own recovery libraries. An ARM32 binary needs a linker absent from that
 environment. The live read-only slot A rehearsal used the ARM64 helper with

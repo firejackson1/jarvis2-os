@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "scope": "ARM32 dmctl startup with the exact signed stock-derived LCARS Recovery libraries",
+  "rom_zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "system_image_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+  "system_image_helper": "system/bin/dmctl",
+  "dmctl_sha256": "ae2a55597be5ec41737e9e0c89153dbc24a43b8a8b580c37303a76b65017c56e",
+  "signed_recovery_shell_trial_zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "trial_vendor_boot_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703",
+  "trial_recovery_ramdisk_sha256": "4b307e5a6ba1b135d36354035b3e38313b9276b7a4df3e5465162feedc34e19b",
+  "interpreter": {
+    "path": "/system/bin/linker",
+    "sha256": "c3893ae142e530788e53b58f0eca49936b988f8e3570f3ab38170a3b8ab1eff8"
+  },
+  "direct_shared_libraries": [
+    "libbase.so",
+    "liblog.so",
+    "libc++.so",
+    "libc.so",
+    "libm.so",
+    "libdl.so"
+  ],
+  "qemu_arm_sha256": "94f4d938a299230026c759b348a5c8f8eaf05969ee5d7a6819598de8c6d342bb",
+  "emulator_controls": {
+    "guest_isolated_by_chroot_pid_and_network": true,
+    "guest_uid": 65534,
+    "host_mapper_node_mapped": false,
+    "native_help_exit": 0,
+    "help_stderr_sha256": "0b8a5be2e1ef70e77692dc0fd4f3956141cc771b126b318e9a0bfb0e03709de5",
+    "list_devices_absent_mapper_exit": 247,
+    "observed_mapper_node": "/dev/device-mapper",
+    "observed_open_errno": "ENOENT",
+    "absent_mapper_trace_sha256": "58eb9599dd0226b60b57cc4f0a56e17c024e291dfa36a11408b1f49657ac3e69",
+    "missing_libbase_exit": 1,
+    "missing_dependency_stderr_sha256": "23ee90d5cf10f41ca10131afe2b6bf9df67259be5b23153975e98a59b2f1ecde"
+  },
+  "device_contacted": false,
+  "live_recovery_execution_verified": false
+}

@@ -2972,3 +2972,13 @@ without private scripts, server access or an AI operator.
   installation authorization. [Host tool receipt](../manifests/148a63d-host-platform-tools.json).
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
   offline AVB fixture and the source privacy audit.
+
+## 2026-11-29 — packaged ARM32 Recovery helper startup
+
+- Verified a fresh extraction of `dmctl` from the signed `148a63d` system
+  image. It started from `/tmp` with the exact Recovery trial's linker and
+  libraries in an isolated ARM emulator. The absent mapper device and
+  missing library controls failed at their respective boundaries.
+  [Recovery helper evidence](../manifests/148a63d-recovery-dmctl-startup.json).
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
