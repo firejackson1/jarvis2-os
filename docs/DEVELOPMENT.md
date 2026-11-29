@@ -1,5 +1,20 @@
 # Development ledger
 
+## 2026-11-29 — slot A Vendor restore capture
+
+- Added a read-only Recovery capture option for the eight-image Vendor policy
+  preflight. The option saves the Vendor bytes already read for hash verification
+  and refuses slot B before opening a transport.
+- Replayed the archived block layout with regular files. The tool verified eight
+  restore files, including the 81,158,144-byte Vendor, then the offline fit check
+  matched all eight candidate images and eight untouched stock references.
+  The capture used the same 319 reads and 2,531,770,368 bytes as the seven-image
+  replay. The file-backed device created no mappings and received no writes.
+  [Capture instructions](CANDIDATE_INSTALLATION.md#back-up-an-existing-qualified-recovery-session)
+- The host suite passed 254 Python tests, eight Java checks, the AVB fixture and
+  the source privacy audit. The eight-image capture and restore still need
+  hardware qualification.
+
 ## 2026-11-29 — portable Vendor policy preflight
 
 - Added a format 4 archive with a pin for local Vendor reconstruction and the

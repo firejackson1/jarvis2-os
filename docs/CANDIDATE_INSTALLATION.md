@@ -499,7 +499,7 @@ After separately authorizing and qualifying read-only Recovery access, run the
 capture tool against the explicitly selected complete slot. Use an already
 running authorized USB ADB session and the path and hash of a Recovery
 `dmctl` whose execution has been independently qualified. Use a private host
-filesystem with enough space for all seven full-size restore files.
+filesystem with enough space for the full-size restore files.
 
 ```sh
 python3 tools/capture-recovery.py \
@@ -512,11 +512,18 @@ python3 tools/capture-recovery.py \
 
 The tool requires matching native layouts and clear snapshot evidence. It reads
 physical sizes and hashes, streams logical extents from super in logical order,
-and saves only the seven images for the selected slot. It compares the live
-hashes again and rechecks Recovery state, snapshot observations and geometry.
+and saves the seven standard restore images for the selected slot. It compares
+the live hashes again and rechecks Recovery state, snapshot observations and
+geometry.
 The capture never mounts storage, runs dmctl, creates mappings or changes a
 device block. It publishes a private host directory only after validation.
 Include no capture files or hashes in public release assets.
+
+For the format 4 Vendor policy candidate, add `--include-vendor` to the command
+with `--slot a`. Allow space for the eighth full-size image, `vendor.img`. The
+tool already reads Vendor extents to record and verify their hashes. This option
+also saves those bytes on the host for the eight-image offline fit check.
+The live installer and restore commands accept the standard restore sets.
 
 Keep the resulting `capture.json`, `super-prefix.img` and `old-images/` together
 for [local fit verification](#check-a-saved-layout-and-restore-files). Review
@@ -535,7 +542,7 @@ Capture is JSON with these fields:
 | `physical` | Complete inventory listed below; each record adds `sha256` to the super record shape |
 | `metadata_prefix` | Exact `bytes` and `sha256`; sector-aligned, at most16MiB, covering both LP views and their backups |
 | `logical_sha256` | Full hashes for every allocated logical partition in the native LP views; zero-extent entries omitted |
-| `old_files` | Exactly five or seven restore-image records, each containing positive integer `bytes` and lowercase `sha256` |
+| `old_files` | Five or seven restore-image records for the live writer, or eight for slot A offline fit verification. Each contains positive integer `bytes` and lowercase `sha256`. |
 | `dmctl` | Qualified recovery executable `path` and SHA256 |
 
 The physical inventory is both A and B for `bootloader`, `boot`, `init_boot`, `vendor_boot`,

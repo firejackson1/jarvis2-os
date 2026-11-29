@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Back up the seven LCARS rollback images from an already qualified Recovery session."""
+"""Back up LCARS rollback images from an already qualified Recovery session."""
 
 import argparse
 from contextlib import nullcontext
@@ -89,9 +89,11 @@ def sync(path, mode, *, directory=False):
 
 
 def capture(serial, slot, adb_path, adb_pin, lpdump, lpdump_pin, dmctl, dmctl_pin, output,
-            *, transport=None, view_loader=PLAN.load_views):
+            *, include_vendor=False, transport=None, view_loader=PLAN.load_views):
     if slot not in ('a', 'b'):
         raise ValueError('An explicit target slot is required')
+    if include_vendor and slot != 'a':
+        raise ValueError('Vendor backup requires slot A')
     WRITER.pin(dmctl_pin)
     if not re.fullmatch(r'/(tmp|sbin|system/bin)/[A-Za-z0-9_.-]+', dmctl):
         raise ValueError('Expected an independently reviewed Recovery dmctl path')
@@ -124,12 +126,13 @@ def capture(serial, slot, adb_path, adb_pin, lpdump, lpdump_pin, dmctl, dmctl_pi
 
         super_device = physical.pop('super')
         suffix = '_' + slot
-        targets = {part + suffix: part + '.img' for part in (*LOGICAL_TARGETS, *PHYSICAL_TARGETS)}
+        logical_targets = (*LOGICAL_TARGETS, 'vendor') if include_vendor else LOGICAL_TARGETS
+        targets = {part + suffix: part + '.img' for part in (*logical_targets, *PHYSICAL_TARGETS)}
         sizes = {part: physical[part]['bytes'] if part in physical else view['sizes'][part] for part in targets}
         if any(size <= 0 or size % 4096 for size in sizes.values()):
             raise ValueError('Rollback image sizes must match the writer block alignment')
         if shutil.disk_usage(scratch).free < sum(sizes.values()):
-            raise ValueError('The output filesystem has insufficient space for all seven restore files')
+            raise ValueError(f'The output filesystem has insufficient space for all {len(sizes)} restore files')
         stage = scratch / 'result'
         saved = stage / 'old-images'
         saved.mkdir(parents=True, mode=0o700)
@@ -153,7 +156,12 @@ def capture(serial, slot, adb_path, adb_pin, lpdump, lpdump_pin, dmctl, dmctl_pi
         old_files = {filename: {'bytes': sizes[part],
                                'sha256': digest_physical[part] if part in physical else logical[part]}
                      for part, filename in targets.items()}
-        WRITER.image_files(saved, old_files)
+        if include_vendor:
+            PLAN.validate_images(saved, {'writes': [
+                {'file': name, **record} for name, record in old_files.items()
+            ]})
+        else:
+            WRITER.image_files(saved, old_files)
 
         if inspect('mid') != initial or physical_inventory(adb, layout['physical']) != (
             {**physical, 'super': super_device}, geometry
@@ -199,6 +207,8 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--slot', choices=('a', 'b'), required=True)
+    parser.add_argument('--include-vendor', action='store_true',
+                        help='Save slot A Vendor for eight-image offline fit verification')
     for name in ('serial', 'adb-sha256', 'lpdump-sha256', 'dmctl', 'dmctl-sha256'):
         parser.add_argument('--' + name, required=True)
     for name in ('adb', 'lpdump', 'output'):
@@ -206,7 +216,8 @@ def main():
     args = parser.parse_args()
     try:
         receipt = capture(args.serial, args.slot, args.adb, args.adb_sha256, args.lpdump,
-                          args.lpdump_sha256, args.dmctl, args.dmctl_sha256, args.output)
+                          args.lpdump_sha256, args.dmctl, args.dmctl_sha256, args.output,
+                          include_vendor=args.include_vendor)
     except (KeyError, OSError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Recovery capture failed: {error}\n')
     print(json.dumps(receipt, indent=2))

@@ -66,12 +66,12 @@ class RecoveryCaptureTests(unittest.TestCase):
         for path in (self.adb_path, self.lpdump):
             path.write_bytes(path.name.encode())
 
-    def capture(self, slot='a', dmctl_pin='d' * 64):
+    def capture(self, slot='a', dmctl_pin='d' * 64, **options):
         return self.tool.capture(
             self.adb.serial, slot, self.adb_path, self.tool.WRITER.digest(self.adb_path),
             self.lpdump, self.tool.WRITER.digest(self.lpdump),
             self.adb.capture['dmctl']['path'], dmctl_pin, self.output,
-            transport=self.adb, view_loader=lambda *args: copy.deepcopy(self.views),
+            transport=self.adb, view_loader=lambda *args: copy.deepcopy(self.views), **options,
         )
 
     def test_seven_restore_files_match_current_partitions_and_writer_contract(self):
@@ -90,6 +90,34 @@ class RecoveryCaptureTests(unittest.TestCase):
                             for p in self.output.rglob('*') if p.is_file()))
         self.assertFalse(self.adb.writes or self.adb.maps)
         self.assertFalse(any(cmd[0] == 'push' for cmd in self.adb.commands))
+
+    def test_vendor_backup_adds_one_file_without_extra_device_reads(self):
+        self.capture()
+        standard_reads = self.adb.range_reads
+        self.adb.range_reads = 0
+        self.output = self.root / 'capture-with-vendor'
+
+        receipt = self.capture(include_vendor=True)
+
+        self.assertEqual(standard_reads, self.adb.range_reads)
+        self.assertEqual(8, receipt['restore_files'])
+        self.assertFalse(receipt['installation_authorized'])
+        capture = json.loads((self.output / 'capture.json').read_text())
+        saved = self.output / 'old-images'
+        vendor = saved / 'vendor.img'
+        self.assertEqual(fixtures.payload('logical:vendor_a'), vendor.read_bytes())
+        self.assertEqual({'bytes': vendor.stat().st_size, 'sha256': capture['logical_sha256']['vendor_a']},
+                         capture['old_files']['vendor.img'])
+        self.assertEqual(set(capture['old_files']), {path.name for path in saved.iterdir()})
+        with self.assertRaises(ValueError):
+            self.tool.WRITER.image_files(saved, capture['old_files'])
+        self.assertFalse(self.adb.writes or self.adb.maps)
+
+    def test_vendor_backup_refuses_slot_b_before_device_access(self):
+        with self.assertRaisesRegex(ValueError, 'slot A'):
+            self.capture(slot='b', include_vendor=True)
+        self.assertFalse(self.adb.commands)
+        self.assertFalse(self.output.exists())
 
     def test_snapshot_or_device_geometry_failure_prevents_partition_payload_reads(self):
         self.adb.snapshot = True
