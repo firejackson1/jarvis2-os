@@ -188,6 +188,39 @@ bootstrap descriptor is preserved. The report records the nine selected values
 and policy pin. This checks build-property coherence, not the broader correctness
 of applications, filesystem metadata, security patch contents or declared dates.
 
+## Reproduce the vendor-policy payload
+
+The vendor policy rehearsal uses the exact stock 15640252 `vendor.img`
+obtained locally from the full OTA. The rebuild command runs as an ordinary
+user. It recovers owners, modes and SELinux labels directly from the original
+image and supplies them in the archive used by `mkfs.erofs`. This preserves
+nonstandard symlink modes and the stored label bytes.
+
+Use `fsck.erofs` and `mkfs.erofs` from the Debian 13 amd64
+`erofs-utils_1.8.6-1` package. Its SHA256 is
+`81042b8c0c3eb63699aa7d0763dceedc675a747d9f5cfebf914b4160233f411e`.
+Use the installed executables or extract the package with `dpkg-deb -x`
+on a host with the package's runtime libraries.
+[Debian package](https://deb.debian.org/debian/pool/main/e/erofs-utils/erofs-utils_1.8.6-1_amd64.deb)
+
+The [rehearsal manifest](../manifests/148a63d-vendor-policy-image-rehearsal.json)
+pins the stock image, both tools, the original and changed CIL, and the expected
+raw output. The output parent directory must exist outside the source checkout.
+
+```sh
+python3 tools/rebuild-vendor-policy-image.py \
+  --stock-vendor /inputs/stock-15640252-images/vendor.img \
+  --fsck-erofs /tools/erofs-1.8.6/fsck.erofs \
+  --mkfs-erofs /tools/erofs-1.8.6/mkfs.erofs \
+  --output /work/vendor.erofs
+```
+
+This produces a 79,581,184-byte raw filesystem. The change works with the
+matching platform, System Ext and Product controls from the
+[native strict policy replay](../manifests/148a63d-native-user-strict-replay.json).
+The AVB assembler and installer still use stock vendor. The rehearsal's AVB
+footer, signed root and rollback were tested separately on host files.
+
 ## Evidence and limits
 
 A bounded native rehearsal used freshly built tiny vanilla EROFS payloads,

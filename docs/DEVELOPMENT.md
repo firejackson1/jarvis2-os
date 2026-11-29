@@ -1,5 +1,19 @@
 # Development ledger
 
+## 2026-11-29 — reproducible vendor policy payload
+
+- Added an unprivileged build command that applies the reviewed CIL delta to
+  the authenticated stock vendor image. Inputs and output are checked against
+  the rehearsal hashes before the tool publishes the raw filesystem.
+- Executed the command twice with the verified stock image and EROFS tools.
+  Both results matched the rehearsal byte for byte and a native filesystem
+  check passed. Freshly extracted tools from the pinned Debian package
+  reproduced the same hash. A dangling destination symlink was rejected. The regression
+  tests exercise archive metadata and rejection of an unknown stock CIL.
+  [Rebuild command](AVB_IMAGE_ASSEMBLY.md#reproduce-the-vendor-policy-payload)
+- `tools/test-host.sh` passed 234 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — strict vendor policy image rehearsal
 
 - Rebuilt copies of the authenticated stock vendor EROFS with the single

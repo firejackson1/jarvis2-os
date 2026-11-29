@@ -288,6 +288,10 @@ publication by this policy decision alone.
   verify original metadata, archived slot A fit, the AVB binding and a
   host-file rollback. A live vendor restore and installer integration remain
   open. [Vendor image rehearsal](../manifests/148a63d-vendor-policy-image-rehearsal.json)
+- [x] Reproduce the vendor policy payload twice with the public host
+  command and authenticated local stock input. Add a regression test for
+  original SELinux labels and symlink modes.
+  [Rebuild command](AVB_IMAGE_ASSEMBLY.md#reproduce-the-vendor-policy-payload)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.
