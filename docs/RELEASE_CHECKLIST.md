@@ -637,6 +637,10 @@ publication by this policy decision alone.
 - [x] Inventory the HIDL Bluetooth service, ARM32 library providers and
   bootstrap linker in the exact stock and signed Recovery inputs.
   [Bluetooth transport dependencies](PERSISTENT_FEATURES.md#recovery-bluetooth-transport-dependencies)
+- [x] Verify Bluetooth and HIDL manager linking in an isolated ARM32
+  emulator. Reproduce the missing symbol and check six existing Recovery
+  programs with the signed library selected for the fixture.
+  [Host loader results](../manifests/148a63d-recovery-bluetooth-loader.json)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

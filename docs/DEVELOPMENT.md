@@ -2823,3 +2823,15 @@ without private scripts, server access or an AI operator.
   initialization remain unverified.
   [Recovery Bluetooth dependencies](../manifests/148a63d-recovery-bluetooth-dependencies.json).
   All 232 host tests and eight Java checks passed.
+
+- Used Bionic's dependency-list mode in an isolated, read-only ARM32
+  QEMU fixture. The HAL refused the Recovery-only library set. Adding
+  the audited providers let the HAL link, and the HIDL manager then
+  exposed the missing `android::hardware::isHidlSupported()` symbol.
+- Selected the signed Android `libhidlbase.so` in the fixture. Both
+  Bluetooth executables and the six existing Recovery programs passed
+  their linker checks. The test used explicit search paths and no
+  physical devices.
+  [Host loader results](../manifests/148a63d-recovery-bluetooth-loader.json).
+  All 232 host tests and eight Java checks passed. Runtime namespaces,
+  service registration, controller setup and pairing remain open.

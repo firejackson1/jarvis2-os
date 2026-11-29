@@ -274,10 +274,20 @@ image, five in the signed Android system and one in the signed runtime
 APEX. The signed Android Bluetooth APEX is also outside the ramdisk.
 [Binary and ramdisk dependency evidence](../manifests/148a63d-recovery-bluetooth-dependencies.json)
 
-This identifies inputs for a future isolated loader and binder test.
-Linker namespaces, symbol versions, controller initialization and Bluetooth
-HID pairing still require verification. The audit left Recovery and its
-SELinux policy intact.
+In a read-only ARM32 QEMU fixture with no radio or binder devices, Bionic's
+`--list` check refused the HAL with the Recovery libraries alone. Adding
+the nine providers let the HAL link. The signed Android HIDL manager
+still failed because the Recovery `libhidlbase.so` lacks
+`android::hardware::isHidlSupported()`. Selecting the signed Android copy
+in the fixture let both binaries link. Six existing programs, including
+Recovery, ADB, Fastbootd, the two recovery HALs and the Binder service
+manager, passed their linker checks in both fixtures.
+[Host loader evidence](../manifests/148a63d-recovery-bluetooth-loader.json)
+
+The fixture supplied explicit search paths to the linker. Real Recovery
+namespaces, HIDL registration, the Realtek library's dynamic load,
+controller initialization and Bluetooth HID pairing remain unverified.
+[Pinned Bionic linker source](https://github.com/LineageOS/android_bionic/blob/442faf6e7583037dfffdd49425f8659f6a3e3694/linker/linker_main.cpp)
 
 ## Remote alias blocker
 

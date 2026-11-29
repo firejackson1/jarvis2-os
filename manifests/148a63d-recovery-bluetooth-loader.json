@@ -1,0 +1,179 @@
+{
+  "bionic_bootstrap_linker_sha256": "fe0185b3a2a03d0c8779578ff7763f4a0a2b9ec84ff1ef1ecd1cb556e163f495",
+  "bionic_recovery_linker_sha256": "c3893ae142e530788e53b58f0eca49936b988f8e3570f3ab38170a3b8ab1eff8",
+  "bluetooth_hardware_touched": false,
+  "custom_ld_library_path_used": true,
+  "existing_recovery_elf_regressions": [
+    {
+      "mixed_loader_fixture": 0,
+      "original_loader_fixture": 0,
+      "sha256": "87ccc20cc92251dea4db9b8de21e04c4c96199f4eab31badab3a006fa39f223a",
+      "target": "system/bin/adbd"
+    },
+    {
+      "mixed_loader_fixture": 0,
+      "original_loader_fixture": 0,
+      "sha256": "156a64a7f73ecba0f780ca31ac5ddbc6ccce3ceab0fb969fa2a24891b5ae9d34",
+      "target": "system/bin/fastbootd"
+    },
+    {
+      "mixed_loader_fixture": 0,
+      "original_loader_fixture": 0,
+      "sha256": "ba1e092016174a3bfd79c420af7c107c7bae28f4a6051f5a7ce8b6406211d288",
+      "target": "system/bin/hw/android.hardware.boot-service_recovery"
+    },
+    {
+      "mixed_loader_fixture": 0,
+      "original_loader_fixture": 0,
+      "sha256": "70cfc266091cbe00eed79ae2d00892876214fe9f9d5e9aa8f7630d689279fa7e",
+      "target": "system/bin/hw/android.hardware.fastboot-service.amlogic_recovery"
+    },
+    {
+      "mixed_loader_fixture": 0,
+      "original_loader_fixture": 0,
+      "sha256": "f00298bd52b06740ed46ba04e81bd8aa8d12bbb2e29d22c059c630a76667242c",
+      "target": "system/bin/recovery"
+    },
+    {
+      "mixed_loader_fixture": 0,
+      "original_loader_fixture": 0,
+      "sha256": "b8725b860a390d98a801e2c3055cedb21f3fe746905d1df755e8c86cd4427efc",
+      "target": "system/bin/servicemanager"
+    }
+  ],
+  "fixture_root_read_only": true,
+  "format": 1,
+  "hal_service_started": false,
+  "hidl_manager_required_symbol": "_ZN7android8hardware15isHidlSupportedEv",
+  "hidl_registered": false,
+  "host_bubblewrap_version": "0.12.0",
+  "host_qemu_arm_sha256": "94f4d938a299230026c759b348a5c8f8eaf05969ee5d7a6819598de8c6d342bb",
+  "host_qemu_version": "10.0.13",
+  "invoked_linker_list_mode": true,
+  "isolated_network_namespace": true,
+  "linker_checks": {
+    "mixed-hal": {
+      "exit_status": 0,
+      "resolved_libraries": [
+        "android.hardware.bluetooth@1.0-impl.so",
+        "android.hardware.bluetooth@1.0.so",
+        "android.hardware.bluetooth@1.1.so",
+        "android.system.suspend-V1-ndk.so",
+        "libbase.so",
+        "libbinder.so",
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libdl_android.so",
+        "libhardware.so",
+        "libhardware_legacy.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libm.so",
+        "libutils.so",
+        "libvndksupport.so",
+        "libz.so",
+        "linux-vdso.so.1"
+      ]
+    },
+    "mixed-manager": {
+      "error": "unresolved _ZN7android8hardware15isHidlSupportedEv",
+      "exit_status": 1,
+      "resolved_libraries": [
+        "linux-vdso.so.1"
+      ]
+    },
+    "recovery-binder": {
+      "exit_status": 0,
+      "resolved_libraries": [
+        "libbase.so",
+        "libbinder.so",
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libpackagelistparser.so",
+        "libpcre2.so",
+        "libselinux.so",
+        "libtinyxml2.so",
+        "libutils.so",
+        "libvintf.so",
+        "libz.so",
+        "linux-vdso.so.1"
+      ]
+    },
+    "recovery-hal": {
+      "error": "libhardware.so not found",
+      "exit_status": 1,
+      "resolved_libraries": [
+        "linux-vdso.so.1"
+      ]
+    },
+    "signed-hidlbase-hal": {
+      "exit_status": 0,
+      "resolved_libraries": [
+        "android.hardware.bluetooth@1.0-impl.so",
+        "android.hardware.bluetooth@1.0.so",
+        "android.hardware.bluetooth@1.1.so",
+        "android.system.suspend-V1-ndk.so",
+        "libbase.so",
+        "libbinder.so",
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libdl_android.so",
+        "libhardware.so",
+        "libhardware_legacy.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libm.so",
+        "libutils.so",
+        "libvndksupport.so",
+        "libz.so",
+        "linux-vdso.so.1"
+      ]
+    },
+    "signed-hidlbase-manager": {
+      "exit_status": 0,
+      "resolved_libraries": [
+        "android.hidl.token@1.0.so",
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libcrypto.so",
+        "libcutils.so",
+        "libdl.so",
+        "libdl_android.so",
+        "libhidl-gen-utils.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libm.so",
+        "libpackagelistparser.so",
+        "libpcre2.so",
+        "libselinux.so",
+        "libtinyxml2.so",
+        "libutils.so",
+        "libvintf.so",
+        "libvndksupport.so",
+        "libz.so",
+        "linux-vdso.so.1"
+      ]
+    }
+  },
+  "no_physical_device_mapping": true,
+  "original_recovery_libhidlbase_sha256": "bdb323ffe5859bc7593a2b351e05985023855583ad8b06df07adc05ea5e977c3",
+  "real_recovery_namespaces_verified": false,
+  "rtl_vendor_dynamic_load_verified": false,
+  "scope": "Isolated ARM32 Bionic dependency and symbol relocation checks for the exact signed LCARS Recovery transport inputs.",
+  "signed_system_ext_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+  "signed_system_libhidlbase_sha256": "b7d883ab2f0b7d3cf69defd73ccf71fb743c35fff7642b9a4ea7ce3a74db5eea",
+  "signed_system_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+  "signed_vendor_boot_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703",
+  "stock_vendor_sha256": "852f34c0aafaf28b4d56c39f715fa553bdd9a05ad487446c9e38d9e9318f0562"
+}
