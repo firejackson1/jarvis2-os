@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {
     "Adb": "packages/modules/adb",
     "Bluetooth": "packages/modules/Bluetooth",
+    "LineageVersion": "vendor/lineage",
     "Music": "packages/apps/Music",
     "ReleaseTools": "build/make",
     "SetupWizard": "packages/apps/SetupWizard",

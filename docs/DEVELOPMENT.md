@@ -2718,3 +2718,14 @@ without private scripts, server access or an AI operator.
   [Comparison control](../manifests/148a63d-target-files-comparison-control.json).
   All 231 host tests and eight Java checks passed. The independent archive
   comparison still awaits the running build.
+
+- Traced a reproducibility mismatch to two wall-clock reads in LineageOS.
+  The signed system property labels and the producing Soong AAPT input
+  use 20261128 even though the Android build epoch is 1795601128.
+  The isolated user product configuration displayed the host's later date.
+- Added a pinned `vendor/lineage` patch for one explicit build date. The
+  native Kati control held the version labels and AAPT input constant
+  across two simulated days. Time-of-day and unpinned cases passed.
+  [Version date evidence](../manifests/148a63d-lineage-version-date.json).
+  All 231 host tests and eight Java checks passed. Full product-path
+  configuration and corrected ROM archive comparisons remain open.

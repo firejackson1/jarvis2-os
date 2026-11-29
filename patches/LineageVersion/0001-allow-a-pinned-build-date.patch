@@ -1,0 +1,30 @@
+--- a/config/version.mk
++++ b/config/version.mk
+@@ -1,11 +1,13 @@
+ PRODUCT_VERSION_MAJOR = 21
+ PRODUCT_VERSION_MINOR = 0
+ 
++ifndef LINEAGE_BUILD_DATE
+ ifeq ($(LINEAGE_VERSION_APPEND_TIME_OF_DAY),true)
+     LINEAGE_BUILD_DATE := $(shell date -u +%Y%m%d_%H%M%S)
+ else
+     LINEAGE_BUILD_DATE := $(shell date -u +%Y%m%d)
+ endif
++endif
+ 
+ # Set LINEAGE_BUILDTYPE from the env RELEASE_TYPE, for jenkins compat
+ 
+--- a/config/BoardConfigSoong.mk
++++ b/config/BoardConfigSoong.mk
+@@ -107,7 +107,11 @@
+ TARGET_TRUST_USB_CONTROL_DISABLE ?= 0
+ 
+ # Soong value variables
++ifneq ($(LINEAGE_BUILD_DATE),)
++SOONG_CONFIG_lineageGlobalVars_aapt_version_code := $(firstword $(subst _, ,$(LINEAGE_BUILD_DATE)))
++else
+ SOONG_CONFIG_lineageGlobalVars_aapt_version_code := $(shell date -u +%Y%m%d)
++endif
+ SOONG_CONFIG_lineageGlobalVars_additional_gralloc_10_usage_bits := $(TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS)
+ SOONG_CONFIG_lineageGlobalVars_bootloader_message_offset := $(BOOTLOADER_MESSAGE_OFFSET)
+ SOONG_CONFIG_lineageGlobalVars_target_health_charging_control_charging_path := $(TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH)

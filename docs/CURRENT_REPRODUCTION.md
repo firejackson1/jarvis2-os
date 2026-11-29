@@ -147,6 +147,36 @@ printf '%s  %s\n' b67c1cbd9734c1a3ad7fde89e2ee19b4381fb6939ed86b4f3ef9d7eb399532
   /outside/tree/patch-coverage.json | sha256sum -c -
 ```
 
+## Match the producing LineageOS version date
+
+In the pinned LineageOS source, the version labels and the AAPT version-code
+input use the host's current UTC day. The signed `148a63d` images contain
+`21.0-20261128-UNOFFICIAL-jarvis2` and the display label
+`21-20261128-UNOFFICIAL-jarvis2`. The producing Soong AAPT input was `20261128`.
+The Android build epoch remains `1795601128`.
+
+After verifying the nine original patches above, apply the date patch from
+a separate checkout of the current release source. Run this from the Android
+root before configuring or building the product.
+
+```bash
+set -euo pipefail
+release_source=/path/to/current/jarvis2-os
+patch="$release_source/patches/LineageVersion/0001-allow-a-pinned-build-date.patch"
+test "$(git -C vendor/lineage rev-parse HEAD)" = 85fbbf9a6601ca7af759aa0aa06d32f7a9800b36
+printf '%s  %s\n' c9203d43dab401c33cff0d8fc718c1a6cf01fbe03582cf7dc3e3040393ea9131 \
+  "$patch" | sha256sum -c -
+git -C vendor/lineage apply --check "$patch"
+git -C vendor/lineage apply "$patch"
+export LINEAGE_BUILD_DATE=20261128
+```
+
+Native Kati controls tested the same pin on two simulated UTC days. The
+patch preserved both labels and the AAPT input. Check the actual output
+archive after the rebuild to determine whether the date was the only
+remaining difference.
+[Version date evidence](../manifests/148a63d-lineage-version-date.json)
+
 ## Build, sign, and package
 
 Use Bash from the Android root with fresh output and choose concurrency for the
@@ -158,6 +188,7 @@ three userspace partitions. [Release build patches](../patches/ReleaseTools/READ
 ```bash
 export BUILD_NUMBER=jarvis2.148a63dfe989
 export BUILD_DATETIME=1795601128 SOURCE_DATE_EPOCH=1795601128
+export LINEAGE_BUILD_DATE=20261128
 export BUILD_USERNAME=jarvis2 BUILD_HOSTNAME=builder LINEAGE_BUILDTYPE=UNOFFICIAL
 export LC_ALL=C TZ=UTC
 source build/envsetup.sh

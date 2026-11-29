@@ -133,6 +133,11 @@ publication by this policy decision alone.
 - [x] Provide a host command for exact unsigned archive comparison. Verify
   byte equality and changed members separately.
   [Archive comparison](CURRENT_REPRODUCTION.md#compare-a-rebuilt-target-files-archive)
+- [x] Trace the host-day dependency in LineageOS version labels and the AAPT
+  version-code input. Verify the explicit date patch with native Kati.
+  [Producing version date](CURRENT_REPRODUCTION.md#match-the-producing-lineageos-version-date)
+- [ ] Rebuild with the producing LineageOS date and confirm the actual
+  archive carries the pinned labels and version-code input.
 - [ ] Finish the independent compile, verify its EROFS readback and compare its
   unsigned target-files archive with the producing build.
 - [x] Initialize the exact public manifest in a fresh Repo workspace and

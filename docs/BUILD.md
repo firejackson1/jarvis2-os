@@ -59,6 +59,8 @@ platform signing configuration. They must agree for system privileges to work.
    patches/Adb/README.md for scope and the mandatory launcher Updater exclusion.
    Apply `patches/ReleaseTools/series` to the pinned `build/make` project for
    build identity and OTA trust, then rebuild `sign_target_files_apks`.
+   Apply `patches/LineageVersion/series` to pinned `vendor/lineage` to
+   allow a reproducible LineageOS version date.
 5. Prepare the pinned LTvLauncher inputs as documented in LAUNCHERS.md.
 6. lineage_jarvis2.mk inherits tv-controls.mk. Soong builds the Settings overlay
    directly from source with `TvSettingsTwoPanel` as its resource dependency;
@@ -83,10 +85,11 @@ To reproduce the frozen `f38da52` source state, use
 supplement must stay outside that candidate's device checkout so its original
 commit and build identity remain intact.
 
-For the archived r2 build, follow the [exact reproduction recipe](CURRENT_REPRODUCTION.md)
-with its eight pinned patches, build inputs, and recorded build identity.
-The current source tree adds the [incremental identity fix](../patches/ReleaseTools/README.md)
-for subsequent builds.
+For the archived `148a63d` build, follow its
+[reproduction recipe](CURRENT_REPRODUCTION.md) with the pinned build inputs,
+nine original patches and the LineageOS date compatibility step.
+The [incremental identity fix](../patches/ReleaseTools/README.md) keeps
+generated Android build properties current across rebuilds.
 
 ## Pin release build identity
 
@@ -99,6 +102,7 @@ release_revision=$(git -C device/onn/jarvis2 rev-parse HEAD)
 export BUILD_NUMBER="jarvis2.${release_revision:0:12}"
 export BUILD_DATETIME=$(git -C device/onn/jarvis2 show -s --format=%ct "$release_revision")
 export SOURCE_DATE_EPOCH="$BUILD_DATETIME"
+export LINEAGE_BUILD_DATE="$(date -u -d "@$BUILD_DATETIME" +%Y%m%d)"
 export BUILD_USERNAME=jarvis2 BUILD_HOSTNAME=builder LINEAGE_BUILDTYPE=UNOFFICIAL
 export LC_ALL=C TZ=UTC
 source build/envsetup.sh
@@ -112,7 +116,9 @@ time zone and locale. Pin both before loading the build environment.
 [Date-format replay](../manifests/release-build-environment-replay.json)
 
 Record these values, tool revisions and exact staged input hashes with the
-artifact. Whole-ROM byte equality requires a separate build comparison.
+artifact. Reuse the recorded `LINEAGE_BUILD_DATE` to reproduce an existing
+release. Use the same patch series and release inputs. Whole-ROM byte equality
+requires a separate build comparison.
 Inspect the resulting build.prop files and derive AVB userspace properties
 from those exact final payloads. Keep firmware properties and security rollback
 counters separate from the new userspace build identity.
