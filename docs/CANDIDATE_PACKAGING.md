@@ -10,12 +10,13 @@ It has no private-key inputs or Google-containing packaging mode. Python3.11+
 with its standard zlib support is required.
 
 The older `1ac457e` candidate is held because of a privilege allowlist bug.
-The current candidate is `cb9334ee26cc` with a verified allowlist, production-key
-AVB and an exact LCARS binding. The [candidate receipt](../manifests/current-cb9334-inclusion.json)
-records its image hashes and verified private ZIP. The offline preflight
-verified all 22 members, rebuilt `vendor_boot` and checked the seven target
-sizes and seven restore files against a saved slot-A capture. Hardware checks
-and redistribution review remain open.
+The current privately staged candidate is `148a63dfe989`. Its 22-member ZIP
+contains five signed images and the LCARS plug-in. The host preflight derives
+`vendor_boot` from the matching stock image and verifies that the signed
+root binds it. The saved slot A check verified all seven target sizes and
+restore files. See the [build and archive hashes](CURRENT_REPRODUCTION.md#recorded-output-hashes)
+and the [exact host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight).
+Hardware installation, restore, and redistribution review remain open.
 
 ## Authenticate and stage inputs
 
@@ -269,7 +270,10 @@ The staged launcher matches the APK recorded in the ROM's feature coverage.
 The APEX source index references the staged Cronet archive, and the public
 key export contains the exact key embedded in the ROM's root `vbmeta`.
 A control rejected a valid source archive paired with a different revision
-pin. Repeat these comparisons with the successor delivery.
+pin. For `148a63d` the staged set contains 24 payloads plus the checksum list
+and receipt. The [current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
+uses its exact reviewed receipt and verifies all 26 files before deriving
+the seven candidate images.
 
 Keep license review, signature trust and device qualification as separate
 release checks.

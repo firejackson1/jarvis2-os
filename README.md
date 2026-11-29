@@ -28,7 +28,7 @@ is not included as a publicly redistributable component.
 Clone this repository as `device/onn/jarvis2` in the Android checkout.
 Run `./tools/test-host.sh` with Python 3, Git, a C++17 compiler, JDK 11 or newer and the system
 Brotli decoder library (`libbrotli1` on Debian/Ubuntu). Read
-[Build](docs/BUILD.md), [Licensing](docs/LICENSING.md),
+[Build](docs/BUILD.md), [Current candidate reproduction](docs/CURRENT_REPRODUCTION.md), [Licensing](docs/LICENSING.md),
 [Release checklist](docs/RELEASE_CHECKLIST.md),
 [Slot installation status](docs/SLOT_INSTALLATION.md),
 [Developer-tool connections](docs/DEBUGGING.md),

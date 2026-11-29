@@ -47,6 +47,29 @@ complete distribution rights remains open.
 [Pinned snapshot init source](https://github.com/LineageOS/android_system_core/blob/ec299bf6da55702b7b9675d60a0faf2815f0dc6d/fs_mgr/libsnapshot/snapuserd/snapuserd.rc) ·
 [Pinned filesystem configuration](https://github.com/LineageOS/android_system_extras/blob/994315964c73b871ae882fcbc3f1d0ae57084647/ext4_utils/mke2fs.conf)
 
+## Stock-file boundary in 148a63d
+
+The [148a63d receipt](../manifests/148a63d-stock-boundary.json) binds the
+expanded comparison to the exact signed ROM ZIP and all five packaged
+images. It includes the stock system, system_ext and product images
+extracted and verified from the pinned full OTA. It covers 17 stock
+images, 3,223 files from their filesystems and 312 stock ramdisk files.
+On the candidate side it checked 5,355 installed files, 31 APEX
+filesystems, 49,278 nested ZIP members and the 22 ROM ZIP members.
+
+The scan found 745 distinct matching nonempty contents across 903
+candidate locations. The three matches from the earlier stock input
+scope had identical hashes. The expanded scan found one exact ELF and
+one exact ZIP container. The ELF is the ARM Clang 17 UBSan runtime in the
+VNDK APEX. The container is the CTS shim APEX. Both match bytes taken
+directly from pinned Android Git objects. The receipt likewise traces
+six UI sounds, the public fs-verity certificate, and selected scripts
+and configuration to exact Git objects.
+
+The comparison covers whole files. It does not inspect files nested in
+stock userspace archives or establish provenance for transformed code.
+Corresponding-source and redistribution review remain open.
+
 ## Component-specific exclusions
 
 The lossless upstream kernel helper has a GPL-2.0 declaration, but that does not

@@ -1,0 +1,337 @@
+{
+  "format": 1,
+  "scope": "Exact nonempty whole-file matches from verified stock images, partition files and ramdisks to Jarvis2 148a63d ROM members, installed files, APEX contents and nested ZIP entries.",
+  "rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "images": {
+    "images/product.img": {
+      "bytes": 541949952,
+      "sha256": "84b9851e1e180f4c8fd64287064b9555254c17fc4037d6bca9d2f8f9e3029773"
+    },
+    "images/system.img": {
+      "bytes": 483131392,
+      "sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e"
+    },
+    "images/system_ext.img": {
+      "bytes": 96161792,
+      "sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3"
+    },
+    "images/vbmeta.img": {
+      "bytes": 2097152,
+      "sha256": "5ceb8f46991769158a76ef1fe556a1ac2de7aa0f424013d3c6f864c68cb800ad"
+    },
+    "images/vbmeta_system.img": {
+      "bytes": 2097152,
+      "sha256": "074273619945fda86b9a05b31ce8ee26c3f01ec0bd407f3e601f9f52a4c220b8"
+    }
+  },
+  "stock_ota_sha256": "7d8eeb206b0712db71fc0559ce66e1f9b9e97d7cd7dd9b821880c387d9aa70b2",
+  "stock_userspace_partitions": {
+    "product": "551d485d1194a6d2687e9c1dcab8ef638fcbcbf39bec74d2cf417666aeca19b4",
+    "system_ext": "c6e7857eec8fc386cae9ff7b8ce8e1918c34055e60abe051e08d50bf4b0ca38b",
+    "system": "163790252b123680baa8ac6fc3363467e4a27eb1c81ef8dd6108f7e4f90892d0"
+  },
+  "counts": {
+    "apex_payloads": 31,
+    "apex_regular_files": 765,
+    "nested_zip_members": 49278,
+    "outer_rom_zip_members": 22,
+    "regular_userspace_files": 5354,
+    "stock_files_odm": 14,
+    "stock_files_odm_dlkm": 4,
+    "stock_files_odm_ext": 13,
+    "stock_files_oem": 17,
+    "stock_files_stock-userspace:product": 107,
+    "stock_files_stock-userspace:system": 2028,
+    "stock_files_stock-userspace:system_ext": 92,
+    "stock_files_system_dlkm": 34,
+    "stock_files_vendor": 796,
+    "stock_files_vendor_dlkm": 118,
+    "stock_partition_inputs": 17,
+    "stock_ramdisk_regular_files": 312,
+    "stock_ramdisks": 3,
+    "system_root_regular_files": 1
+  },
+  "stock_unique_nonempty_contents": 3347,
+  "matching_unique_contents": 745,
+  "matching_candidate_locations": 903,
+  "unique_matches_against_prior_input_scope": 3,
+  "prior_scope_matches_identical": true,
+  "matched_contents_by_header": {
+    "ELF": 1,
+    "Ogg": 6,
+    "ZIP": 1,
+    "other": 737
+  },
+  "exact_elf_or_zip_matches": [
+    {
+      "kind": "ZIP",
+      "candidate": [
+        "system/apex/com.android.apex.cts.shim.apex"
+      ],
+      "sha256": "ed96d5d7c1172de6069cb76ddeae5ed4e9b3016c66058f53bd3d0b84e704bfb5"
+    },
+    {
+      "kind": "ELF",
+      "candidate": [
+        "SYSTEM_EXT/apex/com.android.vndk.v34.apex!/lib/libclang_rt.ubsan_standalone-arm-android.so"
+      ],
+      "sha256": "218ddcf774a0a81db29e1083b00d8f6467fc8f7b4d6769a801d6421fec51734b"
+    }
+  ],
+  "selected_exact_source_matches": [
+    {
+      "candidate_paths": [
+        "system/etc/init/snapuserd.rc"
+      ],
+      "stock_paths": [
+        "stock-userspace:system/system/etc/init/snapuserd.rc",
+        "unpack-init_boot/ramdisk!/system/etc/init/snapuserd.rc",
+        "unpack-vendor_boot/vendor_ramdisk01!/system/etc/init/snapuserd.rc"
+      ],
+      "source": [
+        {
+          "project": "system/core",
+          "revision": "ec299bf6da55702b7b9675d60a0faf2815f0dc6d",
+          "path": "fs_mgr/libsnapshot/snapuserd/snapuserd.rc",
+          "bytes": 537,
+          "sha256": "3a6966f87823b2726a231e7244adf78ad91d581bf4e8b1580630ebb82cc6c498"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "product/etc/permissions/com.android.settings.intelligence.xml"
+      ],
+      "stock_paths": [
+        "stock-userspace:product/etc/permissions/com.android.settings.intelligence.xml"
+      ],
+      "source": [
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/etc/com.android.settings.intelligence.xml",
+          "bytes": 1083,
+          "sha256": "cb076b195cb1cc75b3c3f7b897fec79d33d7e5dfc305c0d920289123b1024144"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "system/etc/mke2fs.conf"
+      ],
+      "stock_paths": [
+        "stock-userspace:system/system/etc/mke2fs.conf",
+        "unpack-vendor_boot/vendor_ramdisk01!/system/etc/mke2fs.conf"
+      ],
+      "source": [
+        {
+          "project": "system/extras",
+          "revision": "994315964c73b871ae882fcbc3f1d0ae57084647",
+          "path": "ext4_utils/mke2fs.conf",
+          "bytes": 1157,
+          "sha256": "ad58a58dcdd24d85055814ca9cac67db89d4e67c434e96774bdce0d0a007d067"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "system/etc/security/fsverity/fsverity-release.x509.der"
+      ],
+      "stock_paths": [
+        "stock-userspace:system/system/etc/security/fsverity/fsverity-release.x509.der"
+      ],
+      "source": [
+        {
+          "project": "build/make",
+          "revision": "bc95152efc6a43f3b103b1848c946e9bf8d4e493",
+          "path": "target/product/security/fsverity-release.x509.der",
+          "bytes": 1484,
+          "sha256": "9f97315da5ecffd95b78c1eeb21d3b3c271bc30dab61c0fa742c89e620beac7d"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "product/media/audio/ui/Effect_Tick.ogg"
+      ],
+      "stock_paths": [
+        "stock-userspace:product/media/audio/ui/Effect_Tick.ogg"
+      ],
+      "source": [
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/ogg/Effect_Tick_48k.ogg",
+          "bytes": 5136,
+          "sha256": "337381e93a830b17eb9435403bdaec2c3102f261fb29f6612a819fdfadba07f1"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "system/bin/extra_free_kbytes.sh"
+      ],
+      "stock_paths": [
+        "stock-userspace:system/system/bin/extra_free_kbytes.sh"
+      ],
+      "source": [
+        {
+          "project": "system/core",
+          "revision": "ec299bf6da55702b7b9675d60a0faf2815f0dc6d",
+          "path": "init/extra_free_kbytes.sh",
+          "bytes": 5231,
+          "sha256": "333225bca070b6a86f0f9ca936466e447537a18409a6ed54f6f6850f70200c3a"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "product/media/audio/ui/KeypressDelete.ogg"
+      ],
+      "stock_paths": [
+        "stock-userspace:product/media/audio/ui/KeypressDelete.ogg"
+      ],
+      "source": [
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/ogg/KeypressDelete_120_48k.ogg",
+          "bytes": 5832,
+          "sha256": "c040826d3581507df2af0fae23c8719c800c8b7f7aee2c68c87ef7761af13da0"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "product/media/audio/ui/KeypressStandard.ogg"
+      ],
+      "stock_paths": [
+        "stock-userspace:product/media/audio/ui/KeypressStandard.ogg"
+      ],
+      "source": [
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/ogg/KeypressStandard_120_48k.ogg",
+          "bytes": 5837,
+          "sha256": "ac33d67cbbc38aa643a18f5d4080452e5d317712220b802b83ab6621470a3149"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "product/media/audio/ui/KeypressSpacebar.ogg"
+      ],
+      "stock_paths": [
+        "stock-userspace:product/media/audio/ui/KeypressSpacebar.ogg"
+      ],
+      "source": [
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/ogg/KeypressSpacebar_120_48k.ogg",
+          "bytes": 5952,
+          "sha256": "7f96bf882a9590f1120b97db4e5cb7678359544afc023bf4da1cbd8f9736f858"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "product/media/audio/ui/KeypressReturn.ogg"
+      ],
+      "stock_paths": [
+        "stock-userspace:product/media/audio/ui/KeypressReturn.ogg"
+      ],
+      "source": [
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/ogg/KeypressReturn_120_48k.ogg",
+          "bytes": 6246,
+          "sha256": "5a2d1740fc398c583280381b4aceb18c373b8f3501706e5222d66b04226980ef"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "product/media/audio/ui/KeypressInvalid.ogg"
+      ],
+      "stock_paths": [
+        "stock-userspace:product/media/audio/ui/KeypressInvalid.ogg"
+      ],
+      "source": [
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/KeypressInvalid.ogg",
+          "bytes": 9847,
+          "sha256": "a657b81a604456dd6b00cc6e26daca715adf60bc1e8151e20582455e5c1208ac"
+        },
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/ogg/KeypressInvalid.ogg",
+          "bytes": 9847,
+          "sha256": "a657b81a604456dd6b00cc6e26daca715adf60bc1e8151e20582455e5c1208ac"
+        },
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/ogg/KeypressInvalid_120.ogg",
+          "bytes": 9847,
+          "sha256": "a657b81a604456dd6b00cc6e26daca715adf60bc1e8151e20582455e5c1208ac"
+        },
+        {
+          "project": "frameworks/base",
+          "revision": "631771503aae14fe05f40bc0e4b850548bc39aa5",
+          "path": "data/sounds/effects/ogg/KeypressInvalid_120_48k.ogg",
+          "bytes": 9847,
+          "sha256": "a657b81a604456dd6b00cc6e26daca715adf60bc1e8151e20582455e5c1208ac"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "system/apex/com.android.apex.cts.shim.apex"
+      ],
+      "stock_paths": [
+        "stock-userspace:system/system/apex/com.android.apex.cts.shim.apex"
+      ],
+      "source": [
+        {
+          "project": "system/apex",
+          "revision": "62e364d816a2c8cc8c0ffee1f03c2c6eab96e623",
+          "path": "shim/prebuilts/arm/com.android.apex.cts.shim.v1.apex",
+          "bytes": 368640,
+          "sha256": "ed96d5d7c1172de6069cb76ddeae5ed4e9b3016c66058f53bd3d0b84e704bfb5"
+        }
+      ]
+    },
+    {
+      "candidate_paths": [
+        "SYSTEM_EXT/apex/com.android.vndk.v34.apex!/lib/libclang_rt.ubsan_standalone-arm-android.so"
+      ],
+      "stock_paths": [
+        "stock-userspace:system/system/lib/libclang_rt.ubsan_standalone-arm-android.so"
+      ],
+      "source": [
+        {
+          "project": "prebuilts/clang/host/linux-x86",
+          "revision": "7154d3eddcb62ff7909a6ae2bf0c03e445e65bc4",
+          "path": "clang-r487747c/lib/clang/17/lib/linux/libclang_rt.ubsan_standalone-arm-android.so",
+          "bytes": 567124,
+          "sha256": "218ddcf774a0a81db29e1083b00d8f6467fc8f7b4d6769a801d6421fec51734b"
+        }
+      ]
+    }
+  ],
+  "detailed_scan_sha256": "728cca90ea6a6df730ecb8486a2dc58a41f5bdd314e584be16e089f58b8562bf",
+  "excluded_from_comparison": [
+    "Transformed or partial files",
+    "Contents nested inside stock userspace archives",
+    "Symlink targets",
+    "Stock partitions outside the 17 checked images"
+  ],
+  "device_contacted": false,
+  "distribution_rights_verified": false
+}

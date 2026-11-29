@@ -81,52 +81,54 @@ establish the current slot, layout, rollback backups or device authorization.
 Obtain a fresh verified capture and exact restore set before preparing any
 writer proof or performing an authorized device trial.
 
-### Reproduce the neutral r2 host preflight from downloads
+### Reproduce the 148a63d host preflight
 
-Verify the full [18-file staging receipt](CANDIDATE_PACKAGING.md#verify-the-complete-download-set)
-with `tools/verify-release-assets.py`. Prepare the `raw` image directory from the
-[matching stock OTA](STOCK_FOUNDATION.md). Set the two paths below to those
-directories. The example uses the verified operator archive from staging.
+The `148a63d` assets are staged privately. This recipe verifies the staged
+set and prepares its images on a Linux host. Prepare the `raw` image
+directory from the [matching stock OTA](STOCK_FOUNDATION.md) and set
+`downloads` and `stock` to absolute paths.
 
 ```bash
 set -euo pipefail
 downloads=/path/to/verified-downloads
 stock=/path/to/extracted-stock/raw
 work=$(mktemp -d)
-rom=jarvis2-lineage-21-UNOFFICIAL-cb9334e-lcars-offline-candidate-neutral-artwork-r2.zip
+rom=jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip
 operator=jarvis2-lcars-operator-tools-98de404.tar.gz
 (
   cd "$downloads"
   sha256sum -c <<'JARVIS2_PREFLIGHT_HASHES'
-8a306545618e42859c89b241f9dde7c65a3f186c7da3bd54a018f97f9677c5b9  jarvis2-lineage-21-UNOFFICIAL-cb9334e-lcars-offline-candidate-neutral-artwork-r2.zip
+1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814  jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip
 43445aaff6c177487d0063ccf085726b4c7c5344c6a4e161b1bc305d5169097f  jarvis2-lcars-operator-tools-98de404.tar.gz
 JARVIS2_PREFLIGHT_HASHES
 )
 mkdir "$work/operator"
 tar -xzf "$downloads/$operator" -C "$work/operator" --strip-components=1
+python3 "$work/operator/tools/verify-release-assets.py" "$downloads" \
+  --receipt-sha256 01a69802d13c6fd40c32b854ec5681c7e1c66ae47b157e15e67fcbc75b52ff5d
 git clone --branch recovery17-lcars --single-branch \
   https://github.com/firejackson1/jarvis2-os.git "$work/recovery"
 git -C "$work/recovery" checkout --detach 708e088ed57eb83805753d9213717965a3c61e2c
 python3 "$work/recovery/tools/prepare_stock_lcars_kit.py" "$work/kit"
 python3 "$work/operator/tools/prepare-lcars-install.py" \
   --archive "$downloads/$rom" \
-  --archive-sha256 8a306545618e42859c89b241f9dde7c65a3f186c7da3bd54a018f97f9677c5b9 \
+  --archive-sha256 1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814 \
   --root-public-key-sha256 82018d6c8ef4c7332a2cf640dfc2aa7233474214ba5372bdcaadc0901154a7df \
   --stock-images "$stock" --recovery-source "$work/recovery" --tool-kit "$work/kit" \
   --output "$work/prepared"
 ```
 
-The clone and tool-kit preparation fetch sources. The final command ran offline
-on Linux x86-64 with Python 3.13, Git 2.47 and OpenSSL 3.5. LZ4 1.10.0 and 1.9.4
-produced identical files. The [preflight receipt](../manifests/neutral-r2-recipient-preflight.json)
-records the seven prepared image hashes, Recovery notices and both verification
-reports. The procedure requires no connected device or Android source tree.
+The clone and tool-kit preparation fetch sources. Image preparation
+requires no connected device or Android source tree. The `148a63d`
+preflight reproduced seven image files and verified 13 AVB bindings.
+With no optional slot-fit arguments, `prepared/verification.json` has
+SHA-256 `cd8f243634177fd73da168faa29e4bf3460cc3cb510eee477475bbab0958249c`.
 
-The same staged downloads also passed on Debian 12 x86-64 with the distro's
-Python 3.11, glibc 2.36, Git 2.39, OpenSSL 3.0 and LZ4 1.9.4. This run extracted
-the stock OTA afresh, verified the portable layout reader and reproduced the
-Debian 13 AVB and saved-fit reports byte for byte. The incomplete saved slot B
-layout was refused. [Debian 12 preflight receipt](../manifests/neutral-r2-bookworm-preflight.json)
+The older neutral r2 preflight also ran on Debian 12 x86-64 using the
+distribution's Python 3.11, Git 2.39, OpenSSL 3.0 and LZ4 1.9.4. Its
+AVB and saved-fit reports matched those produced on Debian 13, and its
+incomplete saved slot B layout was refused.
+[Debian 12 preflight receipt](../manifests/neutral-r2-bookworm-preflight.json)
 
 ### Check a saved layout and restore files
 
@@ -200,6 +202,17 @@ reconstructed r2 LCARS ramdisk, the ARM32 linker and six direct shared
 dependencies export all 117 required dynamic symbols. Actual execution
 and device-mapper behavior in LCARS still require hardware qualification.
 [Exact helper and rollback receipt](../manifests/neutral-r2-rollback-matrix.json)
+
+The separate guarded ARM64 RAM recovery uses an ARM64 `dmctl` linked against
+its own recovery libraries. An ARM32 binary needs a linker absent from that
+environment. The live read-only slot A rehearsal used the ARM64 helper with
+SHA-256 `9f19336e3c34683bf8bb67703976289212a4940183d0e92850f523371b8a4251`.
+It used the guarded RAM boot image with SHA-256
+`b5b15daaa93b43e6f5102349ca9099e7b622b99a100cde82825f93a90c24892b`.
+Both were reproduced byte for byte in the recovery worktree using the
+original pinned guard ramdisk and Android recovery build inputs. This
+rehearsal verified both dry runs while eMMC stayed read-only. The inputs
+for that recovery fixture are still staged privately.
 
 A separate operator must qualify recovery transport and stage a reviewed native
 `dmctl` executable in recovery RAM or a supported existing location. Its exact

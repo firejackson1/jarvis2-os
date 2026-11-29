@@ -2370,3 +2370,24 @@ without private scripts, server access or an AI operator.
   AVB key matched the key bytes in the ROM. The source revision control
   rejected a valid archive under a different revision pin.
   [Consolidated delivery receipt](../manifests/current-neutral-artwork.json)
+
+- Updated the build recipe to the staged `148a63d` candidate and exported
+  its 18 build-input digests and Debian 13.8 package inventory. Verified the
+  listed input bytes and all 282 package versions against the producing
+  build root. All five Bash examples parsed, and local recipe links resolved.
+  The host suite passed 222 Python tests with the pinned AVB fixture tool and
+  all eight Java checks. Independent full compilation and hardware acceptance
+  remain pending. [Current candidate reproduction](CURRENT_REPRODUCTION.md)
+
+- Compared the exact `148a63d` ROM with the pinned stock OTA's 17 selected
+  images, adding the three replaced userspace partitions to the earlier
+  scope. The 745 matches include one ELF and one ZIP container. The pinned
+  Clang runtime and CTS shim Git objects match both byte for byte. The
+  earlier three matches are identical in their original scope.
+  [Stock-file comparison](LICENSING.md#stock-file-boundary-in-148a63d)
+
+- Ran the documented `148a63d` host preflight from a fresh directory.
+  The shipped verifier checked all 26 staged files and the preparation
+  reproduced the expected seven images and verification receipt. The
+  host rehearsal used a fresh public recovery checkout and verified local
+  stock inputs. [Current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)

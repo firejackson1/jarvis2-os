@@ -1,14 +1,39 @@
 # Build the neutral Jarvis2 developer preview
 
-Use device source `cb9334ee26ccd80d9f5e5d9276905440b93eaeba` for the
-`jarvis2.cb9334ee26cc` build. The signing, image assembly, and packaging tools
-used for the candidate are pinned separately at
-`00d6300ed7a42d7153b6ca85e74b7766154fc8d0`. The
-[neutral r2 receipt](../manifests/current-neutral-artwork.json) records the
-release-candidate archive, image, and Recovery digests. These instructions
-prepare source and build inputs for a neutral build with locally supplied keys.
-The exact staged ZIP can be reproduced separately from the already signed
-images and [pinned packaging inputs](CANDIDATE_PACKAGING.md#reproduce-the-staged-neutral-r2-zip).
+Use device source `148a63dfe989245d725b7a56e660e35faa5c9998` for the
+`jarvis2.148a63dfe989` build. The producing build reused the prepared output
+tree from `cb9334e` and regenerated the three userspace partitions. The recipe
+below starts with fresh output and uses locally supplied signing keys. An
+independent full compile from this recipe remains pending.
+
+The older [neutral r2 receipt](../manifests/current-neutral-artwork.json)
+covers `cb9334e`, whose product and system_ext identities were stale. The
+current candidate's build and archive digests are recorded below.
+
+## Build host and input inventory
+
+The producing x86-64 build root used Debian 13.8. The
+[package inventory](../manifests/148a63d-build-root-packages.tsv)
+contains all 282 package names and versions recorded for that root.
+Compare it inside the intended build root.
+
+```bash
+set -euo pipefail
+inventory=/path/to/jarvis2-os/manifests/148a63d-build-root-packages.tsv
+diff -u <(LC_ALL=C sort "$inventory") \
+  <(dpkg-query -W -f='${binary:Package}\t${Version}\n' | LC_ALL=C sort)
+```
+
+The [build input checksums](../manifests/148a63d-build-inputs.sha256) cover
+the 13 raw stock images, two controlled launcher inputs, animation
+generator, and the Android-host `fsck.erofs` and its matching
+`libc++.so`. Verify each input from the staging directory with
+`sha256sum -c /path/to/jarvis2-os/manifests/148a63d-build-inputs.sha256`.
+For exact tool matching, use the Android host outputs `bin/fsck.erofs`
+and `lib64/libc++.so` and preserve that layout. The stock-image
+preparation instructions below also support an EROFS-capable distribution
+tool. The producing tree independently matched all 18 checksums and all
+282 package versions.
 
 ## Source and inputs
 
@@ -20,7 +45,7 @@ the Git LFS executable, and the ARM WebView prebuilt needs a separate pull.
 ```bash
 set -euo pipefail
 repository=https://github.com/firejackson1/jarvis2-os.git
-revision=cb9334ee26ccd80d9f5e5d9276905440b93eaeba
+revision=148a63dfe989245d725b7a56e660e35faa5c9998
 git lfs version
 repo init -u "$repository" -b "$revision" -m manifests/lineage21-pinned.xml \
   --repo-url https://gerrit.googlesource.com/git-repo --repo-rev v2.73 --no-clone-bundle
@@ -42,8 +67,9 @@ git -C device/onn/jarvis2 checkout --detach "$revision"
 
 The [builder preflight](../manifests/neutral-r2-builder-preflight.json) verifies
 the public initialization and all 1,430 listed paths. The rehearsal synced
-Lineage's vendor source and Music against their exact pins. The earlier native
-build audit checked all 1,430 project revisions and the twelve patched files.
+Lineage's vendor source and Music against their exact pins. A subsequent
+audit of the producing `148a63d` tree matched all 1,430 project revisions
+and replayed all nine patches across 13 paths.
 One clean sync stopped while initializing the ARM WebView worktree when Git
 LFS was missing. Adding the executable let the same checkout finish at the
 pinned commit. Pulling through the repository-local filter replaced the
@@ -99,7 +125,7 @@ device commit includes the SetupWizard and Music patches in-tree.
 ```bash
 set -e
 device="$PWD/device/onn/jarvis2"
-test "$(git -C "$device" rev-parse HEAD)" = cb9334ee26ccd80d9f5e5d9276905440b93eaeba
+test "$(git -C "$device" rev-parse HEAD)" = 148a63dfe989245d725b7a56e660e35faa5c9998
 while read -r series project; do
   patches="$device/patches/$series"
   while IFS= read -r patch; do
@@ -114,30 +140,21 @@ SetupWizard packages/apps/SetupWizard
 TvSettings packages/apps/TvSettings
 JARVIS2_PATCH_PROJECTS
 python3 "$device/tools/verify-release-patches.py" "$PWD" > /outside/tree/patch-coverage.json
+printf '%s  %s\n' b67c1cbd9734c1a3ad7fde89e2ee19b4381fb6939ed86b4f3ef9d7eb399532af \
+  /outside/tree/patch-coverage.json | sha256sum -c -
 ```
 
 ## Build, sign, and package
 
-Use Bash from the Android root with a fresh output tree. The recorded native
-r2 build used an incremental overlay that retained earlier `product` and
-`system_ext` build properties. The clean build must generate all three
-userspace partitions with the intended identity. Choose concurrency for the
-host's available memory.
-
-The eight patches at the revision above reproduce the original r2 build
-inputs. The clean baseline uses that exact pin. The successor build is queued
-at product revision `148a63dfe989245d725b7a56e660e35faa5c9998`, with build
-number `jarvis2.148a63dfe989` and UTC epoch `1795601128`. Its upstream
-manifest is identical. It adds the ninth patch, which refreshes all partition
-build properties when a numbered build's identity inputs change. The queued
-rebuild preserves a verified copy of the baseline archive before it changes
-the build number and date, so the real build exercises the incremental fix.
-For a fresh build of that revision, substitute those three pins in the checkout,
-patch and build commands. [Release build patches](../patches/ReleaseTools/README.md)
+Use Bash from the Android root with fresh output and choose concurrency for the
+host's available memory. The ninth patch refreshes partition build properties
+when the build number or date changes. The producing build applied that patch
+to the earlier output tree and verified the resulting identity in each of the
+three userspace partitions. [Release build patches](../patches/ReleaseTools/README.md)
 
 ```bash
-export BUILD_NUMBER=jarvis2.cb9334ee26cc
-export BUILD_DATETIME=1795575971 SOURCE_DATE_EPOCH=1795575971
+export BUILD_NUMBER=jarvis2.148a63dfe989
+export BUILD_DATETIME=1795601128 SOURCE_DATE_EPOCH=1795601128
 export BUILD_USERNAME=jarvis2 BUILD_HOSTNAME=builder LINEAGE_BUILDTYPE=UNOFFICIAL
 export LC_ALL=C TZ=UTC
 source build/envsetup.sh
@@ -145,38 +162,40 @@ lunch lineage_jarvis2-ap2a-userdebug
 m -j2 sign_target_files_apks target-files-package
 ```
 
-UTC is the clean build convention. The archived r2 properties used HST in
-their displayed dates. The [byte-exact archive repack](CANDIDATE_PACKAGING.md#reproduce-the-staged-neutral-r2-zip)
-uses the preserved signed images, including their original properties.
-
 Read the actual `out/target/product/jarvis2/obj/PACKAGING/target_files_intermediates/lineage_jarvis2-target_files.zip`.
 Check archive integrity and the expected build number, UTC epoch and fingerprint
 in `SYSTEM/build.prop`, `SYSTEM_EXT/etc/build.prop` and
 `PRODUCT/etc/build.prop`. Use the [image inspector](BUILD.md#inspect-the-generated-images-themselves)
 with both expected identity arguments for the generated images and again
-after signing. The original verifier looked only at the system identity.
-The legacy r2 asset is retained for offline evidence and must be replaced
-before release. [Identity receipt](../manifests/neutral-r2-build-identity.json)
+after signing.
 
-Before signing the successor, extract the three `IMAGES/*.img` members from
-its verified target-files archive. Read out the actual EROFS filesystems and
-compare the three canonical build property files and all 21 tracked feature
-files to the archive's `SYSTEM`, `SYSTEM_EXT` and `PRODUCT` entries. The
-scheduled check also compares the feature and image digests to the build
-receipt. A controlled test passed with matching image and archive files and
-rejected a changed landscape declaration in the archive. The old unsigned and signed r2 builds
-contain the same six stale identity fields, so the error was present before
-signing. [Image readback controls](../manifests/successor-image-readback-controls.json)
+Before signing, extract the three userspace image members from the verified
+target-files archive. Compare the three canonical build property files and
+the 21 tracked feature paths in the EROFS filesystems with the archive's
+`SYSTEM`, `SYSTEM_EXT` and `PRODUCT` entries. The producing build receipt
+recorded the image and feature digests. A controlled readback passed with
+matching files and rejected a changed landscape declaration in the archive.
+[Image readback controls](../manifests/successor-image-readback-controls.json)
 
 Follow [release signing](RELEASE_SIGNING.md) for package and OTA trust,
 [AVB image assembly](AVB_IMAGE_ASSEMBLY.md) for the final chain, and
 [candidate packaging](CANDIDATE_PACKAGING.md) for the verified artifact set.
 Use the matching [ARM32 LCARS source and recipe](https://github.com/firejackson1/jarvis2-os/blob/708e088ed57eb83805753d9213717965a3c61e2c/docs/STOCK_LCARS.md).
 
-The staged r2 package was made by replacing the artwork in the previously
-signed product filesystem, rebuilding EROFS, and reassembling the AVB chain.
-This guide feeds the same neutral artwork into the build from the start.
-Locally signed images need their own AVB, package-signature, filesystem
-and hardware trust checks. The preflight verifies the inputs for this
-route. A clean full-ROM build from those inputs and its hardware tests
-remain open.
+## Recorded output hashes
+
+| Output from the producing build | SHA-256 |
+|---|---|
+| Unsigned target-files archive | `91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed` |
+| Release-key-signed target-files archive | `2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44` |
+| Signed-input ROM ZIP | `1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814` |
+| Locally derived LCARS `vendor_boot.img` | `c9cc31121ee165b5cc45adc85af500589d34cf9cbb4a7b6bed499e3212c7d65e` |
+
+The exact ROM ZIP was regenerated from the verified signed inputs using
+packaging-tools commit `00d6300ed7a42d7153b6ca85e74b7766154fc8d0`,
+metadata commit `cb9334ee26ccd80d9f5e5d9276905440b93eaeba`, Python
+3.13.5, and zlib 1.3.1. The recipient can derive the same LCARS
+`vendor_boot.img` from the matching stock image and ZIP plug-in.
+Images signed with local keys need separate signature, AVB, filesystem,
+and hardware trust checks. Hardware installation and rollback of the
+release-key-signed candidate are still pending.

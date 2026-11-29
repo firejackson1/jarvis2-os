@@ -98,7 +98,7 @@ publication by this policy decision alone.
 ## 2. Integrate the complete candidate offline
 
 - [ ] Consolidate device-tree/product configuration and persistent fixes in source.
-- [x] Run [the full patch check](BUILD.md#verify-source-patches-without-modifying-the-android-tree) on the current release build checkout. Eight patches across six series and twelve files passed. Keep the report pin in the [candidate receipt](../manifests/current-cb9334-inclusion.json).
+- [x] Run [the full patch check](BUILD.md#verify-source-patches-without-modifying-the-android-tree) on the current release build checkout. Nine patches across six series and thirteen files passed for `148a63d`. See the report pin in [the reproduction guide](CURRENT_REPRODUCTION.md).
 - [x] Match the [release inclusion ledger](PERSISTENT_FEATURES.md#release-candidate-inclusion) to the current signed archive and final images. Record the separately pinned Recovery build and AVB binding.
 - [x] Recheck every shipped patch and the 21 tracked payload files from the
   staged neutral ZIP, add the matching LCARS source archive and correct the
@@ -107,8 +107,8 @@ publication by this policy decision alone.
   21 tracked payloads in both the vanilla r2 ZIP and the private GApps rehearsal.
   Check the landscape declaration and Controls 1.1 onboarding in the actual
   packaged files. [Inclusion recheck](../manifests/neutral-r2-inclusion-recheck.json)
-- [x] Check the 1,430 upstream project pins, the twelve modified source files
-  and the exact local build inputs. Record the
+- [x] Check the 1,430 upstream project pins, the 13 modified source files
+  and the exact local build inputs for `148a63d`. Record the
   [current reproduction procedure](CURRENT_REPRODUCTION.md).
 - [x] Initialize the exact public manifest in a fresh Repo workspace and
   rehearse the neutral builder's stock OTA, launcher, and generated animation
@@ -121,16 +121,15 @@ publication by this policy decision alone.
 - [ ] Integrate verified USB/ADB defaults, remote keylayout, animation and TV UI changes; distinguish experiments from production fixes.
 - [ ] Fix launcher/lock-screen/notification behavior in product configuration rather than relying on leftover device state.
 - [ ] Rebuild the complete slot A candidate; compare all partition budgets, EROFS metadata, AVB descriptors, keys and rollback indexes offline.
-- [ ] Verify the fresh build number, UTC build epoch and fingerprint component
-  in all three generated and signed userspace filesystems. The existing r2
-  artifact holds older generated identities in `system_ext` and `product`.
-  [Identity receipt](../manifests/neutral-r2-build-identity.json)
+- [x] Verify the fresh build number, UTC build epoch and fingerprint component
+  in all three generated and signed `148a63d` userspace filesystems.
+  [Successor build pin](CURRENT_REPRODUCTION.md#build-sign-and-package)
 - [x] Trace the missing dependencies and verify the incremental build-property
   fix with the pinned native Kati and Ninja. Fresh release image verification
   remains required. [Build-property patch](../patches/ReleaseTools/README.md)
-- [ ] Rebuild from the nine-patch successor pin, verify all 21 tracked payloads
+- [x] Rebuild from the nine-patch successor pin, verify all 21 tracked payloads
   and the three partition identities in the unsigned archive, and repeat the
-  signed-image and ZIP readback before publication.
+  signed-image and ZIP readback. A separate fresh full compile remains open.
   [Successor build pin](CURRENT_REPRODUCTION.md#build-sign-and-package)
 - [x] Verify the archive-to-EROFS readback on the older artifacts and
   exercise it with matching and mismatched test archives. The check is
@@ -264,7 +263,7 @@ publication by this policy decision alone.
 - [ ] Publish buildable source, patch provenance, license notices and any required corresponding source; review redistribution rights for proprietary blobs.
 - [ ] Prepare installation/upgrade/rollback instructions, known issues and tested hardware matrix.
 - [ ] Include versioned artifacts, checksums, signing details and accurate experimental labels.
-- [x] Stage the current candidate's eight private payloads and two metadata
+- [x] Stage the earlier candidate's eight private payloads and two metadata
   files. Verify the exact local set against the independently pinned
   [receipt](CANDIDATE_PACKAGING.md#verify-the-complete-download-set).
 - [x] Stage and verify the [neutral artwork variant](../manifests/current-neutral-artwork.json)
@@ -279,6 +278,9 @@ publication by this policy decision alone.
 - [x] Rebuild the exact r2 ZIP, manifest and packaging receipt from the
   pinned source metadata and reviewed signed inputs.
   [Exact ZIP reproduction](CANDIDATE_PACKAGING.md#reproduce-the-staged-neutral-r2-zip)
+- [x] Verify all 26 privately staged `148a63d` files and recreate the seven
+  candidate images with the shipped operator tools and exact stock OTA.
+  [Current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
 - [x] Download and verify the complete older f38 draft, including its source
   supplement, public signing materials and two release metadata files. Repeat
   the [complete download check](CANDIDATE_PACKAGING.md#verify-the-complete-download-set)

@@ -50,16 +50,17 @@ The [inclusion recheck](../manifests/neutral-r2-inclusion-recheck.json) also
 records the exact Controls 1.1 APK, confirms its setup and feature markers
 in compiled DEX, and verifies the landscape declaration in the installed
 permissions XML. The
-[host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-neutral-r2-host-preflight-from-downloads)
+[r2 host preflight receipt](../manifests/neutral-r2-recipient-preflight.json)
 also reproduced all seven prepared image hashes, including LCARS Recovery, from
 the staged ROM and the matching stock OTA. Repeat the patch replay and binary
 readback against the exact ZIP whenever the product build is refreshed.
 
-The successor uses the same ROM feature source and adds the numbered-build
-dependency fix. All nine patches passed the pinned-source replay. The full
-rebuild is queued to verify the three partition identities and recheck all
-21 tracked feature paths before signing. The r2 source archive contains eight
-patches. [Successor build pin](CURRENT_REPRODUCTION.md#build-sign-and-package)
+The `148a63d` successor uses the same feature source and adds the
+numbered-build dependency fix. All nine patches passed the pinned-source
+replay. The producing build rechecked the three partition identities and
+all 21 tracked feature paths in the unsigned archive and signed images.
+The [successor host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
+reproduced the seven images from the staged ROM and matching stock OTA.
 
 | Release change | Where to find it in neutral r2 |
 | --- | --- |
@@ -74,7 +75,7 @@ patches. [Successor build pin](CURRENT_REPRODUCTION.md#build-sign-and-package)
 
 The private Google-app rehearsal preserves the same 21 tracked feature files
 and LCARS plug-in. It uses disposable AVB keys for offline testing. The
-vanilla r2 package is the public-preview candidate. The [package boundary
+vanilla r2 package was the earlier preview candidate. The [package boundary
 audit](GOOGLE_APPS.md#neutral-r2-package-boundary) verifies that the optional
 composition's 27 files are separate from the vanilla userspace.
 
