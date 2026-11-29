@@ -1,0 +1,850 @@
+{
+  "binary_inputs": {
+    "vendor/bin/hw/android.hardware.bluetooth@1.1-service-droidlogic": {
+      "bytes": 98468,
+      "elf_class": "ELF32 ARM",
+      "interpreter": "/system/bin/linker",
+      "needed": [
+        "android.hardware.bluetooth@1.0-impl.so",
+        "android.hardware.bluetooth@1.0.so",
+        "android.hardware.bluetooth@1.1.so",
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libhardware.so",
+        "libhardware_legacy.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libm.so",
+        "libutils.so",
+        "libz.so"
+      ],
+      "sha256": "29da61ccbf2529c327988469e7355d664541998db3bdcc0f211df00e3717af61"
+    },
+    "vendor/lib/hw/android.hardware.bluetooth@1.0-impl.so": {
+      "bytes": 39212,
+      "elf_class": "ELF32 ARM",
+      "needed": [
+        "android.hardware.bluetooth@1.0.so",
+        "libbase.so",
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libhardware.so",
+        "libhidlbase.so",
+        "liblog.so",
+        "libm.so",
+        "libutils.so"
+      ],
+      "sha256": "388ea580f6f7dddde7fac75ec8983dce888a38d4b9f7b43f1de565cfcf093e13"
+    },
+    "vendor/lib/libbt-vendor_rtl.so": {
+      "bytes": 178096,
+      "elf_class": "ELF32 ARM",
+      "needed": [
+        "libc++.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libutils.so"
+      ],
+      "sha256": "c11af7b339807929155f0bd167d079bc0b0714deb98bb917f2288f34ae751339"
+    }
+  },
+  "controller_initialized": false,
+  "device_contacted": false,
+  "direct_arm32_dependency_paths_in_trial_ramdisk": {
+    "android.hardware.bluetooth@1.0-impl.so": [],
+    "android.hardware.bluetooth@1.0.so": [],
+    "android.hardware.bluetooth@1.1.so": [],
+    "libbase.so": [
+      "system/lib/libbase.so"
+    ],
+    "libc++.so": [
+      "system/lib/libc++.so"
+    ],
+    "libc.so": [
+      "system/lib/libc.so"
+    ],
+    "libcutils.so": [
+      "system/lib/libcutils.so"
+    ],
+    "libdl.so": [
+      "system/lib/libdl.so"
+    ],
+    "libhardware.so": [],
+    "libhardware_legacy.so": [],
+    "libhidlbase.so": [
+      "system/lib/libhidlbase.so"
+    ],
+    "liblog.so": [
+      "system/lib/liblog.so"
+    ],
+    "libm.so": [
+      "system/lib/libm.so"
+    ],
+    "libutils.so": [
+      "system/lib/libutils.so"
+    ],
+    "libz.so": [
+      "system/lib/libz.so"
+    ]
+  },
+  "direct_dependency_paths_in_stock_vendor": {
+    "android.hardware.bluetooth@1.0-impl.so": [
+      "vendor/lib/hw/android.hardware.bluetooth@1.0-impl.so"
+    ],
+    "android.hardware.bluetooth@1.0.so": [
+      "vendor/lib/android.hardware.bluetooth@1.0.so"
+    ],
+    "android.hardware.bluetooth@1.1.so": [
+      "vendor/lib/android.hardware.bluetooth@1.1.so"
+    ],
+    "libbase.so": [],
+    "libc++.so": [],
+    "libc.so": [],
+    "libcutils.so": [],
+    "libdl.so": [],
+    "libhardware.so": [],
+    "libhardware_legacy.so": [],
+    "libhidlbase.so": [],
+    "liblog.so": [],
+    "libm.so": [],
+    "libutils.so": [],
+    "libz.so": []
+  },
+  "direct_vendor_dependency_names": [
+    "android.hardware.bluetooth@1.0-impl.so",
+    "android.hardware.bluetooth@1.0.so",
+    "android.hardware.bluetooth@1.1.so",
+    "libbase.so",
+    "libc++.so",
+    "libc.so",
+    "libcutils.so",
+    "libdl.so",
+    "libhardware.so",
+    "libhardware_legacy.so",
+    "libhidlbase.so",
+    "liblog.so",
+    "libm.so",
+    "libutils.so",
+    "libz.so"
+  ],
+  "firmware_and_configuration": {
+    "vendor/etc/init/android.hardware.bluetooth@1.1-service-droidlogic.rc": {
+      "bytes": 402,
+      "sha256": "8497dde029f910ec7779958e7984df768a1d7e74350a96aa199d46267410fa6d"
+    },
+    "vendor/etc/init/bluetooth.rc": {
+      "bytes": 338,
+      "sha256": "73fb313e4ba091a187726f50f9494ca0ea7b755992d584c87946818ad8322e97"
+    },
+    "vendor/etc/init/hw/init.amlogic.bluetooth.rc": {
+      "bytes": 1519,
+      "sha256": "f33ff386d0fed796fa401d505bbcfa6c7bd59dc1b16ee7d763247e7a80a1ab5e"
+    },
+    "vendor/etc/ueventd.rc": {
+      "bytes": 13009,
+      "sha256": "d994ee454975c9c3055765d6a32388cfaf088adc01aee310f17f5d6a58c70099"
+    },
+    "vendor/etc/vintf/manifest.xml": {
+      "bytes": 938,
+      "sha256": "5077f1be022822fc2b3e68e72ec5139bb36654a069338056fa05c0d5b6a85fd2"
+    },
+    "vendor/firmware/rtl8852bs_config": {
+      "bytes": 68,
+      "sha256": "6aefdce624c4248739bd5039f01cf9e5248b54a0e64bdfbef214cd78bbaf52c7"
+    },
+    "vendor/firmware/rtl8852bs_fw": {
+      "bytes": 200474,
+      "sha256": "280f92b49487986cc35afce4027fc55cf02eeea5aac742e3826b67efd23feb8b"
+    }
+  },
+  "format": 1,
+  "hidl_service_started": false,
+  "host_provider_candidates": {
+    "android_hwbinder_manager_interpreter_in_recovery": false,
+    "bootstrap_linker_sha256": "fe0185b3a2a03d0c8779578ff7763f4a0a2b9ec84ff1ef1ecd1cb556e163f495",
+    "missing_library_names": [],
+    "name_search_only": true,
+    "required_library_name_count": 29,
+    "runtime_namespace_or_symbol_resolution_verified": false,
+    "search_inputs": [
+      "trial ramdisk",
+      "stock vendor",
+      "signed system",
+      "signed system_ext",
+      "signed runtime APEX"
+    ],
+    "selected_providers": {
+      "android.hardware.bluetooth@1.0-impl.so": {
+        "bytes": 39212,
+        "interpreter": null,
+        "needed": [
+          "android.hardware.bluetooth@1.0.so",
+          "libbase.so",
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "libhardware.so",
+          "libhidlbase.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "stock-vendor/lib/hw/android.hardware.bluetooth@1.0-impl.so",
+        "sha256": "388ea580f6f7dddde7fac75ec8983dce888a38d4b9f7b43f1de565cfcf093e13"
+      },
+      "android.hardware.bluetooth@1.0.so": {
+        "bytes": 90296,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "libhidlbase.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "stock-vendor/lib/android.hardware.bluetooth@1.0.so",
+        "sha256": "82b29000a9ab86f37070781601312f473c735f92b18450b5c3b9a3a0c3f92aff"
+      },
+      "android.hardware.bluetooth@1.1.so": {
+        "bytes": 94744,
+        "interpreter": null,
+        "needed": [
+          "android.hardware.bluetooth@1.0.so",
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "libhidlbase.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "stock-vendor/lib/android.hardware.bluetooth@1.1.so",
+        "sha256": "26d27d8f0c9e3b628692e1696d166192aea8bdfe4f56779f92fc1964df75392c"
+      },
+      "android.hidl.token@1.0.so": {
+        "bytes": 64900,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "libhidlbase.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "signed-system/system/lib/android.hidl.token@1.0.so",
+        "sha256": "a4a46f068b008fd9e77af38a003f33a840c83cbd2699999bc535f64bdd829a29"
+      },
+      "android.system.suspend-V1-ndk.so": {
+        "bytes": 27632,
+        "interpreter": null,
+        "needed": [
+          "libbinder_ndk.so",
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "libm.so"
+        ],
+        "path": "signed-system/system/lib/android.system.suspend-V1-ndk.so",
+        "sha256": "88b6fc97ff2dbad75f31b2102150a7eeb3ed27871225b37b178da00b8f15cf80"
+      },
+      "ld-android.so": {
+        "bytes": 2732,
+        "interpreter": null,
+        "needed": [],
+        "path": "recovery/system/lib/ld-android.so",
+        "sha256": "a1d4d7d71e33005fe5a6787e7d1150062dcd480873ee34c54011fe4e894ddc43"
+      },
+      "libbase.so": {
+        "bytes": 175372,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libbase.so",
+        "sha256": "c2e18bf3a3bbe5ec91570c714efc5bae7038e13fe13ceff183bc7d57b033b1e0"
+      },
+      "libbinder.so": {
+        "bytes": 578016,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "recovery/system/lib/libbinder.so",
+        "sha256": "51126fb643820c53de25362a40e297f04c3efca0e76d197d66ac3f65b573cd8c"
+      },
+      "libbinder_ndk.so": {
+        "bytes": 73352,
+        "interpreter": null,
+        "needed": [
+          "libbinder.so",
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "recovery/system/lib/libbinder_ndk.so",
+        "sha256": "cfc8b3191794b3ca22ebd3c442f085b742dbe5c50eabc592cd27aa31ce63fe91"
+      },
+      "libc++.so": {
+        "bytes": 492288,
+        "interpreter": null,
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libc++.so",
+        "sha256": "10d882152a9f8d60f3c44797a2852345c9f1cb520a0661a59ef11035862790a9"
+      },
+      "libc.so": {
+        "bytes": 889096,
+        "interpreter": null,
+        "needed": [
+          "ld-android.so",
+          "libdl.so"
+        ],
+        "path": "recovery/system/lib/libc.so",
+        "sha256": "532900f81b2ece6d6cc61673e936824d0574e0d399045516a360fa6d021a3eb9"
+      },
+      "libcrypto.so": {
+        "bytes": 916968,
+        "interpreter": null,
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libcrypto.so",
+        "sha256": "089e946415884e56a3b48b71b62365153958b8521c2db1b33507631feb060c76"
+      },
+      "libcutils.so": {
+        "bytes": 64192,
+        "interpreter": null,
+        "needed": [
+          "libbase.so",
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libcutils.so",
+        "sha256": "340bf6b8be9d1acc67cdc2112d10e6630f598b5305581434a6e81aa2e3fd45a2"
+      },
+      "libdl.so": {
+        "bytes": 5344,
+        "interpreter": null,
+        "needed": [
+          "ld-android.so"
+        ],
+        "path": "recovery/system/lib/libdl.so",
+        "sha256": "ceafe5263f19b52b9a24248f0be3ffc6ede022aa60564a7e81dc28b03219f6ac"
+      },
+      "libdl_android.so": {
+        "bytes": 3120,
+        "interpreter": null,
+        "needed": [
+          "ld-android.so"
+        ],
+        "path": "signed-runtime-apex/lib/bionic/libdl_android.so",
+        "sha256": "ea8ba101655b455d3d6fee7a6f70b66f5a8d14136b0f63ae31afe855ea3dc5db"
+      },
+      "libhardware.so": {
+        "bytes": 5652,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so",
+          "libvndksupport.so"
+        ],
+        "path": "signed-system/system/lib/libhardware.so",
+        "sha256": "86b96f7bccaaa60516cf7f5b278804896623a47ed38be5ed1ee839af2ae95602"
+      },
+      "libhardware_legacy.so": {
+        "bytes": 17156,
+        "interpreter": null,
+        "needed": [
+          "android.system.suspend-V1-ndk.so",
+          "libbase.so",
+          "libbinder_ndk.so",
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "libhidlbase.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "signed-system/system/lib/libhardware_legacy.so",
+        "sha256": "f6960b3239f8132d765fad5746cc46e4fa5f3422d8509efa0bb21cc1f6931bd6"
+      },
+      "libhidl-gen-utils.so": {
+        "bytes": 38332,
+        "interpreter": null,
+        "needed": [
+          "libbase.so",
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libhidl-gen-utils.so",
+        "sha256": "b2b91c426f1921c875d89b6e1118af715796dd2b40b4a68526ef53f8b6f60abc"
+      },
+      "libhidlbase.so": {
+        "bytes": 473668,
+        "interpreter": null,
+        "needed": [
+          "libbase.so",
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "recovery/system/lib/libhidlbase.so",
+        "sha256": "bdb323ffe5859bc7593a2b351e05985023855583ad8b06df07adc05ea5e977c3"
+      },
+      "liblog.so": {
+        "bytes": 42724,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/liblog.so",
+        "sha256": "414b17a1d7c2101709cde81aeb464aad4baddc40c9f1a490e061dfa6d8b1fec1"
+      },
+      "libm.so": {
+        "bytes": 130172,
+        "interpreter": null,
+        "needed": [
+          "libc.so"
+        ],
+        "path": "recovery/system/lib/libm.so",
+        "sha256": "a7d88d97c7e900f3882671b3720bfe7080e6db8e4e9e7953100c1e1fbe747866"
+      },
+      "libpackagelistparser.so": {
+        "bytes": 5228,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libpackagelistparser.so",
+        "sha256": "820ba254e124a64df45180d540175dc06024c2c67fe5622a94404ff5aa55102c"
+      },
+      "libpcre2.so": {
+        "bytes": 290220,
+        "interpreter": null,
+        "needed": [
+          "libc.so"
+        ],
+        "path": "recovery/system/lib/libpcre2.so",
+        "sha256": "b3ec469cbf8c5f47f60ad9e87bb4298e6084cb0f80e9cdf26feec5c7fee7b894"
+      },
+      "libselinux.so": {
+        "bytes": 75800,
+        "interpreter": null,
+        "needed": [
+          "libc.so",
+          "liblog.so",
+          "libpackagelistparser.so",
+          "libpcre2.so"
+        ],
+        "path": "recovery/system/lib/libselinux.so",
+        "sha256": "5ee367a0eccc187a477a234ab10002e590942cfa7cd08b55f3a539ed3b0e7b9f"
+      },
+      "libtinyxml2.so": {
+        "bytes": 79008,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libtinyxml2.so",
+        "sha256": "d6e56dea2c4fd1ad4d75e538ea5a00095526f2b1735877a4a306a8cdad1cb520"
+      },
+      "libutils.so": {
+        "bytes": 79536,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libutils.so",
+        "sha256": "0f37bfa8fb13db6f6c5eedcbc26286a9550af54a264e001b77574811918333ba"
+      },
+      "libvintf.so": {
+        "bytes": 455204,
+        "interpreter": null,
+        "needed": [
+          "libbase.so",
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so",
+          "libselinux.so",
+          "libtinyxml2.so",
+          "libz.so"
+        ],
+        "path": "recovery/system/lib/libvintf.so",
+        "sha256": "6845c974ea13ca48f1f9db40e19a8124ecd839a834d2d679b0a83ad0e6840870"
+      },
+      "libvndksupport.so": {
+        "bytes": 4384,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libdl.so",
+          "libdl_android.so",
+          "liblog.so",
+          "libm.so"
+        ],
+        "path": "signed-system/system/lib/libvndksupport.so",
+        "sha256": "aadce96ba528128496754538b877b474b5308147b5075e97984353de9e2ad7a6"
+      },
+      "libz.so": {
+        "bytes": 69348,
+        "interpreter": null,
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libm.so"
+        ],
+        "path": "recovery/system/lib/libz.so",
+        "sha256": "24c8a7164e6df3501633c0115d5006ea9f0bdb722c32fc6e82469d5bb7761680"
+      }
+    },
+    "selected_root_elfs": {
+      "system/bin/hwservicemanager": {
+        "bytes": 72760,
+        "interpreter": "/system/bin/bootstrap/linker",
+        "needed": [
+          "android.hidl.token@1.0.so",
+          "libbase.so",
+          "libc++.so",
+          "libc.so",
+          "libcrypto.so",
+          "libcutils.so",
+          "libdl.so",
+          "libhidl-gen-utils.so",
+          "libhidlbase.so",
+          "liblog.so",
+          "libm.so",
+          "libselinux.so",
+          "libutils.so",
+          "libvintf.so"
+        ],
+        "path": "signed-system_ext/bin/hwservicemanager",
+        "sha256": "9e153323b8f5c674fe5c321c1d7557ab0903f3303727906df1730b640f40abb5"
+      },
+      "vendor/bin/hw/android.hardware.bluetooth@1.1-service-droidlogic": {
+        "bytes": 98468,
+        "interpreter": "/system/bin/linker",
+        "needed": [
+          "android.hardware.bluetooth@1.0-impl.so",
+          "android.hardware.bluetooth@1.0.so",
+          "android.hardware.bluetooth@1.1.so",
+          "libbase.so",
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "libhardware.so",
+          "libhardware_legacy.so",
+          "libhidlbase.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so",
+          "libz.so"
+        ],
+        "path": "stock-vendor/bin/hw/android.hardware.bluetooth@1.1-service-droidlogic",
+        "sha256": "29da61ccbf2529c327988469e7355d664541998db3bdcc0f211df00e3717af61"
+      },
+      "vendor/lib/hw/android.hardware.bluetooth@1.0-impl.so": {
+        "bytes": 39212,
+        "interpreter": null,
+        "needed": [
+          "android.hardware.bluetooth@1.0.so",
+          "libbase.so",
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "libhardware.so",
+          "libhidlbase.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "stock-vendor/lib/hw/android.hardware.bluetooth@1.0-impl.so",
+        "sha256": "388ea580f6f7dddde7fac75ec8983dce888a38d4b9f7b43f1de565cfcf093e13"
+      },
+      "vendor/lib/libbt-vendor_rtl.so": {
+        "bytes": 178096,
+        "interpreter": null,
+        "needed": [
+          "libc++.so",
+          "libc.so",
+          "libcutils.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so",
+          "libutils.so"
+        ],
+        "path": "stock-vendor/lib/libbt-vendor_rtl.so",
+        "sha256": "c11af7b339807929155f0bd167d079bc0b0714deb98bb917f2288f34ae751339"
+      }
+    },
+    "signed_android_bluetooth_apex": {
+      "path": "system/apex/com.android.btservices.apex",
+      "present_in_recovery_ramdisk": false,
+      "sha256": "bf45bc6064eac46d3b6c4ed81363caa565322a34ea778b3190fbce19f097110b"
+    },
+    "signed_runtime_apex_sha256": "77c6b5dc58b827dcdbf3444bf1fefdd8e5311b39e75971ef31cb7c3cc4fd470c",
+    "stock_and_signed_android_objects": {
+      "system/bin/hwservicemanager": {
+        "signed_android": {
+          "bytes": 72760,
+          "interpreter": "/system/bin/bootstrap/linker",
+          "needed": [
+            "android.hidl.token@1.0.so",
+            "libbase.so",
+            "libc++.so",
+            "libc.so",
+            "libcrypto.so",
+            "libcutils.so",
+            "libdl.so",
+            "libhidl-gen-utils.so",
+            "libhidlbase.so",
+            "liblog.so",
+            "libm.so",
+            "libselinux.so",
+            "libutils.so",
+            "libvintf.so"
+          ],
+          "path": "signed-system_ext/bin/hwservicemanager",
+          "sha256": "9e153323b8f5c674fe5c321c1d7557ab0903f3303727906df1730b640f40abb5"
+        },
+        "stock": {
+          "bytes": 71384,
+          "interpreter": "/system/bin/bootstrap/linker",
+          "needed": [
+            "android.hidl.token@1.0.so",
+            "libbase.so",
+            "libc++.so",
+            "libc.so",
+            "libcrypto.so",
+            "libcutils.so",
+            "libdl.so",
+            "libhidl-gen-utils.so",
+            "libhidlbase.so",
+            "liblog.so",
+            "libm.so",
+            "libselinux.so",
+            "libutils.so",
+            "libvintf.so"
+          ],
+          "path": "stock-system/system/bin/hwservicemanager",
+          "sha256": "93d94d1ad5d0216203ed9c663d9b121278f821e04737ef9ff95490e125974ec8"
+        }
+      },
+      "system/lib/libhardware.so": {
+        "signed_android": {
+          "bytes": 5652,
+          "interpreter": null,
+          "needed": [
+            "libc++.so",
+            "libc.so",
+            "libcutils.so",
+            "libdl.so",
+            "liblog.so",
+            "libm.so",
+            "libvndksupport.so"
+          ],
+          "path": "signed-system/system/lib/libhardware.so",
+          "sha256": "86b96f7bccaaa60516cf7f5b278804896623a47ed38be5ed1ee839af2ae95602"
+        },
+        "stock": {
+          "bytes": 5572,
+          "interpreter": null,
+          "needed": [
+            "libc++.so",
+            "libc.so",
+            "libcutils.so",
+            "libdl.so",
+            "liblog.so",
+            "libm.so",
+            "libvndksupport.so"
+          ],
+          "path": "stock-system/system/lib/libhardware.so",
+          "sha256": "aec084f6c7dd63f454b6ed47392ac88c1aaf243db4efef96e6a26e70bb8fc2b1"
+        }
+      },
+      "system/lib/libhardware_legacy.so": {
+        "signed_android": {
+          "bytes": 17156,
+          "interpreter": null,
+          "needed": [
+            "android.system.suspend-V1-ndk.so",
+            "libbase.so",
+            "libbinder_ndk.so",
+            "libc++.so",
+            "libc.so",
+            "libcutils.so",
+            "libdl.so",
+            "libhidlbase.so",
+            "liblog.so",
+            "libm.so",
+            "libutils.so"
+          ],
+          "path": "signed-system/system/lib/libhardware_legacy.so",
+          "sha256": "f6960b3239f8132d765fad5746cc46e4fa5f3422d8509efa0bb21cc1f6931bd6"
+        },
+        "stock": {
+          "bytes": 16276,
+          "interpreter": null,
+          "needed": [
+            "android.system.suspend-V1-ndk.so",
+            "libbase.so",
+            "libbinder_ndk.so",
+            "libc++.so",
+            "libc.so",
+            "libcutils.so",
+            "libdl.so",
+            "libhidlbase.so",
+            "liblog.so",
+            "libm.so",
+            "libutils.so"
+          ],
+          "path": "stock-system/system/lib/libhardware_legacy.so",
+          "sha256": "b148f2d8954b9027ebf52c5e6d107e871cc783f79a82f20f3b3e99e7c065521d"
+        }
+      }
+    }
+  },
+  "remote_pairing_tested": false,
+  "runtime_linker_namespace_verified": false,
+  "scope": "Offline comparison of verified OTA vendor HIDL files and the exact stock-compatible LCARS trial ramdisk",
+  "signed_system_ext_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+  "signed_system_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+  "signed_trial_recovery": {
+    "absent_paths": [
+      "vendor/bin/hw/android.hardware.bluetooth@1.1-service-droidlogic",
+      "vendor/lib/hw/android.hardware.bluetooth@1.0-impl.so",
+      "vendor/lib/libbt-vendor_rtl.so",
+      "vendor/firmware/rtl8852bs_fw",
+      "vendor/firmware/rtl8852bs_config",
+      "vendor/etc/init/android.hardware.bluetooth@1.1-service-droidlogic.rc",
+      "vendor/etc/init/bluetooth.rc",
+      "vendor/etc/init/hw/init.amlogic.bluetooth.rc",
+      "system/bin/hwservicemanager",
+      "system/bin/vndservicemanager"
+    ],
+    "init_scripts_matching_bluetooth_or_hidl_manager": [],
+    "kernel_module_names_related_to_bluetooth": [],
+    "regular_files": {
+      "system/bin/linker": {
+        "bytes": 1606456,
+        "sha256": "c3893ae142e530788e53b58f0eca49936b988f8e3570f3ab38170a3b8ab1eff8"
+      },
+      "system/bin/servicemanager": {
+        "bytes": 51632,
+        "sha256": "b8725b860a390d98a801e2c3055cedb21f3fe746905d1df755e8c86cd4427efc"
+      }
+    }
+  },
+  "source_recovery_revision": "708e088ed57eb83805753d9213717965a3c61e2c",
+  "stock_android_service": {
+    "device_mode": "0660",
+    "device_node": "/dev/ttyS1",
+    "hidl": "android.hardware.bluetooth@1.1::IBluetoothHci/default",
+    "init_capabilities": [
+      "BLOCK_SUSPEND",
+      "NET_ADMIN",
+      "SYS_NICE",
+      "SYS_MODULE"
+    ],
+    "init_user": "bluetooth",
+    "transport": "hwbinder"
+  },
+  "stock_recovery": {
+    "absent_paths": [
+      "vendor/bin/hw/android.hardware.bluetooth@1.1-service-droidlogic",
+      "vendor/lib/hw/android.hardware.bluetooth@1.0-impl.so",
+      "vendor/lib/libbt-vendor_rtl.so",
+      "vendor/firmware/rtl8852bs_fw",
+      "vendor/firmware/rtl8852bs_config",
+      "vendor/etc/init/android.hardware.bluetooth@1.1-service-droidlogic.rc",
+      "vendor/etc/init/bluetooth.rc",
+      "vendor/etc/init/hw/init.amlogic.bluetooth.rc",
+      "system/bin/hwservicemanager",
+      "system/bin/vndservicemanager"
+    ],
+    "init_scripts_matching_bluetooth_or_hidl_manager": [],
+    "kernel_module_names_related_to_bluetooth": [],
+    "regular_files": {
+      "system/bin/linker": {
+        "bytes": 1606456,
+        "sha256": "c3893ae142e530788e53b58f0eca49936b988f8e3570f3ab38170a3b8ab1eff8"
+      },
+      "system/bin/servicemanager": {
+        "bytes": 51632,
+        "sha256": "b8725b860a390d98a801e2c3055cedb21f3fe746905d1df755e8c86cd4427efc"
+      }
+    }
+  },
+  "stock_vendor_boot_sha256": "c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a",
+  "stock_vendor_sha256": "852f34c0aafaf28b4d56c39f715fa553bdd9a05ad487446c9e38d9e9318f0562",
+  "trial_vendor_boot_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703"
+}

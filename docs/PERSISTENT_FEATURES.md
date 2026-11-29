@@ -256,6 +256,29 @@ comparison. A second compile and repack reproduced SHA-256
 `30625d390c1fdd10e4465619bbbd9f66df0ec48652f716ba80371e850fd58862`.
 [Pinned AOSP Recovery source](https://android.googlesource.com/platform/bootable/recovery/+/2e6ff7bc40063d38fc5478389a47c0fafba20bfd/)
 
+### Recovery Bluetooth transport dependencies
+
+The pinned stock vendor image declares an ARM32 Bluetooth service on HIDL
+`IBluetoothHci/default` version 1.1 over hwbinder. Its init service runs
+as the Bluetooth user, and stock ueventd gives that user access to
+`/dev/ttyS1`. The service, its implementation, the Realtek vendor library
+and both RTL8852BS firmware files are absent from the signed LCARS trial
+ramdisk. Ordinary Binder's `servicemanager` is present. The HIDL manager
+`hwservicemanager` and its Android bootstrap linker are absent.
+
+The main HAL executable declares 15 direct library dependencies. Five
+have no ARM32 provider in the trial ramdisk. A recursive name inventory
+across the HAL implementation, Realtek library and HIDL manager found 29
+required libraries. Twenty are in the ramdisk, three in the stock vendor
+image, five in the signed Android system and one in the signed runtime
+APEX. The signed Android Bluetooth APEX is also outside the ramdisk.
+[Binary and ramdisk dependency evidence](../manifests/148a63d-recovery-bluetooth-dependencies.json)
+
+This identifies inputs for a future isolated loader and binder test.
+Linker namespaces, symbol versions, controller initialization and Bluetooth
+HID pairing still require verification. The audit left Recovery and its
+SELinux policy intact.
+
 ## Remote alias blocker
 
 Do not persist the live keylayout by itself. Native policy consumes POWER and

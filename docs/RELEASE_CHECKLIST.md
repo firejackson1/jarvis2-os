@@ -634,6 +634,9 @@ publication by this policy decision alone.
   [Offline rehearsal](GAPPS_COMPOSITION.md#lcars-integration-rehearsal)
 - [ ] Verify HDMI, box-button operation, USB keyboard and remote input in RAM
   before considering another recovery write.
+- [x] Inventory the HIDL Bluetooth service, ARM32 library providers and
+  bootstrap linker in the exact stock and signed Recovery inputs.
+  [Bluetooth transport dependencies](PERSISTENT_FEATURES.md#recovery-bluetooth-transport-dependencies)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

@@ -2812,3 +2812,14 @@ without private scripts, server access or an AI operator.
   [Stock module provenance](../manifests/15640252-stock-module-provenance.json).
   All 232 host tests and eight Java checks passed. The GKI source
   evidence leaves vendor module source and redistribution review open.
+
+- Pinned the stock ARM32 HIDL Bluetooth HAL, UART permissions, firmware
+  paths and direct library inventory. The stock and signed LCARS ramdisks
+  have the same dependencies available, with five of the 15 HAL library
+  names missing and no HIDL manager or bootstrap linker.
+- Found static ARM32 providers for all 29 dependent library names across
+  the existing ramdisk and exact vendor, signed system and runtime APEX
+  inputs. Linker namespaces, symbol compatibility and controller
+  initialization remain unverified.
+  [Recovery Bluetooth dependencies](../manifests/148a63d-recovery-bluetooth-dependencies.json).
+  All 232 host tests and eight Java checks passed.
