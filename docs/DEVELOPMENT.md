@@ -3476,3 +3476,14 @@ without private scripts, server access or an AI operator.
   Wrong checksum and corrupted method data controls failed verification.
   [Hashes and scope](../manifests/148a63d-independent-baseline-readback.json).
   The clean source rebuild and exact archive comparison remain open.
+
+## 2026-11-29 — archived ART dependency replay
+
+- Regenerated the two archived VDEX files from both sets of DEX inputs
+  using the pinned ART type lookup algorithm. Both verifier dependency
+  sections matched. Wrong DEX checksums and corrupted tables were refused.
+- Reproduced all 20 differing archived ODEX files and both ART app images.
+  The 18 dependent ODEX files bind the Services classpath checksum. The two
+  direct ODEX files bind the individual DEX checksums and signatures.
+  [Digests and scope](../manifests/148a63d-independent-baseline-readback.json).
+  Fresh source archive comparison remains open.

@@ -327,12 +327,18 @@ manifest difference reduces to a relative fetch URL and an unused remote
 in the producing build. The project records match byte for byte after
 accounting for those two remote declarations.
 
-All 20 differing ART OAT files have identical executable sections. In 18,
-the complete file matches after masking the `services.jar` classpath
-checksum, the OAT header checksum and the ELF build ID. We recomputed the
-classpath checksum from the three DEX entries in each archive's
-`services.jar`. Exact archive comparison of the nine-patch rebuild still
-includes these fields. [Baseline readback receipt](../manifests/148a63d-independent-baseline-readback.json)
+All 20 differing ODEX files have identical executable sections. The 18
+dependent files replay exactly after recomputing the `services.jar`
+classpath checksum, the OAT header checksum and the ELF build ID. The
+Services and TV SystemUI ODEX files also replay exactly after rebuilding
+their DEX bindings and the two derived checksums.
+
+Both VDEX files replay exactly with regenerated type lookup tables and
+DEX ZIP checksums. Their verifier dependency data matches. Both changed
+ART app images replay exactly from the adjacent OAT checksums, the
+compressed image data and the bitmap. These comparisons account for all
+24 changed ODEX, VDEX and ART app-image members in the archived pair.
+[Baseline readback receipt](../manifests/148a63d-independent-baseline-readback.json)
 
 The two archived `services.jar` files differ in six strings across three DEX
 members. Three strings reference the generated ProtoLog class and three

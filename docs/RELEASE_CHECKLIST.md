@@ -187,6 +187,9 @@ publication by this policy decision alone.
   Reproduce the JAR with six archived DEX string changes and the profile
   with three validated DEX ZIP checksums.
   [Baseline readback](CURRENT_REPRODUCTION.md#independent-baseline-archive-readback)
+- [x] Explain and reproduce the 24 changed ODEX, VDEX and ART app-image
+  members using the archived DEX and OAT dependencies.
+  [Baseline readback](CURRENT_REPRODUCTION.md#independent-baseline-archive-readback)
 - [ ] Finish the independent compile, verify its EROFS readback and compare its
   unsigned target-files archive with the producing build.
 - [x] Initialize the exact public manifest in a fresh Repo workspace and

@@ -90,6 +90,57 @@
     "corrupted_bindings_and_methods_rejected": true,
     "replay_receipt_sha256": "02fbf680696faa62d3aad393335589e89c84dd431fed6d9d9167b679c2b68119"
   },
+  "art_artifact_replay": {
+    "art_revision": "0f65cd03a4178c592ee06fbe344b7f9a67160c49",
+    "archived_dex_and_oat_inputs_used": true,
+    "full_source_rebuild_verified": false,
+    "dependent_odex": {
+      "members_reproduced_byte_for_byte": 18,
+      "receipt_sha256": "61e13aa660b12ce8f1201ba4964ad8af662a18bb85e7cba5f0f6e4642aa943f9"
+    },
+    "direct_odex": {
+      "members_reproduced_byte_for_byte": 2,
+      "receipt_sha256": "f7f01fb5338aa039353b58447f3a749551f9b12e8745d9e4052555e99c4a779b",
+      "members": {
+        "services": {
+          "baseline_sha256": "b5176d30ecf63bde435bc6e39b75e4edca6fc765d1a7c46e502d79cbef8cd45c",
+          "producing_sha256": "6b83f796b86c37e2e381f493ace9ba97ff97ba3632d14fb90cce018368000424"
+        },
+        "TvSystemUI": {
+          "baseline_sha256": "36b4959c881b6f9656894c5b5e9f940175ba4a7ac198a831ffa7e4b433a2bc29",
+          "producing_sha256": "83fb915b7d511fad4b4fb5195796abb048e4ed6c7ee7c36c69136e7d691933a3"
+        }
+      }
+    },
+    "vdex": {
+      "members_reproduced_byte_for_byte": 2,
+      "receipt_sha256": "aabdbe99a4eecac14703d981bc712a456266756f83128e7d4e50d3b15a5a78f5",
+      "members": {
+        "services": {
+          "baseline_sha256": "9643627ffaf6781a1cdbf823fa9368e991f0a196483846f889666acd9a43ee40",
+          "producing_sha256": "e6e9ad76f205c2bdcf174278aceac89016ab937d07a3c2610ffe2cf904a86134"
+        },
+        "TvSystemUI": {
+          "baseline_sha256": "3114db8d540d3d8c6abc7d9f439f7a3c41b6cd1335355032202161e6fed1dfc5",
+          "producing_sha256": "38c3c7518624ddda47c387e1bc81eaeee6b74883b4a62b285691c4826f1d37d0"
+        }
+      }
+    },
+    "app_images": {
+      "members_reproduced_byte_for_byte": 2,
+      "receipt_sha256": "0ea750fc50f61dc930668693911e85834fa2eaa19e0210c0d82199b04363506d",
+      "members": {
+        "services": {
+          "baseline_sha256": "465aa039bd0836d130ee6489846da69df4d76625440341194bd7dda583924e95",
+          "producing_sha256": "d557f3f50b2e77fc54d58138998d74e1ef7d4cb941a7ec0334e373dbbf54e858"
+        },
+        "service-module": {
+          "baseline_sha256": "da1342d69b8cdc45bec96faa96ae602dd886da9a0c9bf88d87bf2b7654f9fc3c",
+          "producing_sha256": "7e2809666d27113048857d3b06e218cd38e9622053bd30514b9a4d472e867b26"
+        }
+      }
+    }
+  },
   "hardware_contacted": false,
   "release_signing_performed": false,
   "release_archive_reproduction_complete": false,
