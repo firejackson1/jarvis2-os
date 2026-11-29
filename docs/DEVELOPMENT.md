@@ -2424,3 +2424,12 @@ without private scripts, server access or an AI operator.
   See [the matrix receipt](../manifests/148a63d-rollback-matrix.json).
   All 222 host tests with the pinned AVB fixture and eight Java checks passed.
   Hardware rollback and bootloader Recovery re-entry are still pending.
+
+- Replayed AVB on all 128 combinations of the seven saved and staged
+  `148a63d` images, including the ordered install and restore prefixes.
+  Only the two complete sets passed all four signatures, 13 leaf checks
+  and parent key bindings. Verified the new report against the exact ROM,
+  saved-fit preflight and file-backed rollback receipt.
+  [AVB intermediate states](../manifests/148a63d-avb-intermediate-states.json)
+  records the results. All 222 host tests and eight Java checks passed.
+  Recovery re-entry after an interrupted hardware write remains unverified.

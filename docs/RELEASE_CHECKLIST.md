@@ -257,7 +257,9 @@ publication by this policy decision alone.
 - [ ] Test first boot/clean setup and upgrades using a suitable test device/data plan; do not wipe the owner's device automatically.
 - [ ] Verify recovery entry, USB ADB/fastbootd, Android reboot and stock restoration paths.
 - [x] Document the exact verified-boot failures between writes and what
-  remains unverified before Recovery. [Intermediate states](RESTORE_PLAN.md#verified-boot-between-writes)
+  remains unverified before Recovery. The `148a63d` and r2 audits each
+  rejected all 126 mixed combinations.
+  [Intermediate states](RESTORE_PLAN.md#verified-boot-between-writes)
 - [ ] Verify and document which recovery entry points remain reachable if a
   failure happens before Recovery starts.
 - [ ] Test rollback and repeat installation from the published instructions.

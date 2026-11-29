@@ -1,0 +1,425 @@
+{
+  "all_complete_image_subsets": {
+    "combinations": 128,
+    "mixed_combinations_rejected": 126,
+    "verified_endpoint_masks": [
+      "all_saved",
+      "all_candidate"
+    ],
+    "mixed_masks_with_full_chain_pass": [],
+    "combinations_with_parent_key_mismatch": 64,
+    "combinations_with_vendor_boot_leaf_mismatch": 64
+  },
+  "install_and_restore_failures_matched_step_for_step": true,
+  "format": 1,
+  "scope": "Offline authenticated AVB descriptors on exact all-old, all-148a63d and whole-write-prefix combinations for the staged operator order. Child leaves are inspected diagnostically even if a parent binding fails.",
+  "candidate_archive_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "saved_fit_preflight_sha256": "631c08ab54254a766fd6a2cc1e69b6d56ea3ab7d5772194a725fff40ea299030",
+  "saved_restore_chain_receipt_sha256": "cc3dd64273ab9a98dbf7abdc114f95a2152fde0868a558acf46cff48026f00f0",
+  "file_backed_rollback_matrix_sha256": "b6abbf65d6f2c088245900b28c2e36ae3658914808c57f69bf3f46745bee188e",
+  "upstream_avbtool_sha256": "f8e82d9eb64093972cc2e04fbcec5c86a10cb2cac9f871c7a55490bb3b6f48eb",
+  "unchanged_public_key_bytes": {
+    "boot": true,
+    "oem": true,
+    "vbmeta": false,
+    "vbmeta_system": false
+  },
+  "install_after_each_completed_write": [
+    {
+      "last_completed_write": null,
+      "vbmeta_root_set": "saved",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": true
+    },
+    {
+      "last_completed_write": "system_a",
+      "vbmeta_root_set": "saved",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "system_ext_a",
+      "vbmeta_root_set": "saved",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system_ext"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "product_a",
+      "vbmeta_root_set": "saved",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta",
+          "partition": "product"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system_ext"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "init_boot_a",
+      "vbmeta_root_set": "saved",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta",
+          "partition": "init_boot"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "product"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system_ext"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "vendor_boot_a",
+      "vbmeta_root_set": "saved",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta",
+          "partition": "init_boot"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "product"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system_ext"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "vendor_boot"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "vbmeta_system_a",
+      "vbmeta_root_set": "saved",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta",
+          "partition": "init_boot"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "product"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "vendor_boot"
+        }
+      ],
+      "failed_parent_child_keys": [
+        {
+          "parent": "vbmeta",
+          "child": "vbmeta_system"
+        }
+      ],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "vbmeta_a",
+      "vbmeta_root_set": "candidate",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": true
+    }
+  ],
+  "restore_after_each_completed_write": [
+    {
+      "last_completed_write": null,
+      "vbmeta_root_set": "candidate",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": true
+    },
+    {
+      "last_completed_write": "system_a",
+      "vbmeta_root_set": "candidate",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "system_ext_a",
+      "vbmeta_root_set": "candidate",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system_ext"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "product_a",
+      "vbmeta_root_set": "candidate",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta",
+          "partition": "product"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system_ext"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "init_boot_a",
+      "vbmeta_root_set": "candidate",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta",
+          "partition": "init_boot"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "product"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system_ext"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "vendor_boot_a",
+      "vbmeta_root_set": "candidate",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta",
+          "partition": "init_boot"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "product"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system"
+        },
+        {
+          "metadata": "vbmeta_system",
+          "partition": "system_ext"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "vendor_boot"
+        }
+      ],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "vbmeta_system_a",
+      "vbmeta_root_set": "candidate",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [
+        {
+          "metadata": "vbmeta",
+          "partition": "init_boot"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "product"
+        },
+        {
+          "metadata": "vbmeta",
+          "partition": "vendor_boot"
+        }
+      ],
+      "failed_parent_child_keys": [
+        {
+          "parent": "vbmeta",
+          "child": "vbmeta_system"
+        }
+      ],
+      "full_chain_passed": false
+    },
+    {
+      "last_completed_write": "vbmeta_a",
+      "vbmeta_root_set": "saved",
+      "signature_nodes_verified": [
+        "boot",
+        "oem",
+        "vbmeta",
+        "vbmeta_system"
+      ],
+      "bound_partition_checks": 13,
+      "failed_leaf_bindings": [],
+      "failed_parent_child_keys": [],
+      "full_chain_passed": true
+    }
+  ],
+  "unique_leaf_descriptor_input_pairs": 34,
+  "hardware_contacted": false,
+  "hardware_root_key_acceptance_verified": false,
+  "recovery_usb_or_fastboot_reentry_verified": false
+}
