@@ -102,6 +102,64 @@ The guest experiment has no source neverallow check. It did not repeat the
 independent context-ownership control under enforcing policy or start the
 Bluetooth HAL. [Enforcing guest receipt](../manifests/148a63d-recovery-enforcing-manager-guest.json)
 
+## Stock Bluetooth service registration
+
+The next guest started the exact stock ARM32 Bluetooth HAL as the Bluetooth
+user when the signed HIDL manager reported ready. It used the local stock
+vendor VINTF declaration, isolated libraries and guest-only labels and
+client permissions. It preserved the original Recovery VINTF directory.
+An earlier attempt to add the Android system VINTF file there prevented
+Fastboot AIDL from registering. Removing that file restored Fastboot AIDL
+in both controls.
+
+The client below used the generated HIDL 1.0 to 1.2 manager headers and
+pinned ARM32 NDK. It listed both Bluetooth interfaces and called
+`IBase::ping()` successfully on each. With HAL startup and lazy interface
+activation disabled, the same client reported both interfaces absent.
+The guest never called the controller's initialization method and had no
+Bluetooth device mapped. This test leaves production policy, controller
+initialization, bond storage and HID pairing open.
+[Registration evidence](../manifests/148a63d-recovery-bluetooth-registration-guest.json)
+
+```cpp
+#include <android/hidl/manager/1.2/IServiceManager.h>
+#include <hidl/ServiceManagement.h>
+#include <cstdio>
+
+int main() {
+    const auto manager = android::hardware::defaultServiceManager1_2();
+    if (manager == nullptr) {
+        std::puts("J2_HCI_QUERY_NO_MANAGER");
+        return 1;
+    }
+    auto listed = manager->list([](const auto& interfaces) {
+        for (const auto& entry : interfaces) std::printf("J2_HIDL_REGISTERED %s\n", entry.c_str());
+    });
+    if (!listed.isOk()) {
+        std::printf("J2_HCI_QUERY_LIST_ERROR %s\n", listed.description().c_str());
+        return 2;
+    }
+    bool reachable = false;
+    for (const char* descriptor : {"android.hardware.bluetooth@1.0::IBluetoothHci",
+                                   "android.hardware.bluetooth@1.1::IBluetoothHci"}) {
+        auto response = manager->get(descriptor, "default");
+        if (!response.isOk()) {
+            std::printf("J2_HCI_QUERY_LOOKUP_ERROR %s %s\n", descriptor, response.description().c_str());
+            continue;
+        }
+        const android::sp<android::hidl::base::V1_0::IBase> service = response;
+        if (service == nullptr) {
+            std::printf("J2_HCI_QUERY_ABSENT %s\n", descriptor);
+            continue;
+        }
+        auto ping = service->ping();
+        std::printf("J2_HCI_QUERY_PING %s %s\n", descriptor, ping.isOk() ? "ok" : "failed");
+        reachable |= ping.isOk();
+    }
+    return reachable ? 0 : 3;
+}
+```
+
 ## Probe sources
 
 `init.c`

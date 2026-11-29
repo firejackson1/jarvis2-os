@@ -1,0 +1,36 @@
+{
+  "client_sha256": "fc433473c05d947400ca332225051d92e966c40d4077bc01a5501d7b0b6d4cca",
+  "client_source_sha256": "5b328bf3f3300172f2836a9cf98e6c117b8266084a22fe25abc1c3c6e2e0687a",
+  "enforcing_selinux_with_guest_policy": true,
+  "format": 1,
+  "guest_policy_sha256": "36e26b5c72d1e14274b19a408f34a7727388e0be81383e7e4fc0f1140cc44ada",
+  "hci_initialize_called": false,
+  "negative_hal_disabled": {
+    "both_hci_interfaces_absent": true,
+    "client_exit": 3,
+    "fastboot_aidl_started": true,
+    "guest_initramfs_sha256": "26e1b162cf6f8c26946cdc3e702fc743553f9954ed08038b75830bb0b2234194",
+    "manager_ready": true,
+    "serial_log_sha256": "0931db49caa6d8ead0c1c1b353f17ab6e88643078990b4138fe83a6c00ad82cc"
+  },
+  "physical_bluetooth_device_mapped": false,
+  "positive": {
+    "client_exit": 0,
+    "fastboot_aidl_started": true,
+    "guest_initramfs_sha256": "eeae2c3ab6f705536ba5fbf7d7cba610af92ba52f78910118477f21879024201",
+    "registered_and_pinged": [
+      "android.hardware.bluetooth@1.0::IBluetoothHci/default",
+      "android.hardware.bluetooth@1.1::IBluetoothHci/default"
+    ],
+    "serial_log_sha256": "a1004440b23211ee6741f2a3a5e19614c8030a252aef239fcfbb19c4f15283a2"
+  },
+  "release_candidate_modified": false,
+  "remote_pairing_tested": false,
+  "scope": "Stock vendor Bluetooth HIDL service registration and IBase ping in an enforcing, diskless Recovery guest",
+  "signed_manager_sha256": "9e153323b8f5c674fe5c321c1d7557ab0903f3303727906df1730b640f40abb5",
+  "signed_recovery_cpio_sha256": "4b307e5a6ba1b135d36354035b3e38313b9276b7a4df3e5465162feedc34e19b",
+  "source_neverallow_checked": false,
+  "stock_gki_image_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444",
+  "stock_hal_sha256": "29da61ccbf2529c327988469e7355d664541998db3bdcc0f211df00e3717af61",
+  "stock_vendor_manifest_sha256": "5077f1be022822fc2b3e68e72ec5139bb36654a069338056fa05c0d5b6a85fd2"
+}

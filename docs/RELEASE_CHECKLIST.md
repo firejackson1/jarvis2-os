@@ -679,6 +679,9 @@ publication by this policy decision alone.
   the signed HIDL manager reach readiness twice with enforcing SELinux and
   guest-only labels. Production policy and namespace review remain open.
   [Enforcing guest receipt](../manifests/148a63d-recovery-enforcing-manager-guest.json)
+- [x] Register and ping both stock Bluetooth HIDL interfaces in the enforcing
+  Recovery guest. Confirm their absence in a boot with HAL startup disabled.
+  [Registration evidence](../manifests/148a63d-recovery-bluetooth-registration-guest.json)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

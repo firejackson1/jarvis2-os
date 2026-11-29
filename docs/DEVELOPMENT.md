@@ -1,5 +1,13 @@
 # Development ledger
 
+## 2026-11-29 — enforcing Recovery Bluetooth registration
+
+- The exact stock ARM32 HAL registered HIDL Bluetooth 1.0 and 1.1 in the
+  enforcing Recovery guest. A small HIDL client listed and pinged both.
+  Disabling startup and lazy activation removed both entries. The stock
+  Fastboot AIDL service started in both controls. No controller or remote
+  was attached. [Registration receipt](../manifests/148a63d-recovery-bluetooth-registration-guest.json)
+
 ## 2026-11-29 — enforcing Recovery manager guest
 
 - Booted signed Recovery to second-stage init on the exact stock kernel in
