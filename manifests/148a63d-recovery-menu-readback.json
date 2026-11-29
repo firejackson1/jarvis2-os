@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "scope": "Packaged LCARS ARM32 recovery menu and default key dispatch compared with stock",
+  "rom_zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "recovery_shell_trial_zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "vendor_boot_sha256": {
+    "stock": "c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a",
+    "candidate": "c9cc31121ee165b5cc45adc85af500589d34cf9cbb4a7b6bed499e3212c7d65e",
+    "signed_trial": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703"
+  },
+  "stock_recovery_ui_sha256": "9efd3fda339f5043b763ef0d5ec9ba45168a4f85265b993508b15cdeb54c4364",
+  "lcars_plugin_sha256": "8d14f4ea2d191fce4424eab196690dc646080f82484d107bd89f77e340ca3f3c",
+  "recovery_ramdisk_records": {
+    "stock": 482,
+    "candidate": 483,
+    "signed_trial": 483
+  },
+  "changed_data_members_from_candidate_to_trial": [
+    "sepolicy"
+  ],
+  "platform_dtb_and_bootconfig_match_candidate": true,
+  "ramdisk_record_audit_sha256": "eb4deb4668091dfa48a5fe3600ebaa62d89aa6ddd9030a453fd4079583f332b8",
+  "other_ramdisks_audit_sha256": "31c3c4851726ae08e7f4f0c378fd3e3fb6bc033ef77b7f1de90ab06676d96b7c",
+  "trial_ramdisk_comparison_sha256": "ea93020aef41079d7d1c7aff0e37b7c1b6774a13b97a00696d221f5dfd7d66d3",
+  "sbin_recovery_kl_present_in_checked_ramdisks": false,
+  "arm32_qemu_probe": {
+    "binary_sha256": "89ee244d98458292d8586d85cb07f7817e511cecc83c0defc03695f9c5606540",
+    "log_sha256": "af3ccd2e8ab30b0353d92317091e54d6d7c0641633b9ffadf35907c3a4998da6",
+    "rerun_log_byte_identical": true,
+    "linux_input_keys_compared_with_menu_visible_and_hidden": 14,
+    "compared_returned_actions_without_dispatching_them": true,
+    "menu": [
+      {
+        "label": "Reboot system now",
+        "action": 1
+      },
+      {
+        "label": "Enter fastboot",
+        "action": 14
+      },
+      {
+        "label": "Wipe data/factory reset",
+        "action": 5
+      },
+      {
+        "label": "Power off",
+        "action": 8
+      }
+    ]
+  },
+  "hardware_verified": false
+}

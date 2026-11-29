@@ -272,6 +272,23 @@ comparison. A second compile and repack reproduced SHA-256
 `30625d390c1fdd10e4465619bbbd9f66df0ec48652f716ba80371e850fd58862`.
 [Pinned AOSP Recovery source](https://android.googlesource.com/platform/bootable/recovery/+/2e6ff7bc40063d38fc5478389a47c0fafba20bfd/)
 
+### Menu in the packaged Recovery
+
+The exact ARM32 plug-in preserves the stock menu order and action IDs. The
+four entries are **Reboot system now**, **Enter fastboot**,
+**Wipe data/factory reset**, and **Power off**. A network-isolated ARM
+emulator compared the returned action IDs and 14 key codes against stock
+with the menu visible and hidden. The probe did not dispatch the actions.
+A repeat produced the same log byte for byte.
+
+The signed Recovery shell trial retains the two UI libraries. Comparing
+all 483 recovery ramdisk records found one changed data member,
+`sepolicy`. The tested ramdisks contain no `sbin/recovery.kl`. The probe
+used the stock library's built-in key map. **Boot Linux from USB** is in
+the separate RAM-only menu. HDMI, the physical button, authenticated ADB,
+Fastbootd and restoration still need on-device verification.
+[Signed-image menu readback](../manifests/148a63d-recovery-menu-readback.json)
+
 ### Recovery Bluetooth transport dependencies
 
 The pinned stock vendor image declares an ARM32 Bluetooth service on HIDL

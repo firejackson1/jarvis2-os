@@ -2953,3 +2953,12 @@ without private scripts, server access or an AI operator.
   Fresh hardware consent and gesture verification remain open.
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
   offline AVB fixture and the source privacy audit.
+
+## 2026-11-29 — packaged Recovery menu readback
+
+- Repeated the ARM32 comparison using the exact packaged LCARS plug-in.
+  Returned action IDs for four stock entries and dispatch for 14 keys matched.
+  The signed shell trial's recovery ramdisk changes only the policy data member.
+  [Menu readback](../manifests/148a63d-recovery-menu-readback.json).
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
