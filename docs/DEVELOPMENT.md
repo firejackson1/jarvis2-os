@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-29 — historical recovery OTA trust
+
+- The archived stock and LCARS shell-trial recovery fragments contain
+  the same recovery binary and single OEM certificate. Android userspace
+  carries the separate project certificate.
+- The exact stock OTA signed prefix verified with the shared OEM
+  certificate. An in-memory one-byte change failed. This check covers
+  the historical files. Hardware and the final native candidate remain open.
+  [Recovery OTA trust readback](../manifests/148a63d-recovery-ota-trust-readback.json)
+
 ## 2026-11-29 — final userspace OTA trust
 
 - Added an optional pinned X.509 fingerprint check to the image inspector.
@@ -10,8 +20,8 @@
   certificate entry and failed the check despite carrying the same
   certificate. [System OTA trust readback](../manifests/148a63d-system-ota-trust-readback.json)
 - The host suite passed 261 Python tests, eight Java checks, the AVB fixture
-  and the source privacy audit. Final native image and recovery trust
-  checks are pending.
+  and the source privacy audit. The final native image needs its own
+  trust check.
 
 ## 2026-11-29 — populated slot B rollback rehearsal
 

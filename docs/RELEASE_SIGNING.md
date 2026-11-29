@@ -374,7 +374,7 @@ checks the canonical userspace path, a single named X.509 certificate, its
 DER fingerprint, and byte equality with the signed archive. Verified
 `148a63d` files pass. The earlier extracted system image with a host path
 inside the ZIP fails even though its certificate fingerprint matches.
-Inspect recovery verification trust separately. [System OTA trust readback](../manifests/148a63d-system-ota-trust-readback.json)
+[System OTA trust readback](../manifests/148a63d-system-ota-trust-readback.json)
 
 Use the freshly installed `out/host/linux-x86/bin/sign_target_files_apks` after
 building the tool, and record its exact executable hash. A historical executable
@@ -389,6 +389,49 @@ For assembling the three verified raw EROFS payloads into the existing AVB graph
 see [raw image assembly](AVB_IMAGE_ASSEMBLY.md). This does not inspect whether
 changed application content or filesystem metadata is intended; package,
 filesystem, privacy and privilege checks must establish that separately.
+
+## Check recovery trust separately
+
+The stock `15640252` and historical `148a63d` LCARS shell-trial recovery
+fragments carry identical recovery binaries and trust archives. Both trust
+archives contain the same single OEM certificate. The project certificate
+verified in the Android userspace image has a different fingerprint.
+OpenSSL verified the pinned stock OTA's signature with the OEM certificate
+from recovery. Changing one signed byte caused verification to fail.
+This is offline signature evidence. Recovery installation, bootloader AVB
+acceptance and the final native build require separate verification.
+[Recovery OTA trust readback](../manifests/148a63d-recovery-ota-trust-readback.json)
+
+To replay the check for these exact inputs, first verify the OTA and both
+`vendor_boot.img` hashes against the receipt. Use the stock image extracted
+from the [pinned OTA](STOCK_FOUNDATION.md) and the reconstructed shell-trial
+image. For each image, run the pinned Android `unpack_bootimg` and extract
+the certificate archive from the RECOVERY ramdisk. Set `vendor_boot` to the
+input image path and `scratch` to a new private scratch directory.
+
+```bash
+set -o pipefail
+unpack_bootimg --boot_img "$vendor_boot" --out "$scratch/unpacked"
+lz4 -dcq "$scratch/unpacked/vendor_ramdisk01" |
+  cpio -i --quiet --to-stdout system/etc/security/otacerts.zip ./system/etc/security/otacerts.zip   > "$scratch/otacerts.zip"
+sha256sum "$scratch/otacerts.zip"
+unzip -Z1 "$scratch/otacerts.zip"
+unzip -p "$scratch/otacerts.zip" '*.x509.pem' > "$scratch/oem-public.pem"
+openssl x509 -in "$scratch/oem-public.pem" -outform DER | sha256sum
+```
+
+Use the byte counts below only for the pinned stock OTA. The signed prefix
+ends before the ZIP comment length field. The last six bytes describe the
+signature and ZIP comment lengths. Set `stock_ota` to the verified ZIP path.
+The CMS command uses the explicit OEM certificate and ignores any embedded
+signer certificate. It checks the signature without doing CA-chain validation.
+
+```bash
+tail -c 2248 "$stock_ota" | head -c 2242 > "$scratch/signature.der"
+sha256sum "$scratch/signature.der"
+head -c 911003294 "$stock_ota" |
+  openssl cms -verify -binary -inform DER -in "$scratch/signature.der"     -certfile "$scratch/oem-public.pem" -nointern -noverify     -content /dev/stdin -out /dev/null
+```
 
 ## Current offline candidate — 2026-11-24
 

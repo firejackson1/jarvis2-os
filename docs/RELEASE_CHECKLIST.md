@@ -328,6 +328,10 @@ publication by this policy decision alone.
   archive and final images. Reject the historic host-path entry while
   accepting the expected canonical archive. Recheck the final native build.
   [System OTA trust readback](../manifests/148a63d-system-ota-trust-readback.json)
+- [x] Compare stock and historical LCARS shell-trial recovery OTA trust.
+  Verify the exact stock OTA signature with the shared OEM certificate
+  and reject a one-byte change. Device acceptance remains untested.
+  [Recovery OTA trust readback](../manifests/148a63d-recovery-ota-trust-readback.json)
 - [x] Verify the package audit's image regeneration mode with an image-free
   historical preparation and its reviewed signed archive. Match the prior
   APK and APEX verification results. [Archive and package verification](../manifests/148a63d-regenerated-image-signing-audit.json)

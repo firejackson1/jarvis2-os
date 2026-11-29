@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "scope": "Offline OTA trust in stock 15640252 and historical 148a63d LCARS shell-trial recovery",
+  "stock_full_ota": {
+    "bytes": 911005562,
+    "sha256": "7d8eeb206b0712db71fc0559ce66e1f9b9e97d7cd7dd9b821880c387d9aa70b2",
+    "signed_prefix_bytes": 911003294,
+    "signature_der_bytes": 2242,
+    "signature_der_sha256": "75cfa39aff851f686f43bca95ced0d8702896c928d53d9867e1eee3fcd399c80",
+    "openssl_cms_verified_with_recovery_oem_certificate": true,
+    "one_changed_signed_byte_refused": true
+  },
+  "vendor_boot_sha256": {
+    "stock": "c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a",
+    "signed_trial": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703"
+  },
+  "recovery_fragment": {
+    "unpack_bootimg_member": "vendor_ramdisk01",
+    "stock_cpio_sha256": "70ac6194ad7af0fd1e65968b4a43527950d1719ac9ec66097d0148918a7d6561",
+    "signed_trial_cpio_sha256": "4b307e5a6ba1b135d36354035b3e38313b9276b7a4df3e5465162feedc34e19b",
+    "shared_recovery_binary_sha256": "f00298bd52b06740ed46ba04e81bd8aa8d12bbb2e29d22c059c630a76667242c",
+    "ota_verifier_path_literal": "/system/etc/security/otacerts.zip",
+    "shared_trust_zip_sha256": "b153417b605e30ad105a3786ba4d3151262e28c61b76aaefdf285cdc7a5d691c",
+    "oem_certificate_count": 1,
+    "oem_certificate_der_sha256": "e5f0c8c29419b5c05b5e6a092792a1149ac5e968c5cae13d2c03ca99129d4ee7"
+  },
+  "other_ramdisks": {
+    "vendor_platform_cpio_identical": true,
+    "shared_init_boot_sha256": "2bda4f31dd2fae6afef022e845c3e0ac0ac99a0dbccba78a00735b1a3986bf30",
+    "init_boot_cpio_member_count": 29,
+    "init_boot_contains_ota_trust_archive": false,
+    "stock_boot_ramdisk_empty": true
+  },
+  "project_system_ota_certificate_der_sha256": "121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46",
+  "stock_ota_install_tested": false,
+  "final_native_build_tested": false
+}
