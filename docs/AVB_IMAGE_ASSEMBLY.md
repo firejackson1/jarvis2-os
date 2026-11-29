@@ -233,6 +233,32 @@ and the complete 81,158,144-byte vendor output. The installer and rollback
 operator still cover seven targets. The six-image output is an offline
 assembly candidate.
 
+### Rebuild the complete Vendor image without signing keys
+
+Add `--avb-tool-tree` to reproduce the complete Vendor image for the assembly
+that already binds the reviewed policy payload. The tool tree contains
+`external/avb/avbtool.py` from the [AVB source pin](../manifests/avb-test-tool.json)
+and `out/host/linux-x86/bin/fec` pointing to the pinned kernel-build-tools copy.
+Keep that FEC executable under its original `linux-x86/bin` directory next
+to the matching `linux-x86/lib64` directory.
+
+```sh
+python3 tools/rebuild-vendor-policy-image.py \
+  --stock-vendor /inputs/stock-15640252-images/vendor.img \
+  --fsck-erofs /tools/erofs-1.8.6/fsck.erofs \
+  --mkfs-erofs /tools/erofs-1.8.6/mkfs.erofs \
+  --avb-tool-tree /tools/pinned-android-assembly \
+  --output /work/local-reconstruction/vendor.img
+```
+
+The command pins the AVB script, FEC executable and its C++ runtime. It uses
+the stock leaf parameters to reproduce the 81,158,144-byte image with the
+reviewed hashtree and FEC. The independently signed root vbmeta authenticates
+the matching Vendor descriptor. Verify the full chain with its expected root
+key before using the result in any installer review. This command runs on a
+host and produces a local file. The existing live writer still covers seven
+targets.
+
 ## Stage the strict userspace policy
 
 Use the outputs of the pinned `lineage_jarvis2-ap2a-user` build. The

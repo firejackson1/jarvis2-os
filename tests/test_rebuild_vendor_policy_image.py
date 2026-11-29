@@ -46,6 +46,18 @@ class VendorPolicyImageTests(unittest.TestCase):
                 self.assertEqual(b'updated CIL', archive.extractfile(target).read())
                 self.assertEqual(b'other contents', archive.extractfile('other').read())
 
+    def test_materialization_rejects_unreviewed_avbtool_before_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            avbtool = root / 'tools/external/avb/avbtool.py'
+            avbtool.parent.mkdir(parents=True)
+            avbtool.write_bytes(b'unreviewed code')
+            output = root / 'vendor.img'
+            with self.assertRaisesRegex(ValueError, 'AVB tool.*reviewed SHA256'):
+                vendor.materialize(root / 'stock.img', root / 'fsck', root / 'mkfs',
+                                   output, root / 'tools')
+            self.assertFalse(output.exists())
+
     def test_unrecognized_stock_cil_is_rejected_before_replay(self):
         with self.assertRaisesRegex(ValueError, 'Stock vendor CIL'):
             vendor.replay_policy(b'(allow unrecognized policy (file (read)))\n')

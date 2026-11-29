@@ -1,5 +1,18 @@
 # Development ledger
 
+## 2026-11-29 — keyless Vendor AVB reconstruction
+
+- Added an optional complete Vendor image mode to the existing stock
+  reconstruction command. It verifies the pin for each tool and reuses the
+  stock leaf parameters and the assembly footer command.
+- Rebuilt the 81,158,144-byte image twice from stock and matched the exact
+  earlier assembly. The rebuilt image passed the archived root-key-pinned
+  AVB audit. Unmodified Vendor failed the matching hashtree descriptor.
+  [Local reconstruction](AVB_IMAGE_ASSEMBLY.md#rebuild-the-complete-vendor-image-without-signing-keys)
+- The host suite passed 250 Python tests, eight Java checks, the AVB fixture
+  and the source privacy audit. Portable package and hardware installation
+  integration remain open.
+
 ## 2026-11-29 — assembled SELinux policy verification
 
 - Added a read-only host command that extracts the four assembled images and

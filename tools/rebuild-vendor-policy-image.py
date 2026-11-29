@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 import tempfile
 
@@ -21,6 +22,8 @@ PROFILE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PROFILE)
 PIN = json.loads((ROOT / 'manifests/148a63d-vendor-policy-image-rehearsal.json').read_text())
 TARGET = PIN['changed_file']
+# libc++ from the same pinned GKI kernel-build-tools checkout as fec.
+FEC_LIBCXX_SHA256 = '51e403f6b471dc79c548f9d8f8d09d999b3857c55f21800efab52cf77187653d'
 
 
 def replay_policy(stock):
@@ -98,16 +101,21 @@ def pinned_file(path, sha256, description):
     return path
 
 
-def rebuild(stock, fsck, mkfs, output):
-    stock = pinned_file(stock, PIN['stock_vendor_sha256'], 'Stock vendor image')
-    image = PIN['filesystem']
-    fsck = pinned_file(fsck, image['fsck_sha256'], 'fsck.erofs')
-    mkfs = pinned_file(mkfs, image['mkfs_sha256'], 'mkfs.erofs')
+def fresh_output(output):
     output = output.parent.resolve(strict=True) / output.name
     if output == ROOT or ROOT in output.parents:
         raise ValueError('Output must be outside the source repository')
     if os.path.lexists(output):
         raise FileExistsError('Output already exists')
+    return output
+
+
+def rebuild(stock, fsck, mkfs, output):
+    stock = pinned_file(stock, PIN['stock_vendor_sha256'], 'Stock vendor image')
+    image = PIN['filesystem']
+    fsck = pinned_file(fsck, image['fsck_sha256'], 'fsck.erofs')
+    mkfs = pinned_file(mkfs, image['mkfs_sha256'], 'mkfs.erofs')
+    output = fresh_output(output)
 
     with PROFILE.ErofsMetadata(stock) as reader:
         geometry = reader.geometry
@@ -119,7 +127,7 @@ def rebuild(stock, fsck, mkfs, output):
         subprocess.run([
             fsck, f'--extract={extracted}', '--no-xattrs', '--no-preserve-owner',
             '--preserve-perms', stock,
-        ], check=True)
+        ], stdout=sys.stderr, check=True)
         policy = replay_policy((extracted / TARGET).read_bytes())
         archive_path = workspace / 'vendor.tar'
         with tarfile.open(archive_path, 'x', format=tarfile.PAX_FORMAT) as archive:
@@ -129,7 +137,7 @@ def rebuild(stock, fsck, mkfs, output):
             mkfs, '-d1', '-b4096', '-zlz4hc,9', '--workers=1',
             f"-T{geometry['build_epoch']}", '--mkfs-time', '--preserve-mtime',
             f"-U{geometry['uuid']}", '--tar=f', '--sort=path', payload, archive_path,
-        ], check=True)
+        ], stdout=sys.stderr, check=True)
         if payload.stat().st_size != image['rebuilt_payload_bytes']:
             raise ValueError('Rebuilt vendor payload has an unexpected length')
         pinned_file(payload, image['rebuilt_payload_sha256'], 'Rebuilt vendor payload')
@@ -138,14 +146,57 @@ def rebuild(stock, fsck, mkfs, output):
     return {'sha256': image['rebuilt_payload_sha256'], 'bytes': image['rebuilt_payload_bytes']}
 
 
+def materialize(stock, fsck, mkfs, output, avb_tool_tree):
+    output = fresh_output(output)
+    avb_pin = json.loads((ROOT / 'manifests/avb-test-tool.json').read_text())
+    avb_tool = pinned_file(avb_tool_tree / 'external/avb/avbtool.py', avb_pin['sha256'], 'AVB tool')
+    footer = PIN['avb']
+    fec = pinned_file(avb_tool_tree / 'out/host/linux-x86/bin/fec', footer['fec_tool_sha256'], 'FEC tool')
+    runtime = pinned_file(fec.parent.parent / 'lib64/libc++.so', FEC_LIBCXX_SHA256, 'FEC libc++')
+    stock = pinned_file(stock, PIN['stock_vendor_sha256'], 'Stock vendor image')
+
+    spec = importlib.util.spec_from_file_location('vendor_footer_assembly', ROOT / 'tools/assemble-avb-images.py')
+    assembler = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(assembler)
+    avbtool = assembler.C.load_module('vendor_footer_avb', avb_tool)
+    source = avbtool.ImageHandler(str(stock), read_only=True)
+    try:
+        _, header, descriptors, _ = avbtool.Avb()._parse_image(source)
+    finally:
+        source._image.close()
+    trees = [entry for entry in descriptors if isinstance(entry, avbtool.AvbHashtreeDescriptor)]
+    if len(trees) != 1 or trees[0].partition_name != 'vendor' or header.algorithm_type != 0:
+        raise ValueError('Unexpected stock Vendor leaf footer')
+    assembler.C.require_tree_geometry(trees[0])
+
+    with tempfile.TemporaryDirectory(prefix='.jarvis2-vendor-footer-', dir=output.parent) as directory:
+        assembled = Path(directory) / 'vendor.img'
+        rebuild(stock, fsck, mkfs, assembled)
+        command = assembler.footer_command(avb_tool, assembled, 'vendor', footer['footer_output_bytes'],
+                                           header, trees[0], descriptors, avbtool)
+        env = {'PATH': str(fec.parent) + os.pathsep + '/usr/bin:/bin',
+               'LD_LIBRARY_PATH': str(runtime.parent), 'LC_ALL': 'C'}
+        subprocess.run([sys.executable, *command], env=env, stdout=sys.stderr, check=True)
+        if assembled.stat().st_size != footer['footer_output_bytes']:
+            raise ValueError('Rebuilt Vendor image has an unexpected length')
+        pinned_file(assembled, footer['footer_output_sha256'], 'Rebuilt Vendor image')
+        pinned_file(stock, PIN['stock_vendor_sha256'], 'Stock vendor image')
+        os.link(assembled, output)
+    return {'sha256': footer['footer_output_sha256'], 'bytes': footer['footer_output_bytes']}
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('stock-vendor', 'fsck-erofs', 'mkfs-erofs', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--avb-tool-tree', type=Path,
+                        help='Build the complete Vendor image with the reviewed AVB hashtree and FEC')
     args = parser.parse_args()
+    inputs = (args.stock_vendor, args.fsck_erofs, args.mkfs_erofs, args.output)
     try:
-        print(json.dumps(rebuild(args.stock_vendor, args.fsck_erofs, args.mkfs_erofs, args.output)))
+        result = rebuild(*inputs) if args.avb_tool_tree is None else materialize(*inputs, args.avb_tool_tree)
+        print(json.dumps(result))
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'{error}\n')
 
