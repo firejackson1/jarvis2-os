@@ -160,6 +160,22 @@ int main() {
 }
 ```
 
+## Initialization without a controller
+
+The Bluetooth 1.1 service returned `INITIALIZATION_ERROR` through its
+callback in an enforcing Recovery guest without `/dev/ttyS1`. The client
+used the platform C++ ABI for the generated HIDL callback interfaces.
+It received no packets. `close()` and a direct service ping both succeeded
+after the failure.
+
+A follow-up client made two attempts in the same boot and observed the same
+result on each. Recovery's Fastboot AIDL service also started. The test
+shows how the HAL reports a failed initialization and whether it stays
+responsive in that guest. The guest had no physical controller, and the
+test does not establish the hardware startup sequence or the reason for
+every vendor initialization error.
+[Missing-controller receipt](../manifests/148a63d-recovery-bluetooth-missing-controller.json)
+
 ## Probe sources
 
 `init.c`

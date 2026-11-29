@@ -682,6 +682,9 @@ publication by this policy decision alone.
 - [x] Register and ping both stock Bluetooth HIDL interfaces in the enforcing
   Recovery guest. Confirm their absence in a boot with HAL startup disabled.
   [Registration evidence](../manifests/148a63d-recovery-bluetooth-registration-guest.json)
+- [x] Verify the stock HAL's missing-controller callback and same-boot retry
+  in the enforcing guest. Physical controller initialization remains open.
+  [Missing-controller evidence](../manifests/148a63d-recovery-bluetooth-missing-controller.json)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

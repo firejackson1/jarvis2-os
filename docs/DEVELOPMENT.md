@@ -1,5 +1,13 @@
 # Development ledger
 
+## 2026-11-29 — Recovery Bluetooth missing-controller retry
+
+- Called the stock HAL's Bluetooth 1.1 initialization in the enforcing
+  Recovery guest without the controller node. Two attempts in one boot
+  each returned `INITIALIZATION_ERROR`, delivered zero packets, and
+  allowed `close()` and ping. Physical initialization and pairing remain
+  open. [Retry receipt](../manifests/148a63d-recovery-bluetooth-missing-controller.json)
+
 ## 2026-11-29 — enforcing Recovery Bluetooth registration
 
 - The exact stock ARM32 HAL registered HIDL Bluetooth 1.0 and 1.1 in the
