@@ -62,6 +62,18 @@ in one mode does not establish a working shell or another mode's transport.
 Neither command flashes, wipes or switches slots. Do not make those changes to
 diagnose a missing debugging connection.
 
+### RAM shell comparison host check
+
+The private RAM control and trial images contain one temporary test public
+key. An isolated native ADB client passed a local RSA challenge with the
+matching key. The fixture refused a different key. This run used loopback
+and a separate credential directory with physical USB unavailable. The
+existing ADB server stayed active.
+
+The remaining device test checks USB authentication, shell UID and SELinux
+in the exact RAM pair. The host fixture covers key isolation and challenge
+signing. [Host authentication evidence](../manifests/148a63d-ram-shell-host-auth.json)
+
 ## Source reference and validation limits
 
 The [pinned TV Settings development fragment](https://github.com/LineageOS/android_packages_apps_TvSettings/blob/26fd224082c96fa32e0bfe60b288093c6e7522f3/Settings/src/com/android/tv/settings/system/development/DevelopmentFragment.java)

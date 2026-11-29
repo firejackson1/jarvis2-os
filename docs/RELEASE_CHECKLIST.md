@@ -320,6 +320,9 @@ publication by this policy decision alone.
   offline. Both retain the same recovery ADB daemon and authentication
   settings. Nine host isolation fixtures passed.
   [RAM recovery-shell comparison](../manifests/148a63d-ram-shell-comparison.json)
+- [x] Verify the RAM pair's exact host identity in an isolated local ADB
+  fixture. A matching key passes the RSA challenge and an unrelated key
+  is refused. [Host authentication evidence](../manifests/148a63d-ram-shell-host-auth.json)
 - [ ] Boot the RAM comparisons and check USB authentication, shell identity
   and SELinux on the test box.
 - [x] Replay the exact [trial recipient instructions](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)

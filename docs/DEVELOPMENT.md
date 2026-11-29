@@ -2677,3 +2677,12 @@ without private scripts, server access or an AI operator.
   ROM root pin and left the proposed output absent. Hardware trust remains
   open. [Staged signing evidence](../manifests/148a63d-trial-signing-export.json).
   All 227 host tests and eight Java checks passed.
+
+- Verified the staged Recovery shell pair's temporary host identity using
+  the native ADB client in an isolated loopback fixture. Each RAM archive
+  contains the same sole test public key. The expected key passed the RSA
+  challenge and a different key was refused. The fixture had no physical
+  USB access and the existing ADB server stayed running.
+  [Host authentication evidence](../manifests/148a63d-ram-shell-host-auth.json).
+  Hardware USB authentication and shell execution remain open. All 227
+  host tests and eight Java checks passed.

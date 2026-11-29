@@ -1,0 +1,24 @@
+{
+  "adb_directory_isolated_in_private_mount_namespace": true,
+  "adb_emulator_discovery_disabled": true,
+  "adb_mdns_discovery_disabled": true,
+  "adb_sha256": "a902be8f45c6c62e76c9efaf6947a0fa747c9cabd89a2ac8e0d16ecb30b3ed01",
+  "both_images_include_only_expected_temporary_public_key": true,
+  "device_partitions_written": false,
+  "device_rebooted": false,
+  "existing_adb_server_pid_unchanged": true,
+  "expected_key_passes_rsa_challenge": true,
+  "format": 1,
+  "mock_device_authorized_with_expected_key_only": true,
+  "no_physical_usb_access_in_fixture": true,
+  "platform_tools_release": "37.0.1-15733141",
+  "private_key_or_fingerprint_published": false,
+  "ram_image_sha256": {
+    "control": "90bc5e9a460508a95624c7a90a23d8ab8b3936af2ae7623da050667e03c876ff",
+    "trial": "25436f1f27f223281d1331d8c8a40a5103058ab28cc19cec4484ec01e4a5061b"
+  },
+  "runtime_jarvis2_usb_authentication_verified": false,
+  "runtime_selinux_shell_transition_verified": false,
+  "scope": "Isolated loopback test of the private RAM probes' host ADB identity",
+  "unknown_temporary_key_refused_by_fixture": true
+}
