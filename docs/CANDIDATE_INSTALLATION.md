@@ -220,6 +220,15 @@ hardware test. Hardware acceptance of the trial remains unverified.
 [Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json)
 [Portable Recovery trial](../manifests/148a63d-portable-recovery-shell-trial.json)
 
+The same trial ran on Debian 12 x86-64 with Python 3.11, OpenSSL 3.0 and
+LZ4 1.9.4. All 41 delivery files and 13 stock images verified. The plain
+preflight and saved slot A fit reports matched byte for byte. The saved
+slot B layout was refused before any output was staged. In a minimal
+chroot, mount `/proc` for the native layout reader and set `TMPDIR` to a
+writable directory for AVB verification. Pass real source and tool-kit
+paths because preflight rejects symlink ancestry.
+[Debian 12 trial receipt](../manifests/148a63d-bookworm-preflight.json)
+
 ### Check a saved layout and restore files
 
 Add these options to the same local preflight command:

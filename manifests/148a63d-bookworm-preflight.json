@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "asset_verification_sha256": "908c72069a4c6c3abeaaa2e4090a3b36ccf553dd49f6b43fe1e260b9b675fd33",
+  "avb_chain_verified": true,
+  "candidate_images_fit_slot_a": 7,
+  "delivery_files_verified": 41,
+  "device_contacted": false,
+  "format": 1,
+  "host": {
+    "architecture": "x86_64",
+    "distribution": "Debian 12.15",
+    "git": "2.39.5",
+    "glibc": "2.36",
+    "lz4": "1.9.4",
+    "openssl": "3.0.20",
+    "python": "3.11.2"
+  },
+  "host_preflight_sha256": "1faca22cd63dc24a8d022301b35ff3a0112ec491b2f9c9a4a1a66aae666f8fe1",
+  "installation_authorized": false,
+  "matches_prior_recipient_reports": true,
+  "operator_source_revision": "9000664d98dcfc80451a63bc1ac7d908af7cd5c0",
+  "recovery_source_revision": "708e088ed57eb83805753d9213717965a3c61e2c",
+  "saved_fit_sha256": "c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56",
+  "saved_restore_images_verified": 7,
+  "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "stock_images_verified": 13,
+  "unallocated_saved_slot_b_rejected_before_staging": true,
+  "untargeted_stock_references_verified": 9
+}

@@ -409,6 +409,10 @@ publication by this policy decision alone.
   downloaded stock inputs in a clean Linux checkout. Verify all 13 stock
   hashes, both padded templates, and the exact signed-candidate receipt.
   [Fresh recipient replay](STOCK_FOUNDATION.md#fresh-recipient-replay)
+- [x] Reproduce the current private Recovery shell trial on Debian 12.
+  The 41-file verification, seven-image preflight and saved slot A fit
+  match the prior reports. The incomplete saved slot B layout is refused.
+  [Debian 12 trial receipt](../manifests/148a63d-bookworm-preflight.json)
 - [ ] Review final hosted release contents for personal data and keys.
 - [ ] Publish the developer preview under the owner’s existing release authorization after the required installation/recovery, rights and final-artifact gates pass.
 - [ ] Require repeatable installation/recovery and resolved critical stability issues before calling it stable.

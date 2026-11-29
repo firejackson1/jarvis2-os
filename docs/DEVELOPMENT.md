@@ -2768,3 +2768,13 @@ without private scripts, server access or an AI operator.
   [Fresh recipient replay](STOCK_FOUNDATION.md#fresh-recipient-replay).
   The replay ran entirely on the host.
   All 232 host tests and eight Java checks passed.
+
+- Replayed the exact 41-file Recovery shell trial in an isolated Debian
+  12.15 x86-64 environment. It verified all 13 stock hashes and reproduced
+  the delivery, preflight and saved fit reports byte for byte. Independently
+  rehashed all seven generated images in both successful outputs.
+- Verified seven candidate sizes, seven restore hashes and nine untouched
+  stock references. The unallocated saved slot B layout was refused before
+  staging. The chroot needed a writable TMPDIR and real source paths.
+  [Debian 12 trial receipt](../manifests/148a63d-bookworm-preflight.json).
+  All 232 host tests and eight Java checks passed.
