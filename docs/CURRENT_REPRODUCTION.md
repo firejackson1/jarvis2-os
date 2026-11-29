@@ -334,6 +334,20 @@ classpath checksum from the three DEX entries in each archive's
 `services.jar`. Exact archive comparison of the nine-patch rebuild still
 includes these fields. [Baseline readback receipt](../manifests/148a63d-independent-baseline-readback.json)
 
+The exact System, SystemExt and Product images contain 6,027 compared
+paths. Of those, 31 regular files differ, which matches the three
+target-files ZIP groups. The raw inode check includes all three roots.
+It found matching modes, ownership, SELinux labels and capabilities in
+all 6,030 entries. The source manifest is the only file whose length
+changed. Inode timestamps and placement were outside that comparison.
+
+The two archived `init_boot.img` ramdisks have 30 matching CPIO records
+with one changed payload, `system/etc/ramdisk/build.prop`. Replacing that
+property with the producing archive's copy, recompressing with zlib
+1.3.1 at gzip level 6 and updating the header length and padding
+reproduced the producing image byte for byte in memory. The exact
+`boot.img` member matches across the two archives.
+
 ### WindowManager Shell ProtoLog variation
 
 The independent build produced a 9,983,076-byte TV SystemUI DEX. Its

@@ -48,5 +48,46 @@
   },
   "hardware_contacted": false,
   "release_signing_performed": false,
-  "release_archive_reproduction_complete": false
+  "release_archive_reproduction_complete": false,
+  "filesystem_comparison": {
+    "path_and_content_entries_compared": 6027,
+    "all_inode_metadata_entries_including_roots": 6030,
+    "same_entry_types_and_symlink_targets": true,
+    "same_inode_owners_modes_and_raw_xattrs": true,
+    "selinux_labels_present_on_every_entry": true,
+    "capability_xattrs_match": true,
+    "changed_regular_file_contents": 31,
+    "regular_file_sizes_changed": 1,
+    "file_with_different_length": "PRODUCT/etc/build-manifest.xml",
+    "system": {
+      "paths_and_contents_compared": 2596,
+      "changed_file_contents": 25,
+      "baseline_image_sha256": "f65edd603231bd16a144b3299a7fb6032563a07493abbae3bcdb9789d05c303b",
+      "producing_image_sha256": "d49dd774a7d92501dfcc4503e00fd31fbac2739df34906d0aa8b2fe3eb6bb2ba"
+    },
+    "system_ext": {
+      "paths_and_contents_compared": 3234,
+      "changed_file_contents": 4,
+      "baseline_image_sha256": "48019e2d040acc1d22812978727b623ef12e97eb4e4b428a3a085fc08f455091",
+      "producing_image_sha256": "ceeaa2cb5a488eba65f8aecb650abb7b8157d723a8552c9e6092a9b25db6ab00"
+    },
+    "product": {
+      "paths_and_contents_compared": 197,
+      "changed_file_contents": 2,
+      "baseline_image_sha256": "641b7dc850eebdc4cc99024fd7af313460cae56c25bc0b67f61d07936907fe29",
+      "producing_image_sha256": "e5ab217d1414296881954d91974e2bf33700108e8f25b25409605e635011ea7a"
+    },
+    "inode_timestamps_and_placement_compared": false
+  },
+  "init_boot_replay": {
+    "baseline_image_sha256": "0a6d5c6064bdca79cc0ee34282e9369d0a26b197961fab58c00f8a50a35f831a",
+    "producing_image_sha256": "1571bec963ca1d49fab8a8f01f699ff2e28aa4ddb3d9633ae741c532827af2c4",
+    "reproduced_image_sha256": "1571bec963ca1d49fab8a8f01f699ff2e28aa4ddb3d9633ae741c532827af2c4",
+    "matched_cpio_metadata_records": 30,
+    "changed_cpio_payload": "system/etc/ramdisk/build.prop",
+    "zlib_version": "1.3.1",
+    "gzip_compression_level": 6,
+    "boot_image_matched_in_original_archive_comparison": true,
+    "test_used_archived_property_bytes": true
+  }
 }

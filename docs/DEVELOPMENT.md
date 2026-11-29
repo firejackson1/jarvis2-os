@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-29 — baseline partition metadata and init boot replay
+
+- Compared modes, ownership, and raw extended attributes in all 6,030
+  System, SystemExt and Product entries, including the roots. Those
+  fields match across the independent baseline and producing reference.
+- Reproduced the archived reference `init_boot.img` by replaying its
+  single changed RAM-disk property into an in-memory copy of the
+  baseline. The resulting archive-bound hash matches exactly.
+  [Partition evidence](../manifests/148a63d-independent-baseline-readback.json)
+
 ## 2026-11-29 — clean baseline archive and ART readback
 
 - Verified all 6,131 members of the independent eight-patch baseline. Its
