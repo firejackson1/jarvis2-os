@@ -254,6 +254,23 @@ receipt SHA-256 in the download check with the published 42-file receipt pin.
 The ROM, operator archive and expected preflight hashes are identical.
 [42-file delivery](CANDIDATE_PACKAGING.md#private-trial-delivery-with-the-verified-kernel-source-companion)
 
+### Prepare a Vendor policy archive offline
+
+Use the current source checkout's preflight with the reviewed format 4 archive,
+the exact stock OTA images and the matching Recovery recipe and kit. Add
+`--vendor-tools /path/to/vendor-tools` to the preflight command. Put the
+pinned `fsck.erofs` and `mkfs.erofs` executables at the root of that
+directory, and use the [Vendor tool tree layout](AVB_IMAGE_ASSEMBLY.md#rebuild-the-complete-vendor-image-without-signing-keys)
+for its AVB script, FEC executable and runtime.
+
+The preflight reconstructs Vendor and Recovery locally. It checks the complete
+AVB chain with the expected root key and emits the eight prepared images
+and their hashes. The optional saved-layout check supports slot A for this
+format. It requires all eight restore files, including the original
+`vendor.img` whose hash matches the saved `vendor_a` capture. The fit
+receipt reports on the saved geometry and local files. The live writer
+continues to accept only its existing five- and seven-image sets.
+
 ### Check a saved layout and restore files
 
 Add these options to the same local preflight command:

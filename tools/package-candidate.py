@@ -84,7 +84,13 @@ def reviewed_recovery(proof):
  return recovery
 
 
-def candidate_readme(revision, recovery=None, rehearsal_only=False):
+def vendor_policy_record():
+ pin = json.loads((ROOT / 'manifests/148a63d-vendor-policy-image-rehearsal.json').read_text())
+ return {'stock_vendor_sha256': pin['stock_vendor_sha256'],
+         'image': {'bytes': pin['avb']['footer_output_bytes'], 'sha256': pin['avb']['footer_output_sha256']}}
+
+
+def candidate_readme(revision, recovery=None, rehearsal_only=False, vendor_policy=False):
  foundation = ('Five candidate images require the exact separately obtained stock foundation\n'
                'pinned in manifests. Stock bootstrap differs from custom development recovery.\n')
  if recovery:
@@ -97,6 +103,9 @@ Recipe at https://github.com/firejackson1/jarvis2-os/blob/{recovery['source_revi
                   'Jarvis2 OS source repository. The recovery and vbmeta are a matched pair.\n')
   if 'notices_sha256' in recovery:
    foundation += f'Recovery compiler-input notices are included at {RECOVERY_NOTICES}.\n'
+ if vendor_policy:
+  foundation += ('Rebuild the matching Vendor image locally from the pinned stock image.\n'
+                 'The offline preflight verifies its AVB binding and eight target sizes.\n')
  rehearsal = 'OFFLINE AVB REHEARSAL. The temporary trust key is for host testing only.\n' if rehearsal_only else ''
  return f'''Jarvis2 unofficial LineageOS-based developer preview: offline candidate
 Source: {revision}
@@ -124,7 +133,15 @@ def package(images,metadata,proof,proof_sha256,source_revision,output):
  if output.exists():raise FileExistsError(output)
  if proof.stat().st_size>1048576 or digest(proof)!=proof_sha256:raise ValueError('Proof SHA256 pin mismatch or proof too large')
  reviewed=json.loads(proof.read_bytes(),object_pairs_hook=unique_object)
- if not isinstance(reviewed,dict) or reviewed.get('passed') is not True or reviewed.get('google_payload_included',False) is not False or not isinstance(reviewed.get('files'),dict) or set(reviewed['files'])!=set(IMAGE_NAMES):raise ValueError('Expected successful vanilla proof with exactly five image records')
+ if (not isinstance(reviewed,dict) or reviewed.get('passed') is not True or
+     reviewed.get('google_payload_included',False) is not False or not isinstance(reviewed.get('files'),dict)):
+  raise ValueError('Expected successful vanilla image proof')
+ vendor = vendor_policy_record() if 'vendor.img' in reviewed['files'] else None
+ image_names = (*IMAGE_NAMES, 'vendor.img') if vendor else IMAGE_NAMES
+ if set(reviewed['files']) != set(image_names):
+  raise ValueError('Unexpected or missing vanilla image proof records')
+ if vendor and reviewed['files']['vendor.img'] != vendor['image']:
+  raise ValueError('vendor.img differs from the reviewed local reconstruction')
  recovery = reviewed_recovery(reviewed)
  rehearsal_only = reviewed.get('rehearsal_only', False)
  if type(rehearsal_only) is not bool:
@@ -133,7 +150,9 @@ def package(images,metadata,proof,proof_sha256,source_revision,output):
  has_notices = recovery is not None and 'notices_sha256' in recovery
  if has_notices:
   metadata_names += (RECOVERY_NOTICES,)
- image_files=inventory(images,IMAGE_NAMES);metadata_files=inventory(metadata,metadata_names)
+ if vendor and not has_notices:
+  raise ValueError('Vendor policy packaging requires LCARS with reviewed notices')
+ image_files=inventory(images,image_names);metadata_files=inventory(metadata,metadata_names)
  if any(p.stat().st_size>8*1024*1024 for p in metadata_files.values()):raise ValueError('Metadata exceeds bounded small-file scope')
  files={**{'images/'+n:p for n,p in image_files.items()},**metadata_files}
  records={n:{'bytes':p.stat().st_size,'sha256':digest(p)} for n,p in sorted(files.items())}
@@ -146,11 +165,17 @@ def package(images,metadata,proof,proof_sha256,source_revision,output):
   raise ValueError('Recovery plug-in differs from reviewed proof')
  if has_notices and records[RECOVERY_NOTICES]['sha256'] != recovery['notices_sha256']:
   raise ValueError('Recovery notice archive differs from reviewed proof')
- if metadata_files['README.txt'].read_text()!=candidate_readme(source_revision,recovery,rehearsal_only):raise ValueError('README must match canonical developer-preview text and source revision')
+ if metadata_files['README.txt'].read_text()!=candidate_readme(source_revision,recovery,rehearsal_only,bool(vendor)):
+  raise ValueError('README must match canonical developer-preview text and source revision')
+ if vendor:
+  files.pop('images/vendor.img')
+  records.pop('images/vendor.img')
  manifest={'format':1,'kind':'unofficial-offline-developer-preview','source_revision':source_revision,'image_proof_sha256':proof_sha256,'hardware_tested':False,'installable_ota':False,'installer_included':False,'google_payload_included':False,'stock_firmware_included':False,'source_correspondence_verified':False,'companion_assets_included':False,'files':records}
  if recovery:
   manifest.update(format=3 if has_notices else 2,
                   recovery={**recovery, 'plugin_member': RECOVERY_PLUGIN})
+ if vendor:
+  manifest.update(format=4, vendor_policy=vendor)
  if recovery or rehearsal_only:
   manifest['rehearsal_only'] = rehearsal_only
  manifest_bytes=(json.dumps(manifest,indent=2)+'\n').encode();output.mkdir(mode=0o700)
@@ -160,6 +185,8 @@ def package(images,metadata,proof,proof_sha256,source_revision,output):
   recovery_suffix = '-lcars'
   if recovery['vendor_boot_sha256'] == RECOVERY_SHELL_TRIAL_SHA256:
    recovery_suffix += '-shell-trial'
+ if vendor:
+  recovery_suffix += '-vendor-policy'
  archive=output/('jarvis2-lineage-21-UNOFFICIAL-'+source_revision[:7]+recovery_suffix+suffix)
  with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6,allowZip64=True) as z:
   for name in sorted([*files,'manifest.json']):
@@ -179,6 +206,8 @@ def package(images,metadata,proof,proof_sha256,source_revision,output):
    if length!=record['bytes'] or h.hexdigest()!=record['sha256']:raise ValueError('ZIP member differs from reviewed input: '+name)
  for name,path in files.items():
   if path.stat().st_size!=records[name]['bytes'] or digest(regular(path))!=records[name]['sha256']:raise ValueError('Input changed during packaging')
+ if vendor and digest(regular(image_files['vendor.img'])) != vendor['image']['sha256']:
+  raise ValueError('vendor.img changed during packaging')
  if digest(regular(proof))!=proof_sha256:raise ValueError('Proof changed during packaging')
  receipt={'passed':True,'archive':archive.name,'bytes':archive.stat().st_size,'sha256':digest(archive),'all_members_read_back':True,'source_revision':source_revision,'image_proof_sha256':proof_sha256,'hardware_tested':False,'public_release_ready':False,'companion_assets_included':False,'python_version':sys.version.split()[0],'zlib_version':zipfile.zlib.ZLIB_VERSION,'zlib_runtime_version':zipfile.zlib.ZLIB_RUNTIME_VERSION}
  if recovery or rehearsal_only:

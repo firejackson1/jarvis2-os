@@ -161,6 +161,20 @@ The packager always leaves hardware readiness, OTA/installability, source
 correspondence and release approval unverified/false. A successful receipt is a
 packaging check, not a substitute for the independent image audits.
 
+### Package the reviewed local Vendor reconstruction
+
+Use all six verified [assembly outputs](AVB_IMAGE_ASSEMBLY.md#reproduce-the-vendor-policy-payload)
+when the candidate includes the reviewed Vendor policy. Add the exact
+`vendor.img` length and SHA-256 to the proof's `files` map alongside the five
+standard images. Use LCARS with the reviewed notice companion and generate
+`README.txt` with `candidate_readme(..., vendor_policy=True)`.
+
+The packager verifies all six files, writes a format 4 manifest and puts the
+five standard images in the ZIP. The manifest pins the required stock Vendor
+and the locally rebuilt complete Vendor image. The prepared ZIP also carries
+the existing Recovery plug-in and notices. The rehearsal class, source and AVB
+root must be reviewed independently. [Recipient preflight](CANDIDATE_INSTALLATION.md#prepare-a-vendor-policy-archive-offline)
+
 ### Reproduce the staged neutral r2 ZIP
 
 Start with the reviewed five signed images and the exact LCARS plug-in and

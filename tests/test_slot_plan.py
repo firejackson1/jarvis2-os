@@ -73,6 +73,32 @@ class SlotPlanTests(unittest.TestCase):
   capture['metadata_prefix']['bytes'] = 1052672
   with self.assertRaisesRegex(ValueError, 'captured metadata prefix'):
    preflight.review_fit('a', candidate, capture, views, profile)
+ def test_vendor_policy_fit_requires_slot_a_and_eight_matching_restore_records(self):
+  preflight_spec = importlib.util.spec_from_file_location('fit_vendor', ROOT/'tools/prepare-lcars-install.py')
+  preflight = importlib.util.module_from_spec(preflight_spec)
+  preflight_spec.loader.exec_module(preflight)
+  manifest, views = self.fixtures()
+  candidate = {'images/' + name: info for name, info in manifest['files'].items()}
+  candidate['images/vendor.img'] = {'bytes': 4096, 'sha256': 'a'*64}
+  for part in ('init_boot', 'vendor_boot'):
+   candidate['transition-images/' + part + '.img'] = {'bytes': 4096, 'sha256': 'c'*64}
+  old = {Path(name).name: dict(info, sha256='b'*64) for name, info in candidate.items()}
+  physical = {name[:-4]+'_a': info for name, info in old.items()
+              if name.startswith(('vbmeta', 'init_boot', 'vendor_boot'))}
+  logical = {part+'_a': 'b'*64 for part in ('system', 'system_ext', 'product', 'vendor')}
+  capture = {'physical': physical, 'logical_sha256': logical, 'old_files': old,
+             'super': {'bytes': 2097152}, 'metadata_prefix': {'bytes': 524288}}
+  profile = {'references': {'vendor': {'bytes': 4096, 'sha256': 'e'*64}}}
+  report = preflight.review_fit('a', candidate, capture, views, profile)
+  self.assertEqual(8, report['candidate_images_fit'])
+  self.assertEqual(8, report['restore_images_verified'])
+  self.assertFalse(report['installation_authorized'])
+  with self.assertRaisesRegex(ValueError, 'slot A only'):
+   preflight.review_fit('b', candidate, capture, views, profile)
+  logical['vendor_a'] = 'f'*64
+  with self.assertRaisesRegex(ValueError, 'vendor_a.*restore image'):
+   preflight.review_fit('a', candidate, capture, views, profile)
+
  def test_active_b_layout_with_empty_a_is_supported_without_claiming_backup(self):
   manifest,views=self.fixtures()
   for v in views:

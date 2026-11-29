@@ -1,5 +1,20 @@
 # Development ledger
 
+## 2026-11-29 — portable Vendor policy preflight
+
+- Added a format 4 archive with a pin for local Vendor reconstruction and the
+  five standard image members. The packager checks all six assembly inputs.
+  The preflight rebuilds Vendor and LCARS and verifies the complete AVB chain.
+- Two independent rehearsal ZIPs were byte-identical with SHA-256
+  `5e48c9dcdde6bafc3008a924a26025eca3ddd0a659ba1a8e2eac8351f42d9cd5`. The
+  archived slot A preflight matched eight exact image sizes and restore
+  hashes. Omitting the Vendor tools failed before creating output.
+  The previous format 3 package reproduced its original preflight receipt.
+  [Recipient instructions](CANDIDATE_INSTALLATION.md#prepare-a-vendor-policy-archive-offline)
+- The host suite passed 252 Python tests, eight Java checks, the AVB fixture
+  and source privacy checks. The live writer retains its five- and seven-image
+  limits. Hardware installation and restore of the eight-image set remain open.
+
 ## 2026-11-29 — keyless Vendor AVB reconstruction
 
 - Added an optional complete Vendor image mode to the existing stock

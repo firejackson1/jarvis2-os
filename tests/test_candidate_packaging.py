@@ -140,6 +140,46 @@ class CandidatePackagingTests(unittest.TestCase):
      m.package(images, metadata, proof, m.digest(proof), REV, root/'tampered')
     self.assertFalse((root/'tampered').exists())
 
+ def test_vendor_policy_archive_pins_local_vendoring_without_shipping_vendor(self):
+  spec = importlib.util.spec_from_file_location('intake_vendor', ROOT/'tools/prepare-lcars-install.py')
+  intake = importlib.util.module_from_spec(spec)
+  spec.loader.exec_module(intake)
+  with tempfile.TemporaryDirectory() as temp:
+   root = Path(temp)
+   images, meta, proof = self.fixture(root)
+   vendor = images/'vendor.img'
+   vendor.write_bytes(b'modified Vendor fixture')
+   pinned = {'stock_vendor_sha256': 'e'*64,
+             'image': {'bytes': vendor.stat().st_size, 'sha256': m.digest(vendor)}}
+   recovery = {'source_revision': 'b'*40, 'plugin_sha256': 'c'*64, 'notices_sha256': 'd'*64,
+               'stock_vendor_boot_sha256': m.STOCK_VENDOR_BOOT, 'vendor_boot_sha256': 'f'*64}
+   for name in (m.RECOVERY_PLUGIN, m.RECOVERY_NOTICES):
+    path = meta/name
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(name.encode())
+   recovery['plugin_sha256'] = m.digest(meta/m.RECOVERY_PLUGIN)
+   recovery['notices_sha256'] = m.digest(meta/m.RECOVERY_NOTICES)
+   record = json.loads(proof.read_text())
+   record['files']['vendor.img'] = pinned['image']
+   record['recovery'] = recovery
+   proof.write_text(json.dumps(record))
+   with (patch.object(m, 'vendor_policy_record', return_value=pinned),
+         patch.object(intake.PACK, 'vendor_policy_record', return_value=pinned),
+         patch.object(m, 'reviewed_recovery', return_value=recovery),
+         patch.object(intake.PACK, 'reviewed_recovery', return_value=recovery)):
+    (meta/'README.txt').write_text(m.candidate_readme(REV, recovery, vendor_policy=True))
+    out = root/'out'
+    receipt = m.package(images, meta, proof, m.digest(proof), REV, out)
+    with zipfile.ZipFile(out/receipt['archive']) as archive:
+     manifest = intake.read_manifest(archive, False)
+     self.assertEqual(4, manifest['format'])
+     self.assertEqual(pinned, manifest['vendor_policy'])
+     self.assertNotIn('images/vendor.img', archive.namelist())
+    vendor.write_bytes(b'a different local image')
+    with self.assertRaisesRegex(ValueError, 'vendor.img'):
+     m.package(images, meta, proof, m.digest(proof), REV, root/'corrupt')
+    self.assertFalse((root/'corrupt').exists())
+
  def test_signed_shell_trial_is_a_distinct_offline_package(self):
   trial_hash = 'be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703'
   with tempfile.TemporaryDirectory() as t:

@@ -54,9 +54,17 @@ def read_manifest(archive, allow_rehearsal):
     if members['manifest.json'].file_size > 1048576:
         raise ValueError('Archive manifest exceeds its size limit')
     manifest = json.loads(archive.read('manifest.json'), object_pairs_hook=PACK.unique_object)
-    if (not isinstance(manifest, dict) or type(manifest.get('format')) is not int or
-        manifest['format'] != (3 if has_notices else 2)):
-        raise ValueError('Expected an LCARS manifest matching its Recovery notice members')
+    if not isinstance(manifest, dict) or type(manifest.get('format')) is not int:
+        raise ValueError('Expected an LCARS manifest')
+    expected_format = 3 if has_notices else 2
+    if 'vendor_policy' in manifest:
+        vendor = manifest['vendor_policy']
+        if (not has_notices or vendor != PACK.vendor_policy_record() or
+            type(vendor['image']['bytes']) is not int):
+            raise ValueError('Invalid reviewed Vendor reconstruction binding')
+        expected_format = 4
+    if manifest['format'] != expected_format:
+        raise ValueError('Expected an LCARS manifest matching its contents')
     if (manifest.get('kind') != 'unofficial-offline-developer-preview' or
         any(manifest.get(key) is not False for key in ('google_payload_included',
             'stock_firmware_included', 'installable_ota', 'installer_included'))):
@@ -198,6 +206,9 @@ def verify_chain(work, tool_kit, stock, root_pin, profile):
     images.mkdir()
     references = {**stock, **{name: work / 'transition-images' / (name + '.img')
                              for name in ('init_boot', 'vendor_boot')}}
+    vendor = work / 'images/vendor.img'
+    if vendor.exists():
+        references['vendor'] = vendor
     for name, path in references.items():
         (images / (name + '.img')).symlink_to(path)
     for name in PACK.IMAGE_NAMES:
@@ -210,6 +221,9 @@ def verify_chain(work, tool_kit, stock, root_pin, profile):
 
 def review_fit(slot, candidate, capture, views, profile):
     planner = load_tool('lcars_slot_plan', ROOT / 'tools/slot-install-plan.py')
+    has_vendor = 'images/vendor.img' in candidate
+    if has_vendor and slot != 'a':
+        raise ValueError('Vendor policy fit is supported for slot A only')
     rom = {name: candidate['images/' + name] for name in PACK.IMAGE_NAMES}
     bootstrap = {name: candidate['transition-images/' + name]
                  for name in ('init_boot.img', 'vendor_boot.img')}
@@ -228,9 +242,11 @@ def review_fit(slot, candidate, capture, views, profile):
                 'sha256': capture['logical_sha256'].get(partition)}
 
     images = {**rom, **bootstrap}
+    if has_vendor:
+        images['vendor.img'] = candidate['images/vendor.img']
     old = capture['old_files']
     if set(old) != set(images):
-        raise ValueError('The saved capture must provide all seven restore files')
+        raise ValueError(f'The saved capture must provide all {len(images)} restore files')
     for name, image in images.items():
         partition = name[:-4] + suffix
         if old[name] != captured_record(partition) or old[name]['bytes'] != image['bytes']:
@@ -280,7 +296,16 @@ def verify_saved_fit(candidate, profile, *, slot, inputs, capture_sha256, lpdump
     sizes = {name: capture['physical'][name]['bytes'] for name in writer.PLAN.PHYSICAL}
     views = writer.PLAN.load_views(str(lpdump), str(metadata), sizes)
     report = review_fit(slot, candidate, capture, views, profile)
-    writer.image_files(inputs / 'old-images', capture['old_files'])
+    old_files = capture['old_files']
+    if 'images/vendor.img' in candidate:
+        PACK.inventory(inputs / 'old-images', old_files)
+        for info in old_files.values():
+            writer.record(info)
+        writer.PLAN.validate_images(inputs / 'old-images', {
+            'writes': [{'file': name, **info} for name, info in old_files.items()]
+        })
+    else:
+        writer.image_files(inputs / 'old-images', old_files)
     if (PACK.digest(lpdump) != lpdump_sha256 or PACK.digest(metadata) != prefix['sha256'] or
         PACK.digest(capture_path) != capture_sha256):
         raise ValueError('Saved fit inputs changed during inspection')
@@ -289,14 +314,16 @@ def verify_saved_fit(candidate, profile, *, slot, inputs, capture_sha256, lpdump
 
 
 def prepare(archive, archive_sha256, stock_images, recovery_source, tool_kit, root_pin,
-            output, *, allow_rehearsal=False, fit=None):
+            output, *, allow_rehearsal=False, fit=None, vendor_tools=None):
     PACK.sha256_value(archive_sha256)
     PACK.sha256_value(root_pin)
     archive = PACK.regular(archive)
     output = Path(os.path.abspath(output))
+    input_directories = (ROOT, stock_images, recovery_source, tool_kit)
+    if vendor_tools is not None:
+        input_directories += (vendor_tools,)
     if (output.exists() or any(path.is_symlink() for path in (output, *output.parents)) or
-        any(output.is_relative_to(path.resolve()) for path in
-            (ROOT, stock_images, recovery_source, tool_kit))):
+        any(output.is_relative_to(path.resolve()) for path in input_directories)):
         raise ValueError('Choose a fresh output directory outside the inputs and source tree')
     if PACK.digest(archive) != archive_sha256:
         raise ValueError('Archive SHA-256 differs from the reviewed pin')
@@ -305,6 +332,8 @@ def prepare(archive, archive_sha256, stock_images, recovery_source, tool_kit, ro
         work = Path(staging)
         with zipfile.ZipFile(archive) as package:
             manifest = read_manifest(package, allow_rehearsal)
+            if 'vendor_policy' in manifest and vendor_tools is None:
+                raise ValueError('Vendor policy preflight requires --vendor-tools')
             profile_bytes = (ROOT / PROFILE).read_bytes()
             profile = json.loads(profile_bytes)
             for name in PACK.IMAGE_NAMES:
@@ -325,6 +354,13 @@ def prepare(archive, archive_sha256, stock_images, recovery_source, tool_kit, ro
         transition.mkdir()
         shutil.copyfile(stock['init_boot'], transition / 'init_boot.img')
         (materialized / 'vendor_boot.img').rename(transition / 'vendor_boot.img')
+        if 'vendor_policy' in manifest:
+            vendor = load_tool('lcars_vendor_reconstruction', ROOT / 'tools/rebuild-vendor-policy-image.py')
+            rebuilt = vendor.materialize(stock['vendor'], vendor_tools / 'fsck.erofs',
+                                         vendor_tools / 'mkfs.erofs', work / 'images/vendor.img',
+                                         vendor_tools)
+            if rebuilt != manifest['vendor_policy']['image']:
+                raise ValueError('Rebuilt Vendor differs from the manifest')
         chain = verify_chain(work, tool_kit, stock, root_pin, profile)
         checked_stock_files(stock_images, profile)
         if PACK.digest(archive) != archive_sha256:
@@ -341,6 +377,8 @@ def prepare(archive, archive_sha256, stock_images, recovery_source, tool_kit, ro
                        'sha256': PACK.digest(path)} for directory in (work / 'images', transition)
                        for path in sorted(directory.iterdir())},
         }
+        if 'vendor_policy' in manifest:
+            receipt['vendor_policy_reconstructed'] = True
         if fit is not None:
             receipt['saved_capture_fit'] = verify_saved_fit(receipt['files'], profile, **fit)
         output.mkdir(mode=0o700)
@@ -363,6 +401,7 @@ if __name__ == '__main__':
     parser.add_argument('--archive-sha256', required=True)
     parser.add_argument('--root-public-key-sha256', required=True)
     parser.add_argument('--allow-offline-rehearsal', action='store_true')
+    parser.add_argument('--vendor-tools', type=Path)
     parser.add_argument('--fit-slot', choices=('a', 'b'))
     parser.add_argument('--fit-inputs', type=Path)
     parser.add_argument('--fit-capture-sha256')
@@ -377,7 +416,8 @@ if __name__ == '__main__':
         result = prepare(args.archive, args.archive_sha256, args.stock_images, args.recovery_source,
                          args.tool_kit, args.root_public_key_sha256, args.output,
                          allow_rehearsal=args.allow_offline_rehearsal,
-                         fit=fit if args.fit_inputs is not None else None)
+                         fit=fit if args.fit_inputs is not None else None,
+                         vendor_tools=args.vendor_tools)
     except (OSError, ValueError, subprocess.CalledProcessError, tarfile.TarError, zipfile.BadZipFile) as error:
         parser.exit(1, f'LCARS preflight failed: {error}\n')
     print(json.dumps(result, indent=2))
