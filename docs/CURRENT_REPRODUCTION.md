@@ -252,6 +252,46 @@ recorded the image and feature digests. A controlled readback passed with
 matching files and rejected a changed landscape declaration in the archive.
 [Image readback controls](../manifests/successor-image-readback-controls.json)
 
+### Build the native user candidate
+
+After staging the same pinned stock inputs and applying all eight patch
+series, verify the source with the current release tools. Keep the historical
+device checkout at `148a63dfe989`. The current patch verifier adds the
+LineageVersion and ProtoLog series to the original six-series check.
+
+```bash
+set -euo pipefail
+release_source=/path/to/current/jarvis2-os
+python3 "$release_source/tools/verify-release-patches.py" "$PWD"
+export OUT_DIR=/path/to/dedicated/user-build-output
+export BUILD_NUMBER=jarvis2.148a63dfe989
+export BUILD_DATETIME=1795601128 SOURCE_DATE_EPOCH=1795601128
+export LINEAGE_BUILD_DATE=20261128
+export BUILD_USERNAME=jarvis2 BUILD_HOSTNAME=builder LINEAGE_BUILDTYPE=UNOFFICIAL
+export LC_ALL=C TZ=UTC
+(
+  set -eo pipefail
+  set +u
+  source build/envsetup.sh
+  lunch lineage_jarvis2-ap2a-user
+  test "$(get_build_var LINEAGE_VERSION)" = 21.0-20261128-UNOFFICIAL-jarvis2
+  m -j2 sign_target_files_apks target-files-package
+)
+```
+
+Use the Android build frontend so Soong regenerates the graph from the
+patched source. The two ProtoLog rules must receive their pinned generation
+IDs. Check both generated source JARs against the digest table above and
+read the build variant, epoch and incremental identity in all three
+target-files partitions. Use the native output to
+[stage the strict policy](AVB_IMAGE_ASSEMBLY.md#stage-the-strict-userspace-policy)
+before preparing the archive for signing. The complete native `user`
+archive and hardware verification are pending.
+The isolated native build checkout passed all 11 patch checks across 19
+source paths.
+
+### Sign and package
+
 Follow [release signing](RELEASE_SIGNING.md) for package and OTA trust,
 [AVB image assembly](AVB_IMAGE_ASSEMBLY.md) for the final chain, and
 [candidate packaging](CANDIDATE_PACKAGING.md) for the verified artifact set.

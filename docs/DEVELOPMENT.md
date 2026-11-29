@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-29 — native user release build inputs
+
+- Found that the cached native build used the original four ProtoLog inputs.
+  Staged the pinned patch and verified all 11 release patches across 19 source
+  paths inside the isolated build view.
+- Queued the native build with the Android frontend so Soong regenerates the
+  graph. It will check the two generated source JARs, the native archive
+  properties and the strict policy stage. The separate already-running build
+  continued. The native target-files archive remains pending.
+  [Native build procedure](CURRENT_REPRODUCTION.md#build-the-native-user-candidate)
+
 ## 2026-11-29 — live slot A preflight evidence
 
 - Rechecked the November 29 guarded RAM Recovery run for the original
