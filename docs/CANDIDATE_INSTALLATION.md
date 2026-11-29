@@ -48,6 +48,25 @@ The result is diagnostics for a review. Keep the private report and super
 prefix out of shared release assets. The report is separate from the writer's
 capture and does not contain the full partition hash inventory or restore files.
 
+### Android layout observation
+
+The running `f38` engineering build exposed slot A's logical layout through
+Android's standard `lpdump` service. Its text view matched both saved
+installer views. The active-slot JSON also matched the text extent sizes and
+super geometry. All three staged `148a63d` logical images matched the reported
+partition sizes.
+
+The service reported snapshot state `none` in both output formats. The pinned
+SnapshotManager code produces this diagnostic without locking and can report
+`none` when it cannot read the state file. The fresh Recovery capture remains
+required for both live metadata views, snapshot validation and physical target
+sizes. [Android readback receipt](../manifests/f38-android-logical-layout.json)
+
+The packaged Recovery inspector also ran against the same engineering build
+over USB while Android was running. It identified the unprivileged Android
+session, returned no layout, marked snapshot status `unverified`, and set
+`installation_authorized` to `false`.
+
 ## Prepare a verified LCARS ZIP locally
 
 The host preflight takes the LCARS archive, the archive SHA-256 and the

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "scope": "Read-only USB ADB comparison of running module names and mounted vendor module files with exact stock inputs",
+  "running_build": "jarvis2.f38da52af274",
+  "active_slot": "_a",
+  "android_variant": "userdebug",
+  "kernel_release": "5.15.196-android14-11-g3d26c188ef7e-ab14657224",
+  "selinux": "Enforcing",
+  "authenticated_usb_shell_uid": 2000,
+  "same_boot": true,
+  "loaded_module_names": 150,
+  "loaded_names_matching_stock_inventory": 149,
+  "loaded_names_by_scope": {
+    "system_dlkm": 15,
+    "vendor_boot_platform_ramdisk": 52,
+    "vendor_dlkm": 84
+  },
+  "filename_alias": {
+    "stock_file": "mali.ko",
+    "module_name": "mali_kbase",
+    "scope": "vendor_dlkm"
+  },
+  "loaded_name_outside_pinned_inventory": "dovi_s7d_5_15_stb26",
+  "demux_dependency_readback": {
+    "consumer_loaded": "media_sync",
+    "stock_dependency_loaded": "amlogic_dvb_demux"
+  },
+  "mounted_vendor_dlkm_readback": {
+    "file_count": 108,
+    "files_matching_stock": 108,
+    "added_missing_or_changed_files": 0,
+    "modules_dep_matches_stock": true,
+    "modules_load_matches_stock": true,
+    "mounted_filesystem": "erofs",
+    "mounted_read_only": true,
+    "same_boot_during_readback": true,
+    "comparison_sha256": "ee049685077ba4d964b59af0c52f0b44341d42e21727c9d0e356a29f99b1f3bf"
+  },
+  "mounted_system_dlkm_files_readable_by_shell": false,
+  "loaded_module_memory_bytes_compared": false,
+  "exact_release_candidate_booted": false,
+  "scoped_comparison_sha256": "030d9dc7e6401f0b030efca3037421e43d501f1f13e28e530777ba3f247a2ad0"
+}

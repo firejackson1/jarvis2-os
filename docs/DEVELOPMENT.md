@@ -2894,3 +2894,13 @@ without private scripts, server access or an AI operator.
   [HIDL Binder prerequisite evidence](../manifests/148a63d-recovery-hwbinder.json).
   All 232 host tests and eight Java checks passed. Live Binder startup,
   controller registration and pairing remain unverified.
+
+## 2026-11-29 — live Android layout and Recovery inspector guard
+
+- The running `f38` engineering build reported exact size matches for all
+  three staged slot A logical images. The packaged Recovery inspector ran
+  over USB and withheld installation authorization in Android.
+  [Readback and inspector receipt](../manifests/f38-android-logical-layout.json).
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the offline
+  AVB fixture and the source privacy audit. A fresh Recovery snapshot and
+  rollback preflight still requires a hardware session.

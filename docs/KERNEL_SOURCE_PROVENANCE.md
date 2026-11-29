@@ -265,6 +265,20 @@ inventory. This is a static check. Runtime load order, module loading
 and vendor source review remain separate.
 [Module ABI receipt](../manifests/15640252-module-abi.json)
 
+A read-only USB ADB capture of the running `f38` engineering build on slot A
+found all 15 stock GKI and 52 platform-ramdisk names loaded.
+Comparing against ELF `.modinfo` names accounted for 149 of the 150 loaded
+modules. The stock `mali.ko` uses the internal name `mali_kbase`.
+The loaded Dolby Vision module `dovi_s7d_5_15_stb26` remains outside the
+pinned inventory. A second read-only USB capture read all 108 files on
+the mounted read-only `vendor_dlkm`. Every module hash, `modules.dep` and
+`modules.load` matched the pinned stock extraction. The loaded module list
+includes both `media_sync` and its stock dependency `amlogic_dvb_demux`.
+The ordinary shell was denied access to `system_dlkm` files. This covers
+loaded names and mounted vendor files on the engineering build. The exact
+release candidate's boot and recovery tests remain pending.
+[Read-only module capture](../manifests/f38-live-module-names.json)
+
 Reproduce the ABI check with the verified stock extraction, the pinned
 kernel checkout and the Jarvis2 source repository. The commands below
 assume Bash, curl, GNU cpio and `fsck.erofs`. Run extraction as an

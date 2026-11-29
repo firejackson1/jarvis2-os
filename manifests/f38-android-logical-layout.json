@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "scope": "Read-only Android lpdump service capture from the f38 engineering build",
+  "running_build": "jarvis2.f38da52af274",
+  "booted_slot": "a",
+  "virtual_ab_enabled": true,
+  "virtual_ab_compression_enabled": true,
+  "android_lpdump_service_stopped_after_capture": true,
+  "same_boot_during_capture": true,
+  "live_metadata_view_read": 0,
+  "super_bytes_declared_by_layout": 3355443200,
+  "logical_partition_entries": 16,
+  "active_slot_logical_partitions_allocated": 8,
+  "active_json_sizes_and_geometry_match_text_extents": true,
+  "normalized_text_and_extents_match_both_saved_views": true,
+  "saved_super_prefix_sha256": "3cdf92f104aeaccbd7ffb0054facb10f57370faff38d587917a71b3d77dbc173",
+  "staged_148a63d_matching_logical_targets": {
+    "product_a": 541949952,
+    "system_a": 483131392,
+    "system_ext_a": 96161792
+  },
+  "snapshot_manager_reported": ["none", "none"],
+  "snapshot_report_is_unlocked_and_can_default_to_none_on_state_read_failure": true,
+  "fresh_recovery_snapshot_gate_verified": false,
+  "live_super_raw_prefix_read": false,
+  "second_live_metadata_view_read": false,
+  "live_physical_sizes_checked": false,
+  "installation_authorized": false,
+  "comparison_sha256": "aecc240b62b5b656525426487920da6ea442f8656022311ecf3362aa17e90968",
+  "packaged_recovery_inspector_on_android": {
+    "operator_archive_sha256": "73bfba2e8691feae50c02514587459feaa952ffa7af299de6b6132f0e3cd12d4",
+    "inspection_sha256": "55dd77917c9b1dbc352346de0453b93540dbc0df230010ef37f338003b96c542",
+    "shell_uid": 2000,
+    "layout": null,
+    "snapshot_status": "unverified",
+    "installation_authorized": false
+  }
+}
