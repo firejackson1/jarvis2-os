@@ -358,6 +358,14 @@ JARVIS2_GKI_MODULES
 
 ## Remaining distribution gates
 
+- The stock system, system_ext, product, vendor and ODM notice archives
+  list 2,670 distinct paths across the five partitions. They contain
+  no kernel-module path or link identifying the exact vendor source.
+  Direct public commit lookups also failed to resolve the two vendor
+  revision prefixes embedded in module metadata. Known short commits
+  resolved in each queried repository. This search covers those archives
+  and repositories. The manufacturer's source delivery remains unverified.
+  [Vendor source search receipt](../manifests/15640252-vendor-source-search.json)
 - Exact source and build recipes for the retained vendor modules are still
   unestablished. Their different vermagic cannot be resolved by assuming the
   generic kernel source includes them.

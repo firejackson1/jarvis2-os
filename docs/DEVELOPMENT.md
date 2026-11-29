@@ -2924,3 +2924,12 @@ without private scripts, server access or an AI operator.
   [Stock shell caller evidence](../manifests/148a63d-stock-shell-caller-boundary.json)
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the offline
   AVB fixture and the source privacy audit.
+
+## 2026-11-29 — vendor kernel source search
+
+- Scanned five stock NOTICE archives and queried four public repositories for
+  the vendor prefixes `570709ea67dc` and `4b155cb147fd`. No exact vendor source
+  surfaced in those checks. Known short revisions resolved as controls.
+  [Vendor source search receipt](../manifests/15640252-vendor-source-search.json)
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the offline
+  AVB fixture and the source privacy audit.

@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "checked_on_utc": "2026-11-29",
+  "firmware_incremental": "15640252",
+  "ota_sha256": "7d8eeb206b0712db71fc0559ce66e1f9b9e97d7cd7dd9b821880c387d9aa70b2",
+  "scope": "Exact vendor kernel revision lookup and stock Android NOTICE archive review",
+  "vendor_revision_prefixes": [
+    "570709ea67dc",
+    "4b155cb147fd"
+  ],
+  "notice_archives": {
+    "system": {
+      "sha256": "e7a6b0a904697bcb6db52944dc20ac92fbff9185372ee465de7754dde8ec638a",
+      "distinct_paths": 1669,
+      "license_texts": 441
+    },
+    "system_ext": {
+      "sha256": "a6ac2457a13a7640db9a1d7813d0b7cae12f033e9ae47217a35416f822d0dc44",
+      "distinct_paths": 83,
+      "license_texts": 61
+    },
+    "product": {
+      "sha256": "518a8f6f08eeaf5ee25ad87e9d5410bdaa1d39251c067f6bfe58517b027b736f",
+      "distinct_paths": 82,
+      "license_texts": 56
+    },
+    "vendor": {
+      "sha256": "75b466d5c8898bf4f0569a5f8271f0a3a5431d472f20889b3983662006f216b5",
+      "distinct_paths": 821,
+      "license_texts": 106
+    },
+    "odm": {
+      "sha256": "048c6e5b5d2abcf939faa218cac355b74b5776d89b10fca2dc8f39b5246bca02",
+      "distinct_paths": 15,
+      "license_texts": 26
+    }
+  },
+  "kernel_or_module_path_matches_in_notice_archives": 0,
+  "amlogic_or_walmart_notice_texts": 7,
+  "notice_urls_identifying_exact_vendor_build": [],
+  "notice_vendor_source_or_licensing_urls_within_matched_texts": [],
+  "public_commit_lookups": [
+    {
+      "repository": "https://android.googlesource.com/kernel/common",
+      "known_short_commit_resolved": true,
+      "both_requested_revisions_http_status": 404
+    },
+    {
+      "repository": "https://github.com/hardkernel/linux",
+      "known_short_commit_resolved": true,
+      "both_requested_revisions_http_status": 422,
+      "reason": "No commit found"
+    },
+    {
+      "repository": "https://github.com/khadas/common_drivers",
+      "known_short_commit_resolved": true,
+      "both_requested_revisions_http_status": 422,
+      "reason": "No commit found"
+    },
+    {
+      "repository": "https://github.com/CoreELEC/linux-amlogic",
+      "known_short_commit_resolved": true,
+      "both_requested_revisions_http_status": 422,
+      "reason": "No commit found"
+    }
+  ],
+  "stock_notice_scan_sha256": "6a1ebd92c8258b5ddb20513573ac63a5f6e46bc2fa99be9676130b5246422ad0",
+  "vendor_notice_terms_scan_sha256": "1dea7cd75fb1a73bf88418ee4e1c0a7ad8068952cb58858011fccdeaf888be13",
+  "exact_vendor_source_verified": false
+}
