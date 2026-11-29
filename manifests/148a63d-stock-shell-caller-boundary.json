@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "scope": "Stock init shell callers, staged system contents, offline policy grants and read-only engineering build observations",
+  "staged_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "stock_shell_scan_sha256": "b341a26f227f40434e894f3fc756da78223861dabd3d2e2179eb12ba49696d7d",
+  "stock_vendor_init_files_scanned": 60,
+  "stock_services": {
+    "rkp_extract": {
+      "rc": "/vendor/etc/init/rkp_extract.rc",
+      "rc_sha256": "e8fb19ca94a41756346b0ebfec3161175ff63e20142235cc5345d12dfed4cdee",
+      "domain": "shell",
+      "interpreter": "/system/bin/sh",
+      "script": "/system/bin/rkp_extract.sh",
+      "stock_script_sha256": "bce8801c980698e5fb95a9a297cc792a366432e78d0f2c4e3223ba4092a61551",
+      "script_present_in_staged_system": false
+    },
+    "threadCommand": {
+      "rc": "/vendor/etc/init/threadCommand.rc",
+      "rc_sha256": "5639d9c15d0b39646da04c9e6948ba69aaa1942b14dad92de307d6712a638363",
+      "domain": "shell",
+      "interpreter": "/system/bin/sh",
+      "script": "/system/bin/threadCommand.sh",
+      "stock_script_sha256": "8bc64176a70c027b7b1ae440055ddbc280e2f6fa32240b03dc5bf05c9d909cbc",
+      "script_present_in_staged_system": false
+    },
+    "fulldump": {
+      "rc": "/vendor/etc/init/hw/init.amlogic.fulldump.rc",
+      "rc_sha256": "9ab5b6db4d99d513518cbd55e12296d68f5a03782fa02908b07388b2fb6e1fd0",
+      "domain": "fulldump",
+      "interpreter": "/vendor/bin/sh",
+      "script": "/vendor/bin/fulldump.sh",
+      "script_present_in_stock_vendor": true
+    }
+  },
+  "offline_strict_policy": {
+    "decoded_policy_sha256": "7f604082bb07677806fce062b2ee9c1716c281df13d0b4fcd6ac7039747697ad",
+    "explicit_file_grants_checked": {
+      "shell": [
+        "shell_exec",
+        "toolbox_exec"
+      ],
+      "fulldump": [
+        "vendor_shell_exec"
+      ]
+    },
+    "verified_retained_permissions": [
+      "execute",
+      "execute_no_trans",
+      "getattr",
+      "map",
+      "open",
+      "read"
+    ]
+  },
+  "live_engineering_build": {
+    "build": "jarvis2.f38da52af274",
+    "slot": "a",
+    "shell_uid": 2000,
+    "selinux": "Enforcing",
+    "stable_boot_during_capture": true,
+    "interpreter_labels": {
+      "/system/bin/sh": "u:object_r:shell_exec:s0",
+      "/vendor/bin/sh": "u:object_r:vendor_shell_exec:s0"
+    },
+    "init_reported_service_state": {
+      "rkp_extract": "empty readback",
+      "threadCommand": "empty readback",
+      "fulldump": "stopped"
+    },
+    "unprivileged_shell_visible_matching_tuner_binder_services": 0,
+    "unprivileged_shell_visible_matching_tuner_package_features": 0,
+    "visible_tuner_or_legacy_process_domains": 0
+  },
+  "services_started_for_test": false,
+  "runtime_compatibility_with_strict_policy_verified": false
+}

@@ -2913,3 +2913,14 @@ without private scripts, server access or an AI operator.
   [OEM readback receipt](../manifests/f38-live-module-names.json)
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the offline
   AVB fixture and the source privacy audit for the updated module evidence.
+
+## 2026-11-29 — stock init shell caller compatibility
+
+- Scanned 60 stock vendor init files. Two services depend on stock system
+  scripts absent from the staged ROM. The decoded strict control still has
+  the file grants for the services' declared interpreter types. A read-only
+  `f38` capture confirmed the interpreter labels and reported `fulldump`
+  stopped. Service startup on the final policy remains unverified.
+  [Stock shell caller evidence](../manifests/148a63d-stock-shell-caller-boundary.json)
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the offline
+  AVB fixture and the source privacy audit.

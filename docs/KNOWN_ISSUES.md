@@ -122,6 +122,16 @@ scan. The policy replay still requires verification of device behavior, includin
 shell callers from vendor domains. The signed `userdebug` package is unchanged.
 [Strict policy replay](../manifests/148a63d-strict-policy-replay.json)
 
+Stock vendor init defines two services, `rkp_extract` and `threadCommand`,
+that call scripts in `/system/bin`. Both scripts are present in the stock
+system and absent from the staged candidate. The strict offline control
+retains execution of the system shell for their declared `shell` domain
+and execution of the vendor shell for `fulldump`. The older `f38` build
+confirmed the interpreter labels and showed `fulldump` stopped. Service
+startup under the strict policy and Thread hardware support remain
+unverified.
+[Stock shell caller evidence](../manifests/148a63d-stock-shell-caller-boundary.json)
+
 The saved slot A layout fit all seven target and restore images. A saved slot B
 view had no allocated logical foundation, so it cannot serve as a verified
 fallback. Both slots share userdata and logical partition metadata. A read-only

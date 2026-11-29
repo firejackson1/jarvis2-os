@@ -275,6 +275,10 @@ publication by this policy decision alone.
   Verify zero failed assertions and zero permissive domains. Inventory
   the legacy daemon files and measure the tuner HAL permission delta.
   [Strict policy replay](../manifests/148a63d-strict-policy-replay.json)
+- [x] Trace three stock vendor init shell callers and verify the strict
+  control retains their interpreter grants. Record the two stock scripts
+  missing from the staged system. Startup under the revised policy remains
+  open. [Shell caller evidence](../manifests/148a63d-stock-shell-caller-boundary.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.
