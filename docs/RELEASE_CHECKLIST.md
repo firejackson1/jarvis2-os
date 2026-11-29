@@ -309,6 +309,10 @@ publication by this policy decision alone.
   inputs. Match each replacement to the image rehearsal and verify repeatable
   output and strict compilation.
   [Staging command](AVB_IMAGE_ASSEMBLY.md#stage-the-strict-userspace-policy)
+- [x] Hand off the seven pinned strict policy replacements to target-files
+  signing preparation. Verify exact fixture readback, rejection of a
+  tampered stamp and omission of older generated images.
+  [Preparation instructions](RELEASE_SIGNING.md#include-the-reviewed-strict-userspace-policy)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

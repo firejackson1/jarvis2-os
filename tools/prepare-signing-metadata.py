@@ -3,12 +3,14 @@
 """Prepare a separate target-files ZIP with signing metadata for shipped files only.
 
 No signing, key reads, image generation or device operations. Native deapexer
-must inspect every shipped APEX, including PRESIGNED packages. Only APK/APEX
-signing metadata and a missing avb_avbtool default in META/misc_info.txt may
-change. Package bytes stay unchanged; this does not enable image AVB or verify
-signatures or release trust.
+must inspect every shipped APEX, including PRESIGNED packages. By default the
+only changes are the APK/APEX signing metadata and a missing avb_avbtool
+default. The optional reviewed policy overlay requires a pinned native user
+baseline and drops generated images so signing can rebuild them. APK/APEX
+bytes stay unchanged.
 """
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -19,6 +21,8 @@ import stat
 import subprocess
 import tempfile
 import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
 
 APK_FIELDS = ('name', 'certificate', 'private_key', 'compressed', 'partition')
 APEX_FIELDS = ('name', 'public_key', 'private_key', 'container_certificate',
@@ -156,7 +160,75 @@ def validate_archive(z):
                 raise ValueError('Package must be a regular archive entry: ' + info.filename)
 
 
-def prepare(input_path, output_path, tools):
+def read_policy_entry(archive, path, limit):
+    try:
+        info = archive.getinfo(path)
+    except KeyError:
+        raise ValueError('Missing strict policy entry: ' + path) from None
+    if (info.is_dir() or stat.S_IFMT(info.external_attr >> 16) not in (0, stat.S_IFREG) or
+            not 0 <= info.file_size <= limit):
+        raise ValueError('Invalid strict policy entry: ' + path)
+    return archive.read(info)
+
+
+def strict_policy_replacements(source, overlay_path):
+    props = read_policy_entry(source, 'SYSTEM/build.prop', 1024 * 1024).decode('utf-8')
+    for key in ('ro.build.type', 'ro.system.build.type'):
+        if [line for line in props.splitlines() if line.startswith(key + '=')] != [key + '=user']:
+            raise ValueError('Strict policy overlay requires a native user target-files build')
+
+    if overlay_path.is_symlink() or not overlay_path.is_file():
+        raise ValueError('Strict policy overlay must be a regular file')
+    replay = json.loads((ROOT / 'manifests/148a63d-native-user-strict-replay.json').read_text())
+    evidence = json.loads((ROOT / 'manifests/148a63d-strict-policy-image-rehearsal.json').read_text())
+    originals = replay['strict_replay']['control_patches']
+    partitions = {'system': 'plat', 'system_ext': 'system_ext', 'product': 'product'}
+    expected = {}
+    for part in partitions:
+        for relative, digest in evidence['rebuild'][part]['changed_paths'].items():
+            name = relative.removeprefix('system/') if part == 'system' else relative
+            expected[f'{part.upper()}/{name}'] = digest
+
+    replacements = {}
+    with zipfile.ZipFile(overlay_path) as overlay:
+        validate_archive(overlay)
+        if set(overlay.namelist()) != set(expected):
+            raise ValueError('Strict policy overlay requires exactly the seven reviewed entries')
+        for part, base in partitions.items():
+            root = f'{part.upper()}/etc/selinux/'
+            policy = base + '_sepolicy.cil'
+            stamp = base + '_sepolicy_and_mapping.sha256'
+            paths = [policy, 'mapping/34.0.cil'] if part == 'system' else [policy]
+            for relative in paths:
+                name = root + relative
+                records = originals[f'{part}/{relative}']
+                old = read_policy_entry(source, name, records['original']['bytes'])
+                if hashlib.sha256(old).hexdigest() != records['original']['sha256']:
+                    raise ValueError('Native user CIL differs from the reviewed input: ' + name)
+                updated = read_policy_entry(overlay, name, records['controlled']['bytes'])
+                if hashlib.sha256(updated).hexdigest() != expected[name]:
+                    raise ValueError('Strict policy overlay hash differs: ' + name)
+                replacements[name] = updated
+                if relative == policy:
+                    old_policy = old
+            mapping_path = root + 'mapping/202404.cil'
+            # Product's empty current mapping is a single newline in the
+            # pinned Soong intermediate. It is absent from this installed tree.
+            mapping = (b'\n' if part == 'product' and mapping_path not in source.namelist()
+                       else read_policy_entry(source, mapping_path, 1024 * 1024))
+            if hashlib.sha256(mapping).hexdigest() != evidence['rebuild'][part]['stamp_mapping_sha256']:
+                raise ValueError('Native current mapping differs from the reviewed input: ' + mapping_path)
+            old_stamp = (hashlib.sha256(old_policy + mapping).hexdigest() + '\n').encode()
+            if read_policy_entry(source, root + stamp, 65) != old_stamp:
+                raise ValueError('Native policy stamp differs from its CIL and mapping: ' + root + stamp)
+            updated_stamp = read_policy_entry(overlay, root + stamp, 65)
+            if hashlib.sha256(updated_stamp).hexdigest() != expected[root + stamp]:
+                raise ValueError('Strict policy overlay hash differs: ' + root + stamp)
+            replacements[root + stamp] = updated_stamp
+    return replacements
+
+
+def prepare(input_path, output_path, tools, *, strict_policy_overlay=None):
     input_path, output_path = Path(input_path), Path(output_path)
     if input_path.is_symlink() or not input_path.is_file():
         raise ValueError('Input archive must be a regular file, not a symlink')
@@ -166,6 +238,14 @@ def prepare(input_path, output_path, tools):
     counts = {'standalone_apks': 0, 'embedded_apks': 0, 'apexes': 0}
     with zipfile.ZipFile(input_path) as source:
         validate_archive(source)
+        policy = {}
+        stale_images = set()
+        if strict_policy_overlay is not None:
+            if ROOT in output_path.resolve().parents:
+                raise ValueError('Prepared target-files must stay outside the repository')
+            policy = strict_policy_replacements(source, Path(strict_policy_overlay))
+            stale_images = {name for name in source.namelist() if name.startswith('IMAGES/') or
+                            (name.startswith('OTA/') and name.endswith('.img'))}
         apk_rows = parse_metadata(source.read('META/apkcerts.txt'))
         apex_rows = parse_metadata(source.read('META/apexkeys.txt'), apex=True)
         if 'META/misc_info.txt' not in source.namelist():
@@ -223,6 +303,7 @@ def prepare(input_path, output_path, tools):
             replacements[path] = ''.join(' '.join(f'{key}="{row[key]}"' for key in fields if key in row) + '\n'
                                          for _, row in sorted(rows.items())).encode()
         changed_metadata = [path for path, data in replacements.items() if data != source.read(path)]
+        replacements.update(policy)
         # Publish atomically without replacing an existing output, including races.
         with tempfile.TemporaryDirectory(prefix='.signing-metadata-', dir=output_path.parent) as temp:
             staged = Path(temp) / 'prepared.zip'
@@ -231,15 +312,21 @@ def prepare(input_path, output_path, tools):
                 with zipfile.ZipFile(stream, 'w') as dest:
                     dest.comment = source.comment
                     for info in source.infolist():
+                        if info.filename in stale_images:
+                            continue
                         if info.filename in replacements:
                             dest.writestr(info, replacements[info.filename])
                         else:
                             with source.open(info) as reader, dest.open(info, 'w') as writer:
                                 shutil.copyfileobj(reader, writer, length=1024 * 1024)
             os.link(staged, output_path)
-    return dict(counts, apk_metadata_rows=len(selected_apks), apex_metadata_rows=len(selected_apexes),
-                signed=False, package_bytes_changed=False,
-                avb_avbtool_defaulted=avbtool_defaulted, metadata_entries_changed=sorted(changed_metadata))
+    result = dict(counts, apk_metadata_rows=len(selected_apks), apex_metadata_rows=len(selected_apexes),
+                  signed=False, package_bytes_changed=False,
+                  avb_avbtool_defaulted=avbtool_defaulted, metadata_entries_changed=sorted(changed_metadata))
+    if policy:
+        result.update(strict_policy_entries_changed=sorted(policy),
+                      stale_image_entries_omitted=len(stale_images), image_regeneration_required=True)
+    return result
 
 
 if __name__ == '__main__':
@@ -249,5 +336,8 @@ if __name__ == '__main__':
     parser.add_argument('--deapexer', type=Path, required=True)
     parser.add_argument('--debugfs', type=Path, required=True)
     parser.add_argument('--fsckerofs', type=Path, required=True)
+    parser.add_argument('--strict-policy-overlay', type=Path)
     args = parser.parse_args()
-    print(json.dumps(prepare(args.input, args.output, (args.deapexer, args.debugfs, args.fsckerofs)), indent=2))
+    prepared = prepare(args.input, args.output, (args.deapexer, args.debugfs, args.fsckerofs),
+                       strict_policy_overlay=args.strict_policy_overlay)
+    print(json.dumps(prepared, indent=2))

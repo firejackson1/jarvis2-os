@@ -1,5 +1,20 @@
 # Development ledger
 
+## 2026-11-29 — strict policy target-files signing handoff
+
+- Added an opt-in strict policy handoff to signing preparation. It checks
+  the native `user` variant, original CIL, mapping and stamp inputs, then
+  verifies the seven replacement entries. It omits stale generated images
+  so the signing stage rebuilds them.
+- Prepared a fixture twice with actual pinned native policy bytes. Both
+  outputs matched, package bytes remained unchanged and a tampered Product
+  stamp was rejected. Strict compilation from the prepared archive
+  reproduced the verified binary. The full native target-files build and
+  the regenerated ROM images still need end-to-end signing verification.
+  [Preparation instructions](RELEASE_SIGNING.md#include-the-reviewed-strict-userspace-policy)
+- `tools/test-host.sh` passed 241 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — reproducible strict userspace policy overlay
 
 - Added a host command to stage the exact four reviewed CIL changes and

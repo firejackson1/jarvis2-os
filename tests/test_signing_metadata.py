@@ -220,3 +220,34 @@ class SigningMetadataTests(unittest.TestCase):
             z.writestr('SYSTEM/app/App.apk', b'apk')
         with self.assertRaisesRegex(ValueError, 'regular'):
             self.prepare()
+
+    def test_strict_policy_handoff_drops_stale_images_and_preserves_packages(self):
+        entry = 'SYSTEM/etc/selinux/plat_sepolicy.cil'
+        self.archive(entries={
+            'SYSTEM/app/App/App.apk': b'unchanged apk',
+            entry: b'old policy',
+            'IMAGES/system.img': b'stale policy image',
+            'IMAGES/vbmeta.img': b'stale AVB root',
+            'OTA/super_empty.img': b'stale super',
+            'PREBUILT_IMAGES/pvmfw.img': b'preserved prebuilt',
+        })
+        with patch.object(module, 'strict_policy_replacements', return_value={entry: b'new policy'}):
+            result = module.prepare(self.input, self.output, ('unused',) * 3,
+                                    strict_policy_overlay=Path('/test/overlay.zip'))
+        self.assertEqual([entry], result['strict_policy_entries_changed'])
+        self.assertEqual(3, result['stale_image_entries_omitted'])
+        with zipfile.ZipFile(self.output) as z:
+            self.assertEqual(b'new policy', z.read(entry))
+            self.assertEqual(b'unchanged apk', z.read('SYSTEM/app/App/App.apk'))
+            self.assertEqual(b'preserved prebuilt', z.read('PREBUILT_IMAGES/pvmfw.img'))
+            self.assertFalse(any(name.startswith(('IMAGES/', 'OTA/')) for name in z.namelist()))
+
+    def test_strict_policy_handoff_rejects_userdebug_before_output(self):
+        self.archive(entries={
+            'SYSTEM/app/App/App.apk': b'unchanged apk',
+            'SYSTEM/build.prop': b'ro.build.type=userdebug\nro.system.build.type=userdebug\n',
+        })
+        with self.assertRaisesRegex(ValueError, 'native user'):
+            module.prepare(self.input, self.output, ('unused',) * 3,
+                           strict_policy_overlay=Path('/test/unused-overlay.zip'))
+        self.assertFalse(self.output.exists())

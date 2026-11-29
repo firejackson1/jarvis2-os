@@ -250,11 +250,12 @@ python3 tools/stage-strict-userspace-policy.py \
 ```
 
 The archive contains seven replacements at the `SYSTEM/`, `SYSTEM_EXT/`
-and `PRODUCT/` paths of a target-files tree. Use these files in a fresh
-image build with the matching vendor policy payload. Regenerate the
-filesystems and AVB bindings for that build. This command only produces
-the overlay archive. The final native ROM package, verified deployment
-and startup checks remain open.
+and `PRODUCT/` paths of a target-files tree. The
+[signing preparation option](RELEASE_SIGNING.md#include-the-reviewed-strict-userspace-policy)
+checks those replacements and omits stale images so the signer can
+regenerate them. Use the matching vendor policy payload for final AVB
+assembly. The final native ROM package, verified deployment and
+startup checks remain open.
 [Userspace image and staging evidence](../manifests/148a63d-strict-policy-image-rehearsal.json)
 
 The platform policy context in the deltas comes from the pinned

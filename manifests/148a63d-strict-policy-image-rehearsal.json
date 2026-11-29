@@ -114,6 +114,19 @@
       "symlinks": 0
     }
   },
+  "signing_handoff_fixture": {
+    "apk_fixture_contents_unchanged": true,
+    "byte_identical_preparation_runs": 2,
+    "full_target_files_used": false,
+    "modified_product_stamp_rejected": true,
+    "native_cil_inputs_verified": true,
+    "omitted_generated_fixture_images_and_maps": 7,
+    "prepared_archive_sha256": "cc399a57c724031827db48d596c04c1f57e6b13bc208bc6ffeda6d452ad148bc",
+    "receipt_sha256": "e4ea6223bfc01c9195e8508cb891fcd14b32322586201b4fc39f29d8013e29d2",
+    "replaced_policy_and_stamp_entries": 7,
+    "signed_or_rebuilt_images": false,
+    "strict_compiled_binary_matches_image_rehearsal": true
+  },
   "stock_vendor_release": "15640252",
   "userspace_policy_overlay": {
     "archive_members": 7,

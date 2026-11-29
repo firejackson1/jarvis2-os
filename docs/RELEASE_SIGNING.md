@@ -246,6 +246,24 @@ entries matched their original content hashes. The pinned signing tool accepted
 launcher and CTS shim. Repeat this check against every new target-files build;
 these counts do not inventory a future build automatically.
 
+### Include the reviewed strict userspace policy
+
+Add `--strict-policy-overlay /work/strict-userspace-policy.zip` to the
+metadata preparation command above. Use an authenticated target-files ZIP
+from the pinned native `user` build and the
+[staged policy overlay](AVB_IMAGE_ASSEMBLY.md#stage-the-strict-userspace-policy).
+The command checks the build variant, original policy and mapping hashes,
+three original stamps and all seven overlay members before writing the
+prepared archive.
+
+With the overlay enabled, preparation omits existing `IMAGES/` entries and
+generated OTA images. Pass the prepared archive to the pinned
+`sign_target_files_apks` flow to regenerate images from the changed
+filesystem trees. Keep the matching
+[vendor policy payload](AVB_IMAGE_ASSEMBLY.md#reproduce-the-vendor-policy-payload)
+for final AVB assembly. Verify the regenerated CIL, stamps, package bytes
+and AVB chain before packaging a ROM.
+
 ## Independently verify packages and APEX filesystems
 
 Use the original trusted build archive, its signed output, matching pinned host
