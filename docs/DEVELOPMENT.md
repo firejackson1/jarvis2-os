@@ -2962,3 +2962,13 @@ without private scripts, server access or an AI operator.
   [Menu readback](../manifests/148a63d-recovery-menu-readback.json).
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
   offline AVB fixture and the source privacy audit.
+
+## 2026-11-29 — clean host Platform-Tools input
+
+- Downloaded Google's exact Linux x86-64 Platform-Tools 37.0.1 and matched
+  both executables to the build host. A fresh extraction of the SDK tools,
+  layout reader and operator archive checked the running Android USB
+  session. Inspection returned no layout or super prefix and withheld
+  installation authorization. [Host tool receipt](../manifests/148a63d-host-platform-tools.json).
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.

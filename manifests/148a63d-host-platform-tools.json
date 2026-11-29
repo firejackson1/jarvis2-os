@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "scope": "Exact Linux x86-64 SDK Platform-Tools inputs for the 148a63d Recovery inspector",
+  "upstream_release_notes": "https://developer.android.com/tools/releases/platform-tools",
+  "archive": {
+    "url": "https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip",
+    "bytes": 9054187,
+    "sha256": "d230f13842f60f782a8645f9c813f8f845bf36089ea7289f28c48f17979313f1",
+    "revision_in_source_properties": "37.0.1"
+  },
+  "executables": {
+    "platform-tools/adb": {
+      "version": "37.0.1-15733141",
+      "adb_protocol_version": "1.0.41",
+      "sha256": "a902be8f45c6c62e76c9efaf6947a0fa747c9cabd89a2ac8e0d16ecb30b3ed01",
+      "architecture": "x86_64"
+    },
+    "platform-tools/fastboot": {
+      "version": "37.0.1-15733141",
+      "sha256": "a686e2c7e8dc9cf4cba0cb8a2eef05f7b2bd682c925abd032fe203215d80b618",
+      "architecture": "x86_64"
+    }
+  },
+  "recipient_inspector_control": {
+    "operator_archive_sha256": "43445aaff6c177487d0063ccf085726b4c7c5344c6a4e161b1bc305d5169097f",
+    "lpdump_archive_sha256": "40998068112a78062adcb0548206581fde71f557dbf4464d2bd42e9a0aeabf8f",
+    "lpdump_executable_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+    "connected_device_state": "fully booted Android engineering build",
+    "slot": "a",
+    "usb_authorized": true,
+    "idle_root_recovery": false,
+    "snapshot_status": "unverified",
+    "super_prefix_read": false,
+    "installation_authorized": false
+  },
+  "live_sdk_tools_match": true,
+  "recovery_mode_or_fastboot_tested_in_this_run": false,
+  "sdk_binaries_redistributed": false
+}

@@ -24,8 +24,9 @@ required; an allocated other slot is not described as a verified bootable fallba
 
 With Jarvis2 already in Recovery and the host ADB server running on a directly
 connected, authorized USB session, run the read-only inspector. Keep the
-output in a private directory outside the source checkout. Use the selected
-ADB executable and the reviewed [Linux layout reader](#native-layout-reader-for-linux-x86-64).
+output in a private directory outside the source checkout. Use the
+[verified SDK ADB](#sdk-platform-tools-for-linux-x86-64) and the
+[Linux layout reader](#native-layout-reader-for-linux-x86-64).
 
 ```sh
 python3 tools/inspect-recovery.py \
@@ -278,6 +279,41 @@ stops preflight before it stages output.
 The `saved_capture_fit` record binds the results to the capture, metadata and
 tool hashes. This is an offline receipt for the saved state. Recovery transport,
 capture freshness and device authorization are separate checks.
+
+### SDK Platform-Tools for Linux x86-64
+
+The tested host uses Google Platform-Tools **37.0.1**, build
+`15733141`. Fetch Google's versioned archive into a fresh directory and
+verify it before extracting the executables. [Android SDK release notes](https://developer.android.com/tools/releases/platform-tools)
+
+```bash
+set -euo pipefail
+sdk_tools=$(mktemp -d)
+(
+  cd "$sdk_tools"
+  curl -fLSs --proto '=https' \
+    https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip \
+    -o platform-tools-r37.0.1.zip
+  sha256sum -c --strict <<'SDK_ARCHIVE_HASH'
+d230f13842f60f782a8645f9c813f8f845bf36089ea7289f28c48f17979313f1  platform-tools-r37.0.1.zip
+SDK_ARCHIVE_HASH
+  unzip -q platform-tools-r37.0.1.zip platform-tools/adb platform-tools/fastboot platform-tools/source.properties
+  grep -Fx 'Pkg.Revision=37.0.1' platform-tools/source.properties
+  sha256sum -c --strict <<'SDK_BINARY_HASHES'
+a902be8f45c6c62e76c9efaf6947a0fa747c9cabd89a2ac8e0d16ecb30b3ed01  platform-tools/adb
+a686e2c7e8dc9cf4cba0cb8a2eef05f7b2bd682c925abd032fe203215d80b618  platform-tools/fastboot
+SDK_BINARY_HASHES
+  ./platform-tools/adb version
+  ./platform-tools/fastboot --version
+)
+```
+
+Pass `$sdk_tools/platform-tools/adb` to the inspector and use the ADB
+digest from the command above. A fresh extraction matched the ADB and
+Fastboot already used on the build host. The packaged inspector used that
+ADB over authorized USB and declined to capture partitions from an
+Android session. Fresh Recovery and Fastboot checks remain pending.
+[Platform-Tools verification](../manifests/148a63d-host-platform-tools.json)
 
 ### Native layout reader for Linux x86-64
 
