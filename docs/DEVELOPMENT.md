@@ -1,5 +1,25 @@
 # Development ledger
 
+## 2026-11-29 — strict vendor policy image rehearsal
+
+- Rebuilt copies of the authenticated stock vendor EROFS with the single
+  versioned policy change from the native strict replay. Direct on-image
+  verification caught symlink mode normalization in a directory rebuild.
+  A PAX archive carrying stock metadata preserved all 192 symlink modes
+  and all 1,034 SELinux labels. Extracted contents matched for every other
+  file, and the two corrected rebuilds matched byte for byte.
+- Appended the stock-format AVB footer with two FEC roots. The full
+  81,158,144-byte image fits the archived slot A extent. Replaced the vendor
+  descriptor in a copy of the candidate AVB chain using a disposable key
+  and verified the chain. The audit rejected both mismatched vendor/root
+  pairs and a simulated partial vendor write. Restoring the two host files
+  reproduced the earlier AVB audit.
+- The live vendor hash, boot and restore remain unverified. The existing
+  installer still has seven write targets.
+  [Vendor image rehearsal](../manifests/148a63d-vendor-policy-image-rehearsal.json)
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — native user SELinux strict replay
 
 - Built the platform, System Ext and Product CIL with Ninja for

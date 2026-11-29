@@ -284,6 +284,10 @@ publication by this policy decision alone.
   verify a repeated strict build with zero failed assertions. Keep the
   stock vendor input in a separate control and attribute all 16 failures.
   [Native build and replay](../manifests/148a63d-native-user-strict-replay.json)
+- [x] Rebuild a private vendor EROFS with the versioned policy control and
+  verify original metadata, archived slot A fit, the AVB binding and a
+  host-file rollback. A live vendor restore and installer integration remain
+  open. [Vendor image rehearsal](../manifests/148a63d-vendor-policy-image-rehearsal.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

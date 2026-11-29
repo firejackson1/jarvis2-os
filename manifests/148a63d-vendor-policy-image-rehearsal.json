@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "stock_build": "15640252",
+  "stock_vendor_sha256": "852f34c0aafaf28b4d56c39f715fa553bdd9a05ad487446c9e38d9e9318f0562",
+  "changed_file": "etc/selinux/plat_pub_versioned.cil",
+  "stock_cil_sha256": "d83432557d92f845a285fd1f10adb0aa3f831eb1f1b5d18f0999e060e8b45955",
+  "replayed_cil_sha256": "08c7333b11fb8d25ab48be94f7ccafa44fc1be885a8cdfef3da240ced9c3b968",
+  "filesystem": {
+    "tool_version": "1.8.6",
+    "mkfs_sha256": "544e2e502db2302710d7ffdb115eeb26bec374fb4a1ecf12c7aec1156dacc94c",
+    "fsck_sha256": "09bdee6a2dc7ccdc05547470d2b1f66dc5e1007890b8c3d8f1352e5767eb6b29",
+    "stock_payload_bytes": 79548416,
+    "rebuilt_payload_bytes": 79581184,
+    "rebuilt_payload_sha256": "8a49284f860bc024b75ee7ca6a4095eb39a6f0b71be6674531a5f2dadc5798d8",
+    "avb_payload_limit_bytes": 79790080,
+    "avb_payload_headroom_bytes": 208896,
+    "same_incompat_features": true,
+    "entries": 1034,
+    "regular_file_contents_compared": 796,
+    "selinux_labels_matched": 1034,
+    "symlink_modes_matched": 192,
+    "other_contents_and_checked_metadata_matched": true
+  },
+  "saved_geometry": {
+    "vendor_a_extent_sectors": 158512,
+    "sector_bytes": 512,
+    "partition_bytes": 81158144,
+    "super_prefix_sha256": "7b95938c4be8ee0d5e0d888571b285441b76030d6d844cc1ef0c73d00ccfb63b"
+  },
+  "avb": {
+    "footer_output_bytes": 81158144,
+    "footer_output_sha256": "d81e6dc336458a8222ebf994b94d74477342c330dd0eed1f1c5a372c17990c83",
+    "fec_tool_sha256": "d02174c8db5436a45c6293d537987951954c41ca1bc209ab9f30dc313f5b6c02",
+    "fec_roots": 2,
+    "fec_bytes": 638976,
+    "verity_tree_bytes": 634880,
+    "prior_root_digest": "d803c5b19cfe44fd51021e301e6b04731ddb9401a57449040ace9f947fa21ac7",
+    "rebuilt_root_digest": "c4cd1277729277292a73eee3609388611eb1c894b77e254c9359aa48f1ff07d3",
+    "rebuilds_byte_identical": 2,
+    "updated_chain_passed": true,
+    "root_replacements": ["vendor"],
+    "unchanged_root_descriptors": 28,
+    "root_signing_key": "disposable_software_test",
+    "mixed_root_vendor_pairs_rejected": 2,
+    "simulated_partial_vendor_write_rejected": true,
+    "host_file_restore_passed": true
+  },
+  "evidence_sha256": {
+    "on_image_metadata": "af8d0dadd0861d410ee70c85d072a079009664b9ea1769dabef6791c2a3d8057",
+    "extracted_contents": "e4093cb230fd85ca34a3c3c8ffb5e7fde2f488c26517e9d2782cb5e8d6c2128e",
+    "updated_descriptors": "b94029d5728dc1dd9ea7a5af8f7ae546659c832c671748f076918cbf4f9015f7",
+    "updated_chain": "1b36b998de2e43abb6ead6db0efd779f8b35f5516e952a719f4f560cc9ed2331",
+    "baseline_and_restored_chain": "7ec4dbf3b9934fdd8d75e8dc54fbc41a19f6e51a1461b403fc6e19c25e4dfe52"
+  },
+  "shipping_policy_changed": false,
+  "installer_supports_vendor_a_write": false,
+  "live_vendor_hash_verified": false,
+  "hardware_boot_or_restore_tested": false
+}
