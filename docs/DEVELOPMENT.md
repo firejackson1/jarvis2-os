@@ -2572,3 +2572,15 @@ without private scripts, server access or an AI operator.
   Wrong expected Recovery hash failed without preparing files.
   [Portable Recovery trial](../manifests/148a63d-portable-recovery-shell-trial.json).
   All 224 host tests and eight Java checks passed.
+
+- Verified the signed Recovery shell trial in a fresh recipient setup.
+  The 27-file operator source bundle was reproduced and passed 78 tests
+  after extraction. The verifier accepted all 40 files, including the
+  33 original payloads, and rejected the old receipt pin. Native preflight
+  verified seven target sizes and seven saved rollback hashes.
+- Replayed the staged writer with seven deliberate interruptions on host
+  files. Each active writer blocked restore. After it stopped, all seven
+  saved hashes and the protected ranges matched. Independently rehashed
+  the seven journals. Jarvis2 installation and rollback remain unverified.
+  [Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json).
+  All 224 repository host tests and eight Java checks passed.

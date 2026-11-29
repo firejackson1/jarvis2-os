@@ -304,6 +304,10 @@ publication by this policy decision alone.
   Reconstruct the exact recovery through normal LCARS preflight and verify
   backward compatibility with the original 148a63d ZIP.
   [Portable Recovery trial](../manifests/148a63d-portable-recovery-shell-trial.json)
+- [x] Verify the 40-file private Recovery shell trial set with the extracted
+  operator tools. Run native saved-fit and interrupt each of the seven
+  target writes on host files. Verify every restore hash and journal.
+  [Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json)
 - [ ] Verify recovery entry, USB ADB/fastbootd, Android reboot and stock restoration paths.
 - [x] Document the exact verified-boot failures between writes and what
   remains unverified before Recovery. The `148a63d` and r2 audits each

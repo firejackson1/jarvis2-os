@@ -132,9 +132,10 @@ incomplete saved slot B layout was refused.
 
 ### Reproduce the private Recovery shell trial
 
-Use `tools/prepare-lcars-install.py` from the current Jarvis2 OS checkout
-with the same pinned recovery source, stock images, tool kit and root key
-digest used above. Use the separately named
+Use `tools/prepare-lcars-install.py` from the updated
+[private trial delivery](CANDIDATE_PACKAGING.md#verify-the-complete-download-set)
+or the current Jarvis2 OS checkout. Use the same pinned recovery source, stock
+images, tool kit and root key digest used above. Use the separately named
 `jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip`
 and pass its SHA-256
 `fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135`
@@ -146,7 +147,12 @@ candidate ZIP still reproduce the original Recovery.
 
 The resulting `verification.json` without saved-fit arguments has SHA-256
 `1faca22cd63dc24a8d022301b35ff3a0112ec491b2f9c9a4a1a66aae666f8fe1`.
-Hardware acceptance of the trial remains unverified.
+With the saved slot A fit arguments and capture recorded in the delivery
+receipt, the fresh recipient produced verification SHA-256
+`c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56`.
+The file-backed rehearsal restored all seven saved targets after seven
+separate interruptions. Hardware acceptance of the trial remains unverified.
+[Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json)
 [Portable Recovery trial](../manifests/148a63d-portable-recovery-shell-trial.json)
 
 ### Check a saved layout and restore files

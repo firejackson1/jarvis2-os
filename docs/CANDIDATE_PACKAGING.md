@@ -280,6 +280,26 @@ the [audio policy source archive](USERSPACE_NOTICES.md#configurable-audio-policy
 the [rollback and boot-chain reports](RESTORE_PLAN.md#interrupted-writes-on-all-seven-148a63d-targets),
 and the [signed security and SELinux receipt](../manifests/148a63d-static-security.json).
 
+The private Recovery shell trial delivery adds five payloads to the original
+148a63d set. All 33 original payloads retain their hashes. The 40-file set
+contains the original ZIP, the trial ZIP, both operator bundles and the
+trial's AVB and reconstruction receipts. Use the new operator bundle for the
+trial. Verify its SHA-256 before extracting it.
+
+- `jarvis2-lcars-operator-tools-0edfbd1.tar.gz` has SHA-256
+  `12c7a12bc2ca06dc687d93b8e24f6338827c8869f7fcb43b1f3267ce1113369f`.
+- `release-asset-receipt.json` has SHA-256
+  `9f4b53c3eb14edcb64c393f726f7e0ea923266df2e48d72a61469d2cbe69fe47`.
+
+Use that receipt pin with the extracted `tools/verify-release-assets.py`.
+Then follow the [private trial preflight](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial).
+A fresh recipient reproduced all seven trial images and verified seven saved
+restore hashes against native slot A metadata. A separate file-backed
+replay restored the exact saved bytes after interruption at each of the
+seven targets. USB, installation and rollback still need hardware
+verification.
+[Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json)
+
 Keep license review, signature trust and device qualification as separate
 release checks.
 

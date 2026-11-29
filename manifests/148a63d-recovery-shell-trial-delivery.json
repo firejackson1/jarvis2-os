@@ -1,0 +1,190 @@
+{
+  "all_seven_journals_rehashed": true,
+  "file_backed_restore": {
+    "archive_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+    "dry_run_persistent_requests": 0,
+    "dry_run_targets": 7,
+    "format": 1,
+    "hardware_contacted": false,
+    "historical_slot_b_has_logical_extents": false,
+    "installer_sha256": "9fa393418f75f3e5e4bfb6e6322dc4ff2531ee2bf61a81a3791ddd4ab7891fc7",
+    "interruption_cases": {
+      "init_boot_a": {
+        "active_writer_refused_without_new_writes": true,
+        "direct_restore_exact": true,
+        "install_targets_attempted": 4,
+        "journal_sha256": "03194dccd4fe10194d0cbc8e2363f1252488b36c856183eb60dc65293d75ba23",
+        "mixed_write_prefix_bytes": 4194304,
+        "old_new_and_partial_state_verified": true,
+        "prefix_alignment": 4096,
+        "protected_prefix_physical_and_logical_bytes_equal": true,
+        "restore_targets_written": 4
+      },
+      "product_a": {
+        "active_writer_refused_without_new_writes": true,
+        "direct_restore_exact": true,
+        "install_targets_attempted": 3,
+        "journal_sha256": "464667b71aff6f192d01b1ca0cdde247abe2ea126fd51053ad8b1859099b0c04",
+        "mixed_write_prefix_bytes": 270974976,
+        "old_new_and_partial_state_verified": true,
+        "prefix_alignment": 4096,
+        "protected_prefix_physical_and_logical_bytes_equal": true,
+        "restore_targets_written": 3
+      },
+      "system_a": {
+        "active_writer_refused_without_new_writes": true,
+        "direct_restore_exact": true,
+        "install_targets_attempted": 1,
+        "journal_sha256": "09dc0f5d6a152541d87f47c9d8707b6757ed306cd050f4477ccde37629ca9cdd",
+        "mixed_write_prefix_bytes": 241565696,
+        "old_new_and_partial_state_verified": true,
+        "prefix_alignment": 4096,
+        "protected_prefix_physical_and_logical_bytes_equal": true,
+        "restore_targets_written": 1
+      },
+      "system_ext_a": {
+        "active_writer_refused_without_new_writes": true,
+        "direct_restore_exact": true,
+        "install_targets_attempted": 2,
+        "journal_sha256": "2b461c92a2c3389ea2d8460409e4181f6dde6485545a36a72c3c6b0f00b2d06a",
+        "mixed_write_prefix_bytes": 48078848,
+        "old_new_and_partial_state_verified": true,
+        "prefix_alignment": 4096,
+        "protected_prefix_physical_and_logical_bytes_equal": true,
+        "restore_targets_written": 2
+      },
+      "vbmeta_a": {
+        "active_writer_refused_without_new_writes": true,
+        "direct_restore_exact": true,
+        "install_targets_attempted": 7,
+        "journal_sha256": "8a42ba539a52c9e30525979fc02667955da7698b7e08e127c5b06297cfc79377",
+        "mixed_write_prefix_bytes": 8192,
+        "old_new_and_partial_state_verified": true,
+        "prefix_alignment": 4096,
+        "protected_prefix_physical_and_logical_bytes_equal": true,
+        "restore_targets_written": 7
+      },
+      "vbmeta_system_a": {
+        "active_writer_refused_without_new_writes": true,
+        "direct_restore_exact": true,
+        "install_targets_attempted": 6,
+        "journal_sha256": "881f9fd7ae7b5d1b0f3539ccf2ee7b8badf36d29456fd77f9b3c4e1caaa57f47",
+        "mixed_write_prefix_bytes": 3072,
+        "old_new_and_partial_state_verified": true,
+        "prefix_alignment": 512,
+        "protected_prefix_physical_and_logical_bytes_equal": true,
+        "restore_targets_written": 6
+      },
+      "vendor_boot_a": {
+        "active_writer_refused_without_new_writes": true,
+        "direct_restore_exact": true,
+        "install_targets_attempted": 5,
+        "journal_sha256": "9b22d20c74610921be9f6a37537283605079ed37ec677b04b317c0377f906914",
+        "mixed_write_prefix_bytes": 33554432,
+        "old_new_and_partial_state_verified": true,
+        "prefix_alignment": 4096,
+        "protected_prefix_physical_and_logical_bytes_equal": true,
+        "restore_targets_written": 5
+      }
+    },
+    "layout_reader_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+    "partition_write_order": [
+      "system_a",
+      "system_ext_a",
+      "product_a",
+      "init_boot_a",
+      "vendor_boot_a",
+      "vbmeta_system_a",
+      "vbmeta_a"
+    ],
+    "physical_power_loss_tested": false,
+    "protected_logical_extents": 5,
+    "protected_physical_fixture_files": 16,
+    "recovery_reentry_tested": false,
+    "saved_fit_preflight_sha256": "c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56",
+    "saved_prefix_sha256": "3cdf92f104aeaccbd7ffb0054facb10f57370faff38d587917a71b3d77dbc173",
+    "scope": "Actual staged operator installer with native LP geometry and exact signed Recovery shell trial and old images. Every mutable backing path is a regular host file.",
+    "simulated_write_requests": 56
+  },
+  "file_backed_restore_receipt_sha256": "1a16e27e16fb4b0cf578aa814e00029e0a965b2dcf964d32eeb5451028030638",
+  "files_verified_including_delivery_metadata": 40,
+  "format": 1,
+  "fresh_operator_bundle": {
+    "archive": "jarvis2-lcars-operator-tools-0edfbd1.tar.gz",
+    "bytes": 72665,
+    "member_count": 27,
+    "repeated_export_matches": true,
+    "scoped_source_privacy_review_passed": true,
+    "sha256": "12c7a12bc2ca06dc687d93b8e24f6338827c8869f7fcb43b1f3267ce1113369f",
+    "source_commit": "0edfbd1c533fef2a9ebb053aaca64ec8a895b6ff",
+    "source_files_and_modes_verified": true
+  },
+  "incorrect_old_delivery_pin_refused": true,
+  "inherited_payload_count_verified_byte_identical": 33,
+  "new_payloads": [
+    {
+      "bytes": 2424,
+      "file": "jarvis2-148a63d-portable-recovery-shell-trial.json",
+      "role": "trial-zip-and-preflight-reproducibility",
+      "sha256": "c6e120f2997271e3cfabcfbbd126e319226b1949638645085b400b453e8dfeb9"
+    },
+    {
+      "bytes": 6977,
+      "file": "jarvis2-148a63d-recovery-shell-avb-trial.json",
+      "role": "trial-signed-avb-and-saved-fit",
+      "sha256": "871b46dfa326099618c0957581660a9ab400e4fc430e2a71e34c37315cc287ba"
+    },
+    {
+      "bytes": 10868,
+      "file": "jarvis2-148a63d-recovery-shell-trial-intermediate-states.json",
+      "role": "trial-avb-interruption-matrix",
+      "sha256": "9447bfc23039f45eb5fecb8477425dab5c6dd2f09f93f7f666b59d13d54ae3c8"
+    },
+    {
+      "bytes": 72665,
+      "file": "jarvis2-lcars-operator-tools-0edfbd1.tar.gz",
+      "role": "operator-source-for-signed-recovery-shell-trial",
+      "sha256": "12c7a12bc2ca06dc687d93b8e24f6338827c8869f7fcb43b1f3267ce1113369f"
+    },
+    {
+      "bytes": 547469928,
+      "file": "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip",
+      "role": "private-signed-recovery-shell-trial-candidate",
+      "sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135"
+    }
+  ],
+  "original_delivery_receipt_sha256": "73c397d6153196d68c4c464d7b5e91659d32f370bb307e943c78f4cf3c5eef9e",
+  "packaged_host_tests_passed": 78,
+  "payload_bytes_verified": 1955104608,
+  "payloads_verified": 38,
+  "public_binary_published": false,
+  "recipient_asset_verification_sha256": "757395c1bede70ac421a7de0f4ff0b32d60d582d0c87d7d3e0f5152227d38fc2",
+  "recipient_preflight_with_saved_fit_sha256": "c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56",
+  "saved_fit": {
+    "candidate_images_fit": 7,
+    "capture_sha256": "262b654626071d8948bf64bc2d9dea570e3eac28c3856b47d296485c03e38591",
+    "installation_authorized": false,
+    "live_device_verified": false,
+    "lpdump_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+    "matched_shared_metadata_views": true,
+    "other_slot_foundation_allocated": false,
+    "restore_images_verified": 7,
+    "super_prefix_sha256": "3cdf92f104aeaccbd7ffb0054facb10f57370faff38d587917a71b3d77dbc173",
+    "target_slot": "a",
+    "untargeted_stock_references_verified": [
+      "boot",
+      "dtbo",
+      "odm",
+      "odm_dlkm",
+      "odm_ext",
+      "oem",
+      "system_dlkm",
+      "vendor",
+      "vendor_dlkm"
+    ]
+  },
+  "scope": "Private complete download verification and exact host-file rollback rehearsal for the signed Recovery shell trial.",
+  "staged_delivery_receipt_sha256": "9f4b53c3eb14edcb64c393f726f7e0ea923266df2e48d72a61469d2cbe69fe47",
+  "trial_archive_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "trial_hardware_installation_or_restore_verified": false
+}
