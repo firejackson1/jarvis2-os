@@ -209,10 +209,10 @@ environment. The live read-only slot A rehearsal used the ARM64 helper with
 SHA-256 `9f19336e3c34683bf8bb67703976289212a4940183d0e92850f523371b8a4251`.
 It used the guarded RAM boot image with SHA-256
 `b5b15daaa93b43e6f5102349ca9099e7b622b99a100cde82825f93a90c24892b`.
-Both were reproduced byte for byte in the recovery worktree using the
-original pinned guard ramdisk and Android recovery build inputs. This
-rehearsal verified both dry runs while eMMC stayed read-only. The inputs
-for that recovery fixture are still staged privately.
+Both were reproduced byte for byte from the pinned Android build, stock OTA
+and Alpine inputs using the published recovery source and recipe. Both
+hardware dry runs kept eMMC read-only.
+[Guard v6 replay and ARM64 helper recipe](https://github.com/firejackson1/jarvis2-os/blob/fd1b5ba46717326c8d9ede4ee355dd70eced9078/replay/guard-v6/README.md)
 
 A separate operator must qualify recovery transport and stage a reviewed native
 `dmctl` executable in recovery RAM or a supported existing location. Its exact
