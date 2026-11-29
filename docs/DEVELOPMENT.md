@@ -1,5 +1,26 @@
 # Development ledger
 
+## 2026-11-29 — strict policy readback from assembled images
+
+- Rebuilt archived `148a63d` userspace with the four reviewed native-user
+  policy files and three regenerated checksum files. Verified the original
+  checksum formula for each partition, including the one-byte Product
+  mapping input from the preserved build output.
+- Verified the new images fit the saved budgets. Native extraction and
+  direct EROFS readback checked unchanged contents and metadata, including
+  6,030 SELinux labels, 282 symlink modes and two binary capability xattrs.
+- Compiled all eight startup CIL inputs from the rebuilt userspace and
+  reviewed vendor images. Two strict compiles and one init-mode compile
+  produced the same previously verified policy with zero failed assertions
+  and zero permissive domains. The stock ODM precompiled stamps differed.
+- Repeated AVB assembly with temporary keys and confirmed all six image
+  hashes and the LCARS Recovery binding. This rehearsal combines archived
+  `userdebug` userspace with native `user` policy. A full native `user` ROM,
+  installation, startup and rollback still need verification.
+  [Image rehearsal](../manifests/148a63d-strict-policy-image-rehearsal.json)
+- `tools/test-host.sh` passed 236 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — vendor policy in the offline AVB assembler
 
 - Added the reviewed vendor payload to stock-template mode. The assembler

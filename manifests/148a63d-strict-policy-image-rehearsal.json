@@ -1,0 +1,118 @@
+{
+  "archived_trial_rom_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "archived_userspace_variant": "userdebug",
+  "assembler_revision": "0f8c7ce300734713a736dc04d50e2fa13e07f488",
+  "avb": {
+    "assembly_repetitions": 2,
+    "files": {
+      "product.img": {
+        "bytes": 541949952,
+        "sha256": "db3d2969b689b55b6949978d2f7e419f45dfeedbc10eb2cd84ac7969f3b89647"
+      },
+      "system.img": {
+        "bytes": 483131392,
+        "sha256": "e4b17077baac26224de6215767de85f413149c42327c5efd0a7b3c71d99f9858"
+      },
+      "system_ext.img": {
+        "bytes": 96161792,
+        "sha256": "c312a40a5d48e3a96d129ea116c744df4b3874a16aa2972b05d5a0cc22349e33"
+      },
+      "vbmeta.img": {
+        "bytes": 2097152,
+        "sha256": "c84dba7c81800673a6d098873b36238cb3f3ca019617a960150e8c7438790575"
+      },
+      "vbmeta_system.img": {
+        "bytes": 2097152,
+        "sha256": "7f0b2554ec2028df82f2fb51e3eb7e8308ef7b54d575e9f13aab349c52652386"
+      },
+      "vendor.img": {
+        "bytes": 81158144,
+        "sha256": "d81e6dc336458a8222ebf994b94d74477342c330dd0eed1f1c5a372c17990c83"
+      }
+    },
+    "full_chain_audit_passed": true,
+    "outputs_match": true,
+    "report_sha256": "668092852593d65c4c4ccf245422a0973c429415d11b6dcb6774cef27b52e77a",
+    "retained_lcars_recovery_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703",
+    "temporary_software_keys": true
+  },
+  "compiled_policy": {
+    "bytes": 785445,
+    "compiler_sha256": "5d765568ed6dd73bc03a9baa433348a6d4fe980ef54e5c9d2635e349b7b0e181",
+    "matches_pinned_init_mode": true,
+    "permissive_domains": 0,
+    "precompiled_odm_stamp_matches": 0,
+    "readback_cil_files": 8,
+    "sha256": "d7cb2ca8bcee0e691476ab481b3ce6a71a770db3ddd7332bf2e4ff917acaf721",
+    "strict_neverallow_failures": 0,
+    "strict_repetitions": 2
+  },
+  "device_boot_or_restore_tested": false,
+  "device_source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "format": 1,
+  "full_native_user_rom_built": false,
+  "installer_integration_completed": false,
+  "policy_source": "replayed_native_user_cil",
+  "published_firmware_binaries": false,
+  "rebuild": {
+    "product": {
+      "after_payload_sha256": "9a26278c63863d8237089e2dd16bb4380941424d5162bd26d931410449cf068d",
+      "before_payload_sha256": "eb939e2116a48e3912d1120f987fd42006197c30fbf01586eb4e49798fc8e24f",
+      "capability_entries": 0,
+      "changed_paths": {
+        "etc/selinux/product_sepolicy.cil": "681a2ea1da07092555e7e55686becdbffe8127e6d767a6703cadd1694d0304de",
+        "etc/selinux/product_sepolicy_and_mapping.sha256": "e109c6bdd5e65e256f43f6c1ab54fc7531296df0fcfd4829299969012b521aa5"
+      },
+      "entries": 198,
+      "other_bytes_and_metadata_match": true,
+      "partition_bytes": 541949952,
+      "private_receipt_sha256": "f460b9eb96557a8b6a8eec229ea40778d746a5ad2407038cacc69120980318d6",
+      "raw_bytes": 109985792,
+      "raw_headroom_bytes": 423329792,
+      "selinux_labels": 198,
+      "stamp_mapping_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "stock_precompiled_stamp_rejected": true,
+      "symlinks": 4
+    },
+    "system": {
+      "after_payload_sha256": "b69e6366c8bcf10c2e4767242872d52ec1f2d529b05c71ad67929047e5e9df2d",
+      "before_payload_sha256": "6e965afab453be72c004052a216e6861b7bff123a74dbb6cf0a91ee0de60a722",
+      "capability_entries": 2,
+      "changed_paths": {
+        "system/etc/selinux/mapping/34.0.cil": "1ff6ec6b8a7ea75c15416c2d26cd7552876ff9a956e242d1739fc014a9ea244f",
+        "system/etc/selinux/plat_sepolicy.cil": "49fb1bc4f230e53567a157e62efbdc651b571afe500af750e8c9b9aff18aa595",
+        "system/etc/selinux/plat_sepolicy_and_mapping.sha256": "164b092675d569a1f0aeadbe372d5b08da36df32dac0bee9f36ec1b7b7d4dc25"
+      },
+      "entries": 2597,
+      "other_bytes_and_metadata_match": true,
+      "partition_bytes": 483131392,
+      "private_receipt_sha256": "1959183d6b5992ad9e47c8cea2b54bbea0e69bb6b76c70f65f8141b6cbd4b3be",
+      "raw_bytes": 440881152,
+      "raw_headroom_bytes": 34537472,
+      "selinux_labels": 2597,
+      "stamp_mapping_sha256": "a7c73fcc1b380621b0e69d10df6d46fc00e35b2f73e90b9bf58e5e56831903e2",
+      "stock_precompiled_stamp_rejected": true,
+      "symlinks": 278
+    },
+    "system_ext": {
+      "after_payload_sha256": "8756611edd996bf0d1bc6082d96f86eb13e7c1c3739622529ef9ad812df2c51a",
+      "before_payload_sha256": "7bc7a3a1ce44777723f847e706246384e76c64649ad52394b8c927e1769bc291",
+      "capability_entries": 0,
+      "changed_paths": {
+        "etc/selinux/system_ext_sepolicy.cil": "e0fec130368447bff829d9196bfa764408cc2be2a5c2c1241f9ae9e1f0be7bf0",
+        "etc/selinux/system_ext_sepolicy_and_mapping.sha256": "38b39215a6b51fe58d81fed09159d93f10c004d616ccebb81de0b4cdebed5cc1"
+      },
+      "entries": 3235,
+      "other_bytes_and_metadata_match": true,
+      "partition_bytes": 96161792,
+      "private_receipt_sha256": "815b18a656d4bbc2390808c0c5f8b84a7c10f0ff66634fc754aaf0a71b8b3ff7",
+      "raw_bytes": 62091264,
+      "raw_headroom_bytes": 32468992,
+      "selinux_labels": 3235,
+      "stamp_mapping_sha256": "3abe3cc54b0a701ff8931503c544dae5e1aa22cc2a041413294947329f74eff0",
+      "stock_precompiled_stamp_rejected": true,
+      "symlinks": 0
+    }
+  },
+  "stock_vendor_release": "15640252"
+}
