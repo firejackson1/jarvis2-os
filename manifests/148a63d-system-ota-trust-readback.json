@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "signed_target_files_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+  "system_ota_trust": {
+    "path": "system/system/etc/security/otacerts.zip",
+    "certificate_member": "releasekey.x509.pem",
+    "certificate_sha256": "121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46",
+    "archive_sha256": "82b806e48fe1f91679712147eaa5d05604eab48e9c8b464ba27b32da18b34797",
+    "signed_archive_member": "SYSTEM/etc/security/otacerts.zip"
+  },
+  "verified_feature_files": 21,
+  "historical_host_path_refused": true,
+  "historical_certificate_digest_still_matched": true,
+  "recovery_verification_trust_checked": false,
+  "hardware_contacted": false,
+  "new_signing_performed": false
+}

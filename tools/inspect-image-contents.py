@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Extract offline EROFS images and inspect packaging; does not certify AVB or boot."""
-import argparse,hashlib,importlib.util,json,re,stat,subprocess,sys,zipfile
+import argparse,base64,binascii,hashlib,importlib.util,io,json,re,stat,subprocess,sys,zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -105,6 +105,60 @@ def verify_archive_filesystems(images, target_files, target_files_sha256):
     return {'target_files_sha256': target_files_sha256, 'filesystems': filesystems}
 
 
+def verify_system_ota_trust(work, expected_sha256, *, target_files=None):
+    """Verify the userspace trust archive in the supported Jarvis2 layout."""
+    work = work.resolve()
+    path = work / 'system/system/etc/security/otacerts.zip'
+    matches = {entry for part in PARTS for entry in (work / part).rglob('otacerts.zip')}
+    if matches != {path} or path.resolve() != path or not path.is_file():
+        raise ValueError('Expected exactly one system OTA trust archive in userspace')
+    limit = 65536
+    with path.open('rb') as stream:
+        contents = stream.read(limit + 1)
+    if len(contents) > limit:
+        raise ValueError('System OTA trust archive exceeds the size limit')
+
+    member = 'releasekey.x509.pem'
+    with zipfile.ZipFile(io.BytesIO(contents)) as certs:
+        if certs.namelist() != [member]:
+            raise ValueError('System OTA trust archive must contain only releasekey.x509.pem')
+        info = certs.getinfo(member)
+        if (info.flag_bits & 1 or stat.S_IFMT(info.external_attr >> 16) not in (0, stat.S_IFREG) or
+                not 0 < info.file_size <= 16384):
+            raise ValueError('Invalid system OTA certificate archive entry')
+        lines = certs.read(info).splitlines()
+    if (len(lines) < 3 or lines[0] != b'-----BEGIN CERTIFICATE-----' or
+            lines[-1] != b'-----END CERTIFICATE-----'):
+        raise ValueError('Expected one PEM-encoded system OTA certificate')
+    try:
+        der = base64.b64decode(b''.join(lines[1:-1]), validate=True)
+    except binascii.Error as error:
+        raise ValueError('Expected one PEM-encoded system OTA certificate') from error
+    certificate = hashlib.sha256(der).hexdigest()
+    if certificate != expected_sha256:
+        raise ValueError('Expected system OTA certificate fingerprint differs from the pinned SHA-256')
+    result = subprocess.run(['openssl', 'x509', '-inform', 'DER', '-outform', 'DER'],
+                            input=der, capture_output=True, check=False)
+    if result.returncode or result.stdout != der:
+        raise ValueError('System OTA entry must be exactly one valid X.509 certificate')
+    record = {'path': str(path.relative_to(work)), 'certificate_member': member,
+              'certificate_sha256': certificate, 'archive_sha256': hashlib.sha256(contents).hexdigest()}
+    if target_files is not None:
+        archive_member = 'SYSTEM/etc/security/otacerts.zip'
+        with zipfile.ZipFile(target_files) as signed:
+            members = unique_archive_members(signed)
+            userspace = {name for name in members
+                         if name.partition('/')[0].lower() in PARTS and name.endswith('/otacerts.zip')}
+            if userspace != {archive_member}:
+                raise ValueError('Expected exactly one system OTA trust archive in the signed userspace')
+            entry = members[archive_member]
+            if (entry.flag_bits & 1 or stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG) or
+                    entry.file_size != len(contents) or signed.read(entry) != contents):
+                raise ValueError('System OTA trust archive differs from the signed archive')
+        record['signed_archive_member'] = archive_member
+    return record
+
+
 def inspect_build_identity(work, build_number, build_epoch, build_variant=None):
     errors = []
     variant = r'[^:/\s]+' if build_variant is None else re.escape(build_variant)
@@ -181,7 +235,7 @@ def inspect_trees(work,policy):
 
 def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None,
                    expected_build_number=None,expected_build_epoch=None,expected_build_variant=None,
-                   check_release_features=False):
+                   check_release_features=False, expected_system_ota_cert_sha256=None):
     images=images.resolve();work=work.resolve()
     if any(work==base or base in work.parents for base in (images,ROOT.resolve())):
         raise ValueError('Extraction output must be outside input directories')
@@ -190,6 +244,9 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
         raise ValueError('Both signed target-files archive and its SHA-256 pin are required')
     if check_release_features and target_files is None:
         raise ValueError('Release feature review requires a pinned signed target-files archive')
+    if (expected_system_ota_cert_sha256 is not None and
+            not re.fullmatch(r'[0-9a-f]{64}', expected_system_ota_cert_sha256)):
+        raise ValueError('Expected a lowercase SHA-256 for the system OTA certificate')
     if (expected_build_number is None) != (expected_build_epoch is None):
         raise ValueError('Both the expected build number and UTC epoch are required')
     if expected_build_variant is not None:
@@ -223,6 +280,8 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
         if image.stat().st_size!=record['bytes'] or sha(image)!=record['sha256']:
             raise ValueError('Input image changed during inspection: '+name)
     features = verify_release_features(work, target_files) if check_release_features else None
+    ota_trust = (verify_system_ota_trust(work, expected_system_ota_cert_sha256, target_files=target_files)
+                 if expected_system_ota_cert_sha256 is not None else None)
     if binding is not None and sha(target_files) != target_files_sha256:
         raise ValueError('Signed target-files archive changed during image inspection')
     policy = {'launcher_sha256': expected}
@@ -238,6 +297,8 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
         report['signed_target_files_filesystem_binding'] = binding
     if features is not None:
         report['matching_feature_members'] = features
+    if ota_trust is not None:
+        report['system_ota_trust'] = ota_trust
     if expected_build_number is not None:
         report['expected_userspace_build'] = {'number': expected_build_number, 'epoch_utc': expected_build_epoch,
                                               'partitions_checked': list(PARTS)}
@@ -254,6 +315,8 @@ if __name__=='__main__':
     p.add_argument('--signed-target-files-sha256')
     p.add_argument('--verify-release-features', action='store_true',
                    help='Compare all tracked release files with the pinned signed archive')
+    p.add_argument('--expected-system-ota-cert-sha256',
+                   help='Verify the pinned public X.509 fingerprint in userspace OTA trust')
     p.add_argument('--expected-build-number')
     p.add_argument('--expected-build-epoch')
     p.add_argument('--expected-build-variant', choices=('user', 'userdebug', 'eng'))
@@ -262,4 +325,5 @@ if __name__=='__main__':
                    target_files_sha256=a.signed_target_files_sha256,
                    expected_build_number=a.expected_build_number,expected_build_epoch=a.expected_build_epoch,
                    expected_build_variant=a.expected_build_variant,
-                   check_release_features=a.verify_release_features)
+                   check_release_features=a.verify_release_features,
+                   expected_system_ota_cert_sha256=a.expected_system_ota_cert_sha256)

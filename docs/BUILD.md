@@ -179,7 +179,8 @@ python3 tools/inspect-image-contents.py /path/to/final-images \
   --signed-target-files /path/to/signed-target-files.zip \
   --signed-target-files-sha256 <trusted-signed-archive-sha256> \
   --expected-build-number "$BUILD_NUMBER" --expected-build-epoch "$BUILD_DATETIME" \
-  --expected-build-variant user --verify-release-features
+  --expected-build-variant user --verify-release-features \
+  --expected-system-ota-cert-sha256 "$OTA_CERT_SHA256"
 ```
 
 The report records the archive hash and the complete EROFS byte range and digest
@@ -195,6 +196,12 @@ supplies the paths. The independently pinned archive supplies the expected
 content for this build. The report includes each matched file's size and
 SHA-256. Keep it with the release patch and signing reports.
 [Signed feature readback](../manifests/148a63d-signed-feature-member-readback.json)
+
+Set `OTA_CERT_SHA256` to the approved certificate's DER SHA-256 from
+trusted public signing material. The inspector checks the sole userspace
+OTA trust archive, its certificate basename and expected fingerprint.
+With the signed target-files input, it also checks the archive bytes
+against the matching userspace member. [System OTA trust readback](../manifests/148a63d-system-ota-trust-readback.json)
 
 Take the number, UTC epoch and variant from the trusted build invocation.
 The build identity check rejects stale, missing or repeated values in the

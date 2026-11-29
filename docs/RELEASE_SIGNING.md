@@ -368,6 +368,14 @@ No recovery trust archive was present in that input, so this proves neither
 recovery trust replacement nor a rebuilt final image. Inventory the new input
 again rather than assuming its trust paths/metadata match this old rehearsal.
 
+Run the [final image inspector](BUILD.md#inspect-the-generated-images-themselves)
+with `--expected-system-ota-cert-sha256` and the pinned signed archive. It
+checks the canonical userspace path, a single named X.509 certificate, its
+DER fingerprint, and byte equality with the signed archive. Verified
+`148a63d` files pass. The earlier extracted system image with a host path
+inside the ZIP fails even though its certificate fingerprint matches.
+Inspect recovery verification trust separately. [System OTA trust readback](../manifests/148a63d-system-ota-trust-readback.json)
+
 Use the freshly installed `out/host/linux-x86/bin/sign_target_files_apks` after
 building the tool, and record its exact executable hash. A historical executable
 under `out/soong/host/linux-x86/bin` can remain stale even when the installed

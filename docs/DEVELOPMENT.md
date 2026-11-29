@@ -1,5 +1,18 @@
 # Development ledger
 
+## 2026-11-29 — final userspace OTA trust
+
+- Added an optional pinned X.509 fingerprint check to the image inspector.
+  It requires one userspace trust archive, with one canonical certificate,
+  and compares archive bytes with the signed target-files input.
+- The archived signed images matched the expected certificate and all 21
+  tracked files. The historic signer output embedded a host path in the
+  certificate entry and failed the check despite carrying the same
+  certificate. [System OTA trust readback](../manifests/148a63d-system-ota-trust-readback.json)
+- The host suite passed 261 Python tests, eight Java checks, the AVB fixture
+  and the source privacy audit. Final native image and recovery trust
+  checks are pending.
+
 ## 2026-11-29 — populated slot B rollback rehearsal
 
 - Saved-fit validation now requires one valid SHA-256 digest for every

@@ -1,4 +1,4 @@
-import hashlib,importlib.util,json,struct,tempfile,unittest,zipfile
+import hashlib,importlib.util,io,json,struct,subprocess,tempfile,unittest,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('image_contents',ROOT/'tools/inspect-image-contents.py')
@@ -159,6 +159,55 @@ class ImageContentsTests(unittest.TestCase):
    overlay.symlink_to(outside)
    with self.assertRaisesRegex(ValueError, 'Jarvis2TvControlsOverlay.apk'):
     module.verify_release_features(work, target)
+
+ def test_system_ota_trust_matches_pinned_public_certificate_and_archive(self):
+  with tempfile.TemporaryDirectory() as directory:
+   work = Path(directory)
+   cert = work / 'cert.pem'
+   subprocess.run(['openssl', 'req', '-x509', '-newkey', 'ec', '-pkeyopt',
+                   'ec_paramgen_curve:P-256', '-nodes', '-subj', '/CN=Jarvis2 test fixture',
+                   '-keyout', '/dev/null', '-out', cert], check=True, capture_output=True)
+   pem = cert.read_bytes()
+   der = subprocess.check_output(['openssl', 'x509', '-in', cert, '-outform', 'DER'])
+   expected = hashlib.sha256(der).hexdigest()
+   trust = work / 'system/system/etc/security/otacerts.zip'
+   trust.parent.mkdir(parents=True)
+   inner_member = 'releasekey.x509.pem'
+   outer_member = 'SYSTEM/etc/security/otacerts.zip'
+   archive = work / 'signed.zip'
+
+   def pack(path, members):
+    with zipfile.ZipFile(path, 'w') as zipped:
+     for name, data in members.items():
+      zipped.writestr(name, data)
+
+   pack(trust, {inner_member: pem})
+   pack(archive, {outer_member: trust.read_bytes()})
+   result = module.verify_system_ota_trust(work, expected, target_files=archive)
+   self.assertEqual(expected, result['certificate_sha256'])
+   self.assertEqual(outer_member, result['signed_archive_member'])
+   with self.assertRaisesRegex(ValueError, 'Expected system OTA certificate'):
+    module.verify_system_ota_trust(work, '0' * 64, target_files=archive)
+
+   mismatched_archive = io.BytesIO()
+   pack(mismatched_archive, {inner_member: pem, 'other.x509.pem': pem})
+   pack(archive, {outer_member: mismatched_archive.getvalue()})
+   with self.assertRaisesRegex(ValueError, 'differs from the signed archive'):
+    module.verify_system_ota_trust(work, expected, target_files=archive)
+   for members in [
+    {'/builder/private/releasekey.x509.pem': pem},
+    {inner_member: pem, 'other.x509.pem': pem},
+    {inner_member: pem + pem},
+   ]:
+    pack(trust, members)
+    with self.assertRaises(ValueError):
+     module.verify_system_ota_trust(work, expected)
+   pack(trust, {inner_member: pem})
+   another = work / 'product/otacerts.zip'
+   another.parent.mkdir()
+   another.write_bytes(trust.read_bytes())
+   with self.assertRaisesRegex(ValueError, 'exactly one system OTA'):
+    module.verify_system_ota_trust(work, expected)
 
  def test_release_feature_review_requires_authenticated_archive_before_extraction(self):
   with tempfile.TemporaryDirectory() as directory:
