@@ -1,0 +1,369 @@
+{
+  "candidate_mtp_apk_manifest_inspection": {
+    "method": "AAPT2 manifest tree of the extracted signed APK",
+    "package": "com.android.mtp",
+    "process": "android.process.media",
+    "shared_user": "android.media"
+  },
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "deployment_decision": "Keep these changes as compiler controls until the shell restrictions, vendor integration and full user ROM pass qualification.",
+  "format": 1,
+  "full_user_rom_built_from_scratch_policy": false,
+  "legacy_domain_and_shell_controls": {
+    "candidate_platform_seapp_contexts": {
+      "bytes": 4117,
+      "sha256": "ce2dfc570c77f264be6f1188a27c228e64a828e318d3256185d2e7444812463e"
+    },
+    "candidate_platform_seapp_contexts_has_mtp_domain_selector": false,
+    "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+    "device_contacted": false,
+    "format": 1,
+    "has_verified_runtime_vpn_mtp_or_shell_compatibility": false,
+    "named_files": {
+      "bin/mtpd": {
+        "candidate": null,
+        "stock": {
+          "bytes": 19812,
+          "sha256": "09a9d4098e117eee396ba0d5c45fc5f1a99affcf10a257af36222ec031f76c58"
+        }
+      },
+      "bin/pppd": {
+        "candidate": null,
+        "stock": {
+          "bytes": 178304,
+          "sha256": "a7d6b89d9c69e0dd3eb71ca8f58d998f08f18fb166e4ac7c7fe18c1a173c2bba"
+        }
+      },
+      "bin/pppoe_wrapper": {
+        "candidate": null,
+        "stock": null
+      },
+      "bin/racoon": {
+        "candidate": null,
+        "stock": {
+          "bytes": 178172,
+          "sha256": "b2520ad7fbbaa9b9e13a85351c54ce5965030d00ed06c2e5c3e3eabdcd0fd20a"
+        }
+      },
+      "lib/libmtp.so": {
+        "candidate": {
+          "bytes": 173404,
+          "sha256": "a79df2e8ff1115f3a1b51c55693331a3220fc9a0293dc756f8eadac048b8c150"
+        },
+        "stock": {
+          "bytes": 169272,
+          "sha256": "0275e09556cfcab38508e99976a3d7b42dc65edaa99592bd626a81243fc48de0"
+        }
+      },
+      "priv-app/MtpService/MtpService.apk": {
+        "candidate": {
+          "bytes": 1249929,
+          "sha256": "6f86ce349c59bb88790fcdc38c2f9e552cd9d12a2ff3352d038086172a75168e"
+        },
+        "stock": {
+          "bytes": 1174638,
+          "sha256": "b1cb42c676cf9957f00fabb8cecfcdc41a3b1c0d80fa094657dd54cedfb9ca25"
+        }
+      }
+    },
+    "original_policy_inputs_unchanged": true,
+    "prior_crosvm_control_sha256": "1e039d6b37c5ea5734522b134218cb9f057b977f36f5a5ee2c7fd5382162c0b0",
+    "scope": "Offline narrowing of inherited Android-14 daemon grants and overlapping platform file grants in scratch mixed-policy inputs.",
+    "shipping_policy_changed": false,
+    "source_grant_controls": {
+      "legacy": [
+        {
+          "class": "file",
+          "grant_site": "plat_pub_versioned.cil:10257",
+          "perms": [
+            "execute",
+            "execute_no_trans",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "subject": "racoon_34_0",
+          "target": "system_file_34_0"
+        },
+        {
+          "class": "file",
+          "grant_site": "plat_pub_versioned.cil:10258",
+          "perms": [
+            "create",
+            "lock",
+            "open",
+            "rename",
+            "setattr",
+            "unlink",
+            "watch",
+            "watch_reads"
+          ],
+          "subject": "racoon_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "dir",
+          "grant_site": "plat_pub_versioned.cil:10259",
+          "perms": [
+            "add_name",
+            "lock",
+            "open",
+            "remove_name",
+            "search",
+            "write"
+          ],
+          "subject": "racoon_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "dir",
+          "grant_site": "plat_pub_versioned.cil:9547",
+          "perms": [
+            "search"
+          ],
+          "subject": "mtp_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "file",
+          "grant_site": "plat_pub_versioned.cil:9755",
+          "perms": [
+            "execute",
+            "execute_no_trans",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "subject": "ppp_34_0",
+          "target": "system_file_34_0"
+        },
+        {
+          "class": "dir",
+          "grant_site": "plat_pub_versioned.cil:9756",
+          "perms": [
+            "add_name",
+            "lock",
+            "open",
+            "remove_name",
+            "search",
+            "write"
+          ],
+          "subject": "ppp_34_0",
+          "target": "vpn_data_file_34_0"
+        },
+        {
+          "class": "file",
+          "grant_site": "plat_pub_versioned.cil:9757",
+          "perms": [
+            "create",
+            "lock",
+            "open",
+            "rename",
+            "setattr",
+            "unlink",
+            "watch",
+            "watch_reads"
+          ],
+          "subject": "ppp_34_0",
+          "target": "vpn_data_file_34_0"
+        }
+      ],
+      "platform_shell": [
+        {
+          "class": "file",
+          "grant_site": "plat_sepolicy.cil:21502",
+          "perms": [
+            "execute",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "removed_subject_members": 119,
+          "subject": "base_typeattr_720",
+          "target": "shell_exec"
+        },
+        {
+          "class": "file",
+          "grant_site": "plat_sepolicy.cil:21503",
+          "perms": [
+            "execute",
+            "getattr",
+            "ioctl",
+            "lock",
+            "map",
+            "open",
+            "read",
+            "watch",
+            "watch_reads"
+          ],
+          "removed_subject_members": 119,
+          "subject": "base_typeattr_720",
+          "target": "toolbox_exec"
+        },
+        {
+          "class": "file",
+          "grant_site": "plat_sepolicy.cil:33419",
+          "perms": [
+            "execute_no_trans"
+          ],
+          "removed_subject_members": 59,
+          "subject": "jarvis2_diagnostic_base_typeattr_720_shell_exec",
+          "target": "shell_exec"
+        },
+        {
+          "class": "file",
+          "grant_site": "plat_sepolicy.cil:33422",
+          "perms": [
+            "execute_no_trans"
+          ],
+          "removed_subject_members": 59,
+          "subject": "jarvis2_diagnostic_base_typeattr_720_toolbox_exec",
+          "target": "toolbox_exec"
+        }
+      ]
+    },
+    "stock_vendor_wrapper_defined_disabled_with_explicit_seclabel": true,
+    "stock_vendor_wrapper_init_sha256": "c4730d2f82b0706bcaf21cb83114f445af43b0b14f4554a1b812f9f04d155b5d",
+    "strict_assertion_declarations_preserved_in_both_inputs": true,
+    "strict_failures": {
+      "inherited_scratch_controls": 11,
+      "legacy_and_shell_grants_narrowed": 3,
+      "legacy_grants_narrowed": 5,
+      "new": [],
+      "remaining": [
+        "plat_sepolicy.cil:11709 from system/sepolicy/public/hal_neverallows.te:38",
+        "plat_sepolicy.cil:11710 from system/sepolicy/public/hal_neverallows.te:38",
+        "plat_sepolicy.cil:11715 from system/sepolicy/public/hal_neverallows.te:54"
+      ]
+    }
+  },
+  "scope": "Strict offline Android user-policy replay with accumulated temporary controls.",
+  "strict_assertions_across_controls": [
+    25,
+    21,
+    16,
+    12,
+    11,
+    5,
+    3,
+    0
+  ],
+  "tv_tuner_socket_control": {
+    "added_permission_count": 0,
+    "before_binary_diagnostic_only": {
+      "bytes": 785481,
+      "sha256": "48e98f30e39e30a7305b46b7e8bc14fbc3f9416144511f30987b5f9f04027ebf"
+    },
+    "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+    "complete_user_rom_tested": false,
+    "device_contacted": false,
+    "existing_type_memberships_preserved": true,
+    "format": 1,
+    "legacy_control_sha256": "2fb380e67c5704a1f2d898c18cad318ff09352187c5556e72cb9581063ba3553",
+    "lost_permission_count": 44,
+    "no_permissive_domains_in_decoded_counterfactual": true,
+    "permissions_lost_for_tuner_self_socket": {
+      "rawip_socket": [
+        "append",
+        "bind",
+        "connect",
+        "create",
+        "getattr",
+        "getopt",
+        "ioctl",
+        "lock",
+        "map",
+        "read",
+        "setattr",
+        "setopt",
+        "shutdown",
+        "write"
+      ],
+      "tcp_socket": [
+        "accept",
+        "append",
+        "bind",
+        "connect",
+        "create",
+        "getattr",
+        "getopt",
+        "ioctl",
+        "listen",
+        "lock",
+        "map",
+        "read",
+        "setattr",
+        "setopt",
+        "shutdown",
+        "write"
+      ],
+      "udp_socket": [
+        "append",
+        "bind",
+        "connect",
+        "create",
+        "getattr",
+        "getopt",
+        "ioctl",
+        "lock",
+        "map",
+        "read",
+        "setattr",
+        "setopt",
+        "shutdown",
+        "write"
+      ]
+    },
+    "runtime_tuner_dependency_excluded": false,
+    "scope": "Offline strict counterfactual with all assertions enabled. Keep HAL network membership and narrow only its three conflicting self socket grant classes.",
+    "shipping_policy_changed": false,
+    "stock_image_tuner_artifact_scan": {
+      "odm": {
+        "matching_init_rc_count": 0,
+        "named_implementation_paths": [],
+        "tuner_vintf_paths": []
+      },
+      "oem": {
+        "matching_init_rc_count": 0,
+        "named_implementation_paths": [],
+        "tuner_vintf_paths": []
+      },
+      "vendor": {
+        "matching_init_rc_count": 0,
+        "named_implementation_paths": [],
+        "tuner_vintf_paths": []
+      }
+    },
+    "strict_assertions_after": 0,
+    "strict_assertions_prior": 3,
+    "strict_binary": {
+      "bytes": 785445,
+      "sha256": "d7cb2ca8bcee0e691476ab481b3ce6a71a770db3ddd7332bf2e4ff917acaf721"
+    },
+    "strict_compiler_flags": [
+      "-m",
+      "-M",
+      "true",
+      "-G",
+      "-c",
+      "30",
+      "-v"
+    ],
+    "strict_original_inputs_modified_in_place": false
+  }
+}

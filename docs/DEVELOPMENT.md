@@ -2533,3 +2533,13 @@ without private scripts, server access or an AI operator.
   policy, with stock inputs kept exact.
   [Crosvm policy receipt](../manifests/148a63d-crosvm-policy-control.json).
   All 222 host tests and eight Java checks passed.
+
+- Finished the strict mixed `user` policy replay with temporary controls.
+  Narrowing legacy VPN/MTP grants and overlapping shell grants reduced the
+  previous 11 failures to three. Removing 44 self-socket permissions from
+  the stock TV tuner policy domain cleared all three. The strict
+  compiler generated a policy with zero failed assertions and zero permissive
+  domains. The staged ROM retains its original policy. Vendor, shell and
+  tuner behavior still need hardware qualification.
+  [Strict policy replay](../manifests/148a63d-strict-policy-replay.json).
+  All 222 host tests and eight Java checks passed.

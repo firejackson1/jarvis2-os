@@ -213,6 +213,10 @@ publication by this policy decision alone.
   Compare all changed effective file permissions and verify the scoped
   scratch control removes only four crosvm permissions.
   [Crosvm policy receipt](../manifests/148a63d-crosvm-policy-control.json)
+- [x] Replay the cumulative offline controls to strict compilation success.
+  Verify zero failed assertions and zero permissive domains. Inventory
+  the legacy daemon files and measure the tuner HAL permission delta.
+  [Strict policy replay](../manifests/148a63d-strict-policy-replay.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

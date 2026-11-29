@@ -111,6 +111,16 @@ The narrow control requires editing a scratch copy of stock policy.
 Hardware and release-policy validation remain open.
 [Crosvm policy receipt](../manifests/148a63d-crosvm-policy-control.json)
 
+The combined offline controls now compile strictly with zero failed assertions
+and zero permissive domains. The signed ROM contains the modern MTP app and
+library. Its extracted system has no `pppd`, `racoon` or `mtpd` executable.
+The last control removes 44 effective TCP, UDP and raw-IP self-socket permissions
+from the stock tuner HAL domain. The retained vendor, ODM and OEM trees contain
+no matching tuner implementation, init service, or VINTF declaration in that
+scan. The policy replay still requires verification of device behavior, including
+shell callers from vendor domains. The signed `userdebug` package is unchanged.
+[Strict policy replay](../manifests/148a63d-strict-policy-replay.json)
+
 The saved slot A layout fit all seven target and restore images. A saved slot B
 view had no allocated logical foundation, so it cannot serve as a verified
 fallback. Both slots share userdata and logical partition metadata. A read-only
