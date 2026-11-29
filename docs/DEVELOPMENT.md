@@ -2595,3 +2595,14 @@ without private scripts, server access or an AI operator.
   The trial and current Recovery snapshot state remain unverified.
   [Read-only USB baseline](../manifests/148a63d-usb-runtime-baseline.json).
   All 224 host tests and eight Java checks passed.
+
+- Built a private USB-only RAM comparison using the stock recovery daemon,
+  authentication properties and SELinux policy. The two unpacked ramdisks
+  differ by the single `adbd self:process setcurrent` bit. Both boot
+  containers round-tripped with the same kernel and device tree. The startup
+  guard loads the USB dependency prefix, stops on physical disks and external
+  network interfaces, and keeps the normal recovery service disabled.
+  Nine host isolation fixtures passed. Boot, USB authentication and shell
+  behavior still need a hardware test.
+  [RAM recovery-shell comparison](../manifests/148a63d-ram-shell-comparison.json).
+  All 224 host tests and eight Java checks passed.

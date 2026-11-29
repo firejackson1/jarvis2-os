@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "purpose": "Offline control and trial for the stock Recovery ADB shell permission",
+  "installed_trial_receipt": "148a63d-recovery-shell-trial-delivery.json",
+  "shell_permission": "adbd self:process setcurrent",
+  "uncompressed_ramdisk_difference_bits": 1,
+  "reference_kernel_sha256": "d9ef1096d33fe9f431f4d0cb54f5604a57f5f2fd41b2b86e7c9d499b1571dbae",
+  "reference_dtb_sha256": "1542247558722727962aadeb648c855845cd1f9e5c391c70658650a0c92cca2d",
+  "adbd_sha256": "87ccc20cc92251dea4db9b8de21e04c4c96199f4eab31badab3a006fa39f223a",
+  "prop_default_sha256": "c1ce1f3d2c54eba94edc21da0ebadd5ace288d3620d72049c523ed6cd11db91e",
+  "preserved_authentication_properties": {
+    "secure": "1",
+    "adb_secure": "1",
+    "debuggable": "0",
+    "force_debuggable": "0"
+  },
+  "control": {
+    "image_sha256": "90bc5e9a460508a95624c7a90a23d8ab8b3936af2ae7623da050667e03c876ff",
+    "image_bytes": 36065280,
+    "policy_sha256": "4ee48e2831f4e2efda2192249a0cbf7750bc1290b953410158ff0d15bf62bcd5"
+  },
+  "trial": {
+    "image_sha256": "25436f1f27f223281d1331d8c8a40a5103058ab28cc19cec4484ec01e4a5061b",
+    "image_bytes": 36065280,
+    "policy_sha256": "8c63502b8b213fbc3af3faffeec9b40fa798805003c7189d84c582e63ab7e8d0"
+  },
+  "boot_container_roundtrip_verified": true,
+  "init_syntax_verified": true,
+  "usb_module_count": 25,
+  "included_storage_modules": [],
+  "enabled_init_services": [
+    "ueventd",
+    "adbd"
+  ],
+  "isolation_fixtures_passed": 9,
+  "hardware_boot_tested": false,
+  "hardware_usb_authentication_tested": false,
+  "hardware_recovery_shell_tested": false,
+  "persistent_device_writes": false
+}
