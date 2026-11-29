@@ -1,0 +1,250 @@
+{
+  "arm_library_git_blob": "5fc50b3f0fc3236b8135a0e8a2bda8c0dbd72717",
+  "arm_library_sha256": "96a5ccc2e1a3856437df445963769c6537f03fb67c5135f1679d3d903ffa5a85",
+  "av_revision": "402dbe885fd58af75e4c1d7e790fbf4bb22f29f9",
+  "candidate_build_and_license_files_checked": 8,
+  "candidate_module_input_records": {
+    "frameworks/av/NOTICE": {
+      "bytes": 17680,
+      "git_blob": "152be2059579780efa1e1ff9f914ff17af575bfe",
+      "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+    },
+    "frameworks/av/media/module/bqhelper/Android.bp": {
+      "bytes": 3063,
+      "git_blob": "c4dadd036552f4b0de253c9b69348de6b3bc38fe",
+      "sha256": "8f18f20ff9dabdbf5f3ac5d8eee268775c27cbca23f968e5d22ff38b679feb16"
+    },
+    "frameworks/av/media/module/bqhelper/FrameDropper.cpp": {
+      "apache_2_header": true,
+      "bytes": 2318,
+      "git_blob": "387ac5a6f4c9b3ae61318ba433815579f930d8c7",
+      "sha256": "faa88fc8c2191511ee9ef035079b1c9b742c6edb2b940ecb6b6b866b7e67e4ca"
+    },
+    "frameworks/av/media/module/bqhelper/GraphicBufferSource.cpp": {
+      "apache_2_header": true,
+      "bytes": 53810,
+      "git_blob": "3202cc55eee904cd07b466724df35644e9866500",
+      "sha256": "48294e3fb3c24fd026ef258741956a6d556c7eff7f0b86c0f07d2572cca5f3e7"
+    },
+    "frameworks/av/media/module/bqhelper/include/media/stagefright/bqhelper/ComponentWrapper.h": {
+      "apache_2_header": true,
+      "bytes": 1251,
+      "git_blob": "e27829b32f0c45bb0eff933266956c6d24600504",
+      "sha256": "5c2c9e34580085edd304c547d2c3a296745bef8fc1144fc146380b3f0939c109"
+    },
+    "frameworks/av/media/module/bqhelper/include/media/stagefright/bqhelper/FrameDropper.h": {
+      "apache_2_header": true,
+      "bytes": 1581,
+      "git_blob": "7e2909a9d2af434d8f6d2cd9313fe64df79bea57",
+      "sha256": "3fb6a99e298a50f9f2e3dda86c0bba149c97ab2e106f1358f4ae978ee555d685"
+    },
+    "frameworks/av/media/module/bqhelper/include/media/stagefright/bqhelper/GraphicBufferSource.h": {
+      "apache_2_header": true,
+      "bytes": 21959,
+      "git_blob": "4e4fbfdc626868241bcb62d6b05387d498ae1195",
+      "sha256": "a0fa881460fb6210c213bf234126cc9df1bceff1d03cb484a8842e9c09abef94"
+    },
+    "frameworks/native/Android.bp": {
+      "bytes": 2663,
+      "git_blob": "3992f82c3d630b22ea9ed39444fb6ca91765f4a7",
+      "sha256": "b38cc7b9966e4d500e183fb1f19f7b98fcc98fd4da26c6fe55a6c3d42013f331"
+    },
+    "frameworks/native/NOTICE": {
+      "bytes": 17680,
+      "git_blob": "152be2059579780efa1e1ff9f914ff17af575bfe",
+      "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+    },
+    "frameworks/native/libs/binderthreadstate/Android.bp": {
+      "bytes": 2272,
+      "git_blob": "48606136eb9b3f6ec04e6b9f70972e6ae03668f3",
+      "sha256": "096025b4405442da65d8c80a2ff8f2f5808774581f88a32f333ea475d45f838c"
+    },
+    "frameworks/native/libs/binderthreadstate/include/binderthreadstate/CallerUtils.h": {
+      "apache_2_header": true,
+      "bytes": 1913,
+      "git_blob": "54259d2dc4a81642b359f6297a42ae1a2aa1ca8e",
+      "sha256": "718bb7b916110abf201f784007611b6fda6ba0165362dffc345b73468afd5090"
+    },
+    "frameworks/native/libs/gui/Android.bp": {
+      "bytes": 10364,
+      "git_blob": "3c8df2bb295ee57cab9692029e24603be83923a4",
+      "sha256": "49b0fee00bd6bb8f05cd0fcb3cc5ae36837f5df8cd2a4b93afb249a225fa70bc"
+    },
+    "frameworks/native/libs/gui/BatchBufferOps.cpp": {
+      "apache_2_header": true,
+      "bytes": 4121,
+      "git_blob": "60aceb1bbd4179aeae463b9b729c5926e2071f45",
+      "sha256": "89f519f079cf7225c9d33ce12f93588f307afb4891cb336c34a0f39030b58fdf"
+    },
+    "frameworks/native/libs/gui/BufferItem.cpp": {
+      "apache_2_header": true,
+      "bytes": 8416,
+      "git_blob": "5beba02e63361ef6c57634d0fe403cb616455e2a",
+      "sha256": "3389ba006cd2f29d1d3045165b9199a1813e26eaa6028a5178de77471bc5b431"
+    },
+    "frameworks/native/libs/gui/BufferQueue.cpp": {
+      "apache_2_header": true,
+      "bytes": 4246,
+      "git_blob": "66cad03fecac1ebbdc7881df7e75c948b2126aec",
+      "sha256": "1f0b78e0f5c782762e5bafce96fe98ad86865fbe0f44e5fb1d8ea2a8e0887554"
+    },
+    "frameworks/native/libs/gui/BufferQueueConsumer.cpp": {
+      "apache_2_header": true,
+      "bytes": 32755,
+      "git_blob": "52172090aff734792e2d5c3daaba29209da32d49",
+      "sha256": "e3c0d8fadb2de48d5e02f84985bd6130c783d8b961ba10c188038f16998fbe18"
+    },
+    "frameworks/native/libs/gui/BufferQueueCore.cpp": {
+      "apache_2_header": true,
+      "bytes": 19841,
+      "git_blob": "2930154ad4c3228d0c9a7e6eeb1eeff09657cf38",
+      "sha256": "f2ac8f36f63e4038d3bb9af4e318939b7497db8d3f437249d71a46c8043453c5"
+    },
+    "frameworks/native/libs/gui/BufferQueueProducer.cpp": {
+      "apache_2_header": true,
+      "bytes": 66019,
+      "git_blob": "9a2343bffbcce625dfdb5dddcfb42d5aeeefc811",
+      "sha256": "8762ca20e3b0d7c1a0ebe80502f41cf38c0746b750a2060ecb18839e70949417"
+    },
+    "frameworks/native/libs/gui/BufferQueueThreadState.cpp": {
+      "apache_2_header": true,
+      "bytes": 1597,
+      "git_blob": "976c9b9d50f7491b213f12c69a71119704ea479b",
+      "sha256": "9a47c1ee6e44474d10161e15422c3d5711277454db8ecbe74134936054bba56c"
+    },
+    "frameworks/native/libs/gui/BufferSlot.cpp": {
+      "apache_2_header": true,
+      "bytes": 1032,
+      "git_blob": "b1cdc5d5f396b59f61e48969275e4fda26234e0b",
+      "sha256": "2f515dac464532c1d5f3689b19d33eb96f5a897be47a3d6ac8dd93933eb5c4ea"
+    },
+    "frameworks/native/libs/gui/FrameTimestamps.cpp": {
+      "apache_2_header": true,
+      "bytes": 28876,
+      "git_blob": "f3eb4e83aa857c8a9a12ca1e2283be039367fe75",
+      "sha256": "12465ba03bcfeffbe5cb107d1235aa36d55764c5eb888f69fb3e66024b4a8285"
+    },
+    "frameworks/native/libs/gui/GLConsumerUtils.cpp": {
+      "apache_2_header": true,
+      "bytes": 4602,
+      "git_blob": "a1c69e7d6d5680fcb501e8852563969703ae0494",
+      "sha256": "79dbe139fb30c3b1763b6f6ee87fdadc3ad068b63b5f7e93684663368d9c91da"
+    },
+    "frameworks/native/libs/gui/HdrMetadata.cpp": {
+      "apache_2_header": true,
+      "bytes": 4329,
+      "git_blob": "058cd9aa3bf9a37bb6ace2b5a24e429510f74817",
+      "sha256": "99cb7bbc861be3c4357b35a1d11a1001ffa19ecd65640d5fb0048c08390ae909"
+    },
+    "frameworks/native/libs/gui/IGraphicBufferProducerFlattenables.cpp": {
+      "apache_2_header": true,
+      "bytes": 13949,
+      "git_blob": "c8b9b6751d7b71537325b652ea84a7008f3e8ea0",
+      "sha256": "f650f91138af3f37e2d497546880caf8919e29dfff1734c3f3e1ceddf7b2bbc0"
+    },
+    "frameworks/native/libs/gui/aidl/android/gui/FrameEvent.aidl": {
+      "apache_2_header": true,
+      "bytes": 1034,
+      "git_blob": "aaabdb5b54765bb79e10fad8f4ea34db23b53485",
+      "sha256": "6d87d1d72a4a7c97edab086eed79d6e3080789ffc994437a6ee9913c30046379"
+    },
+    "frameworks/native/libs/gui/bufferqueue/1.0/Conversion.cpp": {
+      "apache_2_header": true,
+      "bytes": 52145,
+      "git_blob": "96679549b2d65742b565da530298e2c3bd19588c",
+      "sha256": "7ee96430ad752916d93da76be0d6ed707349e6917fe887921bb3348827a7cfee"
+    },
+    "frameworks/native/libs/gui/bufferqueue/1.0/H2BProducerListener.cpp": {
+      "apache_2_header": true,
+      "bytes": 1698,
+      "git_blob": "598c8dea9b9ed4c15859c0d3cc7d2ffe24ab58a2",
+      "sha256": "b78fddaced4b705cd03a0073b9caac1e49f6c6a9f05e69a77259b3113b530cb3"
+    },
+    "frameworks/native/libs/gui/bufferqueue/1.0/WProducerListener.cpp": {
+      "apache_2_header": true,
+      "bytes": 1452,
+      "git_blob": "56b64b9ddda4a66d2f9844ae71e14ee8a61e87e9",
+      "sha256": "58bf4dfa42a3b7f60f6cf7472d253ad476f3acbd97a29331a446754e7f66e679"
+    },
+    "frameworks/native/libs/gui/bufferqueue/2.0/B2HGraphicBufferProducer.cpp": {
+      "apache_2_header": true,
+      "bytes": 12109,
+      "git_blob": "c76d771262548a3a18b116252794ac1cb869a0d7",
+      "sha256": "17fe1fa0ac9f8adfc380a2c473e0db9007be07f806b4a3ea83d334bc1e3952b0"
+    },
+    "frameworks/native/libs/gui/bufferqueue/2.0/H2BProducerListener.cpp": {
+      "apache_2_header": true,
+      "bytes": 1683,
+      "git_blob": "b2bd1172d6b5b44378ed992545ade2f40e3c5c3a",
+      "sha256": "c06fc0f62bb7b087bbab9345503e52fca4b9dcb8621bf83f9f63ef297515f6a1"
+    },
+    "frameworks/native/libs/gui/bufferqueue/2.0/types.cpp": {
+      "apache_2_header": true,
+      "bytes": 8268,
+      "git_blob": "cbd6cad847edff9b567c8b5fd5657bac15a89e3b",
+      "sha256": "c02e53cddc0d8b09123c28f3bb3af9ee5902902471c57e972d778e495d010db4"
+    },
+    "frameworks/native/libs/gui/sysprop/Android.bp": {
+      "bytes": 711,
+      "git_blob": "cc33e4c27d1571123ea6fbe4d002c7b8d072ca05",
+      "sha256": "842bd0383aa1d75fba0ded8947c353d6a06e5edfc632e93f67901aeed2681914"
+    },
+    "frameworks/native/libs/gui/sysprop/LibGuiProperties.sysprop": {
+      "apache_2_header": true,
+      "bytes": 895,
+      "git_blob": "0d54711095e76566b5dc344fad649ab281b8d84b",
+      "sha256": "b70f99ecf1dcde59b7cf580c7cbf614cfca99960e292359de8ef8f3a9f1a43e2"
+    },
+    "frameworks/native/libs/input/Android.bp": {
+      "bytes": 4673,
+      "git_blob": "869458c407e8afe849274612cd0c3e585fa3f6ed",
+      "sha256": "df51ca0b0566adafae5e5fc44da6936ad7b606180320872f585160209e73205d"
+    },
+    "frameworks/native/libs/input/android/os/IInputConstants.aidl": {
+      "apache_2_header": true,
+      "bytes": 2192,
+      "git_blob": "dab843b48f9f9d0cb7550c2c8f343d533c747f39",
+      "sha256": "454802eda1cbb738a736d4596ef4484e9178219d2e71acfe5edd958d0d66cf91"
+    },
+    "frameworks/native/libs/input/android/os/InputConfig.aidl": {
+      "apache_2_header": true,
+      "bytes": 5989,
+      "git_blob": "4e644fff06174861760f4780aae15185b9bbaad6",
+      "sha256": "5f8e6cc4f2ff0d1efa98eafb93a8c9bbb94bfdd5fe61745e7a73b0c40cc835ea"
+    },
+    "frameworks/native/libs/input/android/os/InputEventInjectionResult.aidl": {
+      "apache_2_header": true,
+      "bytes": 1271,
+      "git_blob": "e80c2a52dc9857e7badd3f33422adce539bd6c62",
+      "sha256": "f8abdca5e801ee254945eed56045387d6c2f5dddd519b95d45d4c02ee7aa7ee7"
+    },
+    "frameworks/native/libs/input/android/os/InputEventInjectionSync.aidl": {
+      "apache_2_header": true,
+      "bytes": 1306,
+      "git_blob": "2d225fa452e4962bc5f91e4628fad922fb26d8ff",
+      "sha256": "3bed896ccedb9a8c2176ade9aa68f5e3f146750f4371ae56f0a14bafc74b85ab"
+    }
+  },
+  "compiled_symbol_presence": {
+    "android::BufferQueueProducer::getConsumerName": true,
+    "android::FrameDropper::shouldDrop": true,
+    "android::sysprop::LibGuiProperties::frame_event_history_size": true
+  },
+  "cpp_and_input_schema_files_checked": 30,
+  "format": 1,
+  "native_revision": "bfcf75076e562945bae131a4929f29a90d0d2481",
+  "scope": "Declared Android 14 r1 BufferQueue helper source inputs and selected symbols in the matching ARM snapshot ELF",
+  "snapshot_commit": "912e0c51bc2557a8d4b396bad1b6e39fe4c0b358",
+  "snapshot_build": 10185551,
+  "signed_vndk_apex_sha256": "26d8daa284b4eb457ab8c067b1ca417814a9aa2cf593a03624dbd618f0083ebe",
+  "signed_148a63d_apex_matches_r2": true,
+  "found_verbatim_notice_in_the_existing_packet": true,
+  "existing_helper_path_notice_associations": [
+    "3b83ef96387f14655fc854ddc3c6bd57"
+  ],
+  "upstream_framework_notice_content_id": "c1a3ff0b97f199c7ebcfdd4d3fed238e",
+  "upstream_framework_notice_sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc",
+  "historical_build_source_manifest_recovered": false,
+  "exact_binary_rebuild_verified": false,
+  "device_contacted": false
+}

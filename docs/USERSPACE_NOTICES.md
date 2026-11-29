@@ -370,9 +370,59 @@ the Android 14 r1 tree by Git blob and mode. Its two direct C++ source
 candidates and the three headers carry Apache 2.0 headers. The candidate
 Blueprint also references `libgui_bufferqueue_static` for the vendor
 build. The r2 ELF defines BufferQueueProducer and GraphicBufferSource symbols
-and has no shared dependency on `libgui.so`. The complete static
-dependency license review, original CI manifest and exact binary rebuilds
-remain open.
+and has no shared dependency on `libgui.so`.
+
+### Supplemental VNDK BufferQueue notice
+
+The archived signed r2 and `148a63d` images carry the same VNDK APEX.
+The extracted ARM `libstagefright_bufferqueue_helper.so` matches the
+checked snapshot Git blob. Its symbol table includes BufferQueueProducer
+and the LibGuiProperties frame-history accessor.
+
+The declared static source path includes 19 GUI inputs, four input AIDL
+schemas and the LibGuiProperties sysprop. The Binder thread-state dependency
+exports a header and declares no source files in this revision. The review
+matched 30 source and schema files to their Android 14 r1 Git blobs and
+checked eight build definitions or notice files. The historical CI manifest
+and exact binary build are still pending. [Source and ELF record](../manifests/neutral-r2-vndk-bufferqueue-sources.json)
+
+The older companion already contains the original framework notice text.
+Its helper path is associated with the generic Apache license text. The
+updated companion adds a named, verbatim BufferQueue notice and the source
+record, and retains all five earlier members. Check the final image's
+library hash before using this record for the release. [Notice packet receipt](../manifests/neutral-r2-vndk-bufferqueue-notice-packet.json)
+
+Source rules are available in the pinned Android trees.
+[Media BufferQueue recipe](https://android.googlesource.com/platform/frameworks/av/+/402dbe885fd58af75e4c1d7e790fbf4bb22f29f9/media/module/bqhelper/Android.bp) ·
+[Native GUI recipe](https://android.googlesource.com/platform/frameworks/native/+/bfcf75076e562945bae131a4929f29a90d0d2481/libs/gui/Android.bp) ·
+[Original framework notice](https://android.googlesource.com/platform/frameworks/native/+/bfcf75076e562945bae131a4929f29a90d0d2481/NOTICE)
+
+#### Rebuild the notice companion
+
+From the project checkout, point `previous` at the reviewed earlier
+APEX notice archive. The two rehearsals used GNU tar 1.35 and gzip 1.13.
+
+```sh
+set -eu
+previous=/path/to/jarvis2-r2-apex-notices.tar.gz
+work=$(mktemp -d)
+mkdir "$work/packet"
+printf '%s  %s\n' 257dd3295a5254a3991b44e01992c24a49619c8f61b5105b92274d31659a3117 \
+  "$previous" | sha256sum -c --strict -
+tar -xzf "$previous" -C "$work/packet"
+install -m 0644 notices/userspace/android14-bufferqueue-NOTICE \
+  "$work/packet/vndk-v34/BUFFERQUEUE-NOTICE.txt"
+install -m 0644 manifests/neutral-r2-vndk-bufferqueue-sources.json \
+  "$work/packet/vndk-v34/bufferqueue-source.json"
+LC_ALL=C tar --format=ustar --mtime=@0 --owner=0 --group=0 --numeric-owner \
+  --mode=0644 -cf - -C "$work/packet" \
+  apex/NOTICE.txt apex/NOTICE.xml vndk-v34/BUFFERQUEUE-NOTICE.txt \
+  vndk-v34/NOTICE.txt vndk-v34/NOTICE.xml vndk-v34/bufferqueue-source.json \
+  vndk-v34/notice-readback.json |
+  gzip -n -9 > "$work/jarvis2-apex-vndk-notices.tar.gz"
+printf '%s  %s\n' 29924be5e85c28e4cf85f0f2b93958edef5417bc65513165b27831ce993c0210 \
+  "$work/jarvis2-apex-vndk-notices.tar.gz" | sha256sum -c --strict -
+```
 
 ### APEX notice companion
 

@@ -88,6 +88,10 @@ apply independently.
 - [x] Trace the 11 VNDK libraries that use the snapshot's default license
   rule back to their source declarations and check their delivered Apache
   notice attachments. [VNDK module attribution](USERSPACE_NOTICES.md#vndk-modules-using-the-snapshot-default)
+- [x] Trace the declared VNDK BufferQueue static inputs against pinned
+  source blobs and check the archived ARM library. Rebuild the companion with
+  its verbatim framework notice and source record. The final native image
+  still needs readback. [BufferQueue notice](USERSPACE_NOTICES.md#supplemental-vndk-bufferqueue-notice)
 - [x] Check out Chromium at the pinned r2 commit, replay every documented
   WebView patch against its exact inputs, and compare the prebuilt with the
   staged r2 APK. [WebView rebuild evidence](WEBVIEW_REBUILD.md)

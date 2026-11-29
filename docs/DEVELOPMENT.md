@@ -1,5 +1,18 @@
 # Development ledger
 
+## 2026-11-29 — VNDK BufferQueue notice
+
+- Matched 30 candidate source and schema files and eight build or notice
+  files to pinned Android 14 r1 Git blobs. The exact archived ARM library
+  defines BufferQueue and LibGuiProperties symbols. Both archived signed
+  builds carry the same VNDK APEX.
+- Reproduced the updated notice companion twice. Its five previous files
+  are unchanged. The new entries carry an explicit BufferQueue notice and
+  the source pins. [Notice packet receipt](../manifests/neutral-r2-vndk-bufferqueue-notice-packet.json)
+- The complete historical CI manifest, exact binary build and final image
+  readback remain pending. The host suite passed 259 Python tests, eight
+  Java checks, the AVB fixture and source privacy review.
+
 ## 2026-11-29 — signed feature readback
 
 - The public image inspector can compare all 21 tracked feature files in
