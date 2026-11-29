@@ -1,5 +1,24 @@
 # Development ledger
 
+## 2026-11-29 — eight-target slot A rollback rehearsal
+
+- Matched all of the archived rollback inputs, including the complete
+  stock OTA vendor image, to the earlier slot A capture. Both complete
+  AVB sets passed. All 254 mixed sets and all intermediate steps of
+  the proposed write order failed full-chain verification.
+- Replayed an interrupted write for each of the eight targets using
+  regular files and both archived partition metadata views. Verified
+  candidate readback and restored all eight saved hashes. The metadata
+  prefix, four stock logical regions and 16 protected physical
+  sentinels matched. The archived layout has no slot B logical extents.
+- Staged a private eight-file rollback set and revalidated the saved
+  AVB root. The live writer still accepts the existing seven-target
+  set. The new test confirms that either proof rejects vendor before
+  transport. Hardware recovery re-entry and power loss remain open.
+  [Rollback rehearsal](../manifests/148a63d-strict-policy-eight-target-rollback.json)
+- `tools/test-host.sh` passed 237 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — strict policy readback from assembled images
 
 - Rebuilt archived `148a63d` userspace with the four reviewed native-user

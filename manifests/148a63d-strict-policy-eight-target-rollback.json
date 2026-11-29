@@ -1,0 +1,118 @@
+{
+  "archived_capture_sha256": "5be4324ada1355382eeaa37c40922eb9dd26a06baf2f9b80bee359972237a6a0",
+  "avb_subset_results": {
+    "combinations": 256,
+    "combinations_with_parent_key_mismatch": 128,
+    "combinations_with_vendor_boot_leaf_mismatch": 128,
+    "combinations_with_vendor_leaf_mismatch": 128,
+    "mixed_combinations_rejected": 254,
+    "mixed_masks_with_full_chain_pass": [],
+    "verified_endpoint_masks": [
+      "all_saved",
+      "all_candidate"
+    ]
+  },
+  "candidate_assembly_sha256": "668092852593d65c4c4ccf245422a0973c429415d11b6dcb6774cef27b52e77a",
+  "evidence_sha256": {
+    "avb_complete_combinations": "5b93865c1c8f4acbbdb6b3c6135f016ec27bf2b58d1745f586afcc1a260da23a",
+    "file_backed_partial_writes": "3221c7f42fa49d70950a7ada3a97b5ab619b347a2f2393e16defe5e3a9cce959",
+    "image_inventory": "91f22bf98a970f47fd4593991e7f743a383470b3798ab9cba327ea14bb2f5f0b",
+    "restore_chain_audit": "44c7decf2b01a71e2652a1ec992cc15415a1344160a13832139407e9d2137e6b",
+    "restore_inputs": "5985b7133700fe139e1564937ccae41328cd33aff2086e7fc209099985a0b96a"
+  },
+  "format": 1,
+  "full_install_and_restore_endpoints_passed": true,
+  "hardware_contacted": false,
+  "hardware_power_loss_or_recovery_reentry_tested": false,
+  "live_writer_can_apply_eight_targets": false,
+  "live_writer_guard_tested_before_transport": true,
+  "partial_write_results": {
+    "all_candidate_hashes_match": true,
+    "all_restored_hashes_match": true,
+    "archived_partition_tables": 2,
+    "archived_slot_b_logical_extents_present": false,
+    "format": 1,
+    "hardware_or_live_operator_used": false,
+    "historical_super_prefix_matches": true,
+    "partial_write_cases": [
+      {
+        "intermediate_hash_matches_neither_endpoint": true,
+        "interrupted_install_prefix_bytes": 1536,
+        "partition": "system_a",
+        "restore_readback_matches_saved": true
+      },
+      {
+        "intermediate_hash_matches_neither_endpoint": true,
+        "interrupted_install_prefix_bytes": 1536,
+        "partition": "system_ext_a",
+        "restore_readback_matches_saved": true
+      },
+      {
+        "intermediate_hash_matches_neither_endpoint": true,
+        "interrupted_install_prefix_bytes": 1536,
+        "partition": "product_a",
+        "restore_readback_matches_saved": true
+      },
+      {
+        "intermediate_hash_matches_neither_endpoint": true,
+        "interrupted_install_prefix_bytes": 1536,
+        "partition": "vendor_a",
+        "restore_readback_matches_saved": true
+      },
+      {
+        "intermediate_hash_matches_neither_endpoint": true,
+        "interrupted_install_prefix_bytes": 512,
+        "partition": "init_boot_a",
+        "restore_readback_matches_saved": true
+      },
+      {
+        "intermediate_hash_matches_neither_endpoint": true,
+        "interrupted_install_prefix_bytes": 512,
+        "partition": "vendor_boot_a",
+        "restore_readback_matches_saved": true
+      },
+      {
+        "intermediate_hash_matches_neither_endpoint": true,
+        "interrupted_install_prefix_bytes": 512,
+        "partition": "vbmeta_system_a",
+        "restore_readback_matches_saved": true
+      },
+      {
+        "intermediate_hash_matches_neither_endpoint": true,
+        "interrupted_install_prefix_bytes": 512,
+        "partition": "vbmeta_a",
+        "restore_readback_matches_saved": true
+      }
+    ],
+    "physical_protected_sentinels": 16,
+    "protected_stock_logical_regions": [
+      "odm_a",
+      "odm_dlkm_a",
+      "system_dlkm_a",
+      "vendor_dlkm_a"
+    ],
+    "vendor_extent_sector_count": 158512
+  },
+  "published_restore_images": false,
+  "restaged_private_restore_inputs": {
+    "files": 8,
+    "hash_and_size_readback_passed": true,
+    "original_root_chain_revalidated": true
+  },
+  "target_order": [
+    "system_a",
+    "system_ext_a",
+    "product_a",
+    "vendor_a",
+    "init_boot_a",
+    "vendor_boot_a",
+    "vbmeta_system_a",
+    "vbmeta_a"
+  ],
+  "vendor_restore": {
+    "archived_extent_sectors": 158512,
+    "bytes": 81158144,
+    "sha256": "852f34c0aafaf28b4d56c39f715fa553bdd9a05ad487446c9e38d9e9318f0562",
+    "whole_stock_ota_image_matches_archived_vendor_a_sha256": true
+  }
+}

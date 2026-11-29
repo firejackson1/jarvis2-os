@@ -300,6 +300,11 @@ publication by this policy decision alone.
   and recomputed stamps. Verify EROFS readback, strict and init-mode policy
   compilation, and a repeat of the full offline AVB chain.
   [Image rehearsal](../manifests/148a63d-strict-policy-image-rehearsal.json)
+- [x] Rehearse all 256 whole-image states and one interrupted write per
+  target for the archived eight-target policy candidate. Verify the private
+  restore set and check that the live installer rejects the added vendor
+  target before transport. Hardware recovery re-entry remains open.
+  [Rollback rehearsal](../manifests/148a63d-strict-policy-eight-target-rollback.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

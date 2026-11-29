@@ -194,6 +194,37 @@ class InstallerTests(unittest.TestCase):
    self.assertEqual(before,len(adb.writes));self.assertEqual(pending,args.journal.read_bytes())
    self.assertFalse(any(x[0]=='shell' and shlex.split(x[1])[0] in ['kill','killall','pkill'] for x in adb.commands))
    adb.existing_dd=False;result=self.invoke(args,adb,views);self.assertEqual('old',result['final_set'])
+ def test_offline_vendor_payload_cannot_extend_the_live_write_set(self):
+  with tempfile.TemporaryDirectory() as t:
+   args,adb,views=self.fixture(Path(t))
+   args.execute=True
+   candidate=json.loads(args.candidate_proof.read_text())
+   extra={'bytes':4096,'sha256':sha(payload('offline vendor experiment'))}
+   candidate['files']['vendor.img']=extra
+   args.candidate_proof.write_text(json.dumps(candidate))
+   args.candidate_proof_sha256=m.digest(args.candidate_proof)
+   with self.assertRaisesRegex(ValueError,'Expected five candidate images'):
+    self.invoke(args,adb,views)
+   self.assertFalse(adb.commands)
+   self.assertFalse(adb.writes)
+
+   del candidate['files']['vendor.img']
+   args.candidate_proof.write_text(json.dumps(candidate))
+   args.candidate_proof_sha256=m.digest(args.candidate_proof)
+   args.transition_images=Path(t)
+   args.transition_proof=Path(t)/'expanded-transition.json'
+   args.transition_proof.write_text(json.dumps({
+    'passed':True,'foundation_compatible':True,'recovery_transition_reviewed':True,
+    'target_slot':'a','capture_sha256':args.capture_sha256,
+    'candidate_proof_sha256':args.candidate_proof_sha256,
+    'files':dict.fromkeys(('init_boot.img','vendor_boot.img','vendor.img'),extra),
+   }))
+   args.transition_proof_sha256=m.digest(args.transition_proof)
+   with self.assertRaisesRegex(ValueError,'Invalid explicit bootstrap transition proof'):
+    self.invoke(args,adb,views)
+   self.assertFalse(adb.commands)
+   self.assertFalse(adb.writes)
+
  def test_separately_pinned_seven_target_transition_and_restore(self):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t);args,adb,views=self.fixture(root);folder=root/'transition';folder.mkdir();files={}
