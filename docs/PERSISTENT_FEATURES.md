@@ -407,6 +407,13 @@ must verify the actual node, its SELinux label, the Binder version handshake
 and service registration before checking controller initialization.
 [Init and startup evidence](../manifests/148a63d-recovery-hwbinder.json)
 
+The exact stock GKI also booted in an isolated ARM64 QEMU guest. An ARM32
+probe used real binderfs nodes to complete the version handshake on both
+aliases and hold separate context managers. The driver refused a duplicate
+claim on the hardware node. A signed Recovery service still needs a valid
+SELinux domain and policy, property service integration, and a HAL
+registration test. [Guest probe and reproduction](RECOVERY_BINDER_PROBE.md)
+
 ## Remote alias blocker
 
 Do not persist the live keylayout by itself. Native policy consumes POWER and

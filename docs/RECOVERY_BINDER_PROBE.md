@@ -1,0 +1,140 @@
+# Recovery Binder probe on the stock kernel
+
+The decoded stock GKI from build 14657224 booted in an ARM64 QEMU
+`virt` guest. A static ARM32 init mounted binderfs on a RAM filesystem
+and created the same two device aliases that Recovery and its proposed HIDL
+service need. Both devices answered the `0xc0046209` version ioctl with
+protocol 8. The ARM32 process claimed separate context managers on the
+ordinary and hardware nodes. The driver rejected a second claim on the
+hardware node with `EBUSY`.
+
+The guest had no disk, network, host device mappings or Bluetooth controller.
+This covers the kernel ABI and device aliases. The signed
+`hwservicemanager`, Android property service, Recovery SELinux policy,
+vendor HAL, remote pairing and physical input each need separate validation.
+
+## Reproduce the guest test
+
+Use the [decoded reference GKI](KERNEL_SOURCE_PROVENANCE.md#compare-against-the-google-ci-artifacts)
+and the NDK r23 checkout from the [pinned GKI manifest](../manifests/kernel-gki-14657224.xml).
+Set `kernel` to the absolute path to the decoded `Image` and `ndk_src` to
+the absolute path to the `prebuilts/ndk-r23` checkout. Save the two source
+blocks below as `init.c` and `pack.py` in a fresh directory.
+
+Run the following commands from that directory. The executed host used
+Python 3.13.5 and `qemu-system-aarch64` 11.1.3.
+
+```sh
+set -eu
+test "$(git -C "$ndk_src" rev-parse HEAD)" = 19ac7e4eded12adb99d4f613490dde6dd0e72664
+printf '%s  %s\n' fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444 "$kernel" |
+    sha256sum -c --strict
+compiler="$ndk_src/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi31-clang"
+"$compiler" -static -Os -Werror -Wall -Wextra -Wl,--build-id=sha1 -o init.arm init.c
+python3 -B pack.py "$PWD"
+sha256sum -c --strict <<'DIGESTS'
+6a45f0af223b9161b78ce1b19a777eb3d41039b9f86af07a96a2781050b52913  init.c
+c64c75c3f214b301b5e852fb41f71acb1263bc579ade5785f814bea120e8176e  pack.py
+8d32df4a9aca3adf7b7780bcf85363e743c32dce742c7cb60db48d3f2295c61f  init.arm
+9977f3c51bbdc26b5e91c9b4187ba4794a2a4437ddf1f368c8f240251403677e  probe-initramfs.cpio.gz
+DIGESTS
+timeout -k 3s 55s qemu-system-aarch64 -M virt -cpu cortex-a57 -m 256 -smp 1 \
+    -nodefaults -display none -serial stdio -monitor none -nic none -no-reboot \
+    -kernel "$kernel" -initrd probe-initramfs.cpio.gz \
+    -append 'console=ttyAMA0 earlycon=pl011,0x09000000 loglevel=4 rdinit=/init panic=2' \
+    > serial.log 2>&1
+grep -F 'JARVIS2_BINDER_GUEST_PASS ARM32 handshake and separate context managers' serial.log
+```
+
+The successful serial log contained these lines.
+
+```text
+/dev/binder ioctl 0xc0046209 protocol=8
+/dev/hwbinder ioctl 0xc0046209 protocol=8
+binder: BINDER_SET_CONTEXT_MGR already set
+JARVIS2_BINDER_GUEST_PASS ARM32 handshake and separate context managers
+```
+
+## Probe sources
+
+`init.c`
+
+```c
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/android/binder.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/ioctl.h>
+#include <sys/mount.h>
+#include <sys/reboot.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+static void require(int good, const char *operation) {
+    if (good) return;
+    perror(operation);
+    puts("JARVIS2_BINDER_GUEST_FAIL");
+    fflush(NULL);
+    reboot(RB_POWER_OFF);
+    _exit(1);
+}
+
+static int binder_version(const char *node) {
+    int fd = open(node, O_RDWR | O_CLOEXEC);
+    require(fd >= 0, node);
+    struct binder_version version = {0};
+    require(ioctl(fd, BINDER_VERSION, &version) == 0, "BINDER_VERSION");
+    printf("%s ioctl %#lx protocol=%d\n", node, (unsigned long)BINDER_VERSION,
+           version.protocol_version);
+    require(version.protocol_version == BINDER_CURRENT_PROTOCOL_VERSION, "Binder protocol");
+    return fd;
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    require(sizeof(void *) == 4, "expected ARM32 process");
+    require(mount("tmpfs", "/dev", "tmpfs", MS_NOSUID, "mode=0755") == 0, "guest tmpfs");
+    require(mkdir("/dev/binderfs", 0755) == 0, "guest binderfs directory");
+    require(mount("binder", "/dev/binderfs", "binder", MS_NOSUID, "") == 0, "guest binderfs");
+    require(symlink("/dev/binderfs/binder", "/dev/binder") == 0, "binder alias");
+    require(symlink("/dev/binderfs/hwbinder", "/dev/hwbinder") == 0, "hwbinder alias");
+    int binder = binder_version("/dev/binder");
+    int hwbinder = binder_version("/dev/hwbinder");
+    int flags = 0;
+    require(ioctl(binder, BINDER_SET_CONTEXT_MGR, &flags) == 0, "ordinary Binder context manager");
+    require(ioctl(hwbinder, BINDER_SET_CONTEXT_MGR, &flags) == 0, "hardware Binder context manager");
+    const int duplicate = open("/dev/hwbinder", O_RDWR | O_CLOEXEC);
+    require(duplicate >= 0, "duplicate hwbinder open");
+    require(ioctl(duplicate, BINDER_SET_CONTEXT_MGR, &flags) == -1 && errno == EBUSY,
+            "duplicate hwbinder context manager");
+    require(close(duplicate) == 0 && close(hwbinder) == 0 && close(binder) == 0, "Binder close");
+    puts("JARVIS2_BINDER_GUEST_PASS ARM32 handshake and separate context managers");
+    sync();
+    reboot(RB_POWER_OFF);
+    _exit(0);
+}
+```
+
+`pack.py`
+
+```python
+import gzip
+from pathlib import Path
+import sys
+
+work = Path(sys.argv[1])
+def entry(name, ino, mode, data=b"", rmajor=0, rminor=0):
+    filename = name.encode() + b"\0"
+    fields = (ino,mode,0,0,1,0,len(data),0,0,rmajor,rminor,len(filename),0)
+    body = b"070701" + b"".join(f"{value:08x}".encode() for value in fields) + filename
+    body += b"\0" * (-len(body) % 4)
+    return body + data + b"\0" * (-len(data) % 4)
+archive = b"".join((
+    entry("dev", 1, 0o40755),
+    entry("dev/console", 2, 0o20600, rmajor=5, rminor=1),
+    entry("init", 3, 0o100755, (work/"init.arm").read_bytes()),
+    entry("TRAILER!!!", 0, 0),
+))
+(work/"probe-initramfs.cpio.gz").write_bytes(gzip.compress(archive, mtime=0))
+```

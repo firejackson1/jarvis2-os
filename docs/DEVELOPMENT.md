@@ -1,5 +1,13 @@
 # Development ledger
 
+## 2026-11-29 — stock kernel Binder guest test
+
+- Booted the exact stock GKI in isolated ARM64 QEMU. A pinned NDK-built ARM32
+  process verified protocol 8 on both binderfs aliases, registered separate
+  context managers and confirmed that the kernel refused a duplicate claim.
+  The fixture did not run the signed Recovery service or access a real radio.
+  [Reproduction](RECOVERY_BINDER_PROBE.md)
+
 ## 2026-11-29 — capture through rollback dry run
 
 - Ran the packaged capture, preparation, staging and writer tools with the
