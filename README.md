@@ -11,6 +11,12 @@ remote navigation were human-verified and image readback matched. Advanced
 integration, clean-install behavior and restoration remain open gates. Shared
 Virtual A/B metadata needs special handling; B is not a verified fallback.
 
+For the current private candidate, use the
+[offline trial preflight](docs/CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)
+to verify the download set and reconstruct the signed Recovery on a Linux host.
+The [hardware matrix](docs/KNOWN_ISSUES.md#hardware-validation-matrix) records
+the tests that still need a real device.
+
 ## Current work
 
 - ARM32 device configuration on the stock ARM64 kernel/hardware interface.

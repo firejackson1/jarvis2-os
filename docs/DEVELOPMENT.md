@@ -2606,3 +2606,13 @@ without private scripts, server access or an AI operator.
   behavior still need a hardware test.
   [RAM recovery-shell comparison](../manifests/148a63d-ram-shell-comparison.json).
   All 224 host tests and eight Java checks passed.
+
+- Ran both Recovery shell-trial instruction blocks in a fresh Linux
+  workspace. They verified all 40 files, fetched the pinned Recovery recipe
+  and rebuilt the tool kit. Both image reconstruction and native saved
+  slot A fit reproduced their report hashes. Linked the guide from the
+  README and added the trial to the validation matrix and checklist.
+  The recipe is host-only. The RAM shell, installed Recovery and hardware
+  rollback tests are pending.
+  [Trial preflight](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial).
+  All 224 host tests and eight Java checks passed.

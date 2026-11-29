@@ -132,26 +132,86 @@ incomplete saved slot B layout was refused.
 
 ### Reproduce the private Recovery shell trial
 
-Use `tools/prepare-lcars-install.py` from the updated
-[private trial delivery](CANDIDATE_PACKAGING.md#verify-the-complete-download-set)
-or the current Jarvis2 OS checkout. Use the same pinned recovery source, stock
-images, tool kit and root key digest used above. Use the separately named
-`jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip`
-and pass its SHA-256
-`fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135`
-as `--archive-sha256`. The stock input and plug-in pins are the same. The
-materializer selects the trial by its exact Recovery digest and verifies the
-local result before the full AVB check. This trial needs the updated preflight
-source, including its trial materializer. The original operator archive and
-candidate ZIP still reproduce the original Recovery.
+On Linux x86-64, use the complete [40-file trial download set](CANDIDATE_PACKAGING.md#verify-the-complete-download-set)
+and the locally extracted [stock OTA inputs](STOCK_FOUNDATION.md). The commands
+below create a fresh host workspace, verify the delivery, and reconstruct the
+seven candidate images. They do not connect to a device. Set `downloads` and
+`stock` to absolute paths. Use Bash with Python 3.11 or later, Git, OpenSSL,
+GNU tar and coreutils, and the portable kit's [host dependencies](https://github.com/firejackson1/jarvis2-os/blob/708e088ed57eb83805753d9213717965a3c61e2c/docs/STOCK_LCARS.md#recreate-the-recovery-image-from-a-plug-in).
 
-The resulting `verification.json` without saved-fit arguments has SHA-256
-`1faca22cd63dc24a8d022301b35ff3a0112ec491b2f9c9a4a1a66aae666f8fe1`.
-With the saved slot A fit arguments and capture recorded in the delivery
-receipt, the fresh recipient produced verification SHA-256
-`c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56`.
-The file-backed rehearsal restored all seven saved targets after seven
-separate interruptions. Hardware acceptance of the trial remains unverified.
+```bash
+set -euo pipefail
+umask 077
+downloads=/path/to/verified-trial-downloads
+stock=/path/to/extracted-stock/raw
+work=$(mktemp -d)
+rom=jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip
+operator=jarvis2-lcars-operator-tools-0edfbd1.tar.gz
+rom_sha=fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135
+root_key_sha=82018d6c8ef4c7332a2cf640dfc2aa7233474214ba5372bdcaadc0901154a7df
+
+(
+  cd "$downloads"
+  printf '%s  %s\n' \
+    12c7a12bc2ca06dc687d93b8e24f6338827c8869f7fcb43b1f3267ce1113369f "$operator" \
+    "$rom_sha" "$rom" | sha256sum -c --strict -
+)
+mkdir "$work/operator"
+tar -xzf "$downloads/$operator" -C "$work/operator" --strip-components=1
+python3 "$work/operator/tools/verify-release-assets.py" "$downloads" \
+  --receipt-sha256 9f4b53c3eb14edcb64c393f726f7e0ea923266df2e48d72a61469d2cbe69fe47 \
+  > "$work/asset-verification.json"
+
+recovery_commit=708e088ed57eb83805753d9213717965a3c61e2c
+git clone --branch recovery17-lcars --single-branch \
+  https://github.com/firejackson1/jarvis2-os.git "$work/recovery"
+git -C "$work/recovery" checkout --detach "$recovery_commit"
+python3 "$work/recovery/tools/prepare_stock_lcars_kit.py" "$work/kit"
+
+preflight=(
+  python3 "$work/operator/tools/prepare-lcars-install.py"
+  --archive "$downloads/$rom" --archive-sha256 "$rom_sha"
+  --root-public-key-sha256 "$root_key_sha"
+  --stock-images "$stock" --recovery-source "$work/recovery" --tool-kit "$work/kit"
+)
+"${preflight[@]}" --output "$work/prepared"
+printf '%s  %s\n' \
+  1faca22cd63dc24a8d022301b35ff3a0112ec491b2f9c9a4a1a66aae666f8fe1 \
+  "$work/prepared/verification.json" | sha256sum -c --strict -
+```
+
+The materializer checks the Recovery digest and reconstructs the exact trial
+before the full AVB check. The older operator bundle is paired with the
+original 148a63d ZIP. Keep each delivery together.
+
+To repeat the saved slot A fit test, continue in the same shell with the
+private capture identified below. The original capture and restore images
+must stay on the private validation host. A different capture needs its own
+verified digest and review.
+
+```bash
+capture=/path/to/private/saved-capture
+layout=jarvis2-host-lpdump-linux-x86_64.tar.gz
+mkdir "$work/layout-reader"
+tar -xzf "$downloads/$layout" -C "$work/layout-reader"
+(
+  cd "$work/layout-reader"
+  sha256sum -c --strict SHA256SUMS.txt
+)
+"${preflight[@]}" --output "$work/prepared-fit" \
+  --fit-slot a --fit-inputs "$capture" \
+  --fit-capture-sha256 262b654626071d8948bf64bc2d9dea570e3eac28c3856b47d296485c03e38591 \
+  --fit-lpdump "$work/layout-reader/bin/lpdump" \
+  --fit-lpdump-sha256 9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5
+printf '%s  %s\n' \
+  c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56 \
+  "$work/prepared-fit/verification.json" | sha256sum -c --strict -
+```
+
+The fit command verifies seven candidate sizes and seven restore hashes against
+the saved layout. The file-backed rehearsal restored all seven targets after
+seven separate interruptions. Use a fresh read-only capture for any proposed
+hardware test. Hardware acceptance of the trial remains unverified.
 [Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json)
 [Portable Recovery trial](../manifests/148a63d-portable-recovery-shell-trial.json)
 

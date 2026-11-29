@@ -1,6 +1,6 @@
 # Jarvis2 public release checklist
 
-Updated: 2026-11-25. Working checklist for continued development.
+Updated November 29, 2026.
 
 ## Operating rules
 
@@ -312,6 +312,15 @@ publication by this policy decision alone.
   operator tools. Run native saved-fit and interrupt each of the seven
   target writes on host files. Verify every restore hash and journal.
   [Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json)
+- [x] Verify the private stock-policy and fixed-policy RAM comparison images
+  offline. Both retain the same recovery ADB daemon and authentication
+  settings. Nine host isolation fixtures passed.
+  [RAM recovery-shell comparison](../manifests/148a63d-ram-shell-comparison.json)
+- [ ] Boot the RAM comparisons and check USB authentication, shell identity
+  and SELinux on the test box.
+- [x] Replay the exact [trial recipient instructions](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)
+  from a fresh Linux host workspace. Verify the download set, local
+  reconstruction and saved slot A fit against their pinned receipts.
 - [ ] Verify recovery entry, USB ADB/fastbootd, Android reboot and stock restoration paths.
 - [x] Document the exact verified-boot failures between writes and what
   remains unverified before Recovery. The `148a63d` and r2 audits each
