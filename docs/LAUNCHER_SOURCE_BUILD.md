@@ -489,18 +489,60 @@ decompressed APK entries, native files and inflated Flutter NOTICES for your
 private workspace/home prefixes, including UTF-16 forms. The controlled neutral
 candidate passed this scan across all 590 entries. Its only native file URI is
 the generic neutral registrant URI shown above; no private prefix was retained.
-Exact byte identity can vary with build metadata; retained R8 records and
-selected-artifact hashes make the actual produced candidate inspectable.
+A fresh Linux build from the staged application source, Gradle locks and
+137 Pub source archives regenerated all eight recorded files. The build
+used the pinned SDK and prefilled Gradle dependency cache in an isolated
+network namespace. The full unsigned APK matched byte for byte, including
+all 590 members and the three native libraries. Other tool versions or paths
+can affect output. [Recipient rebuild evidence](../manifests/launcher-recipient-apk-replay.json)
 
-For installation in your own unlocked developer-preview ROM, align and sign
-your APK using **your own** signing key and the supported Android build-tools.
-Do not reuse or request the project's private signing key. Set the launcher APK
-hash and signing-certificate pin in your own ROM input manifest to the resulting
-artifact/certificate, then rebuild the ROM through its documented workflow.
-A differently signed APK cannot update the installed package in place under the
-original certificate. Review the ROM's installation, recovery, launcher HOME
-selection and rollback instructions for your own device before installing;
-this source recipe performs no flashing, rebooting, slot switching or data wipe.
+For a local ROM rebuild, use an isolated checkout of this repository. Put the
+pinned `LTvLauncher-source.tar.gz` from the source companion in a fresh
+launcher input directory. Use the recipient key you control. The signing tool
+will prompt for any required passwords.
+
+```bash
+set -euo pipefail
+umask 077
+apk=/path/to/app-armeabi-v7a-release.apk
+build_tools=/path/to/android-sdk/build-tools/35.0.0
+inputs=/path/to/local-launcher-inputs
+key=/path/to/your-local-signing-key.p12
+device=/path/to/android-tree/device/onn/jarvis2
+android=/path/to/android-tree
+scratch=$(mktemp -d)
+test ! -e "$inputs/LTvLauncher.apk"
+"$build_tools/zipalign" -f -P 16 4 "$apk" "$scratch/aligned.apk"
+"$build_tools/apksigner" sign --ks "$key" \
+  --out "$inputs/LTvLauncher.apk" "$scratch/aligned.apk"
+"$build_tools/apksigner" verify --print-certs "$inputs/LTvLauncher.apk" > "$scratch/certs.txt"
+"$build_tools/zipalign" -c -P 16 4 "$inputs/LTvLauncher.apk"
+
+python3 - "$device/manifests/launcher-inputs.json" "$inputs/LTvLauncher.apk" "$scratch/certs.txt" <<'PY'
+from hashlib import file_digest
+import json
+from pathlib import Path
+import re
+import sys
+
+manifest, apk, certs = map(Path, sys.argv[1:])
+data = json.loads(manifest.read_text())
+certificates = re.findall(r"Signer #\d+ certificate SHA-256 digest: ([0-9a-f]{64})", certs.read_text())
+if len(certificates) != 1:
+    raise SystemExit("Expected one verified APK signing certificate")
+entry, = (item for item in data["artifacts"] if item["name"] == "LTvLauncher.apk")
+with apk.open("rb") as stream:
+    entry["sha256"] = file_digest(stream, "sha256").hexdigest()
+data["certificate_sha256"] = certificates[0]
+manifest.write_text(json.dumps(data, indent=2) + "\n")
+PY
+python3 "$device/tools/prepare-launcher.py" "$inputs" "$android"
+```
+
+The override belongs in the local checkout. The published build retains its
+pinned APK and certificate. Android requires the original certificate to
+update that launcher package in place. Use a fresh test environment for a ROM
+built with your own key. Continue with the [ROM build](CURRENT_REPRODUCTION.md).
 
 ## Reassembling the source delivery
 

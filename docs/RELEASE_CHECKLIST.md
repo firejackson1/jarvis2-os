@@ -439,6 +439,11 @@ publication by this policy decision alone.
 - [x] Verify the actual ARMv7 link response and all 3,124 compiler
   dependency records. Stage and verify the pinned GoogleTest supplement
   alongside the existing launcher source companion.
+- [x] Rebuild the full unsigned LTvLauncher ARMv7 APK from the staged
+  source with pinned tools and an offline Gradle dependency cache. Match
+  all 590 members and test local APK signing and staging with an isolated
+  recipient key.
+  [Recipient build and signing evidence](../manifests/launcher-recipient-apk-replay.json)
 - [x] Reproduce the complete Flutter ARMv7 library byte for byte against
   both the pinned release ELF and the signed launcher APK member.
 - [x] Verify the private r2 download set with the recipient verifier and

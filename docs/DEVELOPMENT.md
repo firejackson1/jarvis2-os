@@ -2629,3 +2629,15 @@ without private scripts, server access or an AI operator.
   and counts only. Hardware, final hosted assets and rights remain open.
   [Trial privacy receipt](../manifests/148a63d-trial-privacy.json).
   All 224 host tests, eight Java checks and the source history audit passed.
+
+- Rebuilt the full ARMv7 LTvLauncher APK from a fresh source-companion
+  extraction with the 137 verified Pub archives. Networking was disabled
+  during code generation and compilation. Reused the pinned SDK and Gradle
+  dependency cache. All eight generated files and all 590 APK members
+  match, and the complete unsigned APK is byte-identical.
+- A local recipient key reproduced the same payloads through ordinary
+  align, sign and staging commands. The original APK pin rejected it,
+  and the original signer pin rejected it after changing only the hash.
+  Setting both local pins passed staging. The published pins are unchanged.
+  [Launcher replay evidence](../manifests/launcher-recipient-apk-replay.json).
+  All 224 host tests and eight Java checks passed.

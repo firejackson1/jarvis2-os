@@ -86,6 +86,9 @@ pinned commit. Pulling through the repository-local filter replaced the
    URL in [launcher-inputs.json](../manifests/launcher-inputs.json). Both input
    hashes and the certificate are checked by the helper. The exact signed APK
    is staged in the private release set pending asset publication.
+   For a separate locally signed build, follow
+   [recipient signing and staging](LAUNCHER_SOURCE_BUILD.md#unsigned-armv7-release-and-recipient-signing).
+   That build uses its own input hashes and certificate.
 3. Generate the original neutral animation from verified source. The exact
    stage commands for the launcher and animation follow.
 
