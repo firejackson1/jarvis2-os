@@ -279,6 +279,11 @@ publication by this policy decision alone.
   control retains their interpreter grants. Record the two stock scripts
   missing from the staged system. Startup under the revised policy remains
   open. [Shell caller evidence](../manifests/148a63d-stock-shell-caller-boundary.json)
+- [x] Build the three split `user` CIL files through native Ninja targets and
+  match the retained replay. Apply the cumulative controls privately and
+  verify a repeated strict build with zero failed assertions. Keep the
+  stock vendor input in a separate control and attribute all 16 failures.
+  [Native build and replay](../manifests/148a63d-native-user-strict-replay.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

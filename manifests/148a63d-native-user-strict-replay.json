@@ -1,0 +1,268 @@
+{
+  "archived_init_input_check": {
+    "candidate_hash_checks": {
+      "product": {
+        "candidate_stamp": "56ddb4bf8c4097ee26b4ac91d01b2c1d97c48bedc36e39eae40f8114f2b9900d",
+        "matches": false,
+        "stock_stamp": "69ccccafde88d94211eeddc7c6e56fd44bd2a1317652e598261349c5396e07e3"
+      },
+      "system": {
+        "candidate_stamp": "5a28f0473a801c9f1adfe7e3e73b7325eea9d57965863146e866e02bd3f64e0d",
+        "matches": false,
+        "stock_stamp": "1037b57430a2c84eb050572baf95b558fe265a8b68e6b0adf05d932488c53cb1"
+      },
+      "system_ext": {
+        "candidate_stamp": "5ea2c809b3ae546cc540e4d34738f99e410eba0f04ad225d2b7b0bdeb217964f",
+        "matches": false,
+        "stock_stamp": "84d84a9e1c2e30e84afa28360a2275a9a22ff4778554fe96d9ed8e1a3554a1dc"
+      }
+    },
+    "candidate_precompiled_lookup": "stock ODM",
+    "input_source_revision": "ec299bf6da55702b7b9675d60a0faf2815f0dc6d",
+    "optional_split_policy_files_exist": {
+      "odm/odm_sepolicy.cil": false,
+      "product/mapping/34.0.cil": false,
+      "system_ext/mapping/34.0.cil": false
+    },
+    "scope": "Pinned Android init path and stamp inspection from archived filesystems",
+    "stock_odm_policy_matches_candidate": false,
+    "stock_odm_precompiled_policy_sha256": "6946d8469c51b26c03661c96bcfa12ea934ee1a92957a9155be40cdf741fde9c",
+    "vendor_mapping_version": "34.0"
+  },
+  "format": 1,
+  "full_user_rom_built": false,
+  "native_build_receipt_sha256": "0229491309f3071a5da58eb8c92d04755dad5820190bc3e60d56962c73b526a5",
+  "native_files_match_retained_user_replay": 3,
+  "native_init_mode_policy_sha256": "86dd6e7b4aacdd76397d602ca83fb51156ef1091f9d9d29207ac4fca9880e29b",
+  "native_mixed_policy_check_sha256": "7533015edac738acd875982689061eab3ce3846b4d323ea3cab8f3b396eba0e8",
+  "native_ninja_policy_files": 3,
+  "shipping_policy_changed": false,
+  "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "stock_vendor_unchanged_control": {
+    "assertion_count": 16,
+    "assertions": [
+      {
+        "assertion": "plat_pub_versioned.cil:6037",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      },
+      {
+        "assertion": "plat_pub_versioned.cil:6032",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      },
+      {
+        "assertion": "plat_pub_versioned.cil:6020",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "dir"
+      },
+      {
+        "assertion": "plat_pub_versioned.cil:6007",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      },
+      {
+        "assertion": "system_server.te:1534",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      },
+      {
+        "assertion": "system_server.te:1533",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "dir"
+      },
+      {
+        "assertion": "domain.te:815",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      },
+      {
+        "assertion": "domain.te:814",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "dir"
+      },
+      {
+        "assertion": "crosvm.te:128",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      },
+      {
+        "assertion": "hal_neverallows.te:54",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "tcp_socket"
+      },
+      {
+        "assertion": "hal_neverallows.te:38",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "rawip_socket"
+      },
+      {
+        "assertion": "hal_neverallows.te:38",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "udp_socket"
+      },
+      {
+        "assertion": "domain.te:978",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      },
+      {
+        "assertion": "domain.te:909",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      },
+      {
+        "assertion": "domain.te:830",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "dir"
+      },
+      {
+        "assertion": "domain.te:806",
+        "grant_filenames": [
+          "plat_pub_versioned.cil"
+        ],
+        "object_class": "file"
+      }
+    ],
+    "class_counts": {
+      "dir": 4,
+      "file": 9,
+      "rawip_socket": 1,
+      "tcp_socket": 1,
+      "udp_socket": 1
+    },
+    "stock_versioned_vendor_grants_involved": 16
+  },
+  "strict_replay": {
+    "base_inputs_untouched": true,
+    "baseline_native_receipt_sha256": "7533015edac738acd875982689061eab3ce3846b4d323ea3cab8f3b396eba0e8",
+    "baseline_strict_assertions": 25,
+    "candidate_packaged": false,
+    "compiled_policy": {
+      "bytes": 785445,
+      "sha256": "d7cb2ca8bcee0e691476ab481b3ce6a71a770db3ddd7332bf2e4ff917acaf721"
+    },
+    "compiler_flags": [
+      "-m",
+      "-M",
+      "true",
+      "-G",
+      "-c",
+      "30"
+    ],
+    "control_modifies_stock_vendor_policy_input": true,
+    "control_patches": {
+      "product/product_sepolicy.cil": {
+        "controlled": {
+          "bytes": 69,
+          "sha256": "681a2ea1da07092555e7e55686becdbffe8127e6d767a6703cadd1694d0304de"
+        },
+        "original": {
+          "bytes": 129,
+          "sha256": "89eeff5cbabfb592996bf45fe3d8a12206a9b1091d9dc5ab2ffd8e35b24c5292"
+        },
+        "patch": {
+          "bytes": 216,
+          "sha256": "3712c29bf2a511a0bd0bec717660b9296f3fc842196cf0aeb4b76cb660666114"
+        },
+        "unchanged_neverallow_lines": 0
+      },
+      "system/mapping/34.0.cil": {
+        "controlled": {
+          "bytes": 156182,
+          "sha256": "1ff6ec6b8a7ea75c15416c2d26cd7552876ff9a956e242d1739fc014a9ea244f"
+        },
+        "original": {
+          "bytes": 156200,
+          "sha256": "988b6aa579718fad8eaffb366c93e36f41d9f76cce431ef76fd6d7c45cdae3b6"
+        },
+        "patch": {
+          "bytes": 568,
+          "sha256": "46001a4261b4da152247b793e5a130500a87ae2e9b240c452c7a56c77684468e"
+        },
+        "unchanged_neverallow_lines": 0
+      },
+      "system/plat_sepolicy.cil": {
+        "controlled": {
+          "bytes": 2212836,
+          "sha256": "49fb1bc4f230e53567a157e62efbdc651b571afe500af750e8c9b9aff18aa595"
+        },
+        "original": {
+          "bytes": 2210887,
+          "sha256": "6425e30da75e3595543d189037b9332104386a3c45cf44561512aef2f1e96c52"
+        },
+        "patch": {
+          "bytes": 6268,
+          "sha256": "0657797db0384a0f2e4e7f9a01b5ed499884538d7d9fffe90e8baef69c754b1a"
+        },
+        "unchanged_neverallow_lines": 4987
+      },
+      "system_ext/system_ext_sepolicy.cil": {
+        "controlled": {
+          "bytes": 96445,
+          "sha256": "e0fec130368447bff829d9196bfa764408cc2be2a5c2c1241f9ae9e1f0be7bf0"
+        },
+        "original": {
+          "bytes": 96505,
+          "sha256": "7e531a3f6134198e5fd7f9fd99bab542938eb6be60e4ea749af1a4a28beebdd5"
+        },
+        "patch": {
+          "bytes": 1606,
+          "sha256": "10bb2eb359bd1ea6186b82dec217f3ab74a0808cc4ec069f3cbb1a0d3d006aed"
+        },
+        "unchanged_neverallow_lines": 19
+      },
+      "vendor/plat_pub_versioned.cil": {
+        "controlled": {
+          "bytes": 959750,
+          "sha256": "08c7333b11fb8d25ab48be94f7ccafa44fc1be885a8cdfef3da240ced9c3b968"
+        },
+        "original": {
+          "bytes": 959174,
+          "sha256": "d83432557d92f845a285fd1f10adb0aa3f831eb1f1b5d18f0999e060e8b45955"
+        },
+        "patch": {
+          "bytes": 7196,
+          "sha256": "4cdea4880c333458d5b990869421e89d02065fc128a38f37e021ffaea9769e9a"
+        },
+        "unchanged_neverallow_lines": 1882
+      }
+    },
+    "hardware_contacted": false,
+    "matches_earlier_control": true,
+    "matches_repeated_compile": true,
+    "permissive_domains": 0,
+    "strict_assertions": 0
+  },
+  "target": "lineage_jarvis2-ap2a-user"
+}

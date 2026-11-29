@@ -1,5 +1,21 @@
 # Development ledger
 
+## 2026-11-29 — native user SELinux strict replay
+
+- Built the platform, System Ext and Product CIL with Ninja for
+  `lineage_jarvis2-ap2a-user`. Independent hash verification matched all three
+  against the retained user replay. The unadjusted stock-vendor mix
+  reproduced the earlier policy binary and its 25 strict failures.
+- Reapplied the five compatibility deltas to copies of the native inputs.
+  Both strict builds preserved the assertion lines and reproduced the
+  earlier zero-failure binary with no permissive domains. Reverting only
+  the copied vendor policy left 16 failures tied to stock versioned grants.
+- The archived candidate's platform, System Ext and Product stamps all
+  differ from those on the stock ODM precompiled policy. The pinned init
+  would compile the split inputs in that archive. Final image packaging and
+  runtime checks remain open.
+  [Native build and replay receipt](../manifests/148a63d-native-user-strict-replay.json)
+
 ## 2026-11-29 — Recovery Bluetooth missing-controller retry
 
 - Called the stock HAL's Bluetooth 1.1 initialization in the enforcing
