@@ -74,6 +74,16 @@ The strict compiler reports 53 failed assertions. Runtime enforcement and
 strict compatibility still need qualification.
 [Signed security and SELinux receipt](../manifests/148a63d-static-security.json)
 
+The separate `user` policy replay starts with 25 strict failures.
+Narrowing the platform lockdown grant and the LineageOS filesystem-checker
+grant cleared one each. The OEM animation mapping control cleared two more.
+Removing the TV Settings ADB property-write grant had no effect in this
+mixed policy. The combined replay still reports 21 failures, including 11
+whose conflicting grants come entirely from retained stock vendor policy.
+The two grant changes reproduced from source. These results apply to
+offline controls, with a complete `user` ROM and runtime qualification pending.
+[User policy control receipt](../manifests/148a63d-user-policy-controls.json)
+
 The saved slot A layout fit all seven target and restore images. A saved slot B
 view had no allocated logical foundation, so it cannot serve as a verified
 fallback. Both slots share userdata and logical partition metadata. A read-only

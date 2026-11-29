@@ -2494,3 +2494,13 @@ without private scripts, server access or an AI operator.
   The shipped verifier accepted all 35 staged files, and a fresh preflight
   reproduced all seven candidate images. All 222 host tests and eight
   Java checks passed. Runtime debugging and policy still need device tests.
+
+- Replayed four isolated SELinux controls with the exact mixed `148a63d`
+  inputs and the pinned `user`-variant policy. The combined run reduced
+  strict assertion failures from 25 to 21 and kept every stock policy
+  input byte-identical. Eleven remaining assertions involve only retained
+  stock grants. Rebuilt both narrowed Android-side grants from source and
+  checked the resulting CIL against the corresponding diagnostics.
+  [User policy control receipt](../manifests/148a63d-user-policy-controls.json).
+  All 222 host tests and eight Java checks passed. The staged ROM policy
+  and device were not modified.

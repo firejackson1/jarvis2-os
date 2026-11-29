@@ -197,6 +197,10 @@ publication by this policy decision alone.
   type mapping. Verify the separate stock-platform TV Settings ADB conflict
   with a single-grant diagnostic control.
   [SELinux receipt](../manifests/neutral-r2-selinux-replay.json)
+- [x] Test four isolated compatibility controls against the signed
+  `148a63d` inputs and separate `user` policy. Reproduce the two grant
+  changes from source and identify the 21 remaining strict failures.
+  [User policy controls](../manifests/148a63d-user-policy-controls.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

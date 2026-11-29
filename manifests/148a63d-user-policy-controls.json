@@ -1,0 +1,197 @@
+{
+  "cases": {
+    "baseline": {
+      "conflicting_allow_origin_counts": {
+        "generated_platform": 12,
+        "retained_stock_vendor": 21
+      },
+      "modified_inputs": {},
+      "strict_assertions": 25,
+      "strict_exit_code": 255
+    },
+    "combined": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:6104",
+        "plat_pub_versioned.cil:6678",
+        "plat_pub_versioned.cil:6759",
+        "plat_sepolicy.cil:9864 from system/sepolicy/public/file.te:651"
+      ],
+      "conflicting_allow_origin_counts": {
+        "generated_platform": 9,
+        "retained_stock_vendor": 14
+      },
+      "modified_inputs": {
+        "product/product_sepolicy.cil": {
+          "bytes": 69,
+          "sha256": "681a2ea1da07092555e7e55686becdbffe8127e6d767a6703cadd1694d0304de"
+        },
+        "system/mapping/34.0.cil": {
+          "bytes": 156182,
+          "sha256": "1ff6ec6b8a7ea75c15416c2d26cd7552876ff9a956e242d1739fc014a9ea244f"
+        },
+        "system/plat_sepolicy.cil": {
+          "bytes": 2210877,
+          "sha256": "2da71883a74a0d0a123e653997a0efdbdfe1364a6ec7909fa86b86829aa8f7f2"
+        },
+        "system_ext/system_ext_sepolicy.cil": {
+          "bytes": 96453,
+          "sha256": "235afdb378121af6ee74d85ad420f8ebf6f79def039c6dd6e9e46e8ba64249c2"
+        }
+      },
+      "new_assertion_sites": [],
+      "strict_assertions": 21,
+      "strict_exit_code": 255
+    },
+    "fsck_sys_admin_grant": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:6759"
+      ],
+      "conflicting_allow_origin_counts": {
+        "generated_platform": 11,
+        "retained_stock_vendor": 21
+      },
+      "modified_inputs": {
+        "system_ext/system_ext_sepolicy.cil": {
+          "bytes": 96453,
+          "sha256": "235afdb378121af6ee74d85ad420f8ebf6f79def039c6dd6e9e46e8ba64249c2"
+        }
+      },
+      "new_assertion_sites": [],
+      "strict_assertions": 24,
+      "strict_exit_code": 255
+    },
+    "lockdown_integrity_grant": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:6104"
+      ],
+      "conflicting_allow_origin_counts": {
+        "generated_platform": 11,
+        "retained_stock_vendor": 21
+      },
+      "modified_inputs": {
+        "system/plat_sepolicy.cil": {
+          "bytes": 2210877,
+          "sha256": "2da71883a74a0d0a123e653997a0efdbdfe1364a6ec7909fa86b86829aa8f7f2"
+        }
+      },
+      "new_assertion_sites": [],
+      "strict_assertions": 24,
+      "strict_exit_code": 255
+    },
+    "oem_animation_mapping_membership": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:6678",
+        "plat_sepolicy.cil:9864 from system/sepolicy/public/file.te:651"
+      ],
+      "conflicting_allow_origin_counts": {
+        "generated_platform": 11,
+        "retained_stock_vendor": 14
+      },
+      "modified_inputs": {
+        "system/mapping/34.0.cil": {
+          "bytes": 156182,
+          "sha256": "1ff6ec6b8a7ea75c15416c2d26cd7552876ff9a956e242d1739fc014a9ea244f"
+        }
+      },
+      "new_assertion_sites": [],
+      "strict_assertions": 23,
+      "strict_exit_code": 255
+    },
+    "tv_settings_adb_write_grant": {
+      "cleared_assertion_sites": [],
+      "conflicting_allow_origin_counts": {
+        "generated_platform": 12,
+        "retained_stock_vendor": 21
+      },
+      "modified_inputs": {
+        "product/product_sepolicy.cil": {
+          "bytes": 69,
+          "sha256": "681a2ea1da07092555e7e55686becdbffe8127e6d767a6703cadd1694d0304de"
+        }
+      },
+      "new_assertion_sites": [],
+      "strict_assertions": 25,
+      "strict_exit_code": 255
+    }
+  },
+  "combined_remaining_assertions_by_conflicting_grant_origin": {
+    "both": 5,
+    "generated_platform_only": 5,
+    "stock_vendor_only": 11
+  },
+  "device_tested": false,
+  "diagnostic_report_sha256": "85e7bdf405fb41eedc2f2d5b986e1f4ec4a2e42ff786514091f4d3a33e25e198",
+  "flags": [
+    "-m",
+    "-M",
+    "true",
+    "-G",
+    "-c",
+    "30",
+    "-v"
+  ],
+  "format": 1,
+  "rom_zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "scope": "Strict compiler diagnostics on an offline mix of the pinned user-variant sources and exact 148a63d stock-dependent inputs.",
+  "shipping_policy_changed": false,
+  "signed_security_receipt_sha256": "72ad4adea3a47b03d273163840307e2b483d9c47ac639ac9172c36006fc2cc20",
+  "source_replay": {
+    "cases": {
+      "plat_sepolicy": {
+        "baseline_user_cil_sha256": "6425e30da75e3595543d189037b9332104386a3c45cf44561512aef2f1e96c52",
+        "matches_diagnostic_cil_after_ignoring_blank_lines": true,
+        "narrowed_source_sha256": "bff5bb4c4b500772deab57a6d00cb2758694893daaedc0d9611c84b4daadc531",
+        "narrowed_user_cil_sha256": "2da71883a74a0d0a123e653997a0efdbdfe1364a6ec7909fa86b86829aa8f7f2",
+        "original_source_sha256": "62c36f28f42c24135c17e09185df3e78991c2cc0f6fa36082b8ec16541e2509d",
+        "source_path": "system/sepolicy/public/domain.te"
+      },
+      "system_ext_sepolicy": {
+        "baseline_user_cil_sha256": "7e531a3f6134198e5fd7f9fd99bab542938eb6be60e4ea749af1a4a28beebdd5",
+        "matches_diagnostic_cil_after_ignoring_blank_lines": true,
+        "narrowed_source_sha256": "2a471fb08e6a1276e39aecd5925279d36f795dc94fd6873cf25a94248bf1d283",
+        "narrowed_user_cil_sha256": "7063d65049a332955c23516191d1e67581c70c681140cdc4bd280fb72dcc3f50",
+        "original_source_sha256": "42aeec571010d410486ba91b71a501a5f2e53d952a438937a7fc7f284eeb0b09",
+        "source_path": "device/lineage/sepolicy/common/private/fsck_untrusted.te"
+      }
+    },
+    "device_contacted": false,
+    "format": 1,
+    "scope": "Two source-level SELinux grant narrowing experiments built with retained policy rules and scratch inputs.",
+    "shipping_policy_changed": false
+  },
+  "source_replay_proof_sha256": "c2a798b02cb23c8a9956ae136fa0c5fb8527adc6b80954c7b0c46e56ee6a9a69",
+  "source_rule_locations": {
+    "fsck_sys_admin_grant": {
+      "input": "system_ext/system_ext_sepolicy.cil",
+      "source_path": "device/lineage/sepolicy/common/private/fsck_untrusted.te"
+    },
+    "lockdown_integrity_grant": {
+      "input": "system/plat_sepolicy.cil",
+      "source_path": "system/sepolicy/public/domain.te"
+    },
+    "oem_animation_mapping_membership": {
+      "input": "system/mapping/34.0.cil",
+      "source_path": "system/sepolicy/private/compat/34.0/34.0.cil"
+    },
+    "tv_settings_adb_write_grant": {
+      "input": "product/product_sepolicy.cil",
+      "source_path": "device/lineage/sepolicy/atv/private/system_app.te"
+    }
+  },
+  "standalone_user_rom_built": false,
+  "strict_compiler": {
+    "bytes": 1319168,
+    "sha256": "5d765568ed6dd73bc03a9baa433348a6d4fe980ef54e5c9d2635e349b7b0e181"
+  },
+  "unchanged_vendor_input_hashes": {
+    "vendor/plat_pub_versioned.cil": {
+      "bytes": 959174,
+      "sha256": "d83432557d92f845a285fd1f10adb0aa3f831eb1f1b5d18f0999e060e8b45955"
+    },
+    "vendor/vendor_sepolicy.cil": {
+      "bytes": 436472,
+      "sha256": "45b8590e8b2b75ea6a6a109c7d4714c715eaeedcb76f182695cd7a09222e4ab4"
+    }
+  },
+  "user_variant_baseline_receipt_sha256": "900b31f58984be9a43b1644879ea5d473da7c454d1c64ad9fe487c9d99020216"
+}
