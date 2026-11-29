@@ -73,23 +73,77 @@ class ADB:
   return result.stdout if binary else result.stdout.decode('utf-8',errors='strict')
 
 
+def journal_line(record):
+ return (json.dumps(record, sort_keys=True) + '\n').encode()
+
+
+def write_intent(partition, operation, image):
+ return {'event': 'before_write', 'partition': partition, 'operation': operation,
+         'sha256': image['sha256'], 'bytes': image['bytes']}
+
+
+def allowed_tail_records(slot, old, new):
+ for operation, image_set in (('restore', old), ('install', new)):
+  for name, image in image_set.items():
+   partition = name[:-4] + '_' + slot
+   yield write_intent(partition, operation, image)
+   yield {'event': 'verified', 'partition': partition, 'sha256': image['sha256']}
+ for state in ('old', 'new'):
+  yield {'event': 'operation_complete', 'set': state}
+
+
 class Journal:
- def __init__(self,path,header,resume):
-  self.path=Path(os.path.abspath(path));self.records=[]
-  if any(p.is_symlink() for p in [self.path,*self.path.parents]) or ROOT==self.path or ROOT in self.path.parents:raise ValueError('Unsafe journal path')
+ def __init__(self, path, header, resume):
+  self.path = Path(os.path.abspath(path))
+  self.records = []
+  self.tail = b''
+  self._repair_snapshot = None
+  if any(p.is_symlink() for p in [self.path, *self.path.parents]) or ROOT == self.path or ROOT in self.path.parents:
+   raise ValueError('Unsafe journal path')
   if resume:
    regular(self.path)
-   if self.path.stat().st_size>4*1024*1024:raise ValueError('Journal too large')
-   self.records=[json.loads(line,object_pairs_hook=unique) for line in self.path.read_text().splitlines()]
-   if not self.records or self.records[0]!=header:raise ValueError('Journal input binding differs')
-   if any(not isinstance(r,dict) or r.get('event') not in ['header','before_write','verified','operation_complete'] for r in self.records):raise ValueError('Unknown journal record')
+   limit = 4 * 1024 * 1024
+   fd = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW)
+   with os.fdopen(fd, 'rb') as stream:
+    data = stream.read(limit + 1)
+   if len(data) > limit:
+    raise ValueError('Journal too large')
+   # An append is complete only when its trailing newline is present.
+   committed, _, self.tail = data.rpartition(b'\n')
+   if committed:
+    self.records = [json.loads(line, object_pairs_hook=unique) for line in committed.split(b'\n')]
+   if not self.records or self.records[0] != header:
+    raise ValueError('Journal input binding differs')
+   if any(not isinstance(record, dict) or record.get('event') not in
+          ('before_write', 'verified', 'operation_complete') for record in self.records[1:]):
+    raise ValueError('Unknown journal record')
+   if self.tail:
+    self._repair_snapshot = data
   else:
-   fd=os.open(self.path,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600);os.close(fd);self.append(header)
- def append(self,value):
-  with os.fdopen(os.open(self.path,os.O_WRONLY|os.O_APPEND|os.O_NOFOLLOW),'ab') as f:f.write((json.dumps(value,sort_keys=True)+'\n').encode());f.flush();os.fsync(f.fileno())
-  fd=os.open(self.path.parent,os.O_RDONLY|os.O_DIRECTORY)
-  try:os.fsync(fd)
-  finally:os.close(fd)
+   fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+   os.close(fd)
+   self.append(header)
+
+ def append(self, value):
+  flags = os.O_RDWR if self.tail else os.O_WRONLY | os.O_APPEND
+  fd = os.open(self.path, flags | os.O_NOFOLLOW)
+  with os.fdopen(fd, 'r+b' if self.tail else 'ab') as stream:
+   if self.tail:
+    # Resume reaches this append only after its live guards pass.
+    if stream.read(len(self._repair_snapshot) + 1) != self._repair_snapshot:
+     raise ValueError('Journal changed before dropping incomplete tail')
+    stream.seek(-len(self.tail), os.SEEK_END)
+    stream.truncate()
+   stream.write(journal_line(value))
+   stream.flush()
+   os.fsync(stream.fileno())
+  self.tail = b''
+  self._repair_snapshot = None
+  fd = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY)
+  try:
+   os.fsync(fd)
+  finally:
+   os.close(fd)
   self.records.append(value)
 
 
@@ -230,6 +284,10 @@ def install(args,transport=None,view_loader=None):
    name=r.get('partition','')[:-2]+'.img'
    if name not in all_new or r.get('partition')!=name[:-4]+'_'+args.slot or r.get('sha256') not in (all_new[name]['sha256'],old[name]['sha256']):raise ValueError('Journal target/hash is outside pinned operation')
   elif r['event']!='operation_complete' or r.get('set') not in ('old','new'):raise ValueError('Malformed journal state')
+ ignored_tail_bytes = len(journal.tail)
+ if journal.tail and not any(journal_line(record).startswith(journal.tail)
+                             for record in allowed_tail_records(args.slot, old, all_new)):
+  raise ValueError('Unrecognized incomplete journal record')
  tag='j2i_'+args.capture_sha256[:8]+args.candidate_proof_sha256[:8]+'_';tables={n:[(e['logical_sector'],e['num_sectors'],e['target_data']) for e in extents] for n,extents in logical.items()};maps={}
  def table(name):return parse_table(shell(dmctl['path'],'table',name),name,capture['super'])
  def mapped_path(name):
@@ -331,7 +389,7 @@ def install(args,transport=None,view_loader=None):
    if part in maps:
     require_writable(capture['super']['path'])
    require_writable(dest)
-   journal.append({'event':'before_write','partition':part,'operation':'restore' if args.restore else 'install','sha256':wanted['sha256'],'bytes':wanted['bytes']})
+   journal.append(write_intent(part, 'restore' if args.restore else 'install', wanted))
    shell('dd','if='+staged,'of='+dest,'bs=4096','count='+str(wanted['bytes']//4096),'conv=fsync');shell('rm',staged)
    if remote_hash(dest)!=wanted['sha256']:raise ValueError('Full readback mismatch')
    journal.append({'event':'verified','partition':part,'sha256':wanted['sha256']})
@@ -341,7 +399,7 @@ def install(args,transport=None,view_loader=None):
   journal.append({'event':'operation_complete','set':'old' if args.restore else 'new'})
  pinned(args.capture,args.capture_sha256);pinned(args.candidate_proof,args.candidate_proof_sha256)
  if transition:pinned(transition,transition_pin)
- return {'executed':bool(args.execute),'classifications':classifications,'final_set':('old' if args.restore else 'new') if args.execute else 'not_written','target_slot':args.slot,'hardware_qualified':False,'power_loss_before_recovery_proven':False,'interruption_restore_hardware_proven':False,'boot_requested':False,'slot_switch_requested':False,'wipe_requested':False,'metadata_writer_used':False}
+ return {'executed':bool(args.execute),'classifications':classifications,'final_set':('old' if args.restore else 'new') if args.execute else 'not_written','target_slot':args.slot,'hardware_qualified':False,'power_loss_before_recovery_proven':False,'interruption_restore_hardware_proven':False,'boot_requested':False,'slot_switch_requested':False,'wipe_requested':False,'metadata_writer_used':False,'ignored_journal_tail_bytes':ignored_tail_bytes}
 
 
 def main():

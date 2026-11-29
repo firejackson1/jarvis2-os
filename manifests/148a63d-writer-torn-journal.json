@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "scope": "Exact historical seven-image restore dry run with torn journal",
+  "writer_sha256": "7613d8cce551de60140c0079a823a2172dc544d3d96a3150b40644798fb5e959",
+  "native_lpdump_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+  "archived_capture_sha256": "5be4324ada1355382eeaa37c40922eb9dd26a06baf2f9b80bee359972237a6a0",
+  "bound_transition_proof_sha256": "8fc5fa1cbb5c2984101f4911a782c64689590fd4a079a6fbd6dbe0ea9de61587",
+  "classified_old_targets": 7,
+  "read_only_logical_maps": 8,
+  "ignored_tail_bytes": 166,
+  "journal_preserved_in_dry_run": true,
+  "incomplete_slot_b_intent_refused": true,
+  "persistent_write_requests": 0,
+  "hardware_contacted": false
+}

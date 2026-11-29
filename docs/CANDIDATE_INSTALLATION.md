@@ -675,8 +675,17 @@ Every target is reclassified at write boundaries, not only at initial preflight.
 `--resume --restore --execute` instead writes the pinned old set, without first
 finishing installation. Both old/new inputs and proofs remain required. Changed
 proof/capture, protected state, journal binding or unknown target data fails
-closed. A malformed/truncated journal is not repaired automatically; preserve it
-and obtain an independently reviewed recovery plan rather than inventing progress.
+closed.
+
+An interrupted host append can leave one unterminated line. Resume accepts it
+only when the complete prior records bind the same operation and the tail is
+a byte prefix of a possible record for the pinned inputs. The tail contributes
+no write intent. A resume dry-run reports the ignored byte count and preserves
+the entire journal. An executing resume first rechecks the Recovery state and
+partition hashes. At its next journal append it confirms the original journal
+bytes, removes only the unfinished tail, and syncs the new complete record.
+Malformed complete records and unexplained tail bytes still stop the writer.
+Preserve rejected journals for inspection.
 
 ## Evidence and interruption limits
 
@@ -689,8 +698,9 @@ python3 -m unittest discover -s tests -p test_candidate_install.py -v
 Tests exercise the production command flow through a fake ADB implementation,
 including a completed write followed by a partial write/disconnect, a pending
 resume/restore refused while a surviving `dd` is present, quiescent resume,
-direct restore, seven-target transitions, complete inactive-slot support,
-empty-slot refusal, known linear maps, mounted aliases, protected B/metadata,
+direct restore, a torn verification record and write-intent refusal, seven-target
+transitions, complete inactive-slot support, empty-slot refusal, known linear
+maps, mounted aliases, protected B/metadata,
 changed proofs and invalid recovery/snapshot state. Native lpdump is replaced by
 validated synthetic views in this harness; its parser has its own regression
 suite. A/B fixtures contain distinct per-partition bytes, and tests inspect actual

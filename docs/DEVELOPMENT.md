@@ -1,5 +1,18 @@
 # Development ledger
 
+## 2026-11-29 — interrupted host journal append
+
+- The file-backed writer reproduced an interrupted final journal line after
+  a complete device-model write. Previously the JSON parser stopped resume.
+- Resume now accepts only a possible final record prefix for the pinned
+  operation. It still requires durable write intent for partial target bytes.
+  A dry run preserves the journal. A guarded restore preserves complete records,
+  restores the file-backed image, and refuses a journal that changed mid-run.
+  The archived seven-image dry run also passed with native lpdump, retaining
+  eight read-only mappings and refusing an incomplete slot B intent.
+  [Writer recovery behavior](CANDIDATE_INSTALLATION.md#evidence-and-interruption-limits)
+  · [Native-layout rehearsal](../manifests/148a63d-writer-torn-journal.json)
+
 ## 2026-11-29 — Recovery Bluetooth virtual UART
 
 - Exposed an emulated `/dev/ttyS1` to the exact stock kernel with a guest-only

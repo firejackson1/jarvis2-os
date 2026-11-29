@@ -185,6 +185,81 @@ class InstallerTests(unittest.TestCase):
    args,adb,views=self.fixture(Path(t));args.execute=True;adb.fail_part='system_ext';adb.partial=True
    with self.assertRaises(RuntimeError):self.invoke(args,adb,views)
    args.resume=True;args.restore=True;result=self.invoke(args,adb,views);self.assertEqual('old',result['final_set'])
+ def test_torn_verified_record_allows_read_only_resume_then_restore(self):
+  with tempfile.TemporaryDirectory() as t:
+   args, adb, views = self.fixture(Path(t))
+   super_path = adb.capture['super']['path']
+   old_super = adb.data(super_path)
+   args.execute = True
+
+   def interrupt_after_device_write(_):
+    verified = {'event': 'verified', 'partition': 'system_a',
+                'sha256': m.digest(args.images / 'system.img')}
+    with args.journal.open('ab') as journal:
+     journal.write(json.dumps(verified, sort_keys=True).encode()[:-7])
+    raise RuntimeError('interrupted journal append')
+
+   adb.on_write = interrupt_after_device_write
+   with self.assertRaisesRegex(RuntimeError, 'interrupted journal append'):
+    self.invoke(args, adb, views)
+   torn = args.journal.read_bytes()
+   adb.on_write = None
+   args.resume = args.restore = True
+   args.execute = False
+   report = self.invoke(args, adb, views)
+   self.assertEqual('new', report['classifications']['system_a'])
+   committed, newline, tail = torn.rpartition(b'\n')
+   self.assertEqual(len(tail), report['ignored_journal_tail_bytes'])
+   self.assertEqual(torn, args.journal.read_bytes())
+   self.assertEqual(1, len(adb.writes))
+
+   args.execute = True
+   changed = torn + b'!'
+   adb.on_push = lambda _: args.journal.write_bytes(changed)
+   with self.assertRaisesRegex(ValueError, 'Journal changed'):
+    self.invoke(args, adb, views)
+   self.assertEqual(changed, args.journal.read_bytes())
+   self.assertEqual(1, len(adb.writes))
+
+   adb.on_push = None
+   args.journal.write_bytes(torn)
+   self.assertEqual('old', self.invoke(args, adb, views)['final_set'])
+   self.assertEqual(old_super, adb.data(super_path))
+   self.assertTrue(args.journal.read_bytes().startswith(committed + newline))
+   entries = [json.loads(line) for line in args.journal.read_text().splitlines()]
+   self.assertEqual({'event': 'operation_complete', 'set': 'old'}, entries[-1])
+
+ def test_unterminated_write_intent_cannot_authorize_partial_device_data(self):
+  with tempfile.TemporaryDirectory() as t:
+   args, adb, views = self.fixture(Path(t))
+   args.execute = True
+   adb.fail_part = 'system'
+   adb.partial = True
+   with self.assertRaises(RuntimeError):
+    self.invoke(args, adb, views)
+   lines = args.journal.read_bytes().splitlines(keepends=True)
+   self.assertEqual('before_write', json.loads(lines[-1])['event'])
+   torn = b''.join(lines[:-1]) + lines[-1][:-7]
+   args.journal.write_bytes(torn)
+   args.resume = args.restore = True
+   with self.assertRaisesRegex(ValueError, 'Unexpected target corruption'):
+    self.invoke(args, adb, views)
+   self.assertEqual(torn, args.journal.read_bytes())
+   self.assertEqual(1, len(adb.writes))
+
+ def test_resume_refuses_unknown_tail_and_malformed_committed_line(self):
+  for suffix in (b'{"unrecognized":', b'{"event":\n', b'\n'):
+   with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as t:
+    args, adb, views = self.fixture(Path(t))
+    self.invoke(args, adb, views)
+    corrupt = args.journal.read_bytes() + suffix
+    args.journal.write_bytes(corrupt)
+    args.resume = args.execute = True
+    with self.assertRaises(ValueError):
+     self.invoke(args, adb, views)
+    self.assertEqual(corrupt, args.journal.read_bytes())
+    self.assertFalse(adb.writes)
+
  def test_pending_resume_restore_refuses_surviving_dd_then_allows_quiescent_restore(self):
   with tempfile.TemporaryDirectory() as t:
    args,adb,views=self.fixture(Path(t));args.execute=True;adb.fail_part='system_ext';adb.partial=True
