@@ -2523,3 +2523,13 @@ without private scripts, server access or an AI operator.
   [Stock grant attribution](../manifests/148a63d-stock-grant-attribution.json).
   All 222 host tests and eight Java checks passed. The ROM still has the
   original policy and needs a hardware install and restore test.
+
+- Tested two ways to isolate the crosvm SELinux conflict. Restoring the stock
+  vendor-config mapping cleared one assertion and removed 1,826 ordinary
+  permission entries across 157 domains. Restricting one inherited grant in
+  scratch stock CIL cleared the same assertion and removed exactly four
+  crosvm file permissions. The combined scratch run with the earlier aconfig
+  control leaves 11 strict failures. The candidate still uses the original
+  policy, with stock inputs kept exact.
+  [Crosvm policy receipt](../manifests/148a63d-crosvm-policy-control.json).
+  All 222 host tests and eight Java checks passed.

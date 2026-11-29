@@ -1,0 +1,188 @@
+{
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "deployment_decision": "Retain both controls as offline evidence. Keep the OEM vendor policy input and the shipped build exact.",
+  "format": 1,
+  "mixed_platform_mapping": "vendor_configs_file_34_0 contains vendor_configs_file and vendor_apex_metadata_file",
+  "narrow_control_input": "Versioned stock CIL. Split the global file allow at plat_pub_versioned.cil:5560. Keep all subjects for the original vendor-config type. For vendor APEX metadata, retain the grant for every original subject except crosvm.",
+  "platform_source_commit": "83bf38d56eac5d44b59bad9b497521274734ee34",
+  "stock_mapping_control": {
+    "absence_of_runtime_label_or_behavior_change_established": false,
+    "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+    "device_contacted": false,
+    "format": 1,
+    "installed_split_file_contexts_without_literal_label": {
+      "product/etc/selinux/product_file_contexts": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "system/etc/selinux/plat_file_contexts": {
+        "bytes": 45545,
+        "sha256": "38db4ad3ddf43b1fd896e44bf096bb4a53128fc87d6a80b388b13dc99b0b2cc6"
+      },
+      "system_ext/etc/selinux/system_ext_file_contexts": {
+        "bytes": 796,
+        "sha256": "e1d161c1f65ee234768270b5381c3a3c86908cacf06bf4766648af8ad07817b4"
+      },
+      "vendor/etc/selinux/vendor_file_contexts": {
+        "bytes": 66665,
+        "sha256": "d6c19d13e4502ed7b2fcb0c48b1b81da497e831ed370207bc1d7a437821115c3"
+      }
+    },
+    "mapping_after": {
+      "bytes": 156156,
+      "sha256": "7e9567ccd74faecc7341644992b7b6f51c3200b5707c4d1342a46f590868bf91"
+    },
+    "mapping_before": {
+      "bytes": 156182,
+      "sha256": "1ff6ec6b8a7ea75c15416c2d26cd7552876ff9a956e242d1739fc014a9ea244f"
+    },
+    "mapping_excluded_type": "vendor_apex_metadata_file",
+    "mapping_original_label_count": 2,
+    "mapping_stock": {
+      "bytes": 209898,
+      "sha256": "cd235de61572c5ac780f62ce34daf1b14906d31655246f8679159721a4c2fd00"
+    },
+    "ordinary_av_probe": {
+      "added_edges_for_label": 0,
+      "affected_source_domain_count": 157,
+      "after": {
+        "bytes": 783670,
+        "sha256": "f87c87a7d5c1ae39baa4c45a59711f1cd058ee62b2303c1c9f3cad813385b6ea"
+      },
+      "after_binary_total_grant_edges_to_label": 3496,
+      "before": {
+        "bytes": 783718,
+        "sha256": "3021aea386b742d8a85826d1941f91506726f8f6bbb82a318983375f7dd2d01a"
+      },
+      "before_binary_total_grant_edges_to_label": 5322,
+      "crosvm_permissions_removed": [
+        "dir:getattr",
+        "dir:ioctl",
+        "dir:lock",
+        "dir:open",
+        "dir:read",
+        "dir:search",
+        "dir:watch",
+        "dir:watch_reads",
+        "file:getattr",
+        "file:map",
+        "file:open",
+        "file:read"
+      ],
+      "decoded_attribute_delta_affects_only_removed_type": true,
+      "decoded_attributes_changed": 0,
+      "diagnostic_disable_assertions_for_binary_comparison_only": true,
+      "lost_edges_by_class_and_permission": {
+        "dir": {
+          "getattr": 145,
+          "ioctl": 152,
+          "lock": 152,
+          "open": 152,
+          "read": 152,
+          "search": 143,
+          "watch": 152,
+          "watch_reads": 152
+        },
+        "file": {
+          "getattr": 156,
+          "ioctl": 1,
+          "lock": 1,
+          "map": 156,
+          "open": 156,
+          "read": 156
+        }
+      },
+      "lost_edges_for_label": 1826,
+      "ordinary_av_edges_to_or_from_vendor_configs_file_identical": true,
+      "production_policy_probe": false
+    },
+    "retained_stock_vendor_apex_package_count": 1,
+    "scope": "Revert one versioned mapping membership to the exact stock value in a scratch platform input.",
+    "shipping_policy_changed": false,
+    "stock_grant_report_sha256": "d788e2a4f5a57ef510dbcc151fb0e5a3e9c10298aba7937771386e0288ddc006",
+    "stock_vendor_inputs_unchanged_in_mapping_only_test": true,
+    "strict_isolated": {
+      "after": 15,
+      "before": 16,
+      "cleared": [
+        "plat_sepolicy.cil:21136 from system/sepolicy/private/crosvm.te:128"
+      ],
+      "new": []
+    },
+    "strict_with_prior_scratch_aconfig_grant_change": {
+      "after": 11,
+      "before": 12,
+      "new": []
+    }
+  },
+  "stock_platform_mapping": "vendor_configs_file_34_0 contains only vendor_configs_file",
+  "subject_target_control": {
+    "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+    "device_contacted": false,
+    "format": 1,
+    "literal_vendor_configs_mapping_unchanged": true,
+    "ordinary_av_probe": {
+      "added_attributes_confine_the_existing_grant": [
+        "jarvis2_non_crosvm_diagnostic",
+        "jarvis2_vendor_configs_nonmeta_diagnostic"
+      ],
+      "binary_after": {
+        "bytes": 787492,
+        "sha256": "8fa82e017630fec613a318ed9b55409025c279fd514766ce2ab2b41c9c0faf5c"
+      },
+      "binary_before": {
+        "bytes": 783718,
+        "sha256": "3021aea386b742d8a85826d1941f91506726f8f6bbb82a318983375f7dd2d01a"
+      },
+      "changed_non_allow_statements_beyond_added_attributes": 0,
+      "diagnostic_only": true,
+      "existing_decoded_type_declarations_and_memberships_unchanged": true,
+      "new_permissions": [],
+      "removed_permissions": [
+        {
+          "class": "file",
+          "permission": "getattr",
+          "source_type": "crosvm",
+          "target_type": "vendor_apex_metadata_file"
+        },
+        {
+          "class": "file",
+          "permission": "map",
+          "source_type": "crosvm",
+          "target_type": "vendor_apex_metadata_file"
+        },
+        {
+          "class": "file",
+          "permission": "open",
+          "source_type": "crosvm",
+          "target_type": "vendor_apex_metadata_file"
+        },
+        {
+          "class": "file",
+          "permission": "read",
+          "source_type": "crosvm",
+          "target_type": "vendor_apex_metadata_file"
+        }
+      ]
+    },
+    "original_vendor_inputs_changed": false,
+    "prior_aconfig_scratch_sha256": "da7e94e6053dcd596484c438f6446b95709014bf82da2a98d07164328bbd286c",
+    "prior_stock_mapping_test_sha256": "bce58269548fb0130c6ad9579ccdd683b6b1b59be94e0172efe830e27590fd2e",
+    "scope": "Offline removal of a global inherited file allow only for crosvm access to vendor APEX metadata in a scratch legacy policy input.",
+    "shipping_policy_changed": false,
+    "strict_isolated": {
+      "after": 15,
+      "before": 16,
+      "cleared": [
+        "plat_sepolicy.cil:21136 from system/sepolicy/private/crosvm.te:128"
+      ],
+      "new": []
+    },
+    "strict_prohibitions_preserved": true,
+    "strict_with_prior_scratch_aconfig_grant_change": {
+      "after": 11,
+      "before": 12,
+      "new": []
+    }
+  }
+}

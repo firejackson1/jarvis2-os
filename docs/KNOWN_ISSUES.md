@@ -102,6 +102,15 @@ grants and cleared the four aconfig assertions. The other 12 assertions
 still fail in that run, and the staged ROM retains its original policy.
 [Stock grant attribution](../manifests/148a63d-stock-grant-attribution.json)
 
+Restoring the stock vendor-config mapping clears the crosvm assertion
+and removes 1,826 permission entries across 157 source domains.
+A narrower scratch control keeps that mapping and removes only crosvm's
+read, open, map and getattr permissions on vendor APEX metadata files.
+Combined with the scratch aconfig control, it leaves 11 strict assertions.
+The narrow control requires editing a scratch copy of stock policy.
+Hardware and release-policy validation remain open.
+[Crosvm policy receipt](../manifests/148a63d-crosvm-policy-control.json)
+
 The saved slot A layout fit all seven target and restore images. A saved slot B
 view had no allocated logical foundation, so it cannot serve as a verified
 fallback. Both slots share userdata and logical partition metadata. A read-only

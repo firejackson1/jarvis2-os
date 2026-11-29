@@ -209,6 +209,10 @@ publication by this policy decision alone.
   Isolate the four aconfig cases by narrowing three vendor-init grants in a
   scratch-only replay and retain the record of all 12 remaining failures.
   [Stock grant attribution](../manifests/148a63d-stock-grant-attribution.json)
+- [x] Isolate the crosvm mapping conflict with two strict offline controls.
+  Compare all changed effective file permissions and verify the scoped
+  scratch control removes only four crosvm permissions.
+  [Crosvm policy receipt](../manifests/148a63d-crosvm-policy-control.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.
