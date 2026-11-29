@@ -92,6 +92,61 @@ The extracted configuration identifies the settings of the shipped core.
 A compiling checkout and a comparison with a locally rebuilt image are
 separate verification steps.
 
+## Recreate the core source companion
+
+The private trial delivery includes a source archive with all ten source
+projects from the pinned manifest, the matching kernel configuration and
+their build scripts and licenses. It keeps the ten prebuilt tool projects
+available through the CI manifest. The archive was generated twice with
+identical bytes, and every tracked source blob was read back against Git.
+
+Set `kernel_src` to the pinned Git checkout, `preview_src` to this project
+checkout, and `gki_config` to the configuration recovered above. Use Git,
+GNU tar and gzip, and run the following in Bash. The producing tools were
+Git 2.47.3, GNU tar 1.35 and gzip 1.13.
+
+```bash
+set -euo pipefail
+umask 077
+export LC_ALL=C TZ=UTC GIT_OPTIONAL_LOCKS=0
+work=$(mktemp -d)
+cd "$work"
+prefix=gki-14657224
+proof=kernel-gki-14657224-source-config.json
+mkdir -m 700 "$prefix"
+cp "$preview_src/docs/GKI_SOURCE_COMPANION.md" "$prefix/README.md"
+cp "$preview_src/manifests/kernel-gki-14657224.xml" "$prefix/"
+git -C "$preview_src" show "d9142c345f9349a1f97cfeb3aa775da3770b1d47:manifests/$proof" >"$prefix/$proof"
+cp "$gki_config" "$prefix/gki.config"
+printf '%s  %s\n' \
+  5e5ec3a1e82e9883da4e572132bad06114fe221808863f60b312fadde1351339 "$prefix/kernel-gki-14657224.xml" \
+  01f6290d3728b6a034c0cca7102cab710ef4c3f324fe087d2cb108fad496d902 "$prefix/gki.config" \
+  | sha256sum -c --strict -
+python3 - "$prefix/$proof" <<'JARVIS2_GKI_PROJECTS' >projects.tsv
+import json
+import sys
+with open(sys.argv[1]) as f:
+    source = [p for p in json.load(f)["verified_projects"] if not p["path"].startswith("prebuilts/")]
+assert len(source) == 10
+for p in sorted(source, key=lambda item: item["path"]):
+    print(p["path"], p["revision"], p["tree"], sep="\t")
+JARVIS2_GKI_PROJECTS
+tar --format=ustar --sort=name --mtime=@1767477160 --mode='u=rwX,go=rX' \
+  --owner=0 --group=0 --numeric-owner -cf source.tar "$prefix"
+while IFS=$'\t' read -r path revision tree; do
+  project="$kernel_src/$path"
+  test "$(git -C "$project" rev-parse HEAD)" = "$revision"
+  test "$(git -C "$project" rev-parse 'HEAD^{tree}')" = "$tree"
+  git -C "$project" -c tar.umask=0002 archive --format=tar \
+    --prefix="$prefix/$path/" "$revision" >project.tar
+  tar -Af source.tar project.tar
+done <projects.tsv
+gzip -n -5 -c source.tar >gki-14657224-source.tar.gz
+printf '%s  %s\n' bd32e56bf00b630e29ac79ec398622781c244375ead25066d2d22f6d5be118ed \
+  gki-14657224-source.tar.gz | sha256sum -c --strict -
+printf '%s\n' "$work/gki-14657224-source.tar.gz"
+```
+
 ## Remaining distribution gates
 
 - Exact source and build recipes for the retained vendor modules are still

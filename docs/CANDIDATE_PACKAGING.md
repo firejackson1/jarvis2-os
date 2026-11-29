@@ -306,6 +306,20 @@ to check the complete delivery and regenerate the same seven images. The
 updated tools include the block-writability guard. Hardware installation
 and rollback still need qualification.
 
+### Private trial delivery with the verified kernel source companion
+
+The 42-file delivery adds `gki-14657224-source.tar.gz` and retains the 39
+previous payloads byte for byte. Verify the set with receipt SHA-256
+`e97bd37971ef50926027d3a19300c0a30fca54c35c89c75cc0774531b6e0361c`.
+Use the same `9000664` operator archive, ROM pin and host preflight as the
+41-file set. Set the new receipt pin in the download check. The saved slot A
+fit report reproduced exactly, including all seven restore hashes.
+[Delivery receipt](../manifests/148a63d-gki-source-delivery.json)
+
+The added archive contains the ten pinned GKI core and build-source projects
+and verified kernel configuration. The pinned toolchain downloads are separate.
+[Recreate the source companion](KERNEL_SOURCE_PROVENANCE.md#recreate-the-core-source-companion)
+
 ### Recreate the current operator source archive
 
 Use a Git checkout with access to the pinned source commit and this

@@ -229,6 +229,11 @@ writable directory for AVB verification. Pass real source and tool-kit
 paths because preflight rejects symlink ancestry.
 [Debian 12 trial receipt](../manifests/148a63d-bookworm-preflight.json)
 
+For the newer private 42-file trial set with GKI sources, replace the 41-file
+receipt SHA-256 in the download check with the published 42-file receipt pin.
+The ROM, operator archive and expected preflight hashes are identical.
+[42-file delivery](CANDIDATE_PACKAGING.md#private-trial-delivery-with-the-verified-kernel-source-companion)
+
 ### Check a saved layout and restore files
 
 Add these options to the same local preflight command:

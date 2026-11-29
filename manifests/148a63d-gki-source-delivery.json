@@ -1,0 +1,33 @@
+{
+  "asset_verification_sha256": "d50928e3f8453fe104ca9290297f5088d28a4720cefba765ec45e9e6e6c672a6",
+  "companion_review": {
+    "archive": {
+      "bytes": 228717332,
+      "name": "gki-14657224-source.tar.gz",
+      "sha256": "bd32e56bf00b630e29ac79ec398622781c244375ead25066d2d22f6d5be118ed"
+    },
+    "format": 1,
+    "matches_local_and_stock_config": true,
+    "metadata_files_verified": 4,
+    "repeated_archive_byte_identical": true,
+    "source_manifest_sha256": "5e5ec3a1e82e9883da4e572132bad06114fe221808863f60b312fadde1351339",
+    "source_projects_verified": 10,
+    "toolchain_project_downloads_separate": true,
+    "tracked_blobs_verified": 75230,
+    "vendor_modules_included": false
+  },
+  "delivery_files_verified": 42,
+  "device_contacted": false,
+  "format": 1,
+  "installation_authorized": false,
+  "previous_pin_refused": true,
+  "previous_receipt_sha256": "2555036334f61f1603e18a52a19f384c729a67620654f1516682a7f4d9fc75e6",
+  "previous_saved_fit_report_byte_identical": true,
+  "private_delivery_only": true,
+  "public_binary_uploaded": false,
+  "receipt_sha256": "e97bd37971ef50926027d3a19300c0a30fca54c35c89c75cc0774531b6e0361c",
+  "rom_zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "saved_fit_sha256": "c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56",
+  "saved_restore_images_verified": 7,
+  "unchanged_inherited_payloads": 39
+}

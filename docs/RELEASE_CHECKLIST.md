@@ -28,6 +28,10 @@ apply independently.
   linkfiles. Extract the exact embedded GKI configuration from both
   the certified Google image and the verified stock OTA. The configurations
   match byte for byte. [Source and config receipt](../manifests/kernel-gki-14657224-source-config.json)
+- [x] Recreate the exact GKI core and build-source archive twice, rehash
+  every tracked blob and verify the matching generated configuration.
+  Add the archive to the private trial delivery and recheck all 42 files.
+  [Kernel source delivery](../manifests/148a63d-gki-source-delivery.json)
 - [x] Verify and stage the 18 selected native source trees and the two WebView
   source inputs against r2. The rest of the ROM source and rights review stays
   open. [Userspace source review](USERSPACE_NOTICES.md#selected-native-source-materials-for-neutral-r2)

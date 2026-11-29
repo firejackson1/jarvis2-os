@@ -2790,3 +2790,15 @@ without private scripts, server access or an AI operator.
   All 232 host tests and eight Java checks passed. Local kernel byte
   reproduction and vendor-module source correspondence remain open.
   The pinned Kleaf release graph analyzed 87,746 targets without compiling.
+
+- The native GKI build generated the exact configuration embedded in
+  the stock and certified boot images. Packaged the ten pinned source
+  projects and that configuration, then matched 75,230 archive entries
+  to their tracked Git blobs, modes and link targets.
+- Two independent archives and a clean replay of the documented recipe
+  were byte-identical. Added the archive to the private trial set,
+  retained all 39 original payloads, checked all 42 files, and reproduced
+  the exact saved slot A fit report and seven restore hashes.
+  [GKI source delivery](../manifests/148a63d-gki-source-delivery.json).
+  All 232 host tests and eight Java checks passed. Kernel image equality,
+  vendor-module source correspondence and hardware qualification remain open.
