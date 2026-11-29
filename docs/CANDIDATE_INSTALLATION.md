@@ -105,7 +105,7 @@ JARVIS2_PREFLIGHT_HASHES
 mkdir "$work/operator"
 tar -xzf "$downloads/$operator" -C "$work/operator" --strip-components=1
 python3 "$work/operator/tools/verify-release-assets.py" "$downloads" \
-  --receipt-sha256 5601668fcbd29c4668a95e9c7b29fc36ec4a1f42a4bb92f4f5d6829e71e06407
+  --receipt-sha256 8af92306e08e396ece958e3d2e78f61abe369058b9c4d1d83d9d730c4b3036a2
 git clone --branch recovery17-lcars --single-branch \
   https://github.com/firejackson1/jarvis2-os.git "$work/recovery"
 git -C "$work/recovery" checkout --detach 708e088ed57eb83805753d9213717965a3c61e2c

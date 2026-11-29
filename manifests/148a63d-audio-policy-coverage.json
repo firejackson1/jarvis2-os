@@ -1,0 +1,178 @@
+{
+  "archive_members": {
+    "audio-archive-proof.json": {
+      "bytes": 785,
+      "sha256": "2d63331c6dcd83b7a4ba185389097ca8c15f0b9f037fb664329172ad7470c4be"
+    },
+    "audio-boundary.json": {
+      "bytes": 7857,
+      "sha256": "abf68af8334419cf4663625a0622495fddb40daaba277abbe738ca0189579323"
+    },
+    "audio-relink-evidence.json": {
+      "bytes": 1953,
+      "sha256": "4fc01d3dbe54bc4172d91e3ccb5af7ad0aebcf66f36df3459106177f61d82075"
+    },
+    "audio-source-coverage.json": {
+      "bytes": 25918,
+      "sha256": "f6409772585058f923bab425fcdb4dcc3e96aa5a9e4669a7305820a665772d25"
+    },
+    "av-12ad72ed9cb8.tar.gz": {
+      "bytes": 451870,
+      "sha256": "ecfe2634461d22952018d6c7239de3f3cd86b46b2b798d34029099937ac09cc8"
+    },
+    "parameter-framework-f35fdf8ee120.tar.gz": {
+      "bytes": 513113,
+      "sha256": "33e1ab0f1a9c5fa2eedaeb46f98b112c12fec8373daa13e59fc970f9068eeb42"
+    }
+  },
+  "audio_boundary": {
+    "android_audio_hardware_tests_run": false,
+    "configuration_files_scanned": 182,
+    "controls_readiness_gate_present": true,
+    "experimental_configuration_marker_matches": 0,
+    "experimental_path_matches": 0,
+    "required_arm32_library_names_found": 17
+  },
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "format": 1,
+  "generated_compiler_inputs": 79,
+  "installed_libraries": {
+    "libaudiopolicyengineconfigurable.so": {
+      "bytes": 210456,
+      "installed_sha256": "e92d1deae20e96605c7ad4f7f2027b9972859fe6e6ab56d63409c6ce8396b96b",
+      "link_arguments_sha256": "d7149b1e8070a878191222f67b086fa66fd4c8b851ed26dc81693509a69c58ea",
+      "project": "frameworks/av",
+      "replayed_stripped_sha256": "e92d1deae20e96605c7ad4f7f2027b9972859fe6e6ab56d63409c6ce8396b96b",
+      "replayed_unstripped_sha256": "06e3d9804acf1af0aff317937b06670f87beaea4f6fe7e49a09d723a09f9a10a"
+    },
+    "libparameter.so": {
+      "bytes": 518412,
+      "installed_sha256": "7e344c31606e1b2684964775f708ae44f35ef06c88bcf1c8e381715e382f5c1a",
+      "link_arguments_sha256": "628e6dc098c3ab9b284aadc20ef9a50b2235f5d073b836b542cd713adb3adae2",
+      "project": "external/parameter-framework",
+      "replayed_stripped_sha256": "7e344c31606e1b2684964775f708ae44f35ef06c88bcf1c8e381715e382f5c1a",
+      "replayed_unstripped_sha256": "05ca2608fb90937cc447ae375848d5fcacf25a9e3dd43066068aab77fa0adec9"
+    },
+    "libpolicy-subsystem.so": {
+      "bytes": 20980,
+      "installed_sha256": "8517d49cae77c81c5bd69ececf490448129ebddcdd259fba4b594820db06ccd2",
+      "link_arguments_sha256": "8c9a3c7c04cc01490d4e65945a2e4542cfc57b32d1394b13c93bcac564d75bed",
+      "project": "frameworks/av",
+      "replayed_stripped_sha256": "8517d49cae77c81c5bd69ececf490448129ebddcdd259fba4b594820db06ccd2",
+      "replayed_unstripped_sha256": "b1ff1b6d68c12a2d37101b8b4ca7bb5cc97cf5f16703654a60c706d104e6cad7"
+    },
+    "libremote-processor.so": {
+      "bytes": 84232,
+      "installed_sha256": "52bebb1496e8c86b735f90e8ae9eeb3f04215dcd5999f474155cc6dacfa40bba",
+      "link_arguments_sha256": "c2b3960b7545bf78c31f3b8e601c734ce00908daeed1c22108ef9b1b928baddd",
+      "project": "external/parameter-framework",
+      "replayed_stripped_sha256": "52bebb1496e8c86b735f90e8ae9eeb3f04215dcd5999f474155cc6dacfa40bba",
+      "replayed_unstripped_sha256": "8537af581b9b8308b98b88bfb2bd976219c7665bdc6c2a3be3f2bd3f52a2fb3e"
+    }
+  },
+  "linked_objects": 111,
+  "new_source_compile_performed": false,
+  "pinned_android_manifest_sha256": "5260701a7c1d99f297bad23371118b9bac2f03bcabc82d5d3f9d80bebc4a44f7",
+  "scope": "Exact audio policy source inputs, link replay and stock-vs-ROM audio boundary for Jarvis2 148a63d.",
+  "signed_system_image_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+  "source_archives": {
+    "external/parameter-framework": {
+      "archive": "parameter-framework-f35fdf8ee120.tar.gz",
+      "archived_git_blobs": 664,
+      "bytes": 513113,
+      "compiler_input_blobs": 392,
+      "full_project": true,
+      "revision": "f35fdf8ee1206ecffb01b7df1a9e21dfdbef772f",
+      "sha256": "33e1ab0f1a9c5fa2eedaeb46f98b112c12fec8373daa13e59fc970f9068eeb42",
+      "tree": "85bdf3bbdaa722b75653a0cd906176f296864224"
+    },
+    "frameworks/av": {
+      "archive": "av-12ad72ed9cb8.tar.gz",
+      "archived_git_blobs": 265,
+      "bytes": 451870,
+      "compiler_input_blobs": 83,
+      "full_project": false,
+      "revision": "12ad72ed9cb8caeb16fc93069921ef2078f45fa8",
+      "sha256": "ecfe2634461d22952018d6c7239de3f3cd86b46b2b798d34029099937ac09cc8",
+      "tree": "535a8da88996cc3103d923e8b1a49601e7fc3920"
+    }
+  },
+  "stock_policy": {
+    "engine": "configurable",
+    "odm_alias": "/oem/etc/audio_policy_configuration.xml",
+    "parameter_framework_plugin": "libpolicy-subsystem.so",
+    "reference_partition_sha256": {
+      "odm": "94cdfd27e14f3662f96217f127206e0bb44ec8f3e33e4a7943916c6a8c91712f",
+      "oem": "1b4dfd61d0a6c99ef6ba8514c66a6faee7d56e554f1569050ce9c98e63999823",
+      "vendor": "852f34c0aafaf28b4d56c39f715fa553bdd9a05ad487446c9e38d9e9318f0562"
+    }
+  },
+  "tracked_compiler_input_projects": {
+    "bionic": {
+      "path_blob_map_sha256": "532bda0cceb93cb0ed271633241c36a32d73e09ef3c02750cf7eeed4014671c1",
+      "revision": "442faf6e7583037dfffdd49425f8659f6a3e3694",
+      "verified_git_inputs": 164
+    },
+    "external/compiler-rt": {
+      "path_blob_map_sha256": "58eef9161a811e620508100bf7d9119adf87c64c0df049e0dc012c31056a07e1",
+      "revision": "27d3250ad1ac7cf8f34a77d3ef5bc46b56153869",
+      "verified_git_inputs": 1
+    },
+    "external/libcxx": {
+      "path_blob_map_sha256": "0e741a5bc7ad7e7d4d0b4b2f2fd27e00a1862c7800596c211426cbdd9e434cee",
+      "revision": "106fdb332fcd4cab59bf694cf8272e71a67e7845",
+      "verified_git_inputs": 95
+    },
+    "external/libxml2": {
+      "path_blob_map_sha256": "fa57ea974f988f19c1b60768c54c5708f209d25907271ce5aff34796dd4aa859",
+      "revision": "b600abc3400fbdefa2ed8f7fcf01176aa676ff08",
+      "verified_git_inputs": 21
+    },
+    "external/parameter-framework": {
+      "path_blob_map_sha256": "fd339d030f414e9a4e350dc6c38ee02bf4e4839bf63a1284c5eb7a793e9b3042",
+      "revision": "f35fdf8ee1206ecffb01b7df1a9e21dfdbef772f",
+      "verified_git_inputs": 392
+    },
+    "frameworks/av": {
+      "path_blob_map_sha256": "774ffa566ee6e4a3e85c3ef129f5f88d0ab00ca425380d5d8b6c1d5b62d455cf",
+      "revision": "12ad72ed9cb8caeb16fc93069921ef2078f45fa8",
+      "verified_git_inputs": 83
+    },
+    "frameworks/native": {
+      "path_blob_map_sha256": "17bdf026b74df1deef44d755b4e59bad910d8b0ed8d690683550c196a8188d96",
+      "revision": "9cb036fcafd5cf46ccafbb642f967993ad39393c",
+      "verified_git_inputs": 22
+    },
+    "prebuilts/clang/host/linux-x86": {
+      "path_blob_map_sha256": "192c4e9e96eef9f170ca2c9e98e852882aef789600c65527d6acde1b73f4d20c",
+      "revision": "7154d3eddcb62ff7909a6ae2bf0c03e445e65bc4",
+      "verified_git_inputs": 7
+    },
+    "system/core": {
+      "path_blob_map_sha256": "180ff09642dbe439a93daad5f57f7177880cf5d535900e208a44f0dd878438e4",
+      "revision": "ec299bf6da55702b7b9675d60a0faf2815f0dc6d",
+      "verified_git_inputs": 30
+    },
+    "system/libbase": {
+      "path_blob_map_sha256": "e57f4e3289ec09be741686ad0ff1b2d61e5da9f50320cb10d13353376894c929",
+      "revision": "2427e370cf5016d9c36d3ff2840d7f1e5bd0e157",
+      "verified_git_inputs": 10
+    },
+    "system/logging": {
+      "path_blob_map_sha256": "c9a7123fb46f2b5ee4edce385c0400fff7cc79c143ac2996163a723af4ac5c22",
+      "revision": "6ee74f7fc9b399fae4acf0dd394a7cfed2811a5d",
+      "verified_git_inputs": 8
+    },
+    "system/media": {
+      "path_blob_map_sha256": "e1a5b3bedd52233b0e52c8a7e517888330448eb684ae5585cd447fc8fe16a9b2",
+      "revision": "66339dd9962690859af23d56bb01eda0cb1f9ac9",
+      "verified_git_inputs": 9
+    },
+    "system/server_configurable_flags": {
+      "path_blob_map_sha256": "a61fb9922a6032b94c45f19d2cac43cfa533d10f0ed2d0187eb7245929df9c81",
+      "revision": "8e4e7235c6eaa9def23623f2325107b7251291b4",
+      "verified_git_inputs": 4
+    }
+  },
+  "whole_rom_corresponding_source_verified": false
+}

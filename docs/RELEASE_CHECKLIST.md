@@ -126,6 +126,9 @@ publication by this policy decision alone.
 - [x] Include Controls 1.1, the TV Settings overlay and the native Bluetooth Settings hook in the signed candidate.
 - [x] Port the AirPods Bluetooth-page hook into Java source for normal ROM builds; source patch and rebuilt TvSettingsTwoPanel compile passed. Fresh-image behavior remains a separate test.
 - [x] Include the four required audio policy libraries and the Bluetooth compatibility patch in the signed candidate.
+- [x] Reproduce the four packaged audio policy libraries from retained
+  objects and verify the stock policy paths and experimental audio boundary.
+  [Audio policy provenance](USERSPACE_NOTICES.md#configurable-audio-policy-libraries)
 - [ ] Resolve HAL, DTS and codec integration and redistribution requirements.
 - [ ] Integrate verified USB/ADB defaults, remote keylayout, animation and TV UI changes; distinguish experiments from production fixes.
 - [ ] Fix launcher/lock-screen/notification behavior in product configuration rather than relying on leftover device state.
@@ -296,7 +299,7 @@ publication by this policy decision alone.
 - [x] Rebuild the exact r2 ZIP, manifest and packaging receipt from the
   pinned source metadata and reviewed signed inputs.
   [Exact ZIP reproduction](CANDIDATE_PACKAGING.md#reproduce-the-staged-neutral-r2-zip)
-- [x] Verify all 33 privately staged `148a63d` files and recreate the seven
+- [x] Verify all 34 privately staged `148a63d` files and recreate the seven
   candidate images with the shipped operator tools and exact stock OTA.
   [Current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
 - [x] Download and verify the complete older f38 draft, including its source

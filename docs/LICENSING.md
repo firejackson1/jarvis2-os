@@ -92,6 +92,13 @@ permission grant. Independent patch tooling in components is experimental and
 must not be mistaken for permission to redistribute its proprietary inputs or
 for a complete public audio implementation. No third-party DTS source is included.
 
+For the staged `148a63d` ROM, the seven prepared images leave vendor, ODM and
+OEM as pinned stock references. The audited userspace files contain none of
+the experiment's named HAL, DTS helper or configuration files. A scan of
+182 configuration files found no feature or property enabling the experiment.
+The Controls APK still contains its readiness check. Receiver playback remains
+unverified. [Audio policy and payload receipt](../manifests/148a63d-audio-policy-coverage.json)
+
 ## Primary references
 
 - https://source.android.com/docs/setup/contribute/licenses

@@ -2469,3 +2469,15 @@ without private scripts, server access or an AI operator.
   A fresh run of the documented preparation reproduced the same seven
   images and all 13 AVB checks. All 222 host tests and eight Java checks
   passed. Hardware and complete corresponding-source qualification remain open.
+
+- Traced the four `148a63d` configurable audio policy libraries to 111
+  retained objects, 13 source projects and the stock vendor, ODM and OEM
+  policies. Rebuilt both source archives byte for byte and relinked the
+  four libraries to their exact shipped bytes. Rechecked all 17 direct
+  ARM32 dependency names, the Controls readiness check and the absence of
+  experimental firmware paths and configuration markers in userspace.
+  [Audio policy receipt](../manifests/148a63d-audio-policy-coverage.json).
+- The shipped verifier accepted all 34 privately staged files. A fresh
+  run of the documented preflight recreated the same seven images. All
+  222 host tests and eight Java checks passed. Android runtime audio and
+  receiver playback remain unverified.

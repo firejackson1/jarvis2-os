@@ -147,6 +147,26 @@ part of the independent Android rebuild.
 This is Android's platform ANGLE build. Chromium's WebView uses its own
 [ANGLE revision and source recipe](WEBVIEW_REBUILD.md#source-and-dependency-pins).
 
+### Configurable audio policy libraries
+
+The [audio policy receipt](../manifests/148a63d-audio-policy-coverage.json)
+binds four ARM32 libraries to the exact staged system image. All four
+matched the original and signed target-files archives. Relinking and
+stripping the retained objects reproduced the installed bytes.
+
+The companion archives the Parameter Framework tree and selected
+`frameworks/av` inputs, including their build files and notices. Both
+exports reproduced byte for byte. Compiler dependency files for the 111
+linked objects trace source inputs to 13 pinned Android projects. The
+Parameter Framework ASIO include alias resolves inside its source archive.
+
+The pinned stock vendor and OEM policies select the configurable engine.
+The stock ODM policy path points to OEM, and the vendor parameter framework
+configuration names `libpolicy-subsystem.so`. All 17 direct ELF dependency
+names resolved to ARM32 files in the extracted system image or Runtime APEX.
+Android linker namespace behavior and audio output still require device tests.
+See the [experimental audio boundary](LICENSING.md#component-specific-exclusions).
+
 ## APEX source and license inventory for neutral r2
 
 The [APEX source receipt](../manifests/neutral-r2-apex-sources.json) binds all
