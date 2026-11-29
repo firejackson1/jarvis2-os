@@ -1,0 +1,177 @@
+{
+  "configuration": {
+    "bytes": 191297,
+    "core_commit_time_unix": 1767477160,
+    "lines": 7035,
+    "observed_kernel_banner_time_utc": "2026-01-03T21:52:40Z",
+    "settings": {
+      "CONFIG_ARM64": "y",
+      "CONFIG_CC_VERSION_TEXT": "\"Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362)\"",
+      "CONFIG_CLANG_VERSION": "170002",
+      "CONFIG_IKCONFIG": "y",
+      "CONFIG_LLD_VERSION": "170002",
+      "CONFIG_LTO_CLANG_FULL": "y"
+    },
+    "sha256": "01f6290d3728b6a034c0cca7102cab710ef4c3f324fe087d2cb108fad496d902",
+    "stock_and_google_configs_identical": true
+  },
+  "extraction_tool_sha256": {
+    "extract-ikconfig": "473ffa2fa199f6d450b19221e816e7ced5aed6b84eb0ab20b96e4ce148c33a1d",
+    "unpack_bootimg.py": "a9d260978a63bd06a24b6347e7dee8a28ff96639793caea15dff6aa491316308"
+  },
+  "format": 1,
+  "google_certified_zip_sha256": "e349b953f0ab5dab0f026323938b1076047eee0e4e14e806829aba00b6947b16",
+  "kernel_image_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444",
+  "kernel_payload_sha256": "d9ef1096d33fe9f431f4d0cb54f5604a57f5f2fd41b2b86e7c9d499b1571dbae",
+  "linkfiles_verified": [
+    {
+      "dest": "tools/bazel",
+      "src": "build/kernel/kleaf/bazel.sh"
+    },
+    {
+      "dest": "WORKSPACE",
+      "src": "build/kernel/kleaf/bazel.WORKSPACE"
+    },
+    {
+      "dest": "build/build_test.sh",
+      "src": "build/kernel/build_test.sh"
+    },
+    {
+      "dest": "build/config.sh",
+      "src": "build/kernel/config.sh"
+    }
+  ],
+  "local_kernel_compile_verified": false,
+  "release_graph": {
+    "actions_executed": 0,
+    "packages_loaded": 56,
+    "target": "//common:kernel_aarch64_dist",
+    "targets_configured": 87746,
+    "verified": true
+  },
+  "scope": "Certified stock GKI core and source projects. Excludes vendor modules and DTB.",
+  "source_manifest_sha256": "5e5ec3a1e82e9883da4e572132bad06114fe221808863f60b312fadde1351339",
+  "stock_boot_image_sha256": "3019140bb97cc167d244b72d9d048a21f5b06876ad2a8f39c755198259bf29f2",
+  "verified_projects": [
+    {
+      "path": "build/kernel",
+      "revision": "06f7c2ac33c6d9927613bafd95def11d18924f5e",
+      "tree": "a908736aee1b6164a8c225e22e2833098d044649",
+      "upstream": "kernel/build"
+    },
+    {
+      "path": "common",
+      "revision": "3d26c188ef7e87e52ea1fa0092db760a55e2ae4c",
+      "tree": "d5761de76d1983f130a8ceb87916a4274d97bb3e",
+      "upstream": "kernel/common"
+    },
+    {
+      "path": "kernel/tests",
+      "revision": "7b2005bacbf91c5c494abded85b3c7fea88862a8",
+      "tree": "f90674c9c7a1c782cd27e71693932e0bf8546db4",
+      "upstream": "kernel/tests"
+    },
+    {
+      "path": "kernel/configs",
+      "revision": "07e726fb7d0dc50ba6d8dcbbbe8def8d5ee9c573",
+      "tree": "8b0e6969fa754ea29a654f14cb4e1039be9294c9",
+      "upstream": "kernel/configs"
+    },
+    {
+      "path": "common-modules/virtual-device",
+      "revision": "3bd713568a58641e2c44c41c796836d0f5454f46",
+      "tree": "b3f02649fcd8f0c578f949f634ee58688bb3bd0f",
+      "upstream": "kernel/common-modules/virtual-device"
+    },
+    {
+      "path": "prebuilts/clang/host/linux-x86",
+      "revision": "382db94fa9597402b69e252c36bf9902cc283b82",
+      "tree": "9836fad1806bd029d0abfe13dbb25b040831ed25",
+      "upstream": "platform/prebuilts/clang/host/linux-x86"
+    },
+    {
+      "path": "prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8",
+      "revision": "f6d40532273c8bd628b960ecc0970c7294c8d891",
+      "tree": "decf6e768176e74568a9d7862a32b2af9f972cc6",
+      "upstream": "platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8"
+    },
+    {
+      "path": "prebuilts/build-tools",
+      "revision": "4649614b4030ad825f2e94401d04526651f44e88",
+      "tree": "e14de1e688570f5046d26c187f8a0ef7d4e2988f",
+      "upstream": "platform/prebuilts/build-tools"
+    },
+    {
+      "path": "prebuilts/clang-tools",
+      "revision": "f08a96e4015aed7c0341b880ccd85500b1b44a26",
+      "tree": "9e0f2f585ad8828814c2e09c26486a3b2796d3ad",
+      "upstream": "platform/prebuilts/clang-tools"
+    },
+    {
+      "path": "prebuilts/kernel-build-tools",
+      "revision": "e905be252a53d20c52bd9e59df3ff8fdd46b9eab",
+      "tree": "e08e74fba3ff91905855d802827db39278a8d15d",
+      "upstream": "kernel/prebuilts/build-tools"
+    },
+    {
+      "path": "prebuilts/tradefed",
+      "revision": "52121d9a4653ff92b9bd225bd417b6a288c36b58",
+      "tree": "10fbea765bbd415832a4c2f063984d8fbb61faaa",
+      "upstream": "platform/tools/tradefederation/prebuilts"
+    },
+    {
+      "path": "prebuilts/asuite",
+      "revision": "d90d0060aedfd80f2119c1db5339a093f2758926",
+      "tree": "d5e4061b426139be609c1d1b241cbd9c9cba0c00",
+      "upstream": "platform/prebuilts/asuite"
+    },
+    {
+      "path": "tools/mkbootimg",
+      "revision": "615a1fced5f8e2755642d30357674d3bfa21b85e",
+      "tree": "b1bb6475528a9aa627d41319bb335052d60d570d",
+      "upstream": "platform/system/tools/mkbootimg"
+    },
+    {
+      "path": "prebuilts/bazel/linux-x86_64",
+      "revision": "7bfbec9e829bbae6816d5f39aba345df76e627c1",
+      "tree": "0f38c94924d30a34b3e5094ce871da4f4825780c",
+      "upstream": "platform/prebuilts/bazel/linux-x86_64"
+    },
+    {
+      "path": "prebuilts/jdk/jdk11",
+      "revision": "649eec4416e2ed6298af49a56876772767a0e5ae",
+      "tree": "249e8598ff73ce2f54f3aef21a5eac1b4cbbf738",
+      "upstream": "platform/prebuilts/jdk/jdk11"
+    },
+    {
+      "path": "prebuilts/ndk-r23",
+      "revision": "19ac7e4eded12adb99d4f613490dde6dd0e72664",
+      "tree": "2f377abf4a90e88e73ec0c12c20f9781aec213d8",
+      "upstream": "toolchain/prebuilts/ndk/r23"
+    },
+    {
+      "path": "external/bazel-skylib",
+      "revision": "f998e5dc13c03f0eae9e373263d3afff0932c738",
+      "tree": "3c15c050ced2749753c4d6f1cf9d3a9b9bd94085",
+      "upstream": "platform/external/bazel-skylib"
+    },
+    {
+      "path": "build/bazel_common_rules",
+      "revision": "62c496cd1d821948d2f4a7fcf702e54416e5a754",
+      "tree": "b54d66abe5c563d49ad99c27c9da6ac8adf56448",
+      "upstream": "platform/build/bazel_common_rules"
+    },
+    {
+      "path": "external/stardoc",
+      "revision": "e83f522ee95419e55d2c5654aa6e0143beeef595",
+      "tree": "788e2904bb2e5768d07e72840ba679049e01ef16",
+      "upstream": "platform/external/stardoc"
+    },
+    {
+      "path": "external/python/absl-py",
+      "revision": "2f199605a9875340569e039657f8b4c72d51b84d",
+      "tree": "a5bf38c30b79f4a5ed56f02759efda543e1b3fac",
+      "upstream": "platform/external/python/absl-py"
+    }
+  ]
+}

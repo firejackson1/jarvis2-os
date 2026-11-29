@@ -2778,3 +2778,15 @@ without private scripts, server access or an AI operator.
   staging. The chroot needed a writable TMPDIR and real source paths.
   [Debian 12 trial receipt](../manifests/148a63d-bookworm-preflight.json).
   All 232 host tests and eight Java checks passed.
+
+- Checked out all 20 GKI build 14657224 projects directly from their
+  pinned upstream revisions and verified the four manifest linkfiles.
+  The annotated kernel release tag, common tree and pinned Clang and
+  LLD versions agree with the stock core.
+- Extracted the same 191,297-byte embedded configuration from a fresh
+  stock OTA boot image and the certified Google boot image. The published
+  command reproduced both the compressed kernel and configuration hashes.
+  [Source and config receipt](../manifests/kernel-gki-14657224-source-config.json).
+  All 232 host tests and eight Java checks passed. Local kernel byte
+  reproduction and vendor-module source correspondence remain open.
+  The pinned Kleaf release graph analyzed 87,746 targets without compiling.

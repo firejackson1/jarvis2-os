@@ -49,9 +49,48 @@ Use Google's [pinned-manifest source workflow](https://source.android.com/docs/c
 in a separate kernel checkout. Its exact common tree includes the GKI config,
 Kbuild/Bazel files and license terms; the manifest also pins kernel/build and
 toolchain projects. See [the scoped receipt](../manifests/kernel-gki-14657224-provenance.json)
-for URLs and identities. A fresh source checkout/build and corresponding-source
-delivery review remain open. Do not reuse or modify the frozen Android build
-tree to perform that work.
+for URLs and identities. A separate fresh workspace checked out all 20
+projects at the pinned detached commits, verified Git object connectivity
+and resolved all four manifest linkfiles. The pinned Clang and LLD binaries
+report the versions recorded in the embedded configuration. Local compilation
+and corresponding-source delivery remain open.
+[Source and configuration receipt](../manifests/kernel-gki-14657224-source-config.json)
+
+The pinned Kleaf wrapper accepted `--config=release` with the CI manifest
+and analyzed `//common:kernel_aarch64_dist`. The analysis loaded 56 packages
+and configured 87,746 targets with zero build actions. A local build must
+still reproduce the compressed and decoded kernel hashes.
+
+## Recover the exact embedded kernel configuration
+
+The verified stock OTA's `boot.img` and Google's certified boot image both
+yield the same 191,297-byte, 7,035-line configuration. It identifies ARM64,
+Clang and LLD 17.0.2 from Android toolchain build 10087095 (`r487747c`),
+and full Clang LTO. The embedded kernel banner time also agrees with the
+pinned common-kernel commit time, `1767477160` in Unix seconds. These are
+observed settings for the GKI core.
+
+Set `kernel_src` to the absolute path of the pinned checkout and
+`stock` to the absolute path of the verified [stock OTA extraction](STOCK_FOUNDATION.md).
+With Python 3 and LZ4 installed, run:
+
+```bash
+set -euo pipefail
+umask 077
+work=$(mktemp -d)
+python3 "$kernel_src/tools/mkbootimg/unpack_bootimg.py" \
+  --boot_img "$stock/boot.img" --out "$work"
+printf '%s  %s\n' d9ef1096d33fe9f431f4d0cb54f5604a57f5f2fd41b2b86e7c9d499b1571dbae \
+  "$work/kernel" | sha256sum -c --strict -
+lz4 -d -q "$work/kernel" "$work/Image"
+sh "$kernel_src/common/scripts/extract-ikconfig" "$work/Image" > "$work/gki.config"
+printf '%s  %s\n' 01f6290d3728b6a034c0cca7102cab710ef4c3f324fe087d2cb108fad496d902 \
+  "$work/gki.config" | sha256sum -c --strict -
+```
+
+The extracted configuration identifies the settings of the shipped core.
+A compiling checkout and a comparison with a locally rebuilt image are
+separate verification steps.
 
 ## Remaining distribution gates
 
