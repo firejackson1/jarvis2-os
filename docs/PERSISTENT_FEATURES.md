@@ -106,6 +106,29 @@ recomputed. Controls 1.1 and the Music session cleanup have actual bytecode
 changes and still need tests after a clean install of the trial.
 [Read-only USB baseline](../manifests/148a63d-usb-runtime-baseline.json)
 
+### Full factory-file USB comparison
+
+Read-only USB inspection covered the 103 standalone APK paths and 31 APEX
+container paths in the signed trial's system, system_ext and product
+filesystems. All paths were present on the running f38 slot A. The bytes
+matched for 100 APKs and all 31 factory APEX containers. The three
+changed APKs were Controls, Music and TV SystemUI. The running APEX
+registry identified all 31 as active factory modules.
+
+The package manager listed 102 of the 103 base APK paths with the intended
+package IDs. Controls was the sole version-code difference, from 1 to 2.
+The other APK is a pairing overlay for an absent optional Google setup
+package. The Jarvis2 Controls overlay was enabled. No registered system
+APK used a `/data/app` path in this capture.
+
+Fifteen of 21 tracked feature files matched. The six differences were the
+three APKs, two Music ART files and the boot animation. The shell exposed
+the module list and mount table. The extra tmpfs under `/odm/lib/ms12`
+is declared by the same stock vendor init file on the running box and in
+the pinned firmware. Remote shortcuts and keep-awake while powered were
+active user settings. Clean-setup behavior still needs a hardware test.
+[Factory and runtime comparison](../manifests/148a63d-factory-runtime-recheck.json)
+
 ## Feature evidence
 
 | Feature | Reproducible source/build state | Remaining release evidence |

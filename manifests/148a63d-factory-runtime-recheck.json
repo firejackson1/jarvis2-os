@@ -1,0 +1,64 @@
+{
+  "active_slot": "_a",
+  "adb_tcp_ports_configured": false,
+  "additional_active_factory_vendor_apex_outside_candidate_partitions": 1,
+  "additional_stock_audio_tmpfs_mount": "/odm/lib/ms12",
+  "android_variant": "userdebug",
+  "authenticated_usb_adb_enabled": true,
+  "authenticated_usb_shell_uid": 2000,
+  "boot_completed": true,
+  "candidate_apk_manifest_receipt_sha256": "82ce97d11273b9bc708bd7a31f0943bbc216b7e34db5c4ef18767bdf02f6c6bf",
+  "candidate_apks_with_matching_registered_path_and_id": 102,
+  "candidate_image_sha256": {
+    "product": "84b9851e1e180f4c8fd64287064b9555254c17fc4037d6bca9d2f8f9e3029773",
+    "system": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+    "system_ext": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3"
+  },
+  "candidate_registered_apks_with_matching_version_code": 101,
+  "candidate_zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "changed_feature_files": [
+    "/product/app/Music/Music.apk",
+    "/product/app/Music/oat/arm/Music.odex",
+    "/product/app/Music/oat/arm/Music.vdex",
+    "/product/media/bootanimation.zip",
+    "/system_ext/priv-app/Jarvis2RemoteSettings/Jarvis2RemoteSettings.apk",
+    "/system_ext/priv-app/TvSystemUI/TvSystemUI.apk"
+  ],
+  "clean_setup_audio_sleep_or_recovery_qualified": false,
+  "factory_apexes_byte_identical": 31,
+  "factory_paths_added_or_missing": 0,
+  "feature_files_byte_identical": 15,
+  "feature_files_compared": 21,
+  "format": 1,
+  "jarvis2_controls_overlay_enabled": true,
+  "live_capture_sha256": "98edd18f1d0bed850c86cdb15c97dd6963e20b9c502d31e9717c0a8cc71688d6",
+  "matching_factory_apex_paths_active_in_registry": 31,
+  "ordinary_shell_module_count": 150,
+  "registered_system_application_count": 127,
+  "registered_system_applications_in_data_app": 0,
+  "running_build": "jarvis2.f38da52af274",
+  "same_boot_across_capture_and_followups": true,
+  "scope": "Read-only authenticated USB inventory of an existing engineering boot and exact signed candidate comparison. No application installation, transport changes or reboot.",
+  "scoped_mounts_by_filesystem": {
+    "erofs": 8,
+    "ext4": 1,
+    "tmpfs": 1
+  },
+  "selinux": "Enforcing",
+  "standalone_apk_paths_compared": 103,
+  "standalone_apks_byte_identical": 100,
+  "stock_audio_boundary_receipt_sha256": "abf68af8334419cf4663625a0622495fddb40daaba277abbe738ca0189579323",
+  "stock_audio_init_rule_sha256": "d02e3dcbfd638335cefb3d42a697495ca7c3eddd0046b4a78c7712c7caee03a6",
+  "stock_audio_runtime_library_present": true,
+  "unregistered_factory_overlay_for_absent_target": [
+    "/product/overlay/LineageGoogleSetupWraithPairingOverlay/LineageGoogleSetupWraithPairingOverlay.apk"
+  ],
+  "user_keep_awake_while_powered_configured": true,
+  "user_remote_shortcuts_configured": true,
+  "version_code_changes_by_package": {
+    "app.jarvis2.remote": {
+      "candidate_version_code": 2,
+      "installed_version_code": 1
+    }
+  }
+}

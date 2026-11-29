@@ -101,6 +101,10 @@ publication by this policy decision alone.
   shipped apps and two factory modules with the signed recovery trial's
   userspace. Distinguish actual app changes from generated DEX metadata.
   [Read-only USB baseline](../manifests/148a63d-usb-runtime-baseline.json)
+- [x] Read the boot identity, slot, module list, mount table and selected
+  settings over authenticated USB. Compare all 103 factory APK and 31 APEX
+  paths, package version codes and all 21 feature files to the signed trial.
+  [Full factory-file comparison](PERSISTENT_FEATURES.md#full-factory-file-usb-comparison)
 - [ ] Identify every feature supplied by app updates/RAM patches rather than the booted ROM.
 - [ ] Map installed features to source, dependencies, licenses and reproducible build commands.
 - [ ] Preserve a coherent baseline and rollback artifacts on the build host; verify backups by hash.

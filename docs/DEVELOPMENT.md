@@ -2696,3 +2696,14 @@ without private scripts, server access or an AI operator.
   The compile, filesystem readback and complete archive comparison remain
   open.
   All 227 host tests and eight Java checks passed.
+
+- Compared the existing f38 slot A over authenticated USB with fresh
+  extraction of the exact signed Recovery trial. All 103 APK and 31
+  factory APEX paths were present. Three APKs differed, and Controls was
+  the sole version-code change among the 102 registered candidate APKs.
+  Fifteen of 21 tracked feature files matched. The running vendor init
+  file matched the pinned stock file that defines the audio tmpfs mount.
+- The current user had remote shortcuts and keep-awake while powered
+  enabled. Those settings do not qualify clean setup or suspend.
+  [Factory runtime comparison](../manifests/148a63d-factory-runtime-recheck.json).
+  All 227 host tests and eight Java checks passed.
