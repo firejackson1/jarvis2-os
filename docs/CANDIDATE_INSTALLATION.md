@@ -260,7 +260,9 @@ Use the current source checkout's preflight with the reviewed format 4 archive,
 the exact stock OTA images and the matching Recovery recipe and kit. Add
 `--vendor-tools /path/to/vendor-tools` to the preflight command. Put the
 pinned `fsck.erofs` and `mkfs.erofs` executables at the root of that
-directory, and use the [Vendor tool tree layout](AVB_IMAGE_ASSEMBLY.md#rebuild-the-complete-vendor-image-without-signing-keys)
+directory. On Debian 12, build the
+[reviewed Debian 12 pair](AVB_IMAGE_ASSEMBLY.md#build-the-pinned-erofs-tools-on-debian-12).
+Use the [Vendor tool tree layout](AVB_IMAGE_ASSEMBLY.md#rebuild-the-complete-vendor-image-without-signing-keys)
 for its AVB script, FEC executable and runtime.
 
 The preflight reconstructs Vendor and Recovery locally. It checks the complete
@@ -270,6 +272,10 @@ format. It requires all eight restore files, including the original
 `vendor.img` whose hash matches the saved `vendor_a` capture. The fit
 receipt reports on the saved geometry and local files. The live writer
 continues to accept only its existing five- and seven-image sets.
+
+An isolated Debian 12 replay reconstructed byte-identical images from the
+temporary-key format 4 archive. It passed all eight candidate and restore
+checks using the file-backed Recovery capture. [Debian 12 Vendor receipt](../manifests/148a63d-vendor-bookworm-preflight.json)
 
 ### Check a saved layout and restore files
 
@@ -283,8 +289,9 @@ Add these options to the same local preflight command:
 --fit-lpdump-sha256 <trusted-lpdump-executable-sha256>
 ```
 
-Keep `capture.json`, `super-prefix.img` and the seven files in `old-images/`
-inside the private capture directory. Use the reviewed native `lpdump` with
+Keep `capture.json`, `super-prefix.img` and the restore files in `old-images/`
+inside the private capture directory. The standard candidate requires seven
+files, and the Vendor policy candidate requires eight. Use the reviewed native `lpdump` with
 its matching shared libraries. The
 [Linux x86-64 host tool companion](#native-layout-reader-for-linux-x86-64)
 provides that executable and its Android libraries. For the explicit target slot, preflight checks

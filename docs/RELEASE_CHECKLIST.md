@@ -495,6 +495,10 @@ publication by this policy decision alone.
   The 41-file verification, seven-image preflight and saved slot A fit
   match the prior reports. The incomplete saved slot B layout is refused.
   [Debian 12 trial receipt](../manifests/148a63d-bookworm-preflight.json)
+- [x] Reproduce the format 4 Vendor preflight on Debian 12 using locally
+  built EROFS tools. Verify all eight candidate and restore files against
+  the file-backed slot A capture. Hardware restore remains open.
+  [Debian 12 Vendor receipt](../manifests/148a63d-vendor-bookworm-preflight.json)
 - [ ] Review final hosted release contents for personal data and keys.
 - [ ] Publish the developer preview under the owner’s existing release authorization after the required installation/recovery, rights and final-artifact gates pass.
 - [ ] Require repeatable installation/recovery and resolved critical stability issues before calling it stable.

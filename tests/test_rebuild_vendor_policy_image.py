@@ -6,6 +6,7 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 TOOL = Path(__file__).resolve().parents[1] / 'tools/rebuild-vendor-policy-image.py'
 SPEC = importlib.util.spec_from_file_location('vendor_policy_image', TOOL)
@@ -45,6 +46,23 @@ class VendorPolicyImageTests(unittest.TestCase):
                 self.assertEqual(1230768000, alias.mtime)
                 self.assertEqual(b'updated CIL', archive.extractfile(target).read())
                 self.assertEqual(b'other contents', archive.extractfile('other').read())
+
+    def test_erofs_checks_both_reviewed_pairs_and_rejects_mixed_tools(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fsck, mkfs = root / 'fsck.erofs', root / 'mkfs.erofs'
+            fsck.touch()
+            mkfs.touch()
+            stock = vendor.PIN['filesystem']
+            bookworm = stock['debian12']
+            for pair in (stock, bookworm):
+                with patch.object(vendor.PROFILE, 'digest',
+                                  side_effect=[pair['fsck_sha256'], pair['mkfs_sha256']]):
+                    self.assertEqual((fsck, mkfs), vendor.reviewed_erofs_tools(fsck, mkfs))
+            with patch.object(vendor.PROFILE, 'digest',
+                              side_effect=[stock['fsck_sha256'], bookworm['mkfs_sha256']]):
+                with self.assertRaisesRegex(ValueError, 'reviewed fsck/mkfs pair'):
+                    vendor.reviewed_erofs_tools(fsck, mkfs)
 
     def test_materialization_rejects_unreviewed_avbtool_before_output(self):
         with tempfile.TemporaryDirectory() as directory:

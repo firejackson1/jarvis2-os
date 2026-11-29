@@ -110,11 +110,21 @@ def fresh_output(output):
     return output
 
 
+def reviewed_erofs_tools(fsck, mkfs):
+    fsck = fsck.resolve(strict=True)
+    mkfs = mkfs.resolve(strict=True)
+    actual = (PROFILE.digest(fsck), PROFILE.digest(mkfs))
+    builds = PIN['filesystem']
+    if not any(actual == (pair['fsck_sha256'], pair['mkfs_sha256'])
+               for pair in (builds, builds['debian12'])):
+        raise ValueError('EROFS tools do not match a reviewed fsck/mkfs pair')
+    return fsck, mkfs
+
+
 def rebuild(stock, fsck, mkfs, output):
     stock = pinned_file(stock, PIN['stock_vendor_sha256'], 'Stock vendor image')
     image = PIN['filesystem']
-    fsck = pinned_file(fsck, image['fsck_sha256'], 'fsck.erofs')
-    mkfs = pinned_file(mkfs, image['mkfs_sha256'], 'mkfs.erofs')
+    fsck, mkfs = reviewed_erofs_tools(fsck, mkfs)
     output = fresh_output(output)
 
     with PROFILE.ErofsMetadata(stock) as reader:
@@ -175,7 +185,7 @@ def materialize(stock, fsck, mkfs, output, avb_tool_tree):
         command = assembler.footer_command(avb_tool, assembled, 'vendor', footer['footer_output_bytes'],
                                            header, trees[0], descriptors, avbtool)
         env = {'PATH': str(fec.parent) + os.pathsep + '/usr/bin:/bin',
-               'LD_LIBRARY_PATH': str(runtime.parent), 'LC_ALL': 'C'}
+               'LD_LIBRARY_PATH': str(runtime.parent), 'LC_ALL': 'C', 'TMPDIR': directory}
         subprocess.run([sys.executable, *command], env=env, stdout=sys.stderr, check=True)
         if assembled.stat().st_size != footer['footer_output_bytes']:
             raise ValueError('Rebuilt Vendor image has an unexpected length')

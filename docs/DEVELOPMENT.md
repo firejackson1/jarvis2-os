@@ -1,5 +1,19 @@
 # Development ledger
 
+## 2026-11-29 — Debian 12 Vendor preflight
+
+- Rebuilt the EROFS 1.8.6 tools three times from the checked source tarball on
+  Debian 12. Two build-directory prefixes produced identical tool bytes.
+  The Vendor preflight checks the Debian 12 pair or the Debian 13 pair and
+  puts AVB's FEC temporary data in the private staging directory.
+- With read-only inputs, no network and no block devices, the format 4
+  preflight rebuilt all eight images byte for byte, verified their AVB
+  bindings and checked eight archived slot A restore files.
+  [Debian 12 Vendor receipt](../manifests/148a63d-vendor-bookworm-preflight.json)
+- The host suite passed 255 Python tests, eight Java checks, the AVB fixture
+  and the source privacy audit. The fixture used a temporary key.
+  Hardware installation and rollback remain open.
+
 ## 2026-11-29 — slot A Vendor restore capture
 
 - Added a read-only Recovery capture option for the eight-image Vendor policy

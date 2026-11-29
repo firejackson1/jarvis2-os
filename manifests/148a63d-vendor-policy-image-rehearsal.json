@@ -10,6 +10,15 @@
     "tool_version": "1.8.6",
     "mkfs_sha256": "544e2e502db2302710d7ffdb115eeb26bec374fb4a1ecf12c7aec1156dacc94c",
     "fsck_sha256": "09bdee6a2dc7ccdc05547470d2b1f66dc5e1007890b8c3d8f1352e5767eb6b29",
+    "debian12": {
+      "distribution": "Debian 12.15",
+      "gcc_version": "12.2.0-14+deb12u1",
+      "liblz4_version": "1.9.4-1",
+      "glibc_version": "2.36-9+deb12u14",
+      "source_tar_sha256": "5b221dc3fd6d151425b30534ede46fb7a90dc233a8659cba0372796b0a066547",
+      "fsck_sha256": "65b01f5e26377acbbf64899fd22f4809783746a457ea00b4a907a50be28821b7",
+      "mkfs_sha256": "320a60dd23ecda0b4acbc9aaa953d77487de1621485ffef55f02cace1dd99127"
+    },
     "stock_payload_bytes": 79548416,
     "rebuilt_payload_bytes": 79581184,
     "rebuilt_payload_sha256": "8a49284f860bc024b75ee7ca6a4095eb39a6f0b71be6674531a5f2dadc5798d8",

@@ -259,6 +259,57 @@ key before using the result in any installer review. This command runs on a
 host and produces a local file. The existing live writer still covers seven
 targets.
 
+### Build the pinned EROFS tools on Debian 12
+
+The Debian 13 `mkfs.erofs` requires glibc 2.38 or newer. On Debian 12 amd64,
+use the locally rebuilt 1.8.6 pair. Both binaries are pinned together in the
+[rehearsal manifest](../manifests/148a63d-vendor-policy-image-rehearsal.json).
+The image checks still require the same raw filesystem and complete Vendor
+hashes as the Debian 13 path. The tested build used Debian 12.15,
+GCC `12.2.0-14+deb12u1`, binutils `2.40-2` and Debian's LZ4 `1.9.4-1`.
+[Debian 12 Vendor receipt](../manifests/148a63d-vendor-bookworm-preflight.json)
+
+From a Debian 12 amd64 shell with the pinned package versions, install the
+build dependencies in your build environment:
+
+```sh
+sudo apt-get install --no-install-recommends \
+  gcc make autoconf automake libtool pkg-config libc6-dev \
+  libselinux1-dev liblz4-dev liblzma-dev libdeflate-dev zlib1g-dev \
+  libzstd-dev libxxhash-dev uuid-dev
+```
+
+Use the [Debian EROFS source archive](https://deb.debian.org/debian/pool/main/e/erofs-utils/erofs-utils_1.8.6.orig.tar.gz)
+and check its hash before extracting it. The Debian packaging for this
+release carries no patches to the source.
+
+```sh
+work=$(mktemp -d)
+cd "$work"
+export LC_ALL=C.UTF-8
+archive=erofs-utils_1.8.6.orig.tar.gz
+curl -fLO "https://deb.debian.org/debian/pool/main/e/erofs-utils/$archive"
+printf '%s  %s\n' 5b221dc3fd6d151425b30534ede46fb7a90dc233a8659cba0372796b0a066547 \
+  "$archive" | sha256sum -c --strict -
+mkdir default
+tar -xzf "$archive" -C default --strip-components=1
+cd default
+autoreconf -fi
+CFLAGS="-g0 -O2 -ffile-prefix-map=$work=." ./configure \
+  --enable-lzma --enable-multithreading --with-uuid --with-zlib \
+  --with-libdeflate --with-libzstd --with-xxhash --with-selinux --disable-fuse
+make -j2
+strip --strip-unneeded fsck/fsck.erofs mkfs/mkfs.erofs
+printf '%s  %s\n' \
+  65b01f5e26377acbbf64899fd22f4809783746a457ea00b4a907a50be28821b7 fsck/fsck.erofs \
+  320a60dd23ecda0b4acbc9aaa953d77487de1621485ffef55f02cace1dd99127 mkfs/mkfs.erofs |
+  sha256sum -c --strict -
+```
+
+Use the checked `fsck/fsck.erofs` and `mkfs/mkfs.erofs` in the rebuild command,
+or install them together in the preflight's `--vendor-tools` directory. Use
+the same AVB script, FEC binary and C++ runtime as the Debian 13 path.
+
 ## Stage the strict userspace policy
 
 Use the outputs of the pinned `lineage_jarvis2-ap2a-user` build. The
