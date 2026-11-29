@@ -128,6 +128,25 @@ The archived sources and the recorded compiler/link inputs support provenance
 review for these three libraries. The rest of the toolchain and the
 whole-ROM corresponding-source review remain open.
 
+### Platform ANGLE graphics libraries
+
+The [platform ANGLE receipt](../manifests/148a63d-angle-source-coverage.json)
+binds the staged system image's three ARMv7 ANGLE libraries to the
+producing Android checkout. The recorded link and archive arguments lead
+to 714 object files, each with its compiler dependency file. The companion
+preserves the selected ANGLE Git inputs, build and license files, and 20
+generated compiler inputs. The 254 direct compiler inputs outside ANGLE
+matched Git blobs across seven other pinned Android projects.
+
+The ANGLE source export reproduced byte for byte. Relinking the retained
+objects and static archives with the producing build's Clang flags and
+strip options produced byte-identical copies of all three installed
+libraries. The relink used retained objects. A fresh ANGLE compile remains
+part of the independent Android rebuild.
+
+This is Android's platform ANGLE build. Chromium's WebView uses its own
+[ANGLE revision and source recipe](WEBVIEW_REBUILD.md#source-and-dependency-pins).
+
 ## APEX source and license inventory for neutral r2
 
 The [APEX source receipt](../manifests/neutral-r2-apex-sources.json) binds all

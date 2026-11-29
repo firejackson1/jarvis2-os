@@ -2458,3 +2458,14 @@ without private scripts, server access or an AI operator.
   accepted all 32 files and rejected the earlier receipt hash. A fresh
   recipient run reproduced all seven images and the same verification JSON.
   All 222 host tests and eight Java checks passed.
+
+- Traced all three platform ANGLE libraries in the staged ROM through 714
+  object dependency files. The source supplement reproduced 2,261 Git
+  entries and verified 20 generated inputs. All 254 external compiler
+  inputs matched the pinned Android projects. Relinking and stripping the
+  retained objects reproduced all three libraries byte for byte.
+  See [the ANGLE receipt](../manifests/148a63d-angle-source-coverage.json).
+- The shipped verifier checked all 33 files in the new private staging set.
+  A fresh run of the documented preparation reproduced the same seven
+  images and all 13 AVB checks. All 222 host tests and eight Java checks
+  passed. Hardware and complete corresponding-source qualification remain open.

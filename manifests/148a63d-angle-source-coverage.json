@@ -1,0 +1,117 @@
+{
+  "angle_source": {
+    "archive": {
+      "blob_entries": 2261,
+      "bytes": 6276969,
+      "file": "angle-2216b8e741b2.tar.gz",
+      "sha256": "55da34c7c6a493bb29c5f157c43149c1439e387c2522e35d1076b5ad8ed6937a"
+    },
+    "complete_repository_archived": false,
+    "repository": "https://android.googlesource.com/platform/external/angle",
+    "revision": "2216b8e741b28f4b7c1d3c6e1ab70c08ed60f49f",
+    "tree": "1ede25e1f9c271a2126d6360b505f0479d390457",
+    "verified_compiler_git_inputs": 1381,
+    "verified_generation_git_inputs": 1126
+  },
+  "archive_members": {
+    "angle-2216b8e741b2.tar.gz": {
+      "bytes": 6276969,
+      "sha256": "55da34c7c6a493bb29c5f157c43149c1439e387c2522e35d1076b5ad8ed6937a"
+    },
+    "angle-dependencies.json": {
+      "bytes": 323992,
+      "sha256": "8c200457b19d7b8d99a0987da0ee57bd6563f77695b02000e36f069841e1a6bb"
+    },
+    "angle-generated-inputs.tar.gz": {
+      "bytes": 48108,
+      "sha256": "32ea969767c4881b9729be341d46b11e779a10e8c914921f6adaab2bc8b232f9"
+    },
+    "angle-relink-evidence.json": {
+      "bytes": 1592,
+      "sha256": "682fcf34e67a162a5f2003e3ba4c5d9c3427b68c4ff0cf029274be3c39794939"
+    },
+    "angle-source-coverage.json": {
+      "bytes": 108692,
+      "sha256": "0c46eb969dd301a6e57240ad60a26396fc31391c4f64a8e58dc669b1b8e42f9f"
+    }
+  },
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "external_compiler_inputs": {
+    "bionic": {
+      "compiler_inputs": 136,
+      "path_and_blob_index_sha256": "3db9d85bb65eb0d7970d7b3f743d370c6dd35258e86aa7fb95fe25e1d8003537",
+      "repository": "https://github.com/LineageOS/android_bionic",
+      "revision": "442faf6e7583037dfffdd49425f8659f6a3e3694"
+    },
+    "external/libcxx": {
+      "compiler_inputs": 102,
+      "path_and_blob_index_sha256": "a5689771386a7179e434b00e3ac4a7f840dae9d3462bb1a3e5ff69e316a8407e",
+      "repository": "https://github.com/LineageOS/android_external_libcxx",
+      "revision": "106fdb332fcd4cab59bf694cf8272e71a67e7845"
+    },
+    "external/libcxxabi": {
+      "compiler_inputs": 1,
+      "path_and_blob_index_sha256": "41818a3474e6f8d88a104ce2dfb18bbe03cafaec4ae1736775890998b54f0645",
+      "repository": "https://android.googlesource.com/platform/external/libcxxabi",
+      "revision": "d2b8f4ce121df59e4f5b8e9d0e1c11948be73bff"
+    },
+    "external/zlib": {
+      "compiler_inputs": 3,
+      "path_and_blob_index_sha256": "c73411b1393f184a37fc8f6f9600a3f41afaebf78252ac17c4fe1a8e22769ed2",
+      "repository": "https://android.googlesource.com/platform/external/zlib",
+      "revision": "bad63664301d80463fde8fb48ca81534b43c219c"
+    },
+    "frameworks/native": {
+      "compiler_inputs": 4,
+      "path_and_blob_index_sha256": "cfcffdc01181ac21ad332cb72795981cfbb4c0bfe777ac50b0ceabb8cee53dbf",
+      "repository": "https://github.com/LineageOS/android_frameworks_native",
+      "revision": "9cb036fcafd5cf46ccafbb642f967993ad39393c"
+    },
+    "prebuilts/clang/host/linux-x86": {
+      "compiler_inputs": 7,
+      "path_and_blob_index_sha256": "730c1c29c18814a173554ab8b564a61290c8956ee151ff40866b2dbdf6b63da5",
+      "repository": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
+      "revision": "7154d3eddcb62ff7909a6ae2bf0c03e445e65bc4"
+    },
+    "system/logging": {
+      "compiler_inputs": 1,
+      "path_and_blob_index_sha256": "6eb63894043670df9e06e7c16456544f85d8cc4ac16f01bd4de3df8b04932430",
+      "repository": "https://github.com/LineageOS/android_system_logging",
+      "revision": "6ee74f7fc9b399fae4acf0dd394a7cfed2811a5d"
+    }
+  },
+  "format": 1,
+  "generated_compiler_inputs": 20,
+  "libraries": {
+    "libEGL_angle.so": {
+      "installed_sha256": "c53ac1951e7064b55b7d4e0fc41f4e695a287f7b1320b7a24eb0df0b2df0d127",
+      "link_arguments_sha256": "7e4392313dbe8e196ecee6bbb25afaf482370bc89001f5e2307cb679312c1e26",
+      "replayed_stripped_sha256": "c53ac1951e7064b55b7d4e0fc41f4e695a287f7b1320b7a24eb0df0b2df0d127",
+      "replayed_unstripped_sha256": "06bea6a7cc9f69c712d8529cf863ccae392863f5f5a75175ecb557c62caa2f80",
+      "retained_link_response_sha256": "f36557cd5666d6159cedb02c40537a89d2cdcd49b3ca449f9ad892402b2cf13b",
+      "size": 466896
+    },
+    "libGLESv1_CM_angle.so": {
+      "installed_sha256": "10c6915bd2958ee36e4db0128c4b7df224021f08d061c3beb961b685304486dd",
+      "link_arguments_sha256": "0490d145055c93b21bec258f1efbaaa1b873fa9dd1a10dee2d2c30c750999909",
+      "replayed_stripped_sha256": "10c6915bd2958ee36e4db0128c4b7df224021f08d061c3beb961b685304486dd",
+      "replayed_unstripped_sha256": "5ab0bd985c80461512e949d8bd3e37208fede745ea63cfe1776749afbe316ac0",
+      "retained_link_response_sha256": "8486e9c43fa250d18007beed62c129d874ce861ccd60a2816944783e6e502167",
+      "size": 22492
+    },
+    "libGLESv2_angle.so": {
+      "installed_sha256": "e96f7074221846efbd958e8e24751bec19be1a73aa6efda09d31f70615320db4",
+      "link_arguments_sha256": "862d44e8a903bb3d0c3332e00958464ec97913b80c55fa1b7edf5548829595c9",
+      "replayed_stripped_sha256": "e96f7074221846efbd958e8e24751bec19be1a73aa6efda09d31f70615320db4",
+      "replayed_unstripped_sha256": "d812d9923dd44b0786f0ab2d7c5305f8f9b6e673c930ddf3c17acf61b37439b6",
+      "retained_link_response_sha256": "6b927e6430869c4884dd6bfa62f2ce4d69e5bbad8dfcf25f12669539ea2e62a4",
+      "size": 6305084
+    }
+  },
+  "new_source_compile_performed": false,
+  "objects_with_depfiles": 714,
+  "pinned_android_manifest_sha256": "5260701a7c1d99f297bad23371118b9bac2f03bcabc82d5d3f9d80bebc4a44f7",
+  "scope": "Platform ANGLE ARMv7 sources, saved compiler inputs and exact relink-and-strip results for Jarvis2 148a63d.",
+  "signed_system_image_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+  "whole_rom_corresponding_source_verified": false
+}

@@ -33,6 +33,9 @@ apply independently.
 - [x] Trace BCC, libbpf and Rust standard-library source to the three
   shipped ARM libraries and verify the supplemental archives.
   [BPF and Rust source](USERSPACE_NOTICES.md#bpf-libraries-and-rust-standard-library)
+- [x] Trace the platform ANGLE compiler inputs and reproduce all three
+  shipped ARMv7 libraries from retained link objects.
+  [Platform ANGLE sources](USERSPACE_NOTICES.md#platform-angle-graphics-libraries)
 - [x] Match all 31 r2 APEX packages to their build license metadata and pin
   the resolved project list and VNDK v34 prebuilt library origins.
   [APEX source inventory](USERSPACE_NOTICES.md#apex-source-and-license-inventory-for-neutral-r2)
@@ -293,7 +296,7 @@ publication by this policy decision alone.
 - [x] Rebuild the exact r2 ZIP, manifest and packaging receipt from the
   pinned source metadata and reviewed signed inputs.
   [Exact ZIP reproduction](CANDIDATE_PACKAGING.md#reproduce-the-staged-neutral-r2-zip)
-- [x] Verify all 32 privately staged `148a63d` files and recreate the seven
+- [x] Verify all 33 privately staged `148a63d` files and recreate the seven
   candidate images with the shipped operator tools and exact stock OTA.
   [Current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
 - [x] Download and verify the complete older f38 draft, including its source
