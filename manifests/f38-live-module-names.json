@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "scope": "Read-only USB ADB comparison of running module names and mounted vendor module files with exact stock inputs",
+  "scope": "Read-only USB ADB comparison of running module names and mounted vendor and OEM files with exact stock inputs",
   "running_build": "jarvis2.f38da52af274",
   "active_slot": "_a",
   "android_variant": "userdebug",
@@ -21,6 +21,32 @@
     "scope": "vendor_dlkm"
   },
   "loaded_name_outside_pinned_inventory": "dovi_s7d_5_15_stb26",
+  "loaded_names_matching_stock_including_oem": 150,
+  "mounted_oem_readback": {
+    "shell_uid": 2000,
+    "from_stock_oem_image_sha256": "1b4dfd61d0a6c99ef6ba8514c66a6faee7d56e554f1569050ce9c98e63999823",
+    "mounted_filesystem": "ext4",
+    "mounted_read_only": true,
+    "module": {
+      "path": "/oem/overlay/dovi.ko",
+      "bytes": 471992,
+      "sha256": "633e6369ca2e55e13360b7afc09ab613a27bee216976888445b0444797fa9df8",
+      "module_name": "dovi_s7d_5_15_stb26",
+      "declared_license": "AML",
+      "vermagic": "5.15.192-android14-11-g4b155cb147fd SMP preempt mod_unload modversions aarch64",
+      "matched_versioned_imports": {
+        "core": 13,
+        "amlogic-cpuinfo.ko": 2,
+        "aml_media.ko": 2
+      },
+      "abi_readback_sha256": "6d78a896e76043ea7e95024e8fb753c24a7d7547e0063fe092ad2fbf2f63cd10"
+    },
+    "firmware": {
+      "path": "/oem/firmware/dovi_fw.bin",
+      "bytes": 328940,
+      "sha256": "c00671d395ff7ee11bd22a4ab705fe39b30de7004e6b9a4ad7e24584d92a833f"
+    }
+  },
   "demux_dependency_readback": {
     "consumer_loaded": "media_sync",
     "stock_dependency_loaded": "amlogic_dvb_demux"

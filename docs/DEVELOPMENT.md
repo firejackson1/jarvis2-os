@@ -2904,3 +2904,12 @@ without private scripts, server access or an AI operator.
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the offline
   AVB fixture and the source privacy audit. A fresh Recovery snapshot and
   rollback preflight still requires a hardware session.
+
+- Read two OEM file hashes over authenticated USB on the `f38` engineering
+  build and matched both to the pinned stock OTA. The Dolby Vision module's
+  ELF name completes the 150-name inventory. Its 17 versioned imports match
+  the reference kernel and two stock vendor dependencies. The module and
+  firmware redistribution review remains open.
+  [OEM readback receipt](../manifests/f38-live-module-names.json)
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the offline
+  AVB fixture and the source privacy audit for the updated module evidence.
