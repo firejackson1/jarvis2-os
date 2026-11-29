@@ -1,0 +1,33 @@
+{
+  "all_apex_bytes_match_verified_signed_baseline": 31,
+  "apk_files_changed_from_previously_signed_baseline": [
+    "SYSTEM_EXT/priv-app/TvSystemUI/TvSystemUI.apk"
+  ],
+  "apksigner_sha256": "716c3e11b6eeb9fc1490501ceb189c8fc057611557aa900671784c9169010040",
+  "both_rom_vbmeta_headers_embed_same_exported_root_blob": true,
+  "device_contacted": false,
+  "expected_root_public_key_sha256": "82018d6c8ef4c7332a2cf640dfc2aa7233474214ba5372bdcaadc0901154a7df",
+  "format": 1,
+  "hardware_root_trust_verified": false,
+  "ota_trust_certificate_count": 1,
+  "ota_trust_certificate_sha256": "121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46",
+  "packaged_apex_embedded_apks_bound_by_exact_container_digest": 23,
+  "preserved_apex_path": "SYSTEM/apex/com.android.apex.cts.shim.apex",
+  "preserved_apk_path": "PRODUCT/app/Jarvis2LtvLauncher/Jarvis2LtvLauncher.apk",
+  "previous_signed_package_report_sha256": "94d0f35d9c262f065d55327bc9f292ceb426e694dc77030dbb8b39ae97137bd6",
+  "previously_verified_apex_payloads_bound_by_exact_container_digest": 30,
+  "private_key_material_used": false,
+  "public_export_sha256": "5909b7d5d9d64856d9558682088349a3d78a19a444f6875edefaa2547900f4c8",
+  "public_inventory_sha256": "045d814089a724256f788e01cd524d0ebbdcb8badb20c087d8bd2a3450319fb5",
+  "staged_trial_receipt_sha256": "2555036334f61f1603e18a52a19f384c729a67620654f1516682a7f4d9fc75e6",
+  "standalone_apks_native_api_34_signature_verified": 103,
+  "standalone_apks_with_expected_exported_signer": 102,
+  "standalone_apks_with_independently_verified_preserved_signer": 1,
+  "trial_preflight_sha256": "c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56",
+  "upstream_test_certificate_absent_from_standalone_apk_signers_and_ota_trust": true,
+  "vbmeta_image_sha256_by_rom": {
+    "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip": "5ceb8f46991769158a76ef1fe556a1ac2de7aa0f424013d3c6f864c68cb800ad",
+    "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip": "ac45b2eba18d59708bb6118a28b3294b2e4f5ff891d12ce137a0a9c4b0a8096f"
+  },
+  "wrong_apex_key_pin_refused_before_staging": true
+}

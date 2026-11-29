@@ -2666,3 +2666,14 @@ without private scripts, server access or an AI operator.
   file-backed rehearsal.
   [Refreshed trial delivery](../manifests/148a63d-writability-delivery.json).
   All 227 host tests and eight Java checks passed.
+
+- Bound the staged ROM to the public signing export. Both ROM ZIPs embed the
+  same exported AVB root blob. The signed userspace contains the sole
+  intended OTA trust certificate. Native Android API 34 checks verified all
+  103 standalone APK signatures, including the preserved launcher signer.
+  All 31 APEX containers match the prior signed inventory byte for byte.
+- The AOSP development test certificate is absent from the checked APK and
+  OTA trust files. The preflight refused a real APEX public key used as the
+  ROM root pin and left the proposed output absent. Hardware trust remains
+  open. [Staged signing evidence](../manifests/148a63d-trial-signing-export.json).
+  All 227 host tests and eight Java checks passed.

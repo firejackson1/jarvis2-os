@@ -173,6 +173,10 @@ publication by this policy decision alone.
   Controls manifest and the root-setting helper. Replay the exact SELinux
   policy and record the two permissive domains and 53 strict failures.
   [Signed audit](../manifests/148a63d-static-security.json)
+- [x] Bind both staged `148a63d` ROM roots and the on-image OTA certificate
+  to the public export. Verify 103 standalone APK signatures at API 34,
+  match the 31 previously verified APEX containers, and reject a wrong
+  root pin. [Staged signing evidence](../manifests/148a63d-trial-signing-export.json)
 - [x] Verify the exact staged public signing export against the signed package
   audit. Parse every public key and certificate, re-encode every AVB blob,
   and reject unexpected ZIP members. [Public export receipt](../manifests/neutral-r2-public-signing-export.json)

@@ -136,6 +136,21 @@ including the ROM's independently recorded root key. ZIP membership matched
 the inventory exactly. This validates the contents of the public export.
 Bootloader acceptance remains a device test.
 
+The same pinned export was verified against the refreshed 41-file private
+`148a63d` trial delivery. Both ROM ZIPs embed the exact exported AVB root
+blob. The three userspace filesystems carry the single expected OTA trust
+certificate and 103 Android API 34 verified standalone APK signatures.
+Project inventory certificates match 102 standalone APKs. The separately
+pinned LTvLauncher certificate matches its preserved package. The 31 APEX
+containers match the earlier verified bytes, including the preserved CTS
+shim. The AOSP development test certificate is absent from the checked
+standalone APK signer set and OTA trust archive.
+
+A preflight with the exported ADB APEX payload key as the ROM root pin
+failed before staging an output directory. Hardware acceptance of the
+ROM key remains unverified.
+[Staged signing evidence](../manifests/148a63d-trial-signing-export.json)
+
 ### Privacy review of the staged downloads
 
 The [companion review](../manifests/neutral-r2-companion-privacy.json) rehashed
