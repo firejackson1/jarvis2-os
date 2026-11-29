@@ -1,5 +1,30 @@
 # Development ledger
 
+## 2026-11-29 — release source test
+
+- At `cc62bdd4232b`, `tools/test-host.sh` passed all 232 Python cases
+  with no skips, the source privacy audit, and all eight Java suites.
+  The AVB fixtures used the executable verified against
+  [the pinned AVB source digest](../manifests/avb-test-tool.json).
+  This verifies the host tools and fixtures. The new images still require
+  completed builds and device validation.
+- The full Git history passed `tools/release_audit.py --history`. The
+  separate OTA-key regression used the verified source from
+  [the pinned LineageOS revision](../manifests/releasetools-test-source.json).
+  It exercised explicit and empty key lists, both System and Recovery
+  certificate ZIPs, and exclusion of build-host paths. The fixture did not
+  sign an image or validate a production certificate.
+- The ProtoLog replay patch matched both producing source JARs with two
+  executions each of the compiled generator. The release patch verifier
+  matched all four patched files at the pinned framework revision and
+  rejected one deliberately changed generation ID. The host suite passed
+  all 232 cases again with the signed fixtures. The downstream system
+  images still require a build with the pins.
+- The isolated R8 replay matched the producing SystemUI DEX and shrunken
+  resources byte for byte. The queued archive replay mounts the date and
+  ProtoLog patches over read-only source and writes to a separate output
+  overlay. The mount and isolated-write probe passed.
+
 ## 2026-11-23 — new repository baseline
 
 - Created a separate Git repository for unofficial Jarvis2 OS development; older

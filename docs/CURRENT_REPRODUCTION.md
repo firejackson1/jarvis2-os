@@ -179,6 +179,38 @@ retained the time in both labels and emitted the date alone in the Soong
 input. The corrected ROM archive comparison remains pending.
 [Version date evidence](../manifests/148a63d-lineage-version-date.json)
 
+## Match the producing ProtoLog class names
+
+From the Android root, apply the ProtoLog patch after verifying the original
+nine-patch receipt and before configuring the build.
+
+```bash
+set -euo pipefail
+release_source=/path/to/current/jarvis2-os
+patch="$release_source/patches/ProtoLog/0001-pin-release-protolog-generation-ids.patch"
+test "$(git -C frameworks/base rev-parse HEAD)" = 631771503aae14fe05f40bc0e4b850548bc39aa5
+printf '%s  %s\n' a4f51a5d0e0c4c377e2d25316c3618ce68723413f03d0adecb80e57e3babaae9 \
+  "$patch" | sha256sum -c -
+git -C frameworks/base apply --check "$patch"
+git -C frameworks/base apply "$patch"
+```
+
+The corresponding build targets are `wm_shell_protolog_src` and
+`services.core.protologsrc`. Their output pins follow.
+
+| Source JAR | Generation ID | Members | SHA-256 |
+| --- | ---: | ---: | --- |
+| `wm_shell_protolog.srcjar` | 596629656 | 334 | `d751baa7704c508b462bf1c855e625f59ec076d08cbf7666c7e4623776a38e4b` |
+| `services.core.protolog.srcjar` | 1947119501 | 358 | `ef504160c1a8a8dd7f6bda2b0375b7c0969776e6d97f27af1334eb5349a663c5` |
+
+The two patched Kotlin classes compiled with the pinned Android compiler.
+Running the actual generator twice per rule with the original sources and
+group JARs matched each complete source JAR byte for byte. The unpatched
+tool rejected the new option. The patched tool rejected negative,
+out-of-range and nonnumeric IDs, and rejected the option with `read-log`.
+The isolated SystemUI R8 replay also reproduced the DEX and shrunken
+resources. The full target-files comparison remains pending.
+
 ## Build, sign, and package
 
 Use Bash from the Android root with fresh output and choose concurrency for the
@@ -240,6 +272,46 @@ The queued job checks the three EROFS filesystems and 21 tracked feature
 files against its own archive, then compares the complete unsigned
 target-files archive with the producing reference. Those output checks
 remain pending. [Build input checkpoint](../manifests/148a63d-independent-build-input-recheck.json)
+
+### WindowManager Shell ProtoLog variation
+
+The independent build produced a 9,983,076-byte TV SystemUI DEX. Its
+SHA-256 is `4fd9566c84b322a07cf2dcbf0dedf670755c3a6c223ad2f76a01a96454da1477`.
+The matching APK member in the producing unsigned archive contains a DEX
+of the same size with SHA-256
+`f1c7789b30f636780a17faf2d50e519987f5da9a24fc7f07177d16f428169893`.
+The two DEX headers validate. Of 68,860 string positions, three differ.
+They contain the generated ProtoLog class descriptor, the R8 map hash
+in the retrace marker and the R8 marker's map ID.
+
+In pinned `frameworks/base` revision
+`631771503aae14fe05f40bc0e4b850548bc39aa5`, the
+`wm_shell_protolog_src` genrule calls `ProtoLogTool.processClasses`,
+which chooses the class suffix with `abs(Random.nextInt())`.
+The producing source JAR contains `ProtoLogImpl_596629656`; the
+independent source JAR contains `ProtoLogImpl_1049989734`.
+Replacing just that identifier in both JARs' entry names and payloads
+matches all 334 entries in the same order. The identifier occurs in
+83 Java files in each archive.
+
+The same identifier accounts for the content differences in 112 compiled
+classes. Normalizing the class-file constant pool and the generated entry
+name matched every entry and its order in the 1,127-member WindowManager
+Shell JAR and the 60,208-member TV SystemUI program JAR passed to R8.
+
+An isolated R8 replay used the independent program JAR with the recorded
+class identifier restored in those 112 classes. Every input member then
+matched the producing program JAR. The replay used the producing build's
+R8 tool, auxiliary JARs and arguments. It reproduced the producing
+`classes.dex` and the shrunken resource APK, whose SHA-256 is
+`70945c3f433ce43e7c4ebf2a834f5652689eba4eee41b0b4a466b111c8ae6c0d`.
+This check covers the R8 action. The queued ROM replay will build from
+both source pins and run the full archive comparison.
+
+The build-date pin does not control this value. Apply
+[the ProtoLog patch](#match-the-producing-protolog-class-names) for the
+release replay. A complete target-files comparison is still required to
+find other sources of variation.
 
 ### Compare a rebuilt target-files archive
 

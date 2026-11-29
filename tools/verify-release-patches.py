@@ -16,6 +16,7 @@ PROJECTS = {
     "Bluetooth": "packages/modules/Bluetooth",
     "LineageVersion": "vendor/lineage",
     "Music": "packages/apps/Music",
+    "ProtoLog": "frameworks/base",
     "ReleaseTools": "build/make",
     "SetupWizard": "packages/apps/SetupWizard",
     "TvSettings": "packages/apps/TvSettings",

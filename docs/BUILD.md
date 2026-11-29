@@ -61,6 +61,8 @@ platform signing configuration. They must agree for system privileges to work.
    build identity and OTA trust, then rebuild `sign_target_files_apks`.
    Apply `patches/LineageVersion/series` to pinned `vendor/lineage` to
    allow a reproducible LineageOS version date.
+   Apply `patches/ProtoLog/series` to pinned `frameworks/base` to use the
+   recorded class identifiers for WindowManager Shell and services core.
 5. Prepare the pinned LTvLauncher inputs as documented in LAUNCHERS.md.
 6. lineage_jarvis2.mk inherits tv-controls.mk. Soong builds the Settings overlay
    directly from source with `TvSettingsTwoPanel` as its resource dependency;
@@ -136,7 +138,7 @@ the pinned build checkout:
 python3 tools/verify-release-patches.py /path/to/android
 ```
 
-The check replays the six series in temporary directories and compares the
+The check replays the patch series in temporary directories and compares the
 resulting files with the working tree. A nonzero exit means a patch result is
 missing, differs, or cannot be verified. Run this as the Android build-tree
 owner. The check covers source files. Verify the rebuilt images separately.

@@ -1,0 +1,89 @@
+diff --git a/libs/WindowManager/Shell/Android.bp b/libs/WindowManager/Shell/Android.bp
+index 3b8a92a..aa41f1d 100644
+--- a/libs/WindowManager/Shell/Android.bp
++++ b/libs/WindowManager/Shell/Android.bp
+@@ -88,6 +88,7 @@ genrule {
+     ],
+     tools: ["protologtool"],
+     cmd: "$(location protologtool) transform-protolog-calls " +
++        "--generation-id 596629656 " +
+         "--protolog-class com.android.internal.protolog.common.ProtoLog " +
+         "--loggroups-class com.android.wm.shell.protolog.ShellProtoLogGroup " +
+         "--loggroups-jar $(location :wm_shell_protolog-groups) " +
+diff --git a/services/core/Android.bp b/services/core/Android.bp
+index 5106e76..e1b884e 100644
+--- a/services/core/Android.bp
++++ b/services/core/Android.bp
+@@ -47,6 +47,7 @@ genrule {
+     ],
+     tools: ["protologtool"],
+     cmd: "$(location protologtool) transform-protolog-calls " +
++        "--generation-id 1947119501 " +
+         "--protolog-class com.android.internal.protolog.common.ProtoLog " +
+         "--loggroups-class com.android.internal.protolog.ProtoLogGroup " +
+         "--loggroups-jar $(location :protolog-groups) " +
+diff --git a/tools/protologtool/src/com/android/protolog/tool/CommandOptions.kt b/tools/protologtool/src/com/android/protolog/tool/CommandOptions.kt
+index a359155..3a59f88 100644
+--- a/tools/protologtool/src/com/android/protolog/tool/CommandOptions.kt
++++ b/tools/protologtool/src/com/android/protolog/tool/CommandOptions.kt
+@@ -31,13 +31,14 @@ class CommandOptions(args: Array<String>) {
+         private const val VIEWER_CONFIG_PARAM = "--viewer-config"
+         private const val VIEWER_CONFIG_TYPE_PARAM = "--viewer-config-type"
+         private const val OUTPUT_SOURCE_JAR_PARAM = "--output-srcjar"
++        private const val GENERATION_ID_PARAM = "--generation-id"
+         private const val VIEWER_CONFIG_FILE_PATH_PARAM = "--viewer-config-file-path"
+         // TODO(b/324128613): Remove these legacy options once we fully flip the Perfetto protolog flag
+         private const val LEGACY_VIEWER_CONFIG_FILE_PATH_PARAM = "--legacy-viewer-config-file-path"
+         private const val LEGACY_OUTPUT_FILE_PATH = "--legacy-output-file-path"
+         private val parameters = setOf(PROTOLOG_CLASS_PARAM, PROTOLOGGROUP_CLASS_PARAM,
+             PROTOLOGGROUP_JAR_PARAM, VIEWER_CONFIG_PARAM, VIEWER_CONFIG_TYPE_PARAM,
+-            OUTPUT_SOURCE_JAR_PARAM, VIEWER_CONFIG_FILE_PATH_PARAM,
++            OUTPUT_SOURCE_JAR_PARAM, GENERATION_ID_PARAM, VIEWER_CONFIG_FILE_PATH_PARAM,
+             LEGACY_VIEWER_CONFIG_FILE_PATH_PARAM, LEGACY_OUTPUT_FILE_PATH)
+ 
+         val USAGE = """
+@@ -46,7 +47,7 @@ class CommandOptions(args: Array<String>) {
+ 
+             $TRANSFORM_CALLS_CMD $PROTOLOG_CLASS_PARAM <class name>
+                 $PROTOLOGGROUP_CLASS_PARAM <class name> $PROTOLOGGROUP_JAR_PARAM <config.jar>
+-                $OUTPUT_SOURCE_JAR_PARAM <output.srcjar> [<input.java>]
++                $OUTPUT_SOURCE_JAR_PARAM <output.srcjar> [$GENERATION_ID_PARAM <id>] [<input.java>]
+             - processes java files replacing stub calls with logging code.
+ 
+             $GENERATE_CONFIG_CMD $PROTOLOG_CLASS_PARAM <class name>
+@@ -170,6 +171,7 @@ class CommandOptions(args: Array<String>) {
+     val viewerConfigFileNameArg: String
+     val viewerConfigTypeArg: String
+     val outputSourceJarArg: String
++    val generationIdArg: Int?
+     val logProtofileArg: String
+     val viewerConfigFilePathArg: String
+     val legacyViewerConfigFilePathArg: String?
+@@ -212,6 +214,14 @@ class CommandOptions(args: Array<String>) {
+             }
+         }
+ 
++        if (command != TRANSFORM_CALLS_CMD) {
++            validateNotSpecified(GENERATION_ID_PARAM, params)
++        }
++        generationIdArg = getOptionalParam(GENERATION_ID_PARAM, params)?.let { value ->
++            value.toIntOrNull()?.takeIf { it >= 0 }
++                ?: throw InvalidCommandException("Invalid generation ID $value")
++        }
++
+         when (command) {
+             TRANSFORM_CALLS_CMD -> {
+                 protoLogClassNameArg = validateClassName(getParam(PROTOLOG_CLASS_PARAM, params))
+diff --git a/tools/protologtool/src/com/android/protolog/tool/ProtoLogTool.kt b/tools/protologtool/src/com/android/protolog/tool/ProtoLogTool.kt
+index 1381847..4ff1aea 100644
+--- a/tools/protologtool/src/com/android/protolog/tool/ProtoLogTool.kt
++++ b/tools/protologtool/src/com/android/protolog/tool/ProtoLogTool.kt
+@@ -72,7 +72,7 @@ object ProtoLogTool {
+     }
+ 
+     private fun processClasses(command: CommandOptions) {
+-        val generationHash = abs(Random.nextInt())
++        val generationHash = command.generationIdArg ?: abs(Random.nextInt())
+         // Need to generate a new impl class to inject static constants into the class.
+         val generatedProtoLogImplClass =
+             "com.android.internal.protolog.ProtoLogImpl_$generationHash"
