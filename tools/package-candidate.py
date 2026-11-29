@@ -15,6 +15,7 @@ METADATA_NAMES=('LICENSE','README.txt',*["docs/"+p+'.md' for p in ['BUILD','KNOW
 RECOVERY_PLUGIN = 'recovery/librecovery_ui_ext.so'
 RECOVERY_NOTICES = 'recovery/jarvis2-lcars-arm32-notices.tar.gz'
 STOCK_VENDOR_BOOT = 'c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a'
+RECOVERY_SHELL_TRIAL_SHA256 = 'be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703'
 ROOT=Path(__file__).resolve().parents[1]
 STAMP=(2026,11,24,0,0,0)
 
@@ -91,6 +92,9 @@ def candidate_readme(revision, recovery=None, rehearsal_only=False):
 Use the included Recovery plug-in, the pinned recipe and your own stock image.
 Recipe at https://github.com/firejackson1/jarvis2-os/blob/{recovery['source_revision']}/docs/STOCK_LCARS.md
 '''
+  if recovery['vendor_boot_sha256'] == RECOVERY_SHELL_TRIAL_SHA256:
+   foundation += ('Recovery shell trial. Reconstruct it with prepare-lcars-install.py from the\n'
+                  'Jarvis2 OS source repository. The recovery and vbmeta are a matched pair.\n')
   if 'notices_sha256' in recovery:
    foundation += f'Recovery compiler-input notices are included at {RECOVERY_NOTICES}.\n'
  rehearsal = 'OFFLINE AVB REHEARSAL. The temporary trust key is for host testing only.\n' if rehearsal_only else ''
@@ -151,7 +155,12 @@ def package(images,metadata,proof,proof_sha256,source_revision,output):
   manifest['rehearsal_only'] = rehearsal_only
  manifest_bytes=(json.dumps(manifest,indent=2)+'\n').encode();output.mkdir(mode=0o700)
  suffix = '-offline-rehearsal.zip' if rehearsal_only else '-offline-candidate.zip'
- archive=output/('jarvis2-lineage-21-UNOFFICIAL-'+source_revision[:7]+('-lcars' if recovery else '')+suffix)
+ recovery_suffix = ''
+ if recovery:
+  recovery_suffix = '-lcars'
+  if recovery['vendor_boot_sha256'] == RECOVERY_SHELL_TRIAL_SHA256:
+   recovery_suffix += '-shell-trial'
+ archive=output/('jarvis2-lineage-21-UNOFFICIAL-'+source_revision[:7]+recovery_suffix+suffix)
  with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6,allowZip64=True) as z:
   for name in sorted([*files,'manifest.json']):
    info=zipfile.ZipInfo(name,date_time=STAMP);info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;info.create_system=3

@@ -300,6 +300,10 @@ publication by this policy decision alone.
   14 AVB image bytes and verify that both mismatched pairs fail. Recheck
   seven target sizes, seven saved restore hashes and all 128 AVB states.
   [Signed Recovery trial](../manifests/148a63d-recovery-shell-avb-trial.json)
+- [x] Rebuild and verify the private Recovery shell trial ZIP twice.
+  Reconstruct the exact recovery through normal LCARS preflight and verify
+  backward compatibility with the original 148a63d ZIP.
+  [Portable Recovery trial](../manifests/148a63d-portable-recovery-shell-trial.json)
 - [ ] Verify recovery entry, USB ADB/fastbootd, Android reboot and stock restoration paths.
 - [x] Document the exact verified-boot failures between writes and what
   remains unverified before Recovery. The `148a63d` and r2 audits each

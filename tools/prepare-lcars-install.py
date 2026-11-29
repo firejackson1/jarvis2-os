@@ -128,6 +128,19 @@ def export_recipe(checkout, revision, output):
                 shutil.copyfileobj(source, destination)
 
 
+def materialize_recovery(work, tool_kit, stock_vendor_boot, recovery):
+    recipe = work / 'recovery-source'
+    command = [sys.executable, recipe / 'tools/materialize_stock_lcars.py']
+    if recovery['vendor_boot_sha256'] == PACK.RECOVERY_SHELL_TRIAL_SHA256:
+        command = [sys.executable, ROOT / 'tools/materialize-recovery-shell-trial.py',
+                   '--recipe', recipe]
+    subprocess.run([*command, '--tool-kit', tool_kit, '--stock-vendor-boot', stock_vendor_boot,
+                    '--plugin', work / PACK.RECOVERY_PLUGIN,
+                    '--plugin-sha256', recovery['plugin_sha256'],
+                    '--expected-image-sha256', recovery['vendor_boot_sha256'],
+                    '--output', work / 'materialized'], check=True, stdout=subprocess.DEVNULL)
+
+
 def checked_stock_files(directory, profile):
     files = {}
     for partition, record in profile['references'].items():
@@ -307,12 +320,7 @@ def prepare(archive, archive_sha256, stock_images, recovery_source, tool_kit, ro
         recipe = work / 'recovery-source'
         export_recipe(recovery_source, recovery['source_revision'], recipe)
         materialized = work / 'materialized'
-        subprocess.run([sys.executable, recipe / 'tools/materialize_stock_lcars.py',
-                        '--tool-kit', tool_kit, '--stock-vendor-boot', stock['vendor_boot'],
-                        '--plugin', work / PACK.RECOVERY_PLUGIN,
-                        '--plugin-sha256', recovery['plugin_sha256'],
-                        '--expected-image-sha256', recovery['vendor_boot_sha256'],
-                        '--output', materialized], check=True, stdout=subprocess.DEVNULL)
+        materialize_recovery(work, tool_kit, stock['vendor_boot'], recovery)
         transition = work / 'transition-images'
         transition.mkdir()
         shutil.copyfile(stock['init_boot'], transition / 'init_boot.img')

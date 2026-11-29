@@ -140,6 +140,47 @@ class CandidatePackagingTests(unittest.TestCase):
      m.package(images, metadata, proof, m.digest(proof), REV, root/'tampered')
     self.assertFalse((root/'tampered').exists())
 
+ def test_signed_shell_trial_is_a_distinct_offline_package(self):
+  trial_hash = 'be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703'
+  with tempfile.TemporaryDirectory() as t:
+   root = Path(t)
+   images, metadata, proof = self.fixture(root)
+   plugin = metadata / m.RECOVERY_PLUGIN
+   plugin.parent.mkdir()
+   plugin.write_bytes(b'fixture plugin')
+   release = json.loads(proof.read_text())
+   recovery = {'source_revision': 'b'*40, 'plugin_sha256': m.digest(plugin),
+               'stock_vendor_boot_sha256': m.STOCK_VENDOR_BOOT, 'vendor_boot_sha256': trial_hash}
+   release['recovery'] = recovery
+   proof.write_text(json.dumps(release))
+   (metadata/'README.txt').write_text(m.candidate_readme(REV, recovery))
+   receipt = m.package(images, metadata, proof, m.digest(proof), REV, root/'out')
+   self.assertTrue(receipt['archive'].endswith('-lcars-shell-trial-offline-candidate.zip'))
+   with zipfile.ZipFile(root/'out'/receipt['archive']) as archive:
+    self.assertIn(b'Recovery shell trial', archive.read('README.txt'))
+    manifest = json.loads(archive.read('manifest.json'))
+    self.assertEqual(manifest['recovery']['vendor_boot_sha256'], trial_hash)
+    self.assertFalse(manifest['hardware_tested'])
+    self.assertNotIn('images/vendor_boot.img', archive.namelist())
+
+ def test_preflight_routes_only_the_exact_trial_hash(self):
+  spec = importlib.util.spec_from_file_location('intake_shell_trial', ROOT/'tools/prepare-lcars-install.py')
+  intake = importlib.util.module_from_spec(spec)
+  spec.loader.exec_module(intake)
+  work = Path('/fixture/check')
+  kit = Path('/fixture/tools')
+  stock = Path('/fixture/vendor_boot.img')
+  recovery = {'plugin_sha256': 'p'*64, 'vendor_boot_sha256': 'v'*64}
+  with patch.object(intake.subprocess, 'run') as run:
+   intake.materialize_recovery(work, kit, stock, recovery)
+   self.assertIn(work/'recovery-source/tools/materialize_stock_lcars.py', run.call_args.args[0])
+  recovery['vendor_boot_sha256'] = 'be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703'
+  with patch.object(intake.subprocess, 'run') as run:
+   intake.materialize_recovery(work, kit, stock, recovery)
+   call = run.call_args.args[0]
+   self.assertIn(ROOT/'tools/materialize-recovery-shell-trial.py', call)
+   self.assertIn(work/'recovery-source', call)
+
  def test_lcars_notice_pin_must_match_the_reviewed_plugin(self):
   provenance = json.loads((ROOT/'manifests/lcars-notice-provenance.json').read_text())
   recovery = {'source_revision': provenance['source_revisions']['jarvis2'],

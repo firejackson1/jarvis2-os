@@ -130,6 +130,25 @@ AVB and saved-fit reports matched those produced on Debian 13, and its
 incomplete saved slot B layout was refused.
 [Debian 12 preflight receipt](../manifests/neutral-r2-bookworm-preflight.json)
 
+### Reproduce the private Recovery shell trial
+
+Use `tools/prepare-lcars-install.py` from the current Jarvis2 OS checkout
+with the same pinned recovery source, stock images, tool kit and root key
+digest used above. Use the separately named
+`jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip`
+and pass its SHA-256
+`fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135`
+as `--archive-sha256`. The stock input and plug-in pins are the same. The
+materializer selects the trial by its exact Recovery digest and verifies the
+local result before the full AVB check. This trial needs the updated preflight
+source, including its trial materializer. The original operator archive and
+candidate ZIP still reproduce the original Recovery.
+
+The resulting `verification.json` without saved-fit arguments has SHA-256
+`1faca22cd63dc24a8d022301b35ff3a0112ec491b2f9c9a4a1a66aae666f8fe1`.
+Hardware acceptance of the trial remains unverified.
+[Portable Recovery trial](../manifests/148a63d-portable-recovery-shell-trial.json)
+
 ### Check a saved layout and restore files
 
 Add these options to the same local preflight command:

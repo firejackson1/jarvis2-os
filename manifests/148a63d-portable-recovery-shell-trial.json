@@ -1,0 +1,54 @@
+{
+  "changed_tracked_zip_payload_entries": [
+    "README.txt",
+    "images/vbmeta.img"
+  ],
+  "device_contacted": false,
+  "embedded_vendor_boot_in_zip": false,
+  "format": 1,
+  "installation_authorized": false,
+  "normal_preflight_bindings_verified": 13,
+  "only_changed_prepared_images": {
+    "images/vbmeta.img": {
+      "bytes": 2097152,
+      "sha256": "ac45b2eba18d59708bb6118a28b3294b2e4f5ff891d12ce137a0a9c4b0a8096f"
+    },
+    "transition-images/vendor_boot.img": {
+      "bytes": 67108864,
+      "sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703"
+    }
+  },
+  "original_preflight_byte_identical_to_prior": true,
+  "original_preflight_sha256": "cd8f243634177fd73da168faa29e4bf3460cc3cb510eee477475bbab0958249c",
+  "original_rom_zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "public_binary_published": false,
+  "recovery_git_commit": "708e088ed57eb83805753d9213717965a3c61e2c",
+  "same_archive_bytes_twice": true,
+  "scope": "End-to-end host package reproducibility for the private signed Recovery shell trial.",
+  "signed_avb_nodes_verified": 4,
+  "trial_archive": {
+    "all_members_read_back": true,
+    "archive": "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip",
+    "bytes": 547469928,
+    "companion_assets_included": false,
+    "hardware_tested": false,
+    "image_proof_sha256": "9f1772b9841b03df9ab3222129092203d3ddc2ce600410ff89037f23995b1dda",
+    "passed": true,
+    "public_release_ready": false,
+    "python_version": "3.13.5",
+    "recovery_notices_sha256": "5028c4d642211bfe2e153f4854f34757f474107a28a13eab7c59509ef234de30",
+    "rehearsal_only": false,
+    "sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+    "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+    "zlib_runtime_version": "1.3.1",
+    "zlib_version": "1.3.1"
+  },
+  "trial_preflight_sha256": "1faca22cd63dc24a8d022301b35ff3a0112ec491b2f9c9a4a1a66aae666f8fe1",
+  "trial_zip_member_count": 22,
+  "verified_tool_inputs": {
+    "materialize-recovery-shell-trial.py": "34f7799d985456490aca6a6f9cc0c079ea96a7105400ab1f20d70b41cb939a33",
+    "package-candidate.py": "d6b61fd6a108e1ba431efe175a08f7ec65eaa197caeca77274e6e31b33cf46eb",
+    "prepare-lcars-install.py": "91c0fe4197401c399d461a9d45259de61ca286421bf456a6aa68cc232dc412c6"
+  },
+  "wrong_expected_recovery_hash_refused_without_output": true
+}

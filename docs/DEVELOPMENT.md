@@ -2562,3 +2562,13 @@ without private scripts, server access or an AI operator.
   failed as before. Hardware verification remains open.
   [Signed Recovery trial](../manifests/148a63d-recovery-shell-avb-trial.json).
   All 222 host tests and eight Java checks passed.
+
+- Made the private signed Recovery shell trial reproducible through the
+  existing LCARS ZIP preflight. The materializer checks the exact source
+  archive before and after the one-bit change and checks the final image
+  digest. Repeated ZIP builds matched. Normal preflight regenerated the
+  signed recovery leaf and verified 13 AVB bindings and four signed nodes.
+  The old ZIP reproduced its original verification receipt byte for byte.
+  Wrong expected Recovery hash failed without preparing files.
+  [Portable Recovery trial](../manifests/148a63d-portable-recovery-shell-trial.json).
+  All 224 host tests and eight Java checks passed.
