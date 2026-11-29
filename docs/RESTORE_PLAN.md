@@ -101,6 +101,25 @@ records the exact input hashes and fails if any target overlaps the captured
 metadata prefix or if the untouched stock foundation differs.
 [Saved layout and restore-file check](CANDIDATE_INSTALLATION.md#check-a-saved-layout-and-restore-files)
 
+## Live read-only preflight of the original 148a63d candidate
+
+On November 29, the working US Jarvis2 booted the guarded Recovery image into
+RAM from unlocked stock Fastboot. USB ADB reached the root Recovery shell on
+slot A. The eMMC was read-only, metadata was mounted read-only without
+replay, and the writer's check for persisted snapshots passed. Both native
+partition layout views agreed. The original candidate's install dry run and
+its rollback dry run classified all seven slot A targets as the saved state.
+The journal contained just its header. The 20 captured physical partition
+hashes and the 4 MiB super metadata prefix matched the postcheck. The box
+then returned to Android on slot A.
+
+A later review rehashed all seven original candidate images and all seven
+saved restore files. The newer private signed Recovery shell trial changes
+`vendor_boot.img` and `vbmeta.img` and uses a later writer revision. That
+combination still needs its own live preflight. Actual restoration after a
+write or failed boot requires a separate hardware test.
+[Redacted live preflight receipt](../manifests/148a63d-guarded-ram-live-dryrun.json)
+
 ## Stock rollback input rehearsal
 
 The [Google-hosted full OTA](STOCK_FOUNDATION.md) can reproduce the stock

@@ -382,6 +382,11 @@ publication by this policy decision alone.
 - [x] Generate the paired writer proofs from a
   [pinned transition review](CANDIDATE_INSTALLATION.md#stage-writer-inputs-from-a-pinned-review)
   and consume them in the exact candidate's file-backed dry run.
+- [x] Verify a live install and rollback dry run for the original
+  `148a63d` engineering candidate in guarded RAM Recovery. Rehash all seven
+  candidate and restore images, confirm protected bytes stayed unchanged,
+  and verify Android returned on slot A. The newer trial needs its own run.
+  [Live preflight evidence](RESTORE_PLAN.md#live-read-only-preflight-of-the-original-148a63d-candidate)
 - [ ] Validate candidate against read-only live partition metadata and snapshot status before installation.
 - [x] Verify the host Recovery inspector against saved native layout data and
   simulated read-only USB responses. The live session test remains pending.

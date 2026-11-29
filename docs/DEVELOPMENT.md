@@ -1,5 +1,18 @@
 # Development ledger
 
+## 2026-11-29 — live slot A preflight evidence
+
+- Rechecked the November 29 guarded RAM Recovery run for the original
+  `148a63d` ZIP. Both dry runs classified all seven targets as old.
+  Rehashed the seven candidate images and 1,200,934,912 bytes across the
+  seven restore files. The archived postcheck covered 20 physical hashes
+  and the super metadata prefix, with Android booting again on slot A.
+- Compared the capture-bound image records with the later signed Recovery
+  shell trial. Five images match. The newer `vendor_boot` and `vbmeta` and
+  newer writer revision need a fresh live dry run. Physical write and
+  restoration tests remain open.
+  [Redacted receipt](../manifests/148a63d-guarded-ram-live-dryrun.json)
+
 ## 2026-11-29 — GKI artifact comparison
 
 - Added a host comparator that pins the Google reference hashes and verifies

@@ -1,0 +1,33 @@
+{
+  "boot_mode": "unlocked stock Fastboot to RAM-only guarded Recovery",
+  "candidate_image_files_rehashed": 7,
+  "candidate_rom_zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "date_utc": "2026-11-29",
+  "format": 1,
+  "hardware_restore_verified": false,
+  "install_dry_run_targets_classified_old": 7,
+  "internal_disk_read_only": true,
+  "journal_header_only": true,
+  "matching_native_layout_views": 2,
+  "metadata_mounted_read_only_without_replay": true,
+  "newer_private_trial_zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "newer_trial_changed_image_files": [
+    "vbmeta.img",
+    "vendor_boot.img"
+  ],
+  "newer_trial_live_dry_run_verified": false,
+  "newer_trial_writer_bytes_match": false,
+  "persisted_snapshot_check_passed": true,
+  "persistent_writes_executed": false,
+  "physical_partition_hashes_unchanged_during_dry_runs": 20,
+  "ram_boot_sha256": "b5b15daaa93b43e6f5102349ca9099e7b622b99a100cde82825f93a90c24892b",
+  "restore_dry_run_targets_classified_old": 7,
+  "restore_files_rehashed": 7,
+  "restore_files_rehashed_bytes": 1200934912,
+  "returned_to_completed_android_boot_on_slot_a": true,
+  "scope": "Archived live read-only slot A preflight for the original 148a63d engineering candidate",
+  "slot": "a",
+  "super_metadata_prefix_bytes_unchanged_during_dry_runs": 4194304,
+  "usb_authenticated_recovery_shell_uid": 0,
+  "writer_sha256": "9fa393418f75f3e5e4bfb6e6322dc4ff2531ee2bf61a81a3791ddd4ab7891fc7"
+}
