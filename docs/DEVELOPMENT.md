@@ -2391,3 +2391,17 @@ without private scripts, server access or an AI operator.
   reproduced the expected seven images and verification receipt. The
   host rehearsal used a fresh public recovery checkout and verified local
   stock inputs. [Current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
+
+- Extended the `148a63d` stock-file audit to 113 stock APKs and 31 stock
+  APEXes. Checked 59,466 ZIP entries and 748 regular APEX files, then
+  rehashed all eight input images. The five exact ELF and container
+  matches trace to the pinned CTS shim and Clang runtime objects.
+  All 222 host tests passed with pinned AVB tools.
+  [Stock package comparison](LICENSING.md#contents-of-stock-apks-and-apexes)
+
+- Added the exact 76-file guard v6 source archive and the stock package
+  comparison to the private `148a63d` set. The 24 earlier payload hashes
+  stayed the same. The shipped verifier checked all 28 files and rejected
+  the superseded receipt pin. A fresh run of the documented recipient
+  workflow reproduced the seven images and the expected AVB report.
+  Source privacy and all 222 host tests passed.

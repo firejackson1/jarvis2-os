@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "scope": "Nonempty exact ZIP member and APEX ext4 regular-file matches from stock APKs and APEXes in the three replaced userspace partitions to the 148a63d candidate installed files and their nested contents.",
+  "rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "stock_ota_sha256": "7d8eeb206b0712db71fc0559ce66e1f9b9e97d7cd7dd9b821880c387d9aa70b2",
+  "pinned_inputs_receipt_sha256": "d004dffcc1a22480df98ee80a129eb571c99df265356db319fa8e52d91f00b6a",
+  "stock_counts": {
+    "package_apk": 113,
+    "zip_members": 59466,
+    "package_apex": 31,
+    "apex_regular_files": 748,
+    "apex_filesystems": 31
+  },
+  "candidate_counts": {
+    "zip_members": 49278,
+    "regular_files": 5355,
+    "apex_regular_files": 765,
+    "apex_filesystems": 31
+  },
+  "exact_matches_by_kind": {
+    "ELF": 3,
+    "ZIP": 2,
+    "DEX": 0,
+    "other": 7720
+  },
+  "binary_and_container_matches": [
+    {
+      "bytes": 2416,
+      "sha256": "731eb5b5493006b1d5c9af77e6d7f717e4fec48bf7a01fd34ad4766e09843cef",
+      "kind": "ELF",
+      "stock": [
+        "system/system/apex/com.android.apex.cts.shim.apex!/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk!/lib/armeabi-v7a/libshim_jni.so"
+      ],
+      "candidate": [
+        "system/system/apex/com.android.apex.cts.shim.apex!/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk!/lib/armeabi-v7a/libshim_jni.so"
+      ],
+      "containing_exact_source_object": {
+        "project": "system/apex",
+        "revision": "62e364d816a2c8cc8c0ffee1f03c2c6eab96e623",
+        "path": "shim/prebuilts/arm/com.android.apex.cts.shim.v1.apex",
+        "bytes": 368640,
+        "sha256": "ed96d5d7c1172de6069cb76ddeae5ed4e9b3016c66058f53bd3d0b84e704bfb5"
+      }
+    },
+    {
+      "bytes": 8542,
+      "sha256": "c584f9f57f2ff4dd60c5dbe1cbfb2ad3eb420612f63af099389c77bb7480ac3e",
+      "kind": "ZIP",
+      "stock": [
+        "system/system/apex/com.android.apex.cts.shim.apex!/app/CtsShim@MASTER/CtsShim.apk"
+      ],
+      "candidate": [
+        "system/system/apex/com.android.apex.cts.shim.apex!/app/CtsShim@MASTER/CtsShim.apk"
+      ],
+      "containing_exact_source_object": {
+        "project": "system/apex",
+        "revision": "62e364d816a2c8cc8c0ffee1f03c2c6eab96e623",
+        "path": "shim/prebuilts/arm/com.android.apex.cts.shim.v1.apex",
+        "bytes": 368640,
+        "sha256": "ed96d5d7c1172de6069cb76ddeae5ed4e9b3016c66058f53bd3d0b84e704bfb5"
+      }
+    },
+    {
+      "bytes": 133376,
+      "sha256": "e61218ebc9633981c65a97589b409a1a9bd2ee7e579fc76f64c3cf93ae714f01",
+      "kind": "ELF",
+      "stock": [
+        "system/system/apex/com.android.apex.cts.shim.apex!/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk!/lib/arm64-v8a/libshim_jni.so"
+      ],
+      "candidate": [
+        "system/system/apex/com.android.apex.cts.shim.apex!/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk!/lib/arm64-v8a/libshim_jni.so"
+      ],
+      "containing_exact_source_object": {
+        "project": "system/apex",
+        "revision": "62e364d816a2c8cc8c0ffee1f03c2c6eab96e623",
+        "path": "shim/prebuilts/arm/com.android.apex.cts.shim.v1.apex",
+        "bytes": 368640,
+        "sha256": "ed96d5d7c1172de6069cb76ddeae5ed4e9b3016c66058f53bd3d0b84e704bfb5"
+      }
+    },
+    {
+      "bytes": 157818,
+      "sha256": "06510bde86ac9e1bf8d40e317a10995d1fd98a91e9c09876bb475a0903803a51",
+      "kind": "ZIP",
+      "stock": [
+        "system/system/apex/com.android.apex.cts.shim.apex!/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk"
+      ],
+      "candidate": [
+        "system/system/apex/com.android.apex.cts.shim.apex!/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk"
+      ],
+      "containing_exact_source_object": {
+        "project": "system/apex",
+        "revision": "62e364d816a2c8cc8c0ffee1f03c2c6eab96e623",
+        "path": "shim/prebuilts/arm/com.android.apex.cts.shim.v1.apex",
+        "bytes": 368640,
+        "sha256": "ed96d5d7c1172de6069cb76ddeae5ed4e9b3016c66058f53bd3d0b84e704bfb5"
+      }
+    },
+    {
+      "bytes": 567124,
+      "sha256": "218ddcf774a0a81db29e1083b00d8f6467fc8f7b4d6769a801d6421fec51734b",
+      "kind": "ELF",
+      "stock": [
+        "system/system/apex/com.android.vndk.current.apex!/lib/libclang_rt.ubsan_standalone-arm-android.so"
+      ],
+      "candidate": [
+        "system_ext/apex/com.android.vndk.v34.apex!/lib/libclang_rt.ubsan_standalone-arm-android.so"
+      ],
+      "exact_source_object": {
+        "project": "prebuilts/clang/host/linux-x86",
+        "revision": "7154d3eddcb62ff7909a6ae2bf0c03e445e65bc4",
+        "path": "clang-r487747c/lib/clang/17/lib/linux/libclang_rt.ubsan_standalone-arm-android.so",
+        "bytes": 567124,
+        "sha256": "218ddcf774a0a81db29e1083b00d8f6467fc8f7b4d6769a801d6421fec51734b"
+      }
+    }
+  ],
+  "report_sha256": "89832a58edd73bd87c7eed5b386a1c90a7c2c28a4e9c7c89353bf42e696b6fff",
+  "device_contacted": false,
+  "distribution_rights_verified": false
+}

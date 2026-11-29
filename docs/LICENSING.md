@@ -66,9 +66,23 @@ directly from pinned Android Git objects. The receipt likewise traces
 six UI sounds, the public fs-verity certificate, and selected scripts
 and configuration to exact Git objects.
 
-The comparison covers whole files. It does not inspect files nested in
-stock userspace archives or establish provenance for transformed code.
-Corresponding-source and redistribution review remain open.
+### Contents of stock APKs and APEXes
+
+The [package comparison](../manifests/148a63d-stock-package-boundary.json)
+extends the whole-file scan to 113 stock APKs and the contents of 31 stock
+APEX filesystems. It checks 59,466 stock ZIP members and 748 regular files
+inside the stock APEXes against the candidate files and nested contents.
+
+Exact matches include three ELF files, two ZIP containers, and 7,720
+other byte strings. The two ZIP containers are the APKs inside the CTS
+shim APEX. Two of the ELF files are also inside the shim, and the third
+is the ARM Clang UBSan runtime. Those matches trace to the same two
+pinned Android Git objects verified in the whole-file scan. The DEX
+header comparison found zero exact matches.
+
+The audit compares whole files and members by SHA-256. Transformed
+code, partial matches, and full corresponding-source and redistribution
+review remain open.
 
 ## Component-specific exclusions
 

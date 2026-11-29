@@ -278,7 +278,7 @@ publication by this policy decision alone.
 - [x] Rebuild the exact r2 ZIP, manifest and packaging receipt from the
   pinned source metadata and reviewed signed inputs.
   [Exact ZIP reproduction](CANDIDATE_PACKAGING.md#reproduce-the-staged-neutral-r2-zip)
-- [x] Verify all 26 privately staged `148a63d` files and recreate the seven
+- [x] Verify all 28 privately staged `148a63d` files and recreate the seven
   candidate images with the shipped operator tools and exact stock OTA.
   [Current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
 - [x] Download and verify the complete older f38 draft, including its source
