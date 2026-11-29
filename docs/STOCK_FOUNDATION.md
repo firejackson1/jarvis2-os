@@ -12,15 +12,35 @@ The tested Linux amd64 archive SHA-256 is
 Keep the extractor's normal payload verification enabled.
 [payload-dumper-go 2.1.0 release](https://github.com/ssut/payload-dumper-go/releases/tag/2.1.0)
 
-Run from this repository with the downloaded OTA and verified extractor. The
-command writes to a new host directory and extracts only the inputs used by the
-preview.
+On Linux x86-64, download both pinned inputs into a fresh directory.
+The extractor is used after its archive passes the hash check.
+
+```bash
+set -euo pipefail
+umask 077
+download_dir=$(mktemp -d)
+ota="$download_dir/jarvis2-full-ota.zip"
+extractor_archive="$download_dir/payload-dumper-go.tar.gz"
+curl --fail --location --retry 2 --output "$ota" \
+  'https://android.googleapis.com/packages/ota-api/package/7c8075293d8380cc8f77feb9c47be5ed9d307adb.zip'
+curl --fail --location --retry 2 --output "$extractor_archive" \
+  'https://github.com/ssut/payload-dumper-go/releases/download/2.1.0/payload-dumper-go_2.1.0_linux_amd64.tar.gz'
+printf '%s  %s\n' \
+  7d8eeb206b0712db71fc0559ce66e1f9b9e97d7cd7dd9b821880c387d9aa70b2 "$ota" \
+  bbbb53a71955c69272afdef7bc7e83a1bb1770f453d0c21dcaf61a3ba0463c11 "$extractor_archive" \
+  | sha256sum -c --strict -
+tar -xzf "$extractor_archive" -C "$download_dir" -- payload-dumper-go
+extractor="$download_dir/payload-dumper-go"
+```
+
+From the repository root, continue in the same Bash shell. If you already
+have these pinned inputs, set `ota` and `extractor` to their absolute
+paths. The extraction writes the preview inputs to a new host directory.
 
 ```bash
 set -euo pipefail
 source_repo="$PWD"
-ota=/path/to/downloaded/full-ota.zip
-extractor=/path/to/verified/payload-dumper-go
+: "${ota:?Set ota to the verified OTA path}" "${extractor:?Set extractor to the verified extractor path}"
 work=$(mktemp -d)
 printf '%s  %s\n' 7d8eeb206b0712db71fc0559ce66e1f9b9e97d7cd7dd9b821880c387d9aa70b2 "$ota" | sha256sum -c -
 mkdir "$work/raw" "$work/templates"
@@ -54,3 +74,18 @@ the [neutral candidate](../manifests/current-neutral-artwork.json). The saved
 slot-A layout and restore-file check used historical test data. It did not
 measure the current device's layout or demonstrate a restore.
 [Stock rollback input rehearsal](RESTORE_PLAN.md#stock-rollback-input-rehearsal)
+
+## Fresh recipient replay
+
+A clean Linux x86-64 checkout at `3fc48f3d4f7ceab1f6b57c1651d0016d2535346b`
+downloaded both pinned archives, verified all 13 raw image hashes against
+the [candidate build inputs](../manifests/148a63d-build-inputs.sha256), and
+reproduced both AVB template hashes.
+
+Using that stock extraction and the exact 41-file private trial delivery,
+the [Recovery shell host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)
+recreated all seven installation images. The complete AVB chain verified,
+and `verification.json` matched the expected SHA-256
+`1faca22cd63dc24a8d022301b35ff3a0112ec491b2f9c9a4a1a66aae666f8fe1`.
+The replay ran entirely on the host. The trial's hardware installation
+and rollback checks remain open.

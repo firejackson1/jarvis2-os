@@ -2757,3 +2757,14 @@ without private scripts, server access or an AI operator.
   that a timestamp change leaves the payload digest unchanged.
   [Published group digests](../manifests/148a63d-unsigned-target-files-groups.json).
   All 232 host tests and eight Java checks passed.
+
+- Replayed the public stock setup from a fresh Linux x86-64 clone at
+  `3fc48f3`. Downloaded and checked the pinned Google OTA and upstream
+  extractor archive. The documented extraction and the candidate input list
+  verified all 13 raw image hashes and both zero-padded AVB templates.
+- Checked the exact 41-file private Recovery shell trial and regenerated
+  the seven installation images from the fresh OTA. The full AVB chain
+  passed, and the host verification receipt matched byte for byte.
+  [Fresh recipient replay](STOCK_FOUNDATION.md#fresh-recipient-replay).
+  The replay ran entirely on the host.
+  All 232 host tests and eight Java checks passed.
