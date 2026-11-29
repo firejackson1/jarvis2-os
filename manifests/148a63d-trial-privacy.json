@@ -1,0 +1,170 @@
+{
+  "binary_assets_publicly_uploaded": false,
+  "companion_provenance": {
+    "matching_values_recorded": false,
+    "new_flagged_or_opaque_nested_source_archive_sha256": {
+      "fsverity-utils-347779721eee.tar.gz": "9cd8aee574ce9218314cd327db6a16c1858c54cb638bc8e72d2edb9b8616eca0",
+      "libchrome-be65431a8bdf.tar.gz": "4fec605ea1cd888c051d3ead8878ed31fecbcb92ebbc3ea04747926ae8463a14",
+      "openthread-bdc1bee6246e.tar.gz": "b26428edf33adfc392cc05a621a502d63e9cff190874947a8d487c53c5f44f27",
+      "zlib-bad63664301d.tar.gz": "5ef1a101d9239d03f664276c5367bf6e99cfbc6fc7954c97011cad2657f6084a"
+    },
+    "new_rows_by_nested_archive": {
+      "fsverity-utils-347779721eee.tar.gz": {
+        "category": "findings",
+        "count": 3
+      },
+      "libchrome-be65431a8bdf.tar.gz": {
+        "category": "findings",
+        "count": 1
+      },
+      "openthread-bdc1bee6246e.tar.gz": {
+        "category": "findings",
+        "count": 306
+      },
+      "zlib-bad63664301d.tar.gz": {
+        "category": "scan_gaps",
+        "count": 39
+      }
+    },
+    "prior_companion_receipt_sha256": "8b5729ad8d2a1d56f9578fde8c5490d5b7acc0d751ec1f9fa4ad339328dfcfec",
+    "standalone_launcher_gzip_notices_verified_against_previous_scan": true,
+    "unchanged_flagged_or_opaque_carrier_sha256": {
+      "LTvLauncher-2026.11.23-code8117-neutral-armeabi-v7a.apk": "ac585d5a0bb3c13c2ea346d052d1fa5140a6bb35bbe90a20002f776f92c03347",
+      "LTvLauncher-2026.11.23-code8117-neutral-corresponding-sources.tar.gz": "aa26fe3cc3395559730983c7248e3d2d5243847f18e46c730bd9e2e6776b2966",
+      "bionic-e4df46f213d8-source.tar.gz": "0de8f6cee475c4c48434a5049610e140b1d74c8452ac7d2c4e50a04bf1cc8213",
+      "cronet-6ec34305bbf8-source.tar.gz": "b74ebce20557e1f9b4d19113b1cf21ebb5e52f73a25156af6c0d21130f2da7c7",
+      "jarvis2-r2-native-userspace-source.tar.gz": "5d1cf88e242d2f502eeba649d4566e55ecb3b5b8e9492e63563a54458b6830ab"
+    },
+    "upstream_decode_limitations_remaining": 91
+  },
+  "companion_scan": {
+    "counts": {
+      "archive_files": 265995,
+      "compressed_streams": 989,
+      "member_bytes_read": 7791050064,
+      "rom_images_bound_to_prior_scan": 10,
+      "tar_containers": 273,
+      "tar_links": 151,
+      "zip_containers": 143
+    },
+    "delivery_receipt_sha256": "9f4b53c3eb14edcb64c393f726f7e0ea923266df2e48d72a61469d2cbe69fe47",
+    "files_verified": 40,
+    "findings_by_carrier": {
+      "LTvLauncher-2026.11.23-code8117-neutral-corresponding-sources.tar.gz": 929,
+      "bionic-e4df46f213d8-source.tar.gz": 4,
+      "cronet-6ec34305bbf8-source.tar.gz": 1761,
+      "jarvis2-148a63d-native-source-supplement.tar.gz": 310,
+      "jarvis2-r2-native-userspace-source.tar.gz": 1
+    },
+    "findings_by_category": {
+      "complete-private-key-pem": 940,
+      "private-key-block": 940,
+      "private-key-header": 1053,
+      "sensitive-key-container-filename": 72
+    },
+    "matching_values_recorded": false,
+    "rom_image_hashes": {
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip": {
+        "images/product.img": "84b9851e1e180f4c8fd64287064b9555254c17fc4037d6bca9d2f8f9e3029773",
+        "images/system.img": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+        "images/system_ext.img": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "images/vbmeta.img": "5ceb8f46991769158a76ef1fe556a1ac2de7aa0f424013d3c6f864c68cb800ad",
+        "images/vbmeta_system.img": "074273619945fda86b9a05b31ce8ee26c3f01ec0bd407f3e601f9f52a4c220b8"
+      },
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip": {
+        "images/product.img": "84b9851e1e180f4c8fd64287064b9555254c17fc4037d6bca9d2f8f9e3029773",
+        "images/system.img": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+        "images/system_ext.img": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "images/vbmeta.img": "ac45b2eba18d59708bb6118a28b3294b2e4f5ff891d12ce137a0a9c4b0a8096f",
+        "images/vbmeta_system.img": "074273619945fda86b9a05b31ce8ee26c3f01ec0bd407f3e601f9f52a4c220b8"
+      }
+    },
+    "scan_gaps_by_carrier": {
+      "LTvLauncher-2026.11.23-code8117-neutral-armeabi-v7a.apk": 1,
+      "LTvLauncher-2026.11.23-code8117-neutral-corresponding-sources.tar.gz": 39,
+      "cronet-6ec34305bbf8-source.tar.gz": 2,
+      "jarvis2-148a63d-bpf-rust-source-supplement.tar.gz": 39,
+      "jarvis2-r2-native-userspace-source.tar.gz": 11
+    },
+    "scan_gaps_by_category": {
+      "decoded-size-limit": 4,
+      "encrypted-zip-entry": 18,
+      "member-size-limit": 3,
+      "stream-decode-error": 1,
+      "unsafe-or-duplicate-zip-path": 44,
+      "unsupported-zip-entry": 16,
+      "zlib-decode": 1,
+      "zstd-decode-error": 5
+    },
+    "scanner_source_sha256": "7971c1732a0f0bff8e7832c68ed1533330b2452041234705d4ac3403f8459dae",
+    "scope": "Verified delivery companions, both ROM ZIP metadata sets and AVB payloads. Three EROFS filesystems excluded for separate analysis."
+  },
+  "compiled_filesystem_and_companion_scan_reports_sha256": {
+    "companion-provenance.json": "05c9052f8caa85d60f4ed13c8f7f326b16590164d5e806672cd2b45aeeea5829",
+    "companion-scan.json": "e50db307fa6da108c4152a5b1f6d106605218d909576f19bd9f03a3f363c4be8",
+    "delta-scan.json": "9577b8269197c6674c1b0ef2e3682aa6ced7cff10fe50bb0028c0313a043f722",
+    "image-bindings.json": "432a779b9027a83b6a622a510a0074ac06d26b6e586206536e4ef5bd30a2ced7",
+    "image-system-root-scan.json": "e332d456b319c4c416a3455dc91fa49c36ee69a686f3e1ef7b5974b13176766e",
+    "privacy-v1/privacy-scan.json": "7a50fe139bf97bf3b21eff3a3c3a142de81efeaa2c72803b99330ae12b5a4175"
+  },
+  "delivery_receipt_sha256": "9f4b53c3eb14edcb64c393f726f7e0ea923266df2e48d72a61469d2cbe69fe47",
+  "filesystem_images": {
+    "additional_system_root_scan": {
+      "counts": {
+        "apex_payloads": 0,
+        "apex_regular_files": 0,
+        "bytes_examined": 468,
+        "decoded_streams": 0,
+        "regular_files": 1,
+        "symlinks": 19,
+        "zip_containers": 0,
+        "zip_entries": 0
+      },
+      "gaps": 0,
+      "matches_by_category": {}
+    },
+    "all_31_apex_packages_match_r2_signed_bytes": true,
+    "changed_files_privacy_rescan": {
+      "changed_regular_files_checked_in_both_revisions": 38,
+      "combined_gap_categories": {},
+      "findings_after": 0,
+      "findings_after_categories": {},
+      "image_tree_diff_sha256": "abd8ea40b34237b1a153f4f1a119c87e71f6e95ef7ba3b64341f2865c08e9001",
+      "new_or_changed_match_rows": 0,
+      "recorded_matching_values": false,
+      "removed_or_changed_match_rows": 0
+    },
+    "matched_prior_context_review_rows": 30,
+    "matched_to_both_staged_archives": {
+      "images/product.img": "84b9851e1e180f4c8fd64287064b9555254c17fc4037d6bca9d2f8f9e3029773",
+      "images/system.img": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+      "images/system_ext.img": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3"
+    },
+    "prior_r2_scan_sha256": "98b6b6dff6ad6f666980e7383b80887d1f302ebf6f122bb8c4bd428014d46713",
+    "prior_rows_absent_or_changed": 0,
+    "private_and_key_marker_rows": 30,
+    "regular_files_and_links_compared_against_r2": {
+      "added": 0,
+      "changed": 38,
+      "removed": 0,
+      "same": 5599
+    },
+    "rows_new_or_changed_from_prior_scan": 0,
+    "scan_counts": {
+      "apex_payloads": 31,
+      "apex_regular_files": 765,
+      "bytes_examined": 2415773074,
+      "decoded_streams": 67,
+      "regular_files": 6119,
+      "symlinks": 263,
+      "zip_containers": 266,
+      "zip_entries": 49278
+    },
+    "scan_gaps": 0
+  },
+  "format": 1,
+  "hardware_qualification": false,
+  "matching_values_recorded": false,
+  "redistribution_review_complete": false,
+  "scope": "Exact private 148a63d and Recovery shell trial ROMs, all staged companions and the prior neutral r2 userspace comparison."
+}

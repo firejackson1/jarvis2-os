@@ -361,7 +361,13 @@ publication by this policy decision alone.
   the [complete download check](CANDIDATE_PACKAGING.md#verify-the-complete-download-set)
   for the new release after staging.
 - [x] Add bug-report instructions covering firmware/build identity and useful redacted logs. See `.github/ISSUE_TEMPLATE/bug_report.md`; final binary build identity remains a packaging gate.
-- [ ] Review release contents for personal data and keys one last time.
+- [x] Recheck all 40 private trial delivery files and the three exact
+  userspace filesystems. The image rescan reproduces all 30 previously
+  reviewed findings with zero decode gaps. The companion scan ties all
+  flagged carriers to pinned source bytes and records 91 remaining
+  upstream fixture decode limitations.
+  [Trial privacy receipt](../manifests/148a63d-trial-privacy.json)
+- [ ] Review final hosted release contents for personal data and keys.
 - [ ] Publish the developer preview under the owner’s existing release authorization after the required installation/recovery, rights and final-artifact gates pass.
 - [ ] Require repeatable installation/recovery and resolved critical stability issues before calling it stable.
 

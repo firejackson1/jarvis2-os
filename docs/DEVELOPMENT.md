@@ -2616,3 +2616,16 @@ without private scripts, server access or an AI operator.
   rollback tests are pending.
   [Trial preflight](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial).
   All 224 host tests and eight Java checks passed.
+
+- Audited the exact 40-file Recovery shell trial delivery. Both ROM ZIPs
+  contain the same three userspace filesystems. Rescanned those filesystems
+  and all 31 APEX packages with zero decode gaps. The 30 match locations
+  and counts agree with the previous context review. None of the 38 changed
+  userspace files triggered a match in either version.
+- Scanned the companion files and pinned every flagged carrier to earlier
+  reviewed bytes or an exact upstream source archive. The companion scan
+  still has 91 upstream fixture decode limitations. The rechecked launcher
+  notices match the previously decoded bytes. The receipt contains hashes
+  and counts only. Hardware, final hosted assets and rights remain open.
+  [Trial privacy receipt](../manifests/148a63d-trial-privacy.json).
+  All 224 host tests, eight Java checks and the source history audit passed.
