@@ -1,5 +1,17 @@
 # Development ledger
 
+## 2026-11-29 — signed feature readback
+
+- The public image inspector can compare all 21 tracked feature files in
+  the pinned signed archive with their extracted copies in the final EROFS
+  images. The report records a size and hash for every matched path.
+- Replayed the historical signed archive and all three final images.
+  All 21 records matched the retained report. Changing one byte in the
+  extracted TV Settings overlay triggered the expected content failure.
+  [Signed feature readback](../manifests/148a63d-signed-feature-member-readback.json)
+- The host suite passed 259 Python tests, eight Java checks, the AVB fixture
+  and source privacy review. The native `user` build still needs this check.
+
 ## 2026-11-29 — image regeneration and package signing audit
 
 - Added an explicit package audit mode for an image-free prepared

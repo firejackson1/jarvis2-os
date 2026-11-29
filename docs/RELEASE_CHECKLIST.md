@@ -204,6 +204,10 @@ publication by this policy decision alone.
 - [x] Record the artifact hashes and [feature-to-image inventory](PERSISTENT_FEATURES.md#release-candidate-inclusion)
   for neutral r2. Compare the exact staged ZIP and private GApps rehearsal
   against all 21 tracked feature files. Recheck coverage after each rebuild.
+- [x] Run the public image inspector's release feature check against the
+  historical signed archive and all three final filesystems. Match all 21
+  archived paths and reject a same-size change to the TV Settings overlay.
+  [Signed feature readback](../manifests/148a63d-signed-feature-member-readback.json)
 - [x] Bind 15 selected frozen-f38 feature payloads to the pinned signed archive and final filesystem data, recording versions and later update gaps in `manifests/frozen-f38-feature-evidence.json`. This receipt covers the older vanilla baseline, not a newly integrated candidate or every release feature.
 - [x] Verify all three complete f38 release filesystems against their signed
   target-files archive and reject the independently mixed image set.

@@ -30,6 +30,42 @@ def prefix_sha256(stream, size):
     return digest.hexdigest()
 
 
+
+def unique_archive_members(archive):
+    entries = archive.infolist()
+    members = {entry.filename: entry for entry in entries}
+    if len(members) != len(entries):
+        raise ValueError('Duplicate signed target-files archive member')
+    return members
+
+
+def verify_release_features(work, target_files):
+    """Compare tracked files from the authenticated archive with the extracted EROFS."""
+    manifest = json.loads((ROOT / 'manifests/current-cb9334-inclusion.json').read_text())
+    roots = {'SYSTEM': 'system/system', 'SYSTEM_EXT': 'system_ext', 'PRODUCT': 'product'}
+    work = work.resolve()
+    verified = {}
+    with zipfile.ZipFile(target_files) as archive:
+        members = unique_archive_members(archive)
+        for name in sorted(manifest['matching_feature_members']):
+            partition, relative = name.split('/', 1)
+            if partition not in roots or any(part in ('', '.', '..') for part in relative.split('/')):
+                raise ValueError('Invalid tracked feature path: ' + name)
+            entry = members.get(name)
+            path = work / roots[partition] / relative
+            if (entry is None or entry.flag_bits & 1 or
+                stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG) or
+                entry.file_size <= 0 or path.resolve() != path or not path.is_file() or
+                path.stat().st_size != entry.file_size):
+                raise ValueError('Missing or invalid tracked release feature: ' + name)
+            with archive.open(entry) as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if sha(path) != digest:
+                raise ValueError('Tracked release feature differs from the signed archive: ' + name)
+            verified[name] = {'bytes': entry.file_size, 'sha256': digest}
+    return verified
+
+
 def verify_archive_filesystems(images, target_files, target_files_sha256):
     if (target_files.is_symlink() or not target_files.is_file() or
         not re.fullmatch('[0-9a-f]{64}', target_files_sha256) or sha(target_files) != target_files_sha256):
@@ -45,10 +81,7 @@ def verify_archive_filesystems(images, target_files, target_files_sha256):
         sys.dont_write_bytecode = previous_setting
     filesystems = {}
     with zipfile.ZipFile(target_files) as archive:
-        entries = archive.infolist()
-        members = {entry.filename: entry for entry in entries}
-        if len(members) != len(entries):
-            raise ValueError('Duplicate signed target-files archive member')
+        members = unique_archive_members(archive)
         for partition in PARTS:
             name = partition + '.img'
             member = 'IMAGES/' + name
@@ -147,13 +180,16 @@ def inspect_trees(work,policy):
     return errors
 
 def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None,
-                   expected_build_number=None,expected_build_epoch=None,expected_build_variant=None):
+                   expected_build_number=None,expected_build_epoch=None,expected_build_variant=None,
+                   check_release_features=False):
     images=images.resolve();work=work.resolve()
     if any(work==base or base in work.parents for base in (images,ROOT.resolve())):
         raise ValueError('Extraction output must be outside input directories')
     if work.exists():raise ValueError('Extraction output must be fresh')
     if (target_files is None) != (target_files_sha256 is None):
         raise ValueError('Both signed target-files archive and its SHA-256 pin are required')
+    if check_release_features and target_files is None:
+        raise ValueError('Release feature review requires a pinned signed target-files archive')
     if (expected_build_number is None) != (expected_build_epoch is None):
         raise ValueError('Both the expected build number and UTC epoch are required')
     if expected_build_variant is not None:
@@ -186,6 +222,7 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
         image=images/name
         if image.stat().st_size!=record['bytes'] or sha(image)!=record['sha256']:
             raise ValueError('Input image changed during inspection: '+name)
+    features = verify_release_features(work, target_files) if check_release_features else None
     if binding is not None and sha(target_files) != target_files_sha256:
         raise ValueError('Signed target-files archive changed during image inspection')
     policy = {'launcher_sha256': expected}
@@ -199,6 +236,8 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
             'avb_chain_verified':False,'boot_tested':False,'complete_privacy_audit':False,'flashed':False}
     if binding is not None:
         report['signed_target_files_filesystem_binding'] = binding
+    if features is not None:
+        report['matching_feature_members'] = features
     if expected_build_number is not None:
         report['expected_userspace_build'] = {'number': expected_build_number, 'epoch_utc': expected_build_epoch,
                                               'partitions_checked': list(PARTS)}
@@ -213,6 +252,8 @@ if __name__=='__main__':
     p.add_argument('images',type=Path);p.add_argument('output',type=Path);p.add_argument('fsck_erofs',type=Path)
     p.add_argument('--signed-target-files',type=Path)
     p.add_argument('--signed-target-files-sha256')
+    p.add_argument('--verify-release-features', action='store_true',
+                   help='Compare all tracked release files with the pinned signed archive')
     p.add_argument('--expected-build-number')
     p.add_argument('--expected-build-epoch')
     p.add_argument('--expected-build-variant', choices=('user', 'userdebug', 'eng'))
@@ -220,4 +261,5 @@ if __name__=='__main__':
     inspect_images(a.images,a.output,a.fsck_erofs.resolve(),target_files=a.signed_target_files,
                    target_files_sha256=a.signed_target_files_sha256,
                    expected_build_number=a.expected_build_number,expected_build_epoch=a.expected_build_epoch,
-                   expected_build_variant=a.expected_build_variant)
+                   expected_build_variant=a.expected_build_variant,
+                   check_release_features=a.verify_release_features)

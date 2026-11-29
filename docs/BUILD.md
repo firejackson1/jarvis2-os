@@ -179,15 +179,22 @@ python3 tools/inspect-image-contents.py /path/to/final-images \
   --signed-target-files /path/to/signed-target-files.zip \
   --signed-target-files-sha256 <trusted-signed-archive-sha256> \
   --expected-build-number "$BUILD_NUMBER" --expected-build-epoch "$BUILD_DATETIME" \
-  --expected-build-variant user
+  --expected-build-variant user --verify-release-features
 ```
 
 The report records the archive hash and the complete EROFS byte range and digest
 for each image. `system`, `system_ext` and `product` must match their archive
 members byte for byte within that range, including filesystem metadata. AVB
 footers can differ, and the final chain and APK/APEX signatures still need
-their independent audits. Keep this receipt with the release patch and
-signing reports.
+their independent audits.
+
+`--verify-release-features` also compares the 21 tracked files in the signed
+archive's partition trees with their extracted counterparts in the final
+images. The [feature inventory](../manifests/current-cb9334-inclusion.json)
+supplies the paths. The independently pinned archive supplies the expected
+content for this build. The report includes each matched file's size and
+SHA-256. Keep it with the release patch and signing reports.
+[Signed feature readback](../manifests/148a63d-signed-feature-member-readback.json)
 
 Take the number, UTC epoch and variant from the trusted build invocation.
 The build identity check rejects stale, missing or repeated values in the

@@ -1,4 +1,4 @@
-import hashlib,importlib.util,struct,tempfile,unittest,zipfile
+import hashlib,importlib.util,json,struct,tempfile,unittest,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('image_contents',ROOT/'tools/inspect-image-contents.py')
@@ -126,6 +126,46 @@ class ImageContentsTests(unittest.TestCase):
    output = root/'fresh'
    with self.assertRaisesRegex(ValueError, 'variant.*requires'):
     module.inspect_images(root/'images', output, Path('/unused'), expected_build_variant='user')
+   self.assertFalse(output.exists())
+
+ def test_release_features_match_exact_archive_tree_bytes(self):
+  with tempfile.TemporaryDirectory() as temporary:
+   work = Path(temporary)
+   target = work / 'archive.zip'
+   manifest = json.loads((ROOT / 'manifests/current-cb9334-inclusion.json').read_text())
+   paths = manifest['matching_feature_members']
+   expected = {}
+   with zipfile.ZipFile(target, 'w') as archive:
+    for name in paths:
+     partition, relative = name.split('/', 1)
+     prefix = 'system/system' if partition == 'SYSTEM' else partition.lower()
+     output = work / prefix / relative
+     output.parent.mkdir(parents=True, exist_ok=True)
+     data = name.encode()
+     output.write_bytes(data)
+     archive.writestr(name, data)
+     expected[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+   self.assertEqual(21, len(paths))
+   self.assertEqual(expected, module.verify_release_features(work, target))
+   overlay = work / 'system_ext/overlay/Jarvis2TvControlsOverlay.apk'
+   original = overlay.read_bytes()
+   overlay.write_bytes(b'altered' + original[7:])
+   with self.assertRaisesRegex(ValueError, 'Jarvis2TvControlsOverlay.apk'):
+    module.verify_release_features(work, target)
+   outside = work / 'external.apk'
+   outside.write_bytes(original)
+   overlay.unlink()
+   overlay.symlink_to(outside)
+   with self.assertRaisesRegex(ValueError, 'Jarvis2TvControlsOverlay.apk'):
+    module.verify_release_features(work, target)
+
+ def test_release_feature_review_requires_authenticated_archive_before_extraction(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root = Path(directory)
+   output = root / 'fresh'
+   with self.assertRaisesRegex(ValueError, 'feature review requires a pinned'):
+    module.inspect_images(root/'images', output, Path('/unused'), check_release_features=True)
    self.assertFalse(output.exists())
 
  def test_signed_archive_binding_covers_all_three_complete_filesystems(self):
