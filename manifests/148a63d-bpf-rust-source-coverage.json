@@ -1,0 +1,292 @@
+{
+  "bpf_link_inputs": {
+    "libbpf_bcc": {
+      "compiled_c_sources": [
+        {
+          "bytes": 57709,
+          "path": "external/bcc/src/cc/libbpf.c",
+          "sha256": "0dfdcf08cc6666cf8ea3adc6e1ee2c6a6588c83089abc2e2f3da283195a56d87"
+        },
+        {
+          "bytes": 7255,
+          "path": "external/bcc/src/cc/perf_reader.c",
+          "sha256": "d0bc1afee2c940f122f785835e9afda4d517b77ef986a35b38e52588eb8a1c83"
+        },
+        {
+          "bytes": 13058,
+          "path": "external/bcc/src/cc/bcc_zip.c",
+          "sha256": "740d7cfb1e46a5c9b95e9accd895229c12d5667cb6c910a39449cd89fc996142"
+        }
+      ],
+      "response_sha256": "7e4677346e5c59696d278f9c2fe8545ddbc7c52dc3d72f43f0901e98f535f7b2",
+      "static_archives": [
+        {
+          "bytes": 50674,
+          "path": "prebuilts/clang/host/linux-x86/clang-r510928/lib/clang/18/lib/linux/libclang_rt.ubsan_minimal-arm-android.a",
+          "sha256": "a7a2d92b4f25a87d06891c3434a2b7d2c36ce66476b119999cb68b125fd80af5"
+        },
+        {
+          "bytes": 425148,
+          "path": "out/soong/.intermediates/external/libcxxabi/libc++demangle/android_arm_armv7-a-neon_static/0e7aadb4ccf134e3003f27a606ef3a68/libc++demangle.a",
+          "sha256": "8b232c3a98554f1b8270438274b0602c5babb097c5b6bc726eff936e51069bf7"
+        },
+        {
+          "bytes": 226318,
+          "path": "prebuilts/clang/host/linux-x86/clang-r510928/lib/clang/18/lib/linux/libclang_rt.builtins-arm-android.a",
+          "sha256": "93e16cf165c6058ec04e774316385f4ca8d4f50be7e6d7d13cf52137442e15bd"
+        }
+      ]
+    },
+    "libbpf_minimal": {
+      "compiled_c_sources": [
+        {
+          "bytes": 526,
+          "path": "external/libbpf/android/bpf_stub.c",
+          "sha256": "d2c7f29c89a661177ea795365256c13cd0e21a54205f61db5a45226684fdc3f8"
+        },
+        {
+          "bytes": 35927,
+          "path": "external/libbpf/src/bpf.c",
+          "sha256": "0afc564452b650e7da37a0dbbceef54cd64edde12a24f5459f5012bacdf3d9af"
+        },
+        {
+          "bytes": 2307,
+          "path": "external/libbpf/src/libbpf_errno.c",
+          "sha256": "9047ad9194a9011255b155ef0b55a12b31ffbf615d410de2c4ab66563e057e95"
+        },
+        {
+          "bytes": 22148,
+          "path": "external/libbpf/src/netlink.c",
+          "sha256": "7157fda437b2c2bd629b717ee3241e12c5a4c63163f6c13460a1cb38314f1460"
+        },
+        {
+          "bytes": 5016,
+          "path": "external/libbpf/src/nlattr.c",
+          "sha256": "e7e820820620a988dd947b501e1bbf762e9b27fb13f96245900441e1f1ddf2b4"
+        },
+        {
+          "bytes": 15468,
+          "path": "external/libbpf/src/ringbuf.c",
+          "sha256": "c1d645280f38a823d341dfce8d47c20b4c2fb9916364f75c95c9f520f3e89c6d"
+        }
+      ],
+      "response_sha256": "3e886461e59162c4a1484e1b1f3045220632333409c5d9131e8a8f8fde9a29ac",
+      "static_archives": [
+        {
+          "bytes": 1213762,
+          "path": "out/soong/.intermediates/external/elfutils/libelf/android_arm_armv7-a-neon_static/0e7aadb4ccf134e3003f27a606ef3a68/libelf.a",
+          "sha256": "f24d490128ae8c2e73dd961540597d11bcc98f0c9d3edf8b51897d79dbbe9613"
+        },
+        {
+          "bytes": 264116,
+          "path": "out/soong/.intermediates/external/zlib/libz/android_arm_armv7-a-neon_static/0e7aadb4ccf134e3003f27a606ef3a68/libz.a",
+          "sha256": "229ee6d14fd423615b8a10de56c593f2ee134d41de35cf3b81356369b7f6f9ce"
+        },
+        {
+          "bytes": 2584560,
+          "path": "out/soong/.intermediates/external/zstd/libzstd/android_arm_armv7-a-neon_static/0e7aadb4ccf134e3003f27a606ef3a68/libzstd.a",
+          "sha256": "33c616cff2323b096bc8db880cba78a55627201012aa88f2637ac7b687235483"
+        },
+        {
+          "bytes": 425148,
+          "path": "out/soong/.intermediates/external/libcxxabi/libc++demangle/android_arm_armv7-a-neon_static/0e7aadb4ccf134e3003f27a606ef3a68/libc++demangle.a",
+          "sha256": "8b232c3a98554f1b8270438274b0602c5babb097c5b6bc726eff936e51069bf7"
+        },
+        {
+          "bytes": 226318,
+          "path": "prebuilts/clang/host/linux-x86/clang-r510928/lib/clang/18/lib/linux/libclang_rt.builtins-arm-android.a",
+          "sha256": "93e16cf165c6058ec04e774316385f4ca8d4f50be7e6d7d13cf52137442e15bd"
+        }
+      ]
+    }
+  },
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "format": 1,
+  "full_corresponding_source_verified": false,
+  "installed_files": {
+    "libbpf_bcc.so": {
+      "bytes": 35452,
+      "dynamic_dependencies": [
+        "libbpf_minimal.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "sha256": "9adce0b7c4027c56fc00fc0364ef19356a5c8cae31d2138b6b098846cec5b2b2"
+    },
+    "libbpf_minimal.so": {
+      "bytes": 35536,
+      "dynamic_dependencies": [
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "sha256": "2bbee225f7bea39a9e19fae4f98522f6ade712b2f5340deafa0412d385201d2f"
+    },
+    "libstd.dylib.so": {
+      "bytes": 645648,
+      "dynamic_dependencies": [
+        "libc.so",
+        "libm.so"
+      ],
+      "sha256": "535dd33aaf8b4ee941d7d54f5fadf5408d918def321443463a297befa8312934"
+    }
+  },
+  "pinned_android_manifest_sha256": "5260701a7c1d99f297bad23371118b9bac2f03bcabc82d5d3f9d80bebc4a44f7",
+  "product_source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "rust_1_75": {
+    "android_toolchain_manifest": {
+      "bytes": 4736,
+      "path": "prebuilts/rust/linux-x86/1.75.0/manifest_11471753.xml",
+      "sha256": "f85eae96a87d076f4ee6f2a8fd0061ecb578179a29ee291913ea2e108a09234f"
+    },
+    "direct_and_sysroot_depfiles": [
+      {
+        "bytes": 46362,
+        "path": "out/soong/.intermediates/prebuilts/rust/libstd/android_arm_armv7-a-neon_dylib/0e7aadb4ccf134e3003f27a606ef3a68/unstripped/libstd.dylib.so.d.raw",
+        "sha256": "271ed2f54e2f7bc0312aec784e05d0a7d3033df7ebd8ec1e2019c1a71228f8a7"
+      },
+      {
+        "bytes": 14760,
+        "path": "out/soong/.intermediates/prebuilts/rust/liballoc.rust_sysroot/android_arm_armv7-a-neon_rlib/liballoc.rust_sysroot.rlib.d.raw",
+        "sha256": "1d0bbfbc002bdc48ed849ec0848544ef76481c32ef7085fb3a190e3d57bb5e42"
+      },
+      {
+        "bytes": 460,
+        "path": "out/soong/.intermediates/prebuilts/rust/libcfg_if.rust_sysroot/android_arm_armv7-a-neon_rlib/libcfg_if.rust_sysroot.rlib.d.raw",
+        "sha256": "97a1e2399907ce80ccb98057b18f1b14951862fbcb70163110aaaba218f98dc7"
+      },
+      {
+        "bytes": 8206,
+        "path": "out/soong/.intermediates/prebuilts/rust/libcompiler_builtins.rust_sysroot/android_arm_armv7-a-neon_rlib/libcompiler_builtins.rust_sysroot.rlib.d.raw",
+        "sha256": "3484fb9c5c7e2dd38cb54a379c8a3855f1ecc00713171d40c3ca08c6ee0c0df8"
+      },
+      {
+        "bytes": 72619,
+        "path": "out/soong/.intermediates/prebuilts/rust/libcore.rust_sysroot/android_arm_armv7-a-neon_rlib/libcore.rust_sysroot.rlib.d.raw",
+        "sha256": "f936f783f901946e581eece34abf98046174f12d47bdb5bfe5acde017465cbb3"
+      },
+      {
+        "bytes": 3069,
+        "path": "out/soong/.intermediates/prebuilts/rust/libhashbrown.rust_sysroot/android_arm_armv7-a-neon_rlib/libhashbrown.rust_sysroot.rlib.d.raw",
+        "sha256": "44ca3348fbc25946ad3fafc395a85136c1d0424ef2875f39b4a4106ff35c0a3d"
+      },
+      {
+        "bytes": 2434,
+        "path": "out/soong/.intermediates/prebuilts/rust/liblibc.rust_sysroot/android_arm_armv7-a-neon_rlib/liblibc.rust_sysroot.rlib.d.raw",
+        "sha256": "7217ea2351cebad4e17a1a6ec18572994ea1e53ce2f08e82818f852785599508"
+      },
+      {
+        "bytes": 736,
+        "path": "out/soong/.intermediates/prebuilts/rust/libpanic_abort.rust_sysroot/android_arm_armv7-a-neon_rlib/libpanic_abort.rust_sysroot.rlib.d.raw",
+        "sha256": "7f084f3895a1b008921743e64c013f1b961d577ef7dda1dbf976a4b46963343d"
+      },
+      {
+        "bytes": 540,
+        "path": "out/soong/.intermediates/prebuilts/rust/libprofiler_builtins.rust_sysroot/android_arm_armv7-a-neon_rlib/libprofiler_builtins.rust_sysroot.rlib.d.raw",
+        "sha256": "c6ec2aec1a8056824dce2c27b4fe03b45cdced0ee8dba5af7e9ee6f8756ce8af"
+      },
+      {
+        "bytes": 986,
+        "path": "out/soong/.intermediates/prebuilts/rust/librustc_demangle.rust_sysroot/android_arm_armv7-a-neon_rlib/librustc_demangle.rust_sysroot.rlib.d.raw",
+        "sha256": "60072752888b6983d27be38549a3cc1de98ae63da909f9ed54b6acd9e5e06a1f"
+      },
+      {
+        "bytes": 4807,
+        "path": "out/soong/.intermediates/prebuilts/rust/libstd_detect.rust_sysroot/android_arm_armv7-a-neon_rlib/libstd_detect.rust_sysroot.rlib.d.raw",
+        "sha256": "a60b5c48a1ae90b1c0ca1da253abf7a754c32b3d0bb1d33b73903ecadb3e50a8"
+      },
+      {
+        "bytes": 692,
+        "path": "out/soong/.intermediates/prebuilts/rust/libunwind.rust_sysroot/android_arm_armv7-a-neon_rlib/libunwind.rust_sysroot.rlib.d.raw",
+        "sha256": "cf3a6fc31d62678347c4a6cfa66e3b8336a53449f7f9fe5cce48b1951f76aa70"
+      }
+    ],
+    "excluded_elf_core_bytes": 363610112,
+    "excluded_elf_core_type": 4,
+    "outside_rust_source_depfile_paths_count": 0,
+    "toolchain_android_rust_revision": "651a3a976a508bc1bdf12b8428ee8f290632a403",
+    "toolchain_rustc_revision": "5139364148b53d79de1b5e778004d41a6a33a4a2",
+    "unique_traced_source_inputs": 585
+  },
+  "signed_system_image_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+  "source_archives": {
+    "external/bcc": {
+      "archive": "bcc-fb7dfec38ee8.tar.gz",
+      "archive_blob_entries": 1143,
+      "archive_bytes": 6116804,
+      "archive_sha256": "ee32b792f020629776b6b0e50354efc5e3dc7916bc06f9f9b98543b995d8c407",
+      "excluded_git_records": {
+        "libbpf-tools/blazesym": [
+          "160000",
+          "commit",
+          "d954f73867527dc75025802160c759d0b6a0641f"
+        ],
+        "libbpf-tools/bpftool": [
+          "160000",
+          "commit",
+          "6eb3e20583da834da18ea3011dcefd08b3493f8d"
+        ]
+      },
+      "repository": "https://android.googlesource.com/platform/external/bcc",
+      "revision": "fb7dfec38ee815aaa27dfe158ce455f76f5be3f4",
+      "scope": "repository Git blobs",
+      "tree": "3235ba11c547e08e3dcf6d9d40df278c59e086a6"
+    },
+    "external/elfutils": {
+      "archive": "elfutils-1fde7f911548.tar.gz",
+      "archive_blob_entries": 1518,
+      "archive_bytes": 9029777,
+      "archive_sha256": "11bd30ea3b18795c98b4c15e478e857ab697fc44b15aa4f56b2a724fe9b01b7d",
+      "excluded_git_records": {},
+      "repository": "https://android.googlesource.com/platform/external/elfutils",
+      "revision": "1fde7f911548e57cd8cf471ba7a6518d1100c278",
+      "scope": "repository Git blobs",
+      "tree": "f4be7ac00fdd3323a582b24249825b0e2d17d27c"
+    },
+    "external/libbpf": {
+      "archive": "libbpf-45dc3752d2bd.tar.gz",
+      "archive_blob_entries": 139,
+      "archive_bytes": 2387606,
+      "archive_sha256": "866f5360cd6ceec25dc425bdd0193da8c4eb068aa677986930dd370c11dcb1fc",
+      "excluded_git_records": {},
+      "repository": "https://android.googlesource.com/platform/external/libbpf",
+      "revision": "45dc3752d2bdd3de48b53feca441f6a872d15eb1",
+      "scope": "repository Git blobs",
+      "tree": "0a2afb8ccd0f0b2ec9dc770c4bce3e42e2e54440"
+    },
+    "external/zlib": {
+      "archive": "zlib-bad63664301d.tar.gz",
+      "archive_blob_entries": 157,
+      "archive_bytes": 580200,
+      "archive_sha256": "5ef1a101d9239d03f664276c5367bf6e99cfbc6fc7954c97011cad2657f6084a",
+      "excluded_git_records": {},
+      "repository": "https://android.googlesource.com/platform/external/zlib",
+      "revision": "bad63664301d80463fde8fb48ca81534b43c219c",
+      "scope": "repository Git blobs",
+      "tree": "90533f4776266a1e995a6ee7d15015d0c19f19e8"
+    },
+    "prebuilts/rust": {
+      "archive": "rust-4ebcd0d4c717.tar.gz",
+      "archive_blob_entries": 2090,
+      "archive_bytes": 5151875,
+      "archive_sha256": "7fad7115b26bef7aa4700ebcff9c26d22cf835c100ae5eedb1ff176d9fdaf4a9",
+      "excluded_git_records": {
+        "linux-x86/1.75.0/lib/rustlib/src/rust/library/std/core": [
+          "100644",
+          "blob",
+          "abc2dd0608bd3db7e537530ebc670e04b6b17f69"
+        ]
+      },
+      "repository": "https://android.googlesource.com/platform/prebuilts/rust",
+      "revision": "4ebcd0d4c717e312c2773f4019e0874b994ac2b8",
+      "scope": "selected Rust 1.75 source subtree and notice files",
+      "tree": "4470116b752ff9d7060c6b58976d0c1befadbd88"
+    }
+  },
+  "target_files_signed_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+  "target_files_unsigned_sha256": "91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed",
+  "zstd_project_revision": "fc80ff3c3d0ef8123ebcd901d89ce352d0c191cd"
+}

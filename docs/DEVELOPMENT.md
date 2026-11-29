@@ -2447,3 +2447,14 @@ without private scripts, server access or an AI operator.
   The shipped verifier accepted all 31 files and rejected the old receipt pin.
   Fresh host preflight reproduced the same seven images and verified all 13
   AVB bindings. All 222 host tests and eight Java checks passed.
+
+- Bound BCC, libbpf and Rust standard-library source to three exact
+  `148a63d` ROM libraries. Verified all 585 traced Rust sources and the
+  retained BPF link inputs. Two source export runs matched 5,047 Git blobs
+  and modes. The archive excludes one unused upstream ELF core dump.
+  Verified the three cross-project libbpf header links against pinned
+  Bionic sources. [Coverage receipt](../manifests/148a63d-bpf-rust-source-coverage.json).
+- Added the BPF and Rust companion to private staging. The shipped verifier
+  accepted all 32 files and rejected the earlier receipt hash. A fresh
+  recipient run reproduced all seven images and the same verification JSON.
+  All 222 host tests and eight Java checks passed.

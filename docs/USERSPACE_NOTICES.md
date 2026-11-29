@@ -102,6 +102,32 @@ The modern `system` libxml2 source here is separate from the historical
 VNDK libxml2 source below. The selected archive set leaves other source
 obligations and the whole-ROM rights review open.
 
+### BPF libraries and Rust standard library
+
+The [BPF and Rust receipt](../manifests/148a63d-bpf-rust-source-coverage.json)
+traces three shipped ARM libraries from the producing Android build through
+the signed target-files archive and the exact staged system image.
+
+- `libbpf_bcc.so` links three BCC objects and loads `libbpf_minimal.so`.
+  The latter links six libbpf objects plus `libelf.a`, `libz.a` and
+  `libzstd.a`. The recorded link also includes C++ demangling and Clang
+  builtins. The companion preserves the pinned BCC, libbpf, elfutils and
+  zlib Git blobs. The existing native source packet carries the pinned zstd
+  tree. The two BCC gitlinks are outside the selected module inputs and
+  remain identified by their commit IDs. Three libbpf header symlinks
+  resolve to the pinned Bionic checkout when libbpf is placed under
+  `external/libbpf` in the Android source tree.
+- Soong compiled `libstd.dylib.so` from the Rust 1.75 source included by the
+  pinned Android Rust prebuilt project. The standard library and 11 sysroot
+  dependency files trace 585 distinct source inputs, and all 585 match Git
+  blobs in the companion. It also includes the relevant build files, Rust
+  build manifest and notice texts. One upstream ELF core dump under the
+  Rust source directory was excluded and was absent from the compiler inputs.
+
+The archived sources and the recorded compiler/link inputs support provenance
+review for these three libraries. The rest of the toolchain and the
+whole-ROM corresponding-source review remain open.
+
 ## APEX source and license inventory for neutral r2
 
 The [APEX source receipt](../manifests/neutral-r2-apex-sources.json) binds all
