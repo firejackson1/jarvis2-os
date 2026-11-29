@@ -2641,3 +2641,16 @@ without private scripts, server access or an AI operator.
   Setting both local pins passed staging. The published pins are unchanged.
   [Launcher replay evidence](../manifests/launcher-recipient-apk-replay.json).
   All 224 host tests and eight Java checks passed.
+
+- Reviewed saved USB evidence separating stock bootloader Fastboot from
+  Fastbootd. The installed Recovery reached bootloader Fastboot and the
+  guarded read-only RAM image. The saved slot A install and restore dry
+  runs covered seven targets. Entry without Android or Recovery and a
+  writable rollback transport still need hardware qualification.
+- Made the writer check physical target and backing device writability
+  before creating a journal or maps. It rechecks the destination at the
+  write boundary. Three new tests cover read-only and unknown status,
+  the unchanged dry-run path, and a flag change during RAM staging.
+  The exact seven-case interruption matrix repeated all original results.
+  [Transport and writability evidence](../manifests/148a63d-transport-writability.json).
+  All 227 host tests and eight Java checks passed.

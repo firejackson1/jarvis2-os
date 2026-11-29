@@ -13,7 +13,7 @@ class FakeADB:
  """File-backed physical devices and kernel linear maps, using the real command protocol."""
  def __init__(self,root,capture,views):
   self.root=root;self.capture=capture;self.views=views;self.commands=[];self.maps={};self.staged={};self.writes=[];self.fail_part=None;self.partial=False;self.foreign=False;self.mounted=False;self.snapshot=False;self.slot=capture['current_slot'];self.serial=capture['serial'];self.ro=True;self.no_replay=True;self.metadata_mounted=True;self.tmp_ram=True;self.stage_symlink=False;self.metadata_root="/";self.nested_metadata=False;self.on_push=None;self.on_write=None;self.on_hash=None;self.existing_dd=False;self.stacked_tmp=False;self.adb_state="device";self.ranges=[]
-  self.devices={};self.ids={}
+  self.devices={};self.ids={};self.block_ro={}
   for name,record in dict(capture['physical'],super=capture['super']).items():
    path=root/('device-'+name);path.write_bytes(b'\0'*record['bytes'] if name=='super' else payload('physical:'+name,record['bytes']));self.devices[record['path']]=path;self.ids[record['path']]=(record['major'],record['minor'])
   for name,extents in views[0]['layout']['partitions'].items():
@@ -55,7 +55,12 @@ class FakeADB:
    major,minor=map(int,a[-1].split('/')[-1].split(':'));return '/sys/devices/fixture/block/mmcblk0/'+Path(next(p for p,i in self.ids.items() if i==(major,minor))).name+'\n'
   if cmd=='readlink' and a[-1] in self.devices:return a[-1]+'\n'
   if cmd=='readlink':return self.capture['physical'][a[-1].split('/')[-1]]['path']+'\n' if a[-1].split('/')[-1] in self.capture['physical'] else self.capture['super']['path']+'\n'
-  if cmd=='blockdev':return str(len(self.data(a[-1])))+'\n'
+  if cmd=='blockdev':
+   if a[1]=='--getro':
+    mapped=next((x for x in self.maps.values() if x['path']==a[-1]),{})
+    return self.block_ro.get(a[-1],'1' if mapped.get('read_only') else '0')+'\n'
+   assert a[1]=='--getsize64',a
+   return str(len(self.data(a[-1])))+'\n'
   if cmd=='stat':
    identity=self.ids[a[-1]] if a[-1] in self.ids else (253,int(a[-1].split('-')[-1]))
    return '%x:%x\n'%identity
@@ -83,9 +88,9 @@ class FakeADB:
   if cmd==self.capture['dmctl']['path']:
    op,name=a[1:3]
    if op=='create':
-    tokens=a[3:];tokens=tokens[1:] if tokens[0]=='-ro' else tokens;table=[]
+    tokens=a[3:];read_only=tokens[0]=='-ro';tokens=tokens[1:] if read_only else tokens;table=[]
     while tokens:assert tokens[0]=='linear';table.append((int(tokens[1]),int(tokens[2]),int(tokens[4])));tokens=tokens[5:]
-    self.maps[name]={'path':'/dev/block/dm-'+str(max([int(x['path'].split('-')[-1]) for x in self.maps.values()]+[-1])+1),'table':table};return ''
+    self.maps[name]={'path':'/dev/block/dm-'+str(max([int(x['path'].split('-')[-1]) for x in self.maps.values()]+[-1])+1),'table':table,'read_only':read_only};return ''
    if op=='getpath':return self.maps[name]['path']+'\n'
    if op=='delete':del self.maps[name];return ''
    if op=='table':return 'Targets in the device-mapper table for '+name+':\n'+''.join(f'{start}-{start+count}: linear, {self.capture["super"]["major"]}:{self.capture["super"]["minor"]} {offset}\n' for start,count,offset in self.maps[name]['table'])
@@ -128,6 +133,40 @@ class InstallerTests(unittest.TestCase):
  def test_dry_run_actual_flow_has_no_persistent_writes(self):
   with tempfile.TemporaryDirectory() as t:
    args,adb,views=self.fixture(Path(t));result=self.invoke(args,adb,views);self.assertEqual([],adb.writes);self.assertFalse(result['hardware_qualified']);self.assertEqual(5,len(result['classifications']));self.assertTrue(any(x[0]=='exec-out' for x in adb.commands))
+ def test_execute_rejects_read_only_storage_before_journal_or_mapping(self):
+  for part,status in [('super','1'),('vbmeta_a','1'),('super','unknown')]:
+   with self.subTest(part=part,status=status),tempfile.TemporaryDirectory() as t:
+    args,adb,views=self.fixture(Path(t));args.execute=True
+    device=adb.capture['super'] if part=='super' else adb.capture['physical'][part]
+    adb.block_ro[device['path']]=status
+    with self.assertRaisesRegex(ValueError,'writable block device'):
+     self.invoke(args,adb,views)
+    self.assertFalse(args.journal.exists())
+    self.assertFalse(adb.maps or adb.staged or adb.writes)
+
+ def test_dry_run_accepts_read_only_storage(self):
+  with tempfile.TemporaryDirectory() as t:
+   args,adb,views=self.fixture(Path(t))
+   adb.block_ro[adb.capture['super']['path']]='1'
+   self.assertEqual('not_written',self.invoke(args,adb,views)['final_set'])
+   self.assertFalse(adb.writes)
+   self.assertTrue(all(state['read_only'] for state in adb.maps.values()))
+
+ def test_execute_rechecks_writability_after_staging(self):
+  for device in ('super','target_mapper'):
+   with self.subTest(device=device),tempfile.TemporaryDirectory() as t:
+    args,adb,views=self.fixture(Path(t));args.execute=True
+    def turn_read_only(_):
+     if device=='super':path=adb.capture['super']['path']
+     else:
+      path=next(state['path'] for name,state in adb.maps.items() if name.endswith('system_a'))
+     adb.block_ro[path]='1'
+    adb.on_push=turn_read_only
+    with self.assertRaisesRegex(ValueError,'writable block device'):
+     self.invoke(args,adb,views)
+    self.assertFalse(adb.writes)
+    self.assertEqual(['header'],[json.loads(line)['event'] for line in args.journal.read_text().splitlines()])
+
  def test_partial_write_resume_and_restore_protect_other_slot_and_metadata(self):
   with tempfile.TemporaryDirectory() as t:
    args,adb,views=self.fixture(Path(t));before={p:adb.data(r['path']) for p,r in adb.capture['physical'].items() if p.endswith('_b')};prefix=adb.data(adb.capture['super']['path'])[:1048576];protected_b={n:adb.data(adb.capture['super']['path'])[e[0]['target_data']*512:(e[0]['target_data']+e[0]['num_sectors'])*512] for n,e in views[0]['layout']['partitions'].items() if n.endswith('_b')}

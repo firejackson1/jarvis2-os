@@ -129,6 +129,7 @@ def install(args,transport=None,view_loader=None):
   if any(t.get(k) is not True for k in ['passed','foundation_compatible','recovery_transition_reviewed']) or t.get('target_slot')!=args.slot or t.get('capture_sha256')!=args.capture_sha256 or t.get('candidate_proof_sha256')!=args.candidate_proof_sha256 or set(t.get('files',{}))!={'init_boot.img','vendor_boot.img'}:raise ValueError('Invalid explicit bootstrap transition proof')
   extra=t['files'];image_files(args.transition_images,extra)
  all_new=dict(proof['files'],**extra);old=capture.get('old_files')
+ changed={name[:-4]+'_'+args.slot for name in all_new}
  if not isinstance(old,dict) or set(old)!=set(all_new):raise ValueError('Complete pinned old restore images required')
  image_files(args.images,proof['files']);image_files(args.old_images,old)
  for name in all_new:
@@ -147,6 +148,9 @@ def install(args,transport=None,view_loader=None):
   result=shell('blockdev','--getsize64',path)
   if not re.fullmatch('[0-9]+',result):raise ValueError('Unknown block size response')
   return int(result)
+ def require_writable(path):
+  if shell('blockdev','--getro',path)!='0':
+   raise ValueError('Expected a verified writable block device: '+path)
  def identity(path):
   result=shell('stat','-Lc','%t:%T',path)
   if not re.fullmatch('[0-9a-fA-F]+:[0-9a-fA-F]+',result):raise ValueError('Unknown physical stat response')
@@ -198,6 +202,10 @@ def install(args,transport=None,view_loader=None):
   if entries and path_state('/metadata/ota/snapshots')!='directory':raise ValueError('Snapshot directory must be a real empty directory')
   read_prefix();return mounts
  mounts=basic_guard()
+ if args.execute:
+  require_writable(capture['super']['path'])
+  for part in sorted(changed & physical.keys()):
+   require_writable(physical[part]['path'])
  with tempfile.TemporaryDirectory(prefix='jarvis2-plan-') as work:
   metadata=Path(work)/'super-prefix.img';metadata.write_bytes(read_prefix());physical_sizes={p:physical[p]['bytes'] for p in PLAN.PHYSICAL}
   views=(view_loader or PLAN.load_views)(str(args.lpdump),str(metadata),physical_sizes)
@@ -250,7 +258,6 @@ def install(args,transport=None,view_loader=None):
   if table(name)!=entries:raise ValueError('RAM-only table differs from validated extents')
   maps[part]=mapped_path(name)
  def target(part):return maps[part] if part in maps else physical[part]['path']
- changed={p[:-4]+'_'+args.slot for p in all_new}
  def protected_guard():
   inspect_maps(basic_guard())
   for part in maps:
@@ -292,6 +299,7 @@ def install(args,transport=None,view_loader=None):
     if table(mapname)!=tables[part]:raise ValueError('Writable RAM table changed')
    source=Path(args.old_images if args.restore else args.transition_images if base in ['init_boot','vendor_boot'] else args.images)/name
    if digest(regular(source))!=wanted['sha256'] or size(dest)!=wanted['bytes']:raise ValueError('Write source/target changed')
+   require_writable(dest)
    staged='/tmp/'+tag+part+'.img';require_ram(staged,basic_guard());state=path_state(staged)
    if state not in ('file','absent'):raise ValueError('Unsafe RAM staging destination')
    if state=='file':shell('rm',staged)
@@ -320,6 +328,9 @@ def install(args,transport=None,view_loader=None):
     if table(tag+part)!=tables[part] or mapped_path(tag+part)!=dest:raise ValueError('Mapper changed at write boundary')
    elif shell('readlink','-f','/dev/block/by-name/'+part)!=dest or identity(dest)!=(physical[part]['major'],physical[part]['minor']):raise ValueError('Physical target changed at write boundary')
    if size(dest)!=wanted['bytes']:raise ValueError('Target size changed at write boundary')
+   if part in maps:
+    require_writable(capture['super']['path'])
+   require_writable(dest)
    journal.append({'event':'before_write','partition':part,'operation':'restore' if args.restore else 'install','sha256':wanted['sha256'],'bytes':wanted['bytes']})
    shell('dd','if='+staged,'of='+dest,'bs=4096','count='+str(wanted['bytes']//4096),'conv=fsync');shell('rm',staged)
    if remote_hash(dest)!=wanted['sha256']:raise ValueError('Full readback mismatch')

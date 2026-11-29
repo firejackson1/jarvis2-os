@@ -181,6 +181,29 @@ This verifies restoration through the modeled transport. Recovery re-entry,
 USB enumeration and restoration after a physical interruption still require
 an authorized hardware test.
 
+### Archived bootloader transport evidence
+
+On the unlocked slot A development unit, installed Recovery enumerated over
+USB ADB. A reboot request sent through ADB reached stock bootloader Fastboot.
+The host reported `product: jarvis2`, `current-slot: a`, `unlocked: yes` and
+`is-userspace: no`. A separate archived run reached Fastbootd and reported
+`is-userspace: yes`. The two modes have different recovery prerequisites.
+The external flasher's detected, unlocked and cable checks establish
+USB communication only.
+
+Bootloader Fastboot loaded the exact [guarded RAM image](CANDIDATE_INSTALLATION.md#obtain-the-exact-r2-recovery-helper),
+SHA-256 `b5b15daaa93b43e6f5102349ca9099e7b622b99a100cde82825f93a90c24892b`.
+The guarded environment reported slot A and mounted metadata read-only.
+The recorded installer and restore dry runs classified all seven A targets
+as old and verified the protected physical hashes and super prefix. The
+device returned to the prior Android build on A.
+
+The observed handoff started with working Recovery. A direct entry to
+bootloader Fastboot when both Android and Recovery fail is still unverified.
+The guarded RAM image keeps eMMC read-only, so a writable restore transport
+and physical interruption remain separate device tests.
+[Transport and writability evidence](../manifests/148a63d-transport-writability.json)
+
 ### Verified boot between writes
 
 The offline audit of `148a63d` verified all 128 combinations of whole

@@ -9,8 +9,12 @@ No installation, slot change, wipe, recovery entry or publication is authorized
 by this document. Public candidate packaging does not establish installation safety.
 
 The tool defaults to dry-run. Dry-run performs recovery checks and may create
-read-only RAM device-mapper tables and a durable host journal; it does not write
-persistent device blocks. `--execute` is the only path to persistent target writes.
+read-only RAM device-mapper tables and a durable host journal. It leaves
+persistent device blocks untouched. An explicit `--execute` requires
+`blockdev --getro` to confirm that `super` and every targeted physical partition
+are writable before creating the journal or maps. The writer rechecks the
+actual destination and, for a logical target, its backing device before recording
+write intent. The guarded read-only RAM profile remains suitable for dry runs.
 It never invokes fastboot, a logical resize, liblp writer, snapshot cancellation,
 a filesystem mount, reboot, slot activation or wipe. It never provisions an empty
 slot. Existing complete foundations for an explicit `--slot a` or `--slot b` are

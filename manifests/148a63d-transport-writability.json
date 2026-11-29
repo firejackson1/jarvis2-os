@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "archived_recovery_transport": {
+    "archived_only": true,
+    "model": "jarvis2",
+    "observed_slot": "a",
+    "observed_unlocked": true,
+    "installed_recovery_usb_enumeration_observed": true,
+    "bootloader_fastboot_is_userspace": false,
+    "fastbootd_is_userspace": true,
+    "reboot_into_bootloader_reason": 7,
+    "external_flasher_reported_communication_and_unlocked_only": true,
+    "recovery_to_bootloader_to_guarded_ram_observed": true,
+    "ram_image_sha256": "b5b15daaa93b43e6f5102349ca9099e7b622b99a100cde82825f93a90c24892b",
+    "ram_image_bytes": 41138176,
+    "archived_bootloader_download_size_bytes": 134217728,
+    "guarded_ram_storage_read_only": true,
+    "install_and_restore_dry_run_old_targets": 7,
+    "dry_run_journal_header_only": true,
+    "protected_physical_hashes_unchanged": true,
+    "super_prefix_unchanged": true,
+    "return_to_android_same_slot_observed": true,
+    "entry_without_running_android_or_recovery_verified": false,
+    "hardware_restore_after_interruption_verified": false,
+    "hardware_contacted_for_this_review": false
+  },
+  "file_backed_writer_validation": {
+    "format": 1,
+    "scope": "Exact staged Recovery shell trial, native LP geometry and saved restore bytes. Mutable backing is regular host files.",
+    "archive_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+    "installer_sha256": "a4f507dbebc7f62a7329e812e3a666ac0e32cfe4f089bd6d4fd3f16a2a7c5532",
+    "layout_reader_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+    "matrix_receipt_sha256": "efbf0142647991ce60d6490e5ec4f6c7a64581d1defdb3ad4c09fe9e88fb8ace",
+    "read_only_execution_refused_before_journal_or_maps": true,
+    "read_only_dry_run_targets": 7,
+    "dry_run_persistent_write_requests": 0,
+    "exact_restores_after_each_interruption": 7,
+    "verified_interruption_targets": [
+      "system_a",
+      "system_ext_a",
+      "product_a",
+      "init_boot_a",
+      "vendor_boot_a",
+      "vbmeta_system_a",
+      "vbmeta_a"
+    ],
+    "independently_verified_journal_hashes": 7,
+    "interruption_cases_match_original_writer_results": true,
+    "simulated_write_requests": 56,
+    "protected_physical_fixture_files": 16,
+    "protected_logical_extents": 5,
+    "hardware_contacted": false
+  },
+  "toybox_blockdev": {
+    "revision": "28f4188af644487aa5197391dfdacc82ff253336",
+    "source_sha256": "7d417617c28e869e1608c60ce1c255d785e299ad06ea5b6eb9910b1d305f3b41",
+    "writability_ioctl": "BLKROGET"
+  },
+  "updated_writer_in_public_source": true,
+  "previous_staged_operator_archive_replaced": false
+}

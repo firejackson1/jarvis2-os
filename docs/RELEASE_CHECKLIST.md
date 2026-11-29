@@ -326,6 +326,10 @@ publication by this policy decision alone.
   remains unverified before Recovery. The `148a63d` and r2 audits each
   rejected all 126 mixed combinations.
   [Intermediate states](RESTORE_PLAN.md#verified-boot-between-writes)
+- [x] Verify the archived Recovery handoff to bootloader Fastboot and the
+  guarded RAM image. Replay all seven interrupted writes with the writer's
+  new block-writability checks. Hardware failure re-entry remains open.
+  [Transport and writability evidence](../manifests/148a63d-transport-writability.json)
 - [ ] Verify and document which recovery entry points remain reachable if a
   failure happens before Recovery starts.
 - [ ] Test rollback and repeat installation from the published instructions.
