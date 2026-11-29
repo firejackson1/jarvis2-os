@@ -70,6 +70,25 @@
     "receipt_sha256": "dc0a5b45caf422a1447f0b615b7a34ab71664943befdaf33ced8b247482161c9",
     "matches_independent_build_product_image": true
   },
+  "public_manifest_archive_projection": {
+    "historical_archive_sha256": "91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed",
+    "control_archive_sha256": "91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed",
+    "canonical_archive_projection_sha256": "686e91f94774c718beecd2d1f539e91db3e0d4dce43b0a33a3d35c3401866752",
+    "canonical_archive_projection_bytes": 1219565240,
+    "compared_members": 6131,
+    "unchanged_payloads": 6129,
+    "changed_members_sha256": {
+      "IMAGES/product.img": "83c626efcf16ce693ab723c4bdb0a348149a58d76104509a5eedaea5b2a6c049",
+      "PRODUCT/etc/build-manifest.xml": "a7377581df9bd2c6c96aee4519d61c7ffce731a887ee44c0619468de97e71143"
+    },
+    "zip_order_attributes_and_metadata_match": true,
+    "comparison_sha256": "c6ea4822270dc1d9e857940cede59b63d5642494e1743f9681804477fb7106ff",
+    "zip_tool_sha256": "a5bfc04d768202c7a22c52a8f5ad457ee5a09dbee708afc1bab5fb03c5d3c07f",
+    "input_list_sha256": "6c75ecb8a86979bc267fe95b876d6676f23ca2d4b007cb40f5562322e1c49e1c",
+    "fresh_source_build_equivalence_verified": false,
+    "receipt_sha256": "f601bcc458515f163f258f4c55974c46e1d790efbc5e92a2f5996e177645e98d",
+    "group_manifest_sha256": "c2978c621ff46ea57f050b647993a7daa6b1c20865b1e43b6b4bfbb79c91f310"
+  },
   "archive_bytes_identical": false,
   "integrated_date_protolog_rebuild_verified": false,
   "hardware_contacted": false,

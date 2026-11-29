@@ -198,6 +198,11 @@ publication by this policy decision alone.
   independent Product image from a native packaging replay that changes
   only the manifest.
   [Product manifest evidence](../manifests/148a63d-independent-successor-readback.json)
+- [x] Verify the expected public-manifest archive hash and group digests
+  by replaying the original ZIP command with the two confirmed Product
+  inputs. Verify the corrected source build against these pins when it
+  finishes.
+  [Public-manifest group digests](../manifests/148a63d-public-manifest-target-files-groups.json)
 - [x] Initialize the exact public manifest in a fresh Repo workspace and
   rehearse the neutral builder's stock OTA, launcher, and generated animation
   inputs. [Builder preflight](../manifests/neutral-r2-builder-preflight.json)

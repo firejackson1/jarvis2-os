@@ -455,24 +455,31 @@ produced a difference report that agreed with the queued build-host tool.
 
 ### Compare with published archive group digests
 
-The [unsigned archive group manifest](../manifests/148a63d-unsigned-target-files-groups.json)
-covers all 6,131 members. It records the producing ZIP's SHA-256 and
-separate digests for the member payloads, Unix attributes and ZIP metadata
-under each top-level group. It contains group names, counts and digests.
+The original Soong packaging command reproduced the full producing
+archive byte for byte. Repeating it with the public source manifest and
+the matching Product image produced an expected archive with SHA-256
+`686e91f94774c718beecd2d1f539e91db3e0d4dce43b0a33a3d35c3401866752`.
+All other 6,129 payloads and all checked ZIP metadata match the producing
+archive. The expected hash comes from packaging the archived staging tree.
+The build from the corrected source still needs to match it.
+[Projection evidence](../manifests/148a63d-independent-successor-readback.json)
 
 Use the `rebuilt`, `REBUILT_SHA256` and `release_source` values above.
-This check needs only the rebuilt archive and the public source checkout.
+The public-manifest group digests let you check the rebuilt archive
+without the historical ZIP.
 
 ```bash
 python3 "$release_source/tools/compare-target-files.py" --summary \
   --rebuilt "$rebuilt" --rebuilt-sha256 "$REBUILT_SHA256" > rebuilt-groups.json
-diff -u "$release_source/manifests/148a63d-unsigned-target-files-groups.json" rebuilt-groups.json
+diff -u "$release_source/manifests/148a63d-public-manifest-target-files-groups.json" rebuilt-groups.json
 ```
 
 If the full ZIP hash differs, the group digests show where member contents
 or attributes changed. Equal group digests with a different ZIP hash still
 mean the archives differ at the container level. Comparing individual
 members requires both ZIPs.
+For the original producing archive, use its own reference digests.
+[Historical group digests](../manifests/148a63d-unsigned-target-files-groups.json)
 
 ## Recorded output hashes
 

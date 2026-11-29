@@ -3498,3 +3498,12 @@ without private scripts, server access or an AI operator.
   image matches the independent build and preserves the original block map.
   [Archive and Product readback](../manifests/148a63d-independent-successor-readback.json).
   The integrated date and ProtoLog replay remains open.
+
+## 2026-11-29 — expected public-manifest archive
+
+- Replayed Soong ZIP packaging on the read-only producing staging tree.
+  The control matched the full historical ZIP. Substituting the verified
+  public manifest and its matching Product image changed two of 6,131
+  payloads. Order, attributes and metadata match.
+  [Public-manifest group digests](../manifests/148a63d-public-manifest-target-files-groups.json).
+  The corrected source build remains in progress.
