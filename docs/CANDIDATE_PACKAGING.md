@@ -292,13 +292,48 @@ trial. Verify its SHA-256 before extracting it.
   `9f4b53c3eb14edcb64c393f726f7e0ea923266df2e48d72a61469d2cbe69fe47`.
 
 Use that receipt pin with the extracted `tools/verify-release-assets.py`.
-Then follow the [private trial preflight](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial).
-A fresh recipient reproduced all seven trial images and verified seven saved
-restore hashes against native slot A metadata. A separate file-backed
-replay restored the exact saved bytes after interruption at each of the
-seven targets. USB, installation and rollback still need hardware
-verification.
+The [archived trial preflight](https://github.com/firejackson1/jarvis2-os/blob/84596285f53804476a9cf6cf757a09476cf9faa0/docs/CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)
+applies to those exact 40 files.
 [Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json)
+
+The refreshed private delivery retains all 38 payloads from that set and
+adds `jarvis2-lcars-operator-tools-9000664.tar.gz`, SHA-256
+`73bfba2e8691feae50c02514587459feaa952ffa7af299de6b6132f0e3cd12d4`.
+Verify all 41 files with receipt SHA-256
+`2555036334f61f1603e18a52a19f384c729a67620654f1516682a7f4d9fc75e6`.
+Use the [current trial preflight](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)
+to check the complete delivery and regenerate the same seven images. The
+updated tools include the block-writability guard. Hardware installation
+and rollback still need qualification.
+
+### Recreate the current operator source archive
+
+Use a Git checkout with access to the pinned source commit and this
+[delivery evidence](../manifests/148a63d-writability-delivery.json).
+Run from the repository root with Bash, Python 3 and gzip.
+
+```bash
+set -euo pipefail
+receipt=manifests/148a63d-writability-delivery.json
+revision=9000664d98dcfc80451a63bc1ac7d908af7cd5c0
+operator=jarvis2-lcars-operator-tools-9000664
+work=$(mktemp -d)
+mapfile -t source_paths < <(python3 - "$receipt" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+for path in json.loads(Path(sys.argv[1]).read_bytes())["operator_source_paths"]:
+    print(path)
+PY
+)
+test "${#source_paths[@]}" -eq 28
+git -c tar.umask=0022 archive --format=tar --prefix="$operator/" \
+  "$revision" -- "${source_paths[@]}" | gzip -n > "$work/$operator.tar.gz"
+printf '%s  %s\n' \
+  73bfba2e8691feae50c02514587459feaa952ffa7af299de6b6132f0e3cd12d4 \
+  "$work/$operator.tar.gz" | sha256sum -c --strict -
+```
 
 Keep license review, signature trust and device qualification as separate
 release checks.

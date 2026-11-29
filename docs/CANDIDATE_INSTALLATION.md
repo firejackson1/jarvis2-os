@@ -136,7 +136,7 @@ incomplete saved slot B layout was refused.
 
 ### Reproduce the private Recovery shell trial
 
-On Linux x86-64, use the complete [40-file trial download set](CANDIDATE_PACKAGING.md#verify-the-complete-download-set)
+On Linux x86-64, use the complete [41-file trial download set](CANDIDATE_PACKAGING.md#verify-the-complete-download-set)
 and the locally extracted [stock OTA inputs](STOCK_FOUNDATION.md). The commands
 below create a fresh host workspace, verify the delivery, and reconstruct the
 seven candidate images. They do not connect to a device. Set `downloads` and
@@ -150,20 +150,20 @@ downloads=/path/to/verified-trial-downloads
 stock=/path/to/extracted-stock/raw
 work=$(mktemp -d)
 rom=jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip
-operator=jarvis2-lcars-operator-tools-0edfbd1.tar.gz
+operator=jarvis2-lcars-operator-tools-9000664.tar.gz
 rom_sha=fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135
 root_key_sha=82018d6c8ef4c7332a2cf640dfc2aa7233474214ba5372bdcaadc0901154a7df
 
 (
   cd "$downloads"
   printf '%s  %s\n' \
-    12c7a12bc2ca06dc687d93b8e24f6338827c8869f7fcb43b1f3267ce1113369f "$operator" \
+    73bfba2e8691feae50c02514587459feaa952ffa7af299de6b6132f0e3cd12d4 "$operator" \
     "$rom_sha" "$rom" | sha256sum -c --strict -
 )
 mkdir "$work/operator"
 tar -xzf "$downloads/$operator" -C "$work/operator" --strip-components=1
 python3 "$work/operator/tools/verify-release-assets.py" "$downloads" \
-  --receipt-sha256 9f4b53c3eb14edcb64c393f726f7e0ea923266df2e48d72a61469d2cbe69fe47 \
+  --receipt-sha256 2555036334f61f1603e18a52a19f384c729a67620654f1516682a7f4d9fc75e6 \
   > "$work/asset-verification.json"
 
 recovery_commit=708e088ed57eb83805753d9213717965a3c61e2c
@@ -185,8 +185,9 @@ printf '%s  %s\n' \
 ```
 
 The materializer checks the Recovery digest and reconstructs the exact trial
-before the full AVB check. The older operator bundle is paired with the
-original 148a63d ZIP. Keep each delivery together.
+before the full AVB check. The `9000664` operator bundle includes the
+block-writability guard. Earlier operator bundles remain available for
+reproducing their own receipts. Keep each delivery together.
 
 To repeat the saved slot A fit test, continue in the same shell with the
 private capture identified below. The original capture and restore images

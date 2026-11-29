@@ -371,6 +371,10 @@ publication by this policy decision alone.
   flagged carriers to pinned source bytes and records 91 remaining
   upstream fixture decode limitations.
   [Trial privacy receipt](../manifests/148a63d-trial-privacy.json)
+- [x] Refresh the private trial delivery with the hardened operator tools.
+  Verify all 41 files from a fresh workspace, reproduce the same seven
+  images and reject an older operator archive under the new name.
+  [Refreshed delivery evidence](../manifests/148a63d-writability-delivery.json)
 - [ ] Review final hosted release contents for personal data and keys.
 - [ ] Publish the developer preview under the owner’s existing release authorization after the required installation/recovery, rights and final-artifact gates pass.
 - [ ] Require repeatable installation/recovery and resolved critical stability issues before calling it stable.

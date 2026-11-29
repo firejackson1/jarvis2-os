@@ -2654,3 +2654,15 @@ without private scripts, server access or an AI operator.
   The exact seven-case interruption matrix repeated all original results.
   [Transport and writability evidence](../manifests/148a63d-transport-writability.json).
   All 227 host tests and eight Java checks passed.
+
+- Refreshed the private Recovery shell trial staging set with the
+  `9000664` operator source bundle. All 38 earlier payloads match and
+  the new bundle contains 28 exact Git files. Two exports matched, and
+  the public archive reproduction command matched a third copy.
+- A fresh recipient verified all 41 files and ran 81 packaged tests.
+  Both preflight hashes and all seven image hashes match the previous
+  delivery. Verification rejected the old receipt pin and a renamed older
+  operator archive. The extracted writer matches the exact seven-case
+  file-backed rehearsal.
+  [Refreshed trial delivery](../manifests/148a63d-writability-delivery.json).
+  All 227 host tests and eight Java checks passed.
