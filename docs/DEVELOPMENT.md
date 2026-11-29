@@ -2729,3 +2729,12 @@ without private scripts, server access or an AI operator.
   [Version date evidence](../manifests/148a63d-lineage-version-date.json).
   All 231 host tests and eight Java checks passed. Full product-path
   configuration and corrected ROM archive comparisons remain open.
+
+- Verified the LineageOS date patch through the normal Soong and native
+  Kati product configuration. The unpatched checkout produced the host
+  date. The patched checkout with the producing pin reproduced both
+  labels and the native AAPT value in generated Soong JSON. The second
+  pin kept the time in both labels and emitted the date alone to Soong.
+  [Native configuration evidence](../manifests/148a63d-lineage-version-date.json).
+  All 231 host tests and eight Java checks passed. The corrected archive
+  rebuild and comparison remain pending.

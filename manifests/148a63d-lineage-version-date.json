@@ -14,11 +14,39 @@
   "upstream_board_config_soong_mk_sha256": "7b13c1b37560ec28718dabeeb1bd666fcae372a90a0cdf6dba1e5d049448193c",
   "native_ckati_sha256": "7465a42b8e310d423915c09038822c14ca4e74c529d157f3ed002bf60f044a2c",
   "patch_sha256": "c9203d43dab401c33cff0d8fc718c1a6cf01fbe03582cf7dc3e3040393ea9131",
-  "native_kati_control_wall_clock_days": ["20261125", "20261129"],
+  "native_kati_control_wall_clock_days": [
+    "20261125",
+    "20261129"
+  ],
   "native_kati_original_both_outputs_vary_despite_fixed_android_epoch": true,
   "native_kati_fixed_labels_and_aapt_input_equal_on_both_days": true,
   "native_kati_explicit_time_preserved_only_in_labels": true,
   "native_kati_unpinned_timestamp_behavior_preserved": true,
   "patch_apply_check_on_exact_vendor_tree_passed": true,
-  "corrected_full_archive_built_and_compared": false
+  "corrected_full_archive_built_and_compared": false,
+  "native_product_configuration": {
+    "target_product": "lineage_jarvis2",
+    "target_variant": "userdebug",
+    "used_normal_soong_dumpvars_and_native_kati": true,
+    "dumped_aapt_value_matches_generated_soong_json": true,
+    "staged_makefile_changes_in_read_only_private_mounts": true,
+    "native_values": {
+      "original": {
+        "LINEAGE_DISPLAY_VERSION": "21-20261129-UNOFFICIAL-jarvis2",
+        "LINEAGE_VERSION": "21.0-20261129-UNOFFICIAL-jarvis2",
+        "SOONG_CONFIG_lineageGlobalVars_aapt_version_code": "20261129"
+      },
+      "pinned": {
+        "LINEAGE_DISPLAY_VERSION": "21-20261128-UNOFFICIAL-jarvis2",
+        "LINEAGE_VERSION": "21.0-20261128-UNOFFICIAL-jarvis2",
+        "SOONG_CONFIG_lineageGlobalVars_aapt_version_code": "20261128"
+      },
+      "time": {
+        "LINEAGE_DISPLAY_VERSION": "21-20261117_104530-UNOFFICIAL-jarvis2",
+        "LINEAGE_VERSION": "21.0-20261117_104530-UNOFFICIAL-jarvis2",
+        "SOONG_CONFIG_lineageGlobalVars_aapt_version_code": "20261117"
+      }
+    },
+    "native_values_sha256": "803b1cd62770080ef6a49cc9d4a26c636026e218f9a2e13ef86268fdedad918f"
+  }
 }

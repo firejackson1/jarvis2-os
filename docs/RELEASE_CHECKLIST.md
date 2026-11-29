@@ -136,6 +136,9 @@ publication by this policy decision alone.
 - [x] Trace the host-day dependency in LineageOS version labels and the AAPT
   version-code input. Verify the explicit date patch with native Kati.
   [Producing version date](CURRENT_REPRODUCTION.md#match-the-producing-lineageos-version-date)
+- [x] Verify the pinned date through the native product configuration and
+  the generated Soong AAPT input. Cross-check a time-of-day pin.
+  [Native product configuration](../manifests/148a63d-lineage-version-date.json)
 - [ ] Rebuild with the producing LineageOS date and confirm the actual
   archive carries the pinned labels and version-code input.
 - [ ] Finish the independent compile, verify its EROFS readback and compare its

@@ -172,9 +172,11 @@ export LINEAGE_BUILD_DATE=20261128
 ```
 
 Native Kati controls tested the same pin on two simulated UTC days. The
-patch preserved both labels and the AAPT input. Check the actual output
-archive after the rebuild to determine whether the date was the only
-remaining difference.
+patch preserved both labels and the AAPT input. The full native
+`lineage_jarvis2` product configuration also matched the producing labels and
+generated Soong AAPT value. A second explicit pin with a time suffix
+retained the time in both labels and emitted the date alone in the Soong
+input. The corrected ROM archive comparison remains pending.
 [Version date evidence](../manifests/148a63d-lineage-version-date.json)
 
 ## Build, sign, and package
