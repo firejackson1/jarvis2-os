@@ -754,6 +754,11 @@ publication by this policy decision alone.
 - [x] Verify the stock HAL's missing-controller callback and same-boot retry
   in the enforcing guest. Physical controller initialization remains open.
   [Missing-controller evidence](../manifests/148a63d-recovery-bluetooth-missing-controller.json)
+- [x] Verify UART transmission from the stock HAL in the diskless Recovery
+  guest. Observe HCI Reset and H5 Sync, compare silent and responding peers,
+  and confirm that a complete mock reply reaches the guest UART receive
+  register. Link configuration and physical pairing remain open.
+  [Virtual UART evidence](../manifests/148a63d-recovery-bluetooth-virtual-uart.json)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

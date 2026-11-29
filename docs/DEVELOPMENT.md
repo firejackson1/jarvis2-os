@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-29 — Recovery Bluetooth virtual UART
+
+- Exposed an emulated `/dev/ttyS1` to the exact stock kernel with a guest-only
+  port allocation. The unmodified stock HAL emitted HCI Reset and H5 Sync
+  twice, with the same bytes in the vendor-library alias control.
+- A burst mock response reached the guest UART receive register byte for byte.
+  The HAL returned initialization error without advertising H5 CONFIG.
+  Fastboot AIDL started in the same guest. Physical radio bring-up, pairing,
+  and HID input remain open.
+  [Virtual UART evidence](../manifests/148a63d-recovery-bluetooth-virtual-uart.json)
+
 ## 2026-11-29 — stock speaker and codec power path
 
 - Verified the pinned stock DTB and single DTBO overlay. Overlay application

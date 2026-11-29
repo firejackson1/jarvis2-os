@@ -432,3 +432,28 @@ press ownership through matching UP/cancellation require separate treatment.
 Test absent/crashed/disabled services, timeouts, screen-off wake, app consumption,
 removal and concurrent controllers. Current source does not implement that bridge;
 shipping the aliases alone would risk losing basic Power/Mic behavior.
+
+### Recovery Bluetooth virtual UART
+
+The stock kernel's 8250 driver is built in, with zero runtime ports by
+default. In a diskless QEMU guest, a two-port PCI UART could not register
+without a port allocation. Adding `8250.nr_uarts=2` to the guest-only
+command line created `/dev/ttyS1`. The original missing-controller probe
+then successfully checked the node's presence. Fastboot AIDL also started.
+
+A follow-up used a guest-only `ueventd` rule for Bluetooth ownership and an
+ARM32 HIDL client that proceeds when the port exists. The stock HAL sent
+an HCI Reset and a valid H5 Sync frame on each attempt. The two attempts
+with a silent serial backend returned `INITIALIZATION_ERROR` and permitted
+close and ping. An added generic vendor-library alias produced identical
+UART bytes.
+
+A mock peer sent a standard H5 Sync Response. With 4 ms pacing between bytes,
+QEMU traced reads of the first five bytes at the UART receive register. Sending
+the full frame at once produced all eight register reads. Neither run reached
+a CONFIG request. Both returned the initialization error and the client
+then reached its deadline. These observations verify the emulated UART path
+through the guest driver. The HAL's handling of the response and its physical
+radio, pairing and HID paths remain unverified.
+[Virtual UART evidence](../manifests/148a63d-recovery-bluetooth-virtual-uart.json)
+· [Linux H5 link-control implementation](https://github.com/torvalds/linux/blob/v5.15/drivers/bluetooth/hci_h5.c)

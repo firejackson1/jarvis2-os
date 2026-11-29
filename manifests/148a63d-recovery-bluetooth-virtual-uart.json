@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "scope": "Stock Bluetooth HIDL 1.1 bring-up through a virtual 16550 UART in a diskless enforcing Recovery guest",
+  "stock_gki_image_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444",
+  "stock_gki_config_sha256": "01f6290d3728b6a034c0cca7102cab710ef4c3f324fe087d2cb108fad496d902",
+  "stock_hal_sha256": "29da61ccbf2529c327988469e7355d664541998db3bdcc0f211df00e3717af61",
+  "guest_policy_sha256": "e420244f83372995e1f0ba8c9cedfc424eb9ac208841215faebbbed768a73580",
+  "guest_virtual_port": {
+    "device": "/dev/ttyS1",
+    "without_8250_port_allocation": "not available, registration error -28",
+    "guest_boot_parameter": "8250.nr_uarts=2",
+    "exists_after_port_allocation": true,
+    "ueventd_rule_guest_only": true
+  },
+  "hidl_client_sha256": "cc8e1faeeb4b9100fa6c3da36f0492da83aeefedde08245f0419f74d4ee39b6d",
+  "without_alias_guest_initrd_sha256": "cded5b2c1e2fb437e1364f7825bc5f2d89f4f16422f37ad1d4bd88d730541a36",
+  "with_vendor_alias_guest_initrd_sha256": "6094b698adf1e1bb5542d070b051327d42ffc35168292df3fa9a339421d7bc93",
+  "silent_peer": {
+    "uart_capture_bytes": 24,
+    "uart_capture_sha256": "9eb55efee10f0f5c7debec67696342876a3ad8afdaaf0d7ef1c5654b6b4ec540",
+    "same_capture_with_generic_vendor_library_alias": true,
+    "hci_reset_and_valid_h5_sync_attempts": 2,
+    "initialization_error_callbacks": 2,
+    "close_and_ping_succeeded_after_each_error": true
+  },
+  "mock_sync_response": {
+    "response_bytes": 8,
+    "response_sha256": "8879ddd916890cee85c4cd0d1d4695f60dea959e021e4dad79d2cb2baee4078e",
+    "guest_uart_register_prefix_bytes_read_with_four_ms_pacing": 5,
+    "guest_uart_register_bytes_read_with_burst": 8,
+    "h5_config_request_observed": false,
+    "initialization_error_callback_observed": true,
+    "client_deadline_after_first_callback_observed": true,
+    "paced_uart_register_trace_sha256": "8d19d61d8510dff273c6a179b42bb0b162f9d1df981e1bac2b7ccda9eeed8292",
+    "burst_uart_register_trace_sha256": "093c454585c1fe25f7ee60fe96f87319fcb94693ed0e1d003f2f709d6a7c224d",
+    "burst_guest_log_sha256": "599ba171ffb788f572295f9d9f50076b2972625cb1994f3a9625ffd602f18d33"
+  },
+  "fastboot_aidl_started": true,
+  "physical_controller_mapped": false,
+  "bluetooth_pairing_or_hid_tested": false,
+  "guest_policy_used_for_release": false
+}
