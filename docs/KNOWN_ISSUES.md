@@ -84,6 +84,14 @@ The two grant changes reproduced from source. These results apply to
 offline controls, with a complete `user` ROM and runtime qualification pending.
 [User policy control receipt](../manifests/148a63d-user-policy-controls.json)
 
+A follow-up narrowed only the permissions implicated in the five platform-only
+failures. The strict compiler cleared all five without adding failures. The
+16 remaining cases involve stock grants, with five also involving platform
+grants. The follow-up touches shell execution, storage labeling,
+virtualization-device access and isolated app access to temporary APK files.
+Those behaviors still need runtime qualification before a policy change ships.
+[Platform grant control receipt](../manifests/148a63d-platform-policy-controls.json)
+
 The saved slot A layout fit all seven target and restore images. A saved slot B
 view had no allocated logical foundation, so it cannot serve as a verified
 fallback. Both slots share userdata and logical partition metadata. A read-only

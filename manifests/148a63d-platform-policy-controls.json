@@ -1,0 +1,177 @@
+{
+  "baseline_strict_assertions": 21,
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "cases": {
+    "combined": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:5137",
+        "plat_pub_versioned.cil:5144",
+        "plat_pub_versioned.cil:5808",
+        "plat_pub_versioned.cil:5886",
+        "plat_pub_versioned.cil:7807"
+      ],
+      "compiler_return_code": 255,
+      "count": 16,
+      "modified_policy_inputs": {
+        "plat_sepolicy.cil": {
+          "bytes": 2211866,
+          "sha256": "e9be668922e3c3673df19a0fc1ef887351673596ceecc71c876229557bc6ad68"
+        },
+        "system_ext_sepolicy.cil": {
+          "bytes": 96445,
+          "sha256": "e0fec130368447bff829d9196bfa764408cc2be2a5c2c1241f9ae9e1f0be7bf0"
+        }
+      },
+      "new_assertion_sites": []
+    },
+    "crosvm_vfio_access": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:5808"
+      ],
+      "compiler_return_code": 255,
+      "count": 20,
+      "modified_policy_inputs": {
+        "plat_sepolicy.cil": {
+          "bytes": 2210863,
+          "sha256": "99705dc33b1a27598c2de2eb9acf6a43d357d065410e6c33a8eb7b395659a29a"
+        }
+      },
+      "new_assertion_sites": []
+    },
+    "isolated_apk_temporary_files": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:5137",
+        "plat_pub_versioned.cil:5144"
+      ],
+      "compiler_return_code": 255,
+      "count": 19,
+      "modified_policy_inputs": {
+        "plat_sepolicy.cil": {
+          "bytes": 2211346,
+          "sha256": "26e9728e3e67cac92a6acd9a1f4da35f16feafb8effe570bef16cfd18dd42d98"
+        }
+      },
+      "new_assertion_sites": []
+    },
+    "shell_without_transition": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:7807"
+      ],
+      "compiler_return_code": 255,
+      "count": 20,
+      "modified_policy_inputs": {
+        "plat_sepolicy.cil": {
+          "bytes": 2211414,
+          "sha256": "5db693b94f843085cd72d145367ec8608bc89b5c3a2a7fe104c7669f65ad11d2"
+        }
+      },
+      "new_assertion_sites": []
+    },
+    "vold_sdcard_relabel_to": {
+      "cleared_assertion_sites": [
+        "plat_pub_versioned.cil:5886"
+      ],
+      "compiler_return_code": 255,
+      "count": 20,
+      "modified_policy_inputs": {
+        "system_ext_sepolicy.cil": {
+          "bytes": 96445,
+          "sha256": "e0fec130368447bff829d9196bfa764408cc2be2a5c2c1241f9ae9e1f0be7bf0"
+        }
+      },
+      "new_assertion_sites": []
+    }
+  },
+  "compiler": {
+    "bytes": 1319168,
+    "sha256": "5d765568ed6dd73bc03a9baa433348a6d4fe980ef54e5c9d2635e349b7b0e181"
+  },
+  "compiler_flags": [
+    "-m",
+    "-M",
+    "true",
+    "-G",
+    "-c",
+    "30",
+    "-v"
+  ],
+  "complete_user_rom_tested": false,
+  "device_contacted": false,
+  "diagnostic_changes": {
+    "crosvm_vfio_access": [
+      {
+        "class": "chr_file",
+        "narrowed_permissions": [
+          "open",
+          "read",
+          "write"
+        ],
+        "only_for_subjects_in_stock_attribute": null,
+        "source_type_or_attribute": "crosvm",
+        "target_type": "vfio_device"
+      }
+    ],
+    "isolated_apk_temporary_files": [
+      {
+        "class": "file",
+        "narrowed_permissions": [
+          "getattr",
+          "read"
+        ],
+        "only_for_subjects_in_stock_attribute": "base_typeattr_224_34_0",
+        "source_type_or_attribute": "isolated_app_all",
+        "target_type": "apk_private_tmp_file"
+      },
+      {
+        "class": "file",
+        "narrowed_permissions": [
+          "getattr",
+          "read"
+        ],
+        "only_for_subjects_in_stock_attribute": "base_typeattr_224_34_0",
+        "source_type_or_attribute": "isolated_app_all",
+        "target_type": "apk_tmp_file"
+      }
+    ],
+    "shell_without_transition": [
+      {
+        "class": "file",
+        "narrowed_permissions": [
+          "execute_no_trans"
+        ],
+        "only_for_subjects_in_stock_attribute": "base_typeattr_436_34_0",
+        "source_type_or_attribute": "base_typeattr_720",
+        "target_type": "shell_exec"
+      },
+      {
+        "class": "file",
+        "narrowed_permissions": [
+          "execute_no_trans"
+        ],
+        "only_for_subjects_in_stock_attribute": "base_typeattr_436_34_0",
+        "source_type_or_attribute": "base_typeattr_720",
+        "target_type": "toolbox_exec"
+      }
+    ],
+    "vold_sdcard_relabel_to": [
+      {
+        "class": "filesystem",
+        "narrowed_permissions": [
+          "relabelto"
+        ],
+        "only_for_subjects_in_stock_attribute": null,
+        "source_type_or_attribute": "vold",
+        "target_type": "sdcard_posix"
+      }
+    ]
+  },
+  "format": 1,
+  "prior_user_policy_control_sha256": "85e7bdf405fb41eedc2f2d5b986e1f4ec4a2e42ff786514091f4d3a33e25e198",
+  "remaining_assertions_by_conflicting_grant_origin": {
+    "platform_and_stock": 5,
+    "stock": 11
+  },
+  "scope": "Offline least-privilege diagnostics for platform-side grants in the exact mixed user-policy compiler input.",
+  "shipping_policy_changed": false,
+  "stock_vendor_inputs_unchanged": true
+}

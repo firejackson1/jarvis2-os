@@ -201,6 +201,10 @@ publication by this policy decision alone.
   `148a63d` inputs and separate `user` policy. Reproduce the two grant
   changes from source and identify the 21 remaining strict failures.
   [User policy controls](../manifests/148a63d-user-policy-controls.json)
+- [x] Narrow the four groups of platform grants in a strict offline control.
+  Verify that the five platform-only failures clear and the 16 cases
+  involving stock grants remain.
+  [Platform grant controls](../manifests/148a63d-platform-policy-controls.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

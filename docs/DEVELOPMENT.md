@@ -2504,3 +2504,12 @@ without private scripts, server access or an AI operator.
   [User policy control receipt](../manifests/148a63d-user-policy-controls.json).
   All 222 host tests and eight Java checks passed. The staged ROM policy
   and device were not modified.
+
+- Tested four targeted reductions of existing platform grants against the
+  mixed `user` policy. Strict compilation cleared the five platform-only
+  assertions, with 16 cases involving retained stock grants remaining.
+  No case introduced an assertion. Verified the exact input hashes and
+  kept all strict checks enabled.
+  [Platform grant control receipt](../manifests/148a63d-platform-policy-controls.json).
+  All 222 host tests and eight Java checks passed. The changes ran only
+  in temporary compiler inputs and need runtime tests before integration.
