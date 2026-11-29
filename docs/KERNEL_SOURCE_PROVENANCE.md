@@ -129,6 +129,22 @@ The local build generated a different public key and compiled its
 certificate into the linker input. The final comparison must account
 for this known build-time input and check for any further differences.
 
+Place `Image`, `Image.lz4`, `System.map` and `vmlinux.symvers` in each
+directory, then run the comparator from the preview source checkout with
+`lz4` installed.
+
+```bash
+python3 tools/compare-gki-build.py --reference "$reference_dir" --rebuilt "$rebuilt_dir"
+```
+
+The comparator checks the reference hashes and verifies that each LZ4
+stream decodes to its accompanying image. It reports the four artifact
+hashes and identifies differences within the embedded signing certificate.
+A certificate-only result applies to the decoded image. The comparison exits
+with 0 for four exact matches, 1 for valid artifacts with differences, or
+2 for invalid inputs. The report covers byte comparison. Booting the
+rebuilt kernel and loading the stock vendor modules require separate tests.
+
 ## Recover the exact embedded kernel configuration
 
 The verified stock OTA's `boot.img` and Google's certified boot image both

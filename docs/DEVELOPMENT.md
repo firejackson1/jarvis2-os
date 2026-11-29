@@ -1,5 +1,21 @@
 # Development ledger
 
+## 2026-11-29 — GKI artifact comparison
+
+- Added a host comparator that pins the Google reference hashes and verifies
+  each compressed image against its decoded bytes. It reports exact artifact
+  matches and whether a decoded difference is confined to the signing
+  certificate.
+- Ran five checks with the pinned reference and the real LZ4 tool. The exact
+  control matched all four artifacts. After recompression, a certificate
+  byte change gave zero differing bytes outside its span, and the other-byte
+  control gave one. The comparator rejected an inconsistent raw and compressed
+  pair and a modified reference.
+  [Comparison instructions](KERNEL_SOURCE_PROVENANCE.md#compare-against-the-google-ci-artifacts)
+- The local full LTO link and comparison of its outputs remain pending.
+- `tools/test-host.sh` passed 244 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — native policy mappings and signing inputs
 
 - Used the cached Ninja graph for the pinned `user` configuration to
