@@ -52,6 +52,66 @@
   "format": 1,
   "full_native_user_rom_built": false,
   "installer_integration_completed": false,
+  "native_policy_signing_inputs": {
+    "device_source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+    "full_native_target_files_built": false,
+    "generated_stamp_receipt_sha256": "304870135e308590e6eea3df0c2234920ae02d5af9f6453106e13c2e3941422c",
+    "installed_mapping_receipt_sha256": "a9d4f2e83cf4b4fa75558d3b9af6faff2da7ad3e3a97a3b1f97c04cac4881bb4",
+    "installed_mappings": {
+      "system/202404.cil": {
+        "bytes": 224771,
+        "sha256": "a7c73fcc1b380621b0e69d10df6d46fc00e35b2f73e90b9bf58e5e56831903e2"
+      },
+      "system/34.0.cil": {
+        "bytes": 156200,
+        "sha256": "988b6aa579718fad8eaffb366c93e36f41d9f76cce431ef76fd6d7c45cdae3b6"
+      },
+      "system/34.0.compat.cil": {
+        "bytes": 156,
+        "sha256": "1cb1bee70a89479ef053fb3f4c496cf1cb2dbb740f97c8ba794931e317e3cc8f"
+      },
+      "system_ext/202404.cil": {
+        "bytes": 577,
+        "sha256": "3abe3cc54b0a701ff8931503c544dae5e1aa22cc2a041413294947329f74eff0"
+      },
+      "system_ext/34.0.compat.cil": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "native_checksum_rules_completed": 26,
+    "native_installed_mapping_rules_completed": 13,
+    "native_mapping_bytes_match_archived_controls": true,
+    "native_stamps": {
+      "product": {
+        "cil_sha256": "89eeff5cbabfb592996bf45fe3d8a12206a9b1091d9dc5ab2ffd8e35b24c5292",
+        "independent_match": true,
+        "mapping_bytes": 1,
+        "mapping_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "native_stamp": "56ddb4bf8c4097ee26b4ac91d01b2c1d97c48bedc36e39eae40f8114f2b9900d"
+      },
+      "system": {
+        "cil_sha256": "6425e30da75e3595543d189037b9332104386a3c45cf44561512aef2f1e96c52",
+        "independent_match": true,
+        "mapping_bytes": 224771,
+        "mapping_sha256": "a7c73fcc1b380621b0e69d10df6d46fc00e35b2f73e90b9bf58e5e56831903e2",
+        "native_stamp": "611e992a4624203a7a73275c5a05f118735c695957bffa1bcfe51eb8827cf155"
+      },
+      "system_ext": {
+        "cil_sha256": "7e531a3f6134198e5fd7f9fd99bab542938eb6be60e4ea749af1a4a28beebdd5",
+        "independent_match": true,
+        "mapping_bytes": 577,
+        "mapping_sha256": "3abe3cc54b0a701ff8931503c544dae5e1aa22cc2a041413294947329f74eff0",
+        "native_stamp": "01846f9de96323df821a309882074ed08e0323a31047e0549e17117b130e000b"
+      }
+    },
+    "overlay_reproduced_without_archived_userspace_inputs": true,
+    "overlay_sha256": "e8c90272e38441d58110d8dd75cca51ad1e543b397234176fe9a7c309cef8791",
+    "prepared_fixture_receipt_sha256": "1a734c69637d3327d0dce6e5c44fcdbbdb252deca515465130dcece3462b2056",
+    "prepared_fixture_sha256": "53269f507cc9c6101d66168d2d1aba6b1b74888e9893ba91cee59afe6c746c96",
+    "strict_binary_sha256": "d7cb2ca8bcee0e691476ab481b3ce6a71a770db3ddd7332bf2e4ff917acaf721",
+    "variant": "lineage_jarvis2-ap2a-user"
+  },
   "policy_source": "replayed_native_user_cil",
   "published_firmware_binaries": false,
   "rebuild": {

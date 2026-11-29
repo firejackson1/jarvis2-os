@@ -1,5 +1,21 @@
 # Development ledger
 
+## 2026-11-29 — native policy mappings and signing inputs
+
+- Used the cached Ninja graph for the pinned `user` configuration to
+  build three checksum targets and five installed mappings. An independent
+  hash of each CIL and its current mapping matched both the generated
+  and installed checksum. All five mapping files matched the archived
+  controls, including the 34.0 mapping used with the stock vendor.
+- Staged the seven-file overlay twice with the freshly built inputs.
+  Both archives matched the prior verification hash. The signing
+  preparation fixture used the freshly built policy, mappings and stamps.
+  Its strict policy binary matched readback. The full native target-files
+  build and images remain pending.
+  [Verification record](../manifests/148a63d-strict-policy-image-rehearsal.json)
+- `tools/test-host.sh` passed 241 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — strict policy target-files signing handoff
 
 - Added an opt-in strict policy handoff to signing preparation. It checks

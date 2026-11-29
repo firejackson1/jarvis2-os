@@ -313,6 +313,9 @@ publication by this policy decision alone.
   signing preparation. Verify exact fixture readback, rejection of a
   tampered stamp and omission of older generated images.
   [Preparation instructions](RELEASE_SIGNING.md#include-the-reviewed-strict-userspace-policy)
+- [x] Build the native policy checksums and installed mappings, then repeat
+  overlay staging and signing preparation using those fresh inputs.
+  [Native input verification](../manifests/148a63d-strict-policy-image-rehearsal.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

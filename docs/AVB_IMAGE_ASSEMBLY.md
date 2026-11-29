@@ -241,6 +241,10 @@ hashes, applies the pinned deltas with GNU `patch`, and checks all four
 outputs and retained assertions. It regenerates the three stamps by
 hashing each controlled CIL followed by its original `202404.cil` mapping.
 Product's mapping comes from its generated build intermediate.
+The pinned native Ninja targets generated all three original checksums,
+the required platform and System Ext mappings and Product's intermediate.
+They reproduced the validated overlay and signing inputs from native
+build files. [Native input verification](../manifests/148a63d-strict-policy-image-rehearsal.json)
 
 ```sh
 python3 tools/stage-strict-userspace-policy.py \
