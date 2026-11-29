@@ -675,6 +675,10 @@ publication by this policy decision alone.
 - [x] Compare Android and Recovery Binder startup and verify that the
   HIDL manager reaches the required device and version handshake in
   bounded host controls. [Binder prerequisites](../manifests/148a63d-recovery-hwbinder.json)
+- [x] Boot full Recovery init in a diskless stock-kernel guest and observe
+  the signed HIDL manager reach readiness twice with enforcing SELinux and
+  guest-only labels. Production policy and namespace review remain open.
+  [Enforcing guest receipt](../manifests/148a63d-recovery-enforcing-manager-guest.json)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

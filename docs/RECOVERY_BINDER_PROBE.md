@@ -77,6 +77,31 @@ files. The guest did not load the Recovery policy or start the Bluetooth HAL.
 Startup needs to be verified with the actual labels, policy, property service
 and HAL. [Guest and policy receipt](../manifests/148a63d-recovery-hidl-manager-guest.json)
 
+## Recovery init with SELinux enforcing
+
+The stock kernel also booted the signed Recovery ramdisk through second-stage
+init. With the original Recovery policy, init could create the hwbinder
+alias, but SELinux denied relabeling the added manager and linker on
+`rootfs`. Adding only `genfscon` paths in a lab policy left the files
+labeled `rootfs` on readback.
+
+The working guest again booted stock GKI, with a guest-only policy and init
+archive derived from the signed Recovery. It kept the original Recovery
+library path, gave the manager's private libraries and directories dedicated
+types, and allowed init to label the added files. It put the signed manager
+at `/system/system_ext/bin/hwservicemanager`, a path the HIDL library checks.
+Init labeled each dependency before labeling the containing directories.
+The two Android hardware service context files and the bootstrap linker
+completed the manager's inputs.
+
+Recovery init observed `hwservicemanager.ready=true` and the manager stayed
+running on two boots, with SELinux enforcing. The ordinary Binder manager and
+Fastboot AIDL service also started. The charger's linker probe logged a read
+denial on the added directory, so the namespace layout still needs review.
+The guest experiment has no source neverallow check. It did not repeat the
+independent context-ownership control under enforcing policy or start the
+Bluetooth HAL. [Enforcing guest receipt](../manifests/148a63d-recovery-enforcing-manager-guest.json)
+
 ## Probe sources
 
 `init.c`

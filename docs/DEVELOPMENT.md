@@ -1,5 +1,14 @@
 # Development ledger
 
+## 2026-11-29 — enforcing Recovery manager guest
+
+- Booted signed Recovery to second-stage init on the exact stock kernel in
+  diskless ARM64 QEMU. The original policy denied init's file relabels.
+  With guest-only file labels and policy, the exact manager reported ready
+  on two enforcing boots and the ordinary Binder manager and Fastboot AIDL
+  service started. Production policy, HAL registration and pairing remain
+  unqualified. [Guest receipt](../manifests/148a63d-recovery-enforcing-manager-guest.json)
+
 ## 2026-11-29 — signed HIDL manager guest test
 
 - With the signed Android platform and system-ext hardware service contexts

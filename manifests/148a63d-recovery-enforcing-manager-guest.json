@@ -1,0 +1,45 @@
+{
+  "bluetooth_hal_started": false,
+  "enforcing_guest": {
+    "directory_scan_denial_observed_for_charger": true,
+    "fastboot_aidl_service_started_on_both_runs": true,
+    "manager_path": "/system/system_ext/bin/hwservicemanager",
+    "manager_running_and_ready_on_both_runs": true,
+    "new_types": [
+      "j2_recovery_hidl_library",
+      "j2_recovery_hidl_directory"
+    ],
+    "ordinary_binder_service_started_on_both_runs": true,
+    "original_lib_directory_replaced": false,
+    "private_library_directory": "/recovery-bluetooth/lib",
+    "readiness_observations_seconds": [
+      14.30321,
+      13.807591
+    ],
+    "serial_log_sha256": [
+      "a2a7fcefb8311a0ecf76bf11563bcce837b01b30b7ac3dbbef2216ea39eef0fd",
+      "d216ec5f3429afa03bace34d1585488479a9b5093cbfc1807f2645a40038f0be"
+    ]
+  },
+  "experimental_guest_initramfs_sha256": "6b682d43dcb6ebcd0c12aab7a38085fd28c3c892883d62e695620a58f4be685c",
+  "experimental_guest_policy_sha256": "ff9fffdc517140bfc398f7420c7847baf0b2f81d3e32df9149235decb29b49bf",
+  "flashable_release_built": false,
+  "format": 1,
+  "guest_inputs_sha256": "7059149418cd7243a83e8d252b82625477845eab2c08527f08e1062477e132da",
+  "hardware_binder_context_claim_independently_rechecked_under_enforcement": false,
+  "hardware_contacted": false,
+  "path_only_genfs_control": {
+    "hardware_binder_label": "u:object_r:hwbinder_device:s0",
+    "manager_file_label": "u:object_r:rootfs:s0",
+    "manager_ready_observed": false
+  },
+  "remote_pairing_tested": false,
+  "scope": "Full Recovery init and signed HIDL manager on stock GKI in a diskless ARM64 QEMU guest",
+  "signed_manager_sha256": "9e153323b8f5c674fe5c321c1d7557ab0903f3303727906df1730b640f40abb5",
+  "signed_recovery_cpio_sha256": "4b307e5a6ba1b135d36354035b3e38313b9276b7a4df3e5465162feedc34e19b",
+  "signed_recovery_policy_sha256": "8c63502b8b213fbc3af3faffeec9b40fa798805003c7189d84c582e63ab7e8d0",
+  "stock_gki_image_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444",
+  "strict_source_neverallow_checked": false,
+  "unmodified_policy_relabelto_denied": true,
+  "unmodified_ramdisk_second_stage_started": true
+}
