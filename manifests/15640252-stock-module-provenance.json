@@ -1,0 +1,2293 @@
+{
+  "format": 1,
+  "google_ci_archive_bytes": 11283352,
+  "google_ci_archive_sha256": "8ee19e9b6ec5915df1f97748ab039762a05705dccd6e848bf3c3f3a3842429bd",
+  "google_ci_archive_url": "https://ci.android.com/builds/submitted/14657224/kernel_aarch64/latest/raw/system_dlkm_staging_archive.tar.gz",
+  "google_ci_build_id": 14657224,
+  "google_ci_module_file_count": 116,
+  "google_ci_unique_module_names": 58,
+  "modules": {
+    "odm": [],
+    "odm_dlkm": [],
+    "system_dlkm": [
+      {
+        "build_id": "e38d29e73a6700ce2c23ffc3eb46d3a56e456613",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "Dual BSD/GPL"
+        ],
+        "name": "zram.ko",
+        "sha256": "65bc9745b91a8504e83bceb16a6db009c07b64e9d76c14445c75981e37659257",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "fcd8563e0196a3f8f428e383e0efd5d9fe321248",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "mii.ko",
+        "sha256": "83ad1dec33a23b270e86206d3035408ffa85e51ff8d5bd142666fe891466121c",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "c0fee0fc1d8edfdd0627e8000e9c075214419edc",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "aqc111.ko",
+        "sha256": "af0ced4616c98a505efabb720d3cfc06ceb42662d93a27eaf0b500ad7c515278",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "68594a973d3801f4d5bdae0342eb7b51f2643779",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "asix.ko",
+        "sha256": "720a6e29edc8190160e9c714431475dd4abb2adb9d500bad1c07c97cc4d96a0b",
+        "signature_trailer": true,
+        "srcversion": [
+          "E5F46A895A829A4A8B24BD8"
+        ],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "96a9e23c61c7f2d05c0b2bd59df88ecabf7da2ca",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "ax88179_178a.ko",
+        "sha256": "f3b7b9346cc17b2d269d0bdc2f78962c0124cfe03e74fb31323013c4638b5daa",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "4de222e1743901780f343f28204d6f84c20889ab",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "cdc_eem.ko",
+        "sha256": "440bf0186cc8ff24fc52144b7d9d683387d3b35d8cb3bcf75fc7fe009dce5ff3",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "88e14490e5634c2500022b3a72dee7b9c53640e5",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "cdc_ether.ko",
+        "sha256": "c7f26dba2ad8861423b0ab20942a53b8103a0913451bff761e13ba9bdaccaeca",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "06ed7700b2475fa1077d29adfcd6becf2ece3b57",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "Dual BSD/GPL"
+        ],
+        "name": "cdc_ncm.ko",
+        "sha256": "d5a5a3065a4bc39573018c5ce34fba926c9231bd26fafaaa67a0a783dd5c8a7b",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e353e38fb1203fd5f079c251efbeaad98594a9c4",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "r8152.ko",
+        "sha256": "a4f420bb5d1795fcebea54ec63e7f552d2e2571da9de0f1af840c8f23194fe55",
+        "signature_trailer": true,
+        "srcversion": [
+          "C88CC059AE7BD1AB52C8AD1"
+        ],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "091a4183a920c65f76c32bf97f820fd93201530f",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "r8153_ecm.ko",
+        "sha256": "f50daca88690494500e2aad327985c91da3cf871f67a745cf98c154d967c0401",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "9ec506450ed338769110a401afcaa2f13323786f",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "rtl8150.ko",
+        "sha256": "be2d51f6f008c7ec5c1cd3aead7de76f74fbd45f743af5304017fcc7c3c52bd3",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "56a5d007e43c0900f7c8120ac4b921dc70af6a5e",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "usbnet.ko",
+        "sha256": "ab806216546902090627b88b7db5b41cff551d0cd9f1f2398f5f91d284eeab88",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "bda216292f0b50f5d3d1de62f805dde84736867a",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "libarc4.ko",
+        "sha256": "c9d62bf51264bf400d7f57facb7333024b90e8b2413f5c7d0e3d9b142e8e92da",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "30b9566b24d420317a8c6b69556946237665501b",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "Dual BSD/GPL"
+        ],
+        "name": "zsmalloc.ko",
+        "sha256": "3036cc08ce9e582832ab1056e5d70956ca169b6349b5b875ce3731e9db1914a5",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "dd51e926d50674a484d80152ff1db164ef8d2d33",
+        "gki_14657224_comparison": "identical",
+        "license": [
+          "GPL"
+        ],
+        "name": "rfkill.ko",
+        "sha256": "9101582b70fe03192cc525c4990e9f9683872b767a4cc1fe16bc2ceac0754c94",
+        "signature_trailer": true,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64"
+      }
+    ],
+    "vendor": [],
+    "vendor_boot_platform_ramdisk": [
+      {
+        "build_id": "74e54d1b277ff5d70bf1b3ffd9c5e762ea573113",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "aml-erofs.ko",
+        "sha256": "ee7184e9e40925beccad26a186a82d965872987919b76cb5662ed43e0a48469f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "bb789a034408c4123c1961244a854a23046e82f8",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "aml_cma.ko",
+        "sha256": "903d5fb4c36655bd2ec3924ec67be8fb022af2ced3385075f0b7cc1b9525beef",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "ef85a60e54eb866de0d7b337acff88b9bf9586ed",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "GPL",
+          "GPL"
+        ],
+        "name": "aml_drm.ko",
+        "sha256": "2e51e4c2249ddec003c1f89aaf06450277034c2ac6ed84aab0e3b380d3312847",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "d8d991755d46cca0c2a0514bd1976edda120e625",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "GPL",
+          "GPL",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL",
+          "GPL"
+        ],
+        "name": "aml_media.ko",
+        "sha256": "a64c41133a9ad0c2b029d3d2330f05270738c0930fb0c43d19138800b72bdd86",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "c7e4dd7daef39d8c65bffcdecd349feff255b276",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "aml_smmu.ko",
+        "sha256": "d3d3d4baa75ecdab92c2705e584e9848487f575aa00727f02d8b594a7d3e6e08",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "286fef9d2bf3d74311312734738cd0ea7ef93839",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2"
+        ],
+        "name": "amlogic-adc.ko",
+        "sha256": "1ac1128b20739e4d1c2ea5028ddc5244c5f655e9772664605b19842d5e44f7e6",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "2e4e9575e008a0fb986bcefa383dcf17ce2513d0",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-amfc.ko",
+        "sha256": "d1a893f5fa5c7c853b04db075847f4e43af6570d4ed843557a8b530826cf16a1",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "6f17b0421774a21afd80eee8519e998ca4b2af4b",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-aoclk-soc-t5w.ko",
+        "sha256": "ef31d65695f25d8801a23ab3c47fd5f128c282f39459ed50aafb6d8767f65ee8",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "5df7e62abfbecf9f41129165c3902cdda5d2ae53",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-camera.ko",
+        "sha256": "74daef1ada7d669fb0d0d02f218e21131d7e15ab188a6d20428120c48325605e",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "08de2d8e8c637bbcea9b8b4d28fcc5880ae79b66",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-clk-soc-s7d.ko",
+        "sha256": "2f2d855bcdadaf832c1796b9e1220db08628188ae212619b60b3e0d2a43f2784",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "34aad9aea7beb45bb83c8601318e3decafe848a1",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2",
+          "GPL v2"
+        ],
+        "name": "amlogic-clk.ko",
+        "sha256": "54294129c963e275d07735286615489131e0c94314ce769a562dae2933c31e07",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "1f19ac313a9b6cf0f949184e4ace0e341bb96500",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-cpufreq.ko",
+        "sha256": "f427413a9e8b9e1246be6b77bb5019b48976ef28be45bcef52d8baa5dcf8a13b",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "c25e5125a9fa1e51cadb283cf7fdb3e80acb6055",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-cpuinfo.ko",
+        "sha256": "334603f61f4b351f28c989e5691116255cde7fa255633fe28cdb08e800d9c6c3",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "5242c4fdbceb51af98c9dd48677d2dbe1864b570",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-debug-iotrace.ko",
+        "sha256": "b0cd0c493826175acb65f02e2aa07007080a1fa10d2eeff393e8dba7385d1a4d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "a963499c72617abcb6d634673481b9c9affa0c4b",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-debug.ko",
+        "sha256": "42ad8c127b7d468cfe22e7d727dccf7c8b6679102471ed2c6d8e32996983788a",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "1e9578b8fe4874ad6495d3519115667545f122ac",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-dvb.ko",
+        "sha256": "8defcfb3ff0fb128466b0860153fe0ac2359aa8b291554b81b76f562a058a950",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "73f5587bded87e11f0edc9d542bae17fd4559bd9",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-efuse-unifykey.ko",
+        "sha256": "a75934f79ce7e37d1c5859f3a51a58b7fd64794608d0a710874cbc0f521f85d5",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "ba8c4afb558ae79e498c4b690af77919a794d14e",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-gkitool.ko",
+        "sha256": "dbf8350b1d0cddad85edfbc2b75c160fadea4abdd8e3a2493aea0c1d6e032d15",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "2c91b89fb0cbb35107f0ba4e5d03285dc24ae523",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-gpio.ko",
+        "sha256": "fb1f09adbcb9ae77f2c14bade84668a0e4bbd1933e9151f3e94a21570c19e0ca",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "321a4d5871a9f071355c97d6f831d8ace122ca3b",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-hwspinlock.ko",
+        "sha256": "f78eac3de1afd086f606cf51df456c00dd4b267f867aee45e95b200f66763506",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "1e169acd785e9fc02b9b9c153f96ee8fbea8fc01",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-i2c.ko",
+        "sha256": "e3e6eff9d4646adfdb6e27d8479d7845ca3ddbbb646665481fc107f7128cb263",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "a1cdf8cc30caebb6fea270646bfded694f7e2d33",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-inphy.ko",
+        "sha256": "9af64d95562b48374709bb477b8efd3b5948b15de85442cb846e8baac1291708",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "5c2ec501e0a0f37c26291027092ab4b71c111d35",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-input.ko",
+        "sha256": "86baae7af473655f8677ebcf2c54dba675df13de4d30cf974d3a7e396c3449dc",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "6141d49ec304d7e10da1beed51aff7548a0dc125",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-irblaster.ko",
+        "sha256": "477714910daab044a7d204742df88371de5afecbac1245ca940f0e9f1864c4e3",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "f482f353bb09317350adafce8a8f11b074be8894",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-mailbox.ko",
+        "sha256": "192fd00eac2f93f2385e01dadfcc17e4854e2448c707b9836af7f04965e6e1a0",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "eadad8f2e97f3c54330a9d9eaa7e653c6be4bb42",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-memory-debug.ko",
+        "sha256": "1386d872ec0aa89089104bb6fa5602f9a8c0206a139aa99f7ef0c68f52586da0",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "543d3782d98020c128c54cb11c1c1eaa9415a91f",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-mmc.ko",
+        "sha256": "de7674cbc3a9d936ff5c03c483e3fab84c9f7508c2ee89bbe5b2a3b377eb7002",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "20a680fba430ac005fd197ab868ee485eca7bf8a",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-phy-debug.ko",
+        "sha256": "3835e6760d4216c1fb7e8dab585caf0e5cbd3f64c04f9d6b2b81ceb8a0eb2a78",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "f3c013744935b880e9243df3c94cffc13d73714e",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-pinctrl-soc-s7d.ko",
+        "sha256": "b6a52dcc4d9aa11427a4d405948d1c45b7184eb752e45c8cd0eee6ec2e95942f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "82605a1ff5dbe7abc09536648d5dc1fbe08b3699",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-pm.ko",
+        "sha256": "97b9c8bb793bdc1648f230d31c4692c3ce52b96ae025804420acec53d7d32af7",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "8cef86bc4b5059ef2a39e21d47a08c502abeebd3",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-power.ko",
+        "sha256": "970b1a0a6dec867da62177cc716465a640b2f50455f25f478d4f3119c3a9999a",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "341f572bdf0fc4c022f3ca3d2c5b360f99f48ca9",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "Dual BSD/GPL",
+          "Dual BSD/GPL"
+        ],
+        "name": "amlogic-pwm.ko",
+        "sha256": "bdf564b99ddc1ca58bb46a03eae35100d07dedb73c776d12f5a3d42ea5c1e712",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "7e767e461f52c27453d9d94002cb0b3dfad20293",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-reset.ko",
+        "sha256": "bd967badf9cc0fc02d6484c22528eb0ccf49bd0a2a86b8eed0b376fef7dfcd8d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "64e8b0765e7eea2698485707945cd908a43e52ef",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "Dual BSD/GPL"
+        ],
+        "name": "amlogic-rng.ko",
+        "sha256": "740d313a42b3c4be47699c2e9bdde20a7dc38ce8a33bd05718d8cf692132ed24",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3f4fa40d5297ba625a5f59df883ff708a41751e0",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-secmon.ko",
+        "sha256": "5aa6b137093f2ecb5721a694a52b090ec6e65536f23c216d99aa76571caeb1bc",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "62ece4c62472ed275dce76887e2de32c70e68606",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "GPL v2",
+          "GPL",
+          "GPL",
+          "GPL v2",
+          "GPL"
+        ],
+        "name": "amlogic-spi.ko",
+        "sha256": "82c29a390cdac9802a9d4bbdd9be53c87bee8a5e0d6f1ca5c11a7e0539dd7295",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "59a054d1b3bde3322af36507766d26b65f351e2d",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-tee.ko",
+        "sha256": "2fedb4a259dfe00150af66838ad2cc9f33adff9cc2ba706dc97dc7acf1f0ca1b",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "5ae532781b36ee495eeac1e7ee66df217ffec9ac",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-thermal.ko",
+        "sha256": "3490d8bdee30932a9057218ccb91de73db7c2eb0b38b2457fb4d32b38c1b215f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "d4f7918d0c3ae8af004e185291268772a01849e0",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-uart.ko",
+        "sha256": "5d04d174d92d8989f18f1575489652452524640933e3690a24f628a51ac7168c",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "0d1653444509dca74b0a89b638e5e141b0b3c266",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "GPL"
+        ],
+        "name": "amlogic-usb.ko",
+        "sha256": "f077029f83dab546f13882e4e7aaf344f71d2597277119003894f4ba4eabbd98",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "0d19b55e70b6f9b096384029b08453388e2fc3fe",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "Dual BSD/GPL"
+        ],
+        "name": "amlogic-watchdog.ko",
+        "sha256": "e368bc87abc20ded5af98bb4a96baab7ad38f179ee54e4cffc02b83fff7aa968",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "0924142b8652d9454b6f697a167d58ffa961c5e9",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "clk-scmi.ko",
+        "sha256": "234b3999a3f62733f8e22a941092682fa2c3852aeff86747069fe22a28d8294c",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3b04d0237ae91846bd9fc3bbaefa26d8caa1fe57",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "cqhci.ko",
+        "sha256": "e1d02876756eb9b1e97017b74bfcc4d993d1e0305c737cfb8e1a4e625dba51c1",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "251d5f8e4ac782b02e5d5f33ea3c97ef9bfd6e6f",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "dvb-core.ko",
+        "sha256": "7c08ff36c1edc125f2f09e31d839e49b15a3406ffa093cc125b39a3a72dd2198",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3c3faf46ce6d99fe8a651557f621250c85b931d9",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "dwc_otg.ko",
+        "sha256": "7e046cdd33e0335178a4d4b25b5a13facf4a6dfb787c62d426fb03ad587f612e",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "8e33c5e3c1a7f88e957a8e5892833da9f564aadd",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "gpio-regulator.ko",
+        "sha256": "7d2508d0e3d6cb9b016bafa65e0dc20a3b999a4a7bef2c3aedc968c8d85a7d54",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3504ece70981df4c960eef3964d5148040a9efc7",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "i2c-dev.ko",
+        "sha256": "536c00b5102d86ed29af68b3798e875a5ff3699dc0b139f5c01f71d5efce29c2",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "01729ca485a468e74762d3ffe9f10111b9eb4078",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "optee.ko",
+        "sha256": "8da5e108954f3c707dc72e5dd83f0b8f99d8712c0424e5ca5b8414e70a9193a8",
+        "signature_trailer": false,
+        "srcversion": [
+          "52E874760E2536BB33E5A72"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "b25fc35d0d9329448e653a6abd63f8485a3f55d6",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "page_trace.ko",
+        "sha256": "28af7ea2e138ec78a210f6cdb7f719e7a391d1b9a5fdf276c34c9ca7c0e922c3",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "ce1f84912c5226bf5d3476c7cdf759ee30c1faca",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "pwm-regulator.ko",
+        "sha256": "468e07dd7a77027d35a5ff67552a9cadc95dc0ff93003128077a5f3e77af1df9",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "46f0a8e8bb661569632e810a280692d8a646b35a",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "tee.ko",
+        "sha256": "ccbc2b08ead28f372a5a908aac849e94ccd7c018d6c8dae55701a478006a743e",
+        "signature_trailer": false,
+        "srcversion": [
+          "F3A4D9C00E6CBB407ED74A9"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "19f049a313116fa3077c5696676f8f57343ad277",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "videobuf-core.ko",
+        "sha256": "50d4e97e402e3af7fa364bc4a83d8168e7b19e97ba950393a752d166a431f154",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      }
+    ],
+    "vendor_boot_recovery_ramdisk": [],
+    "vendor_dlkm": [
+      {
+        "build_id": "7e32f0bc5dc72197c79fc7d91c6b7b6455191c55",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "8852bs.ko",
+        "sha256": "bf223c23901bd9802cd8215ca19b6c0a58e16398d92d219b1c9e975fffbbfcac",
+        "signature_trailer": false,
+        "srcversion": [
+          "D8A73D71C24F346DF4FA0D3"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e247bbc90f1dba7f6b2a4f8b1118851bb512d97f",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "aml_bt.ko",
+        "sha256": "fff98004a1989e3bb81b7336e2339acac644e6e4ae98d66369ea4bebd6c609a6",
+        "signature_trailer": false,
+        "srcversion": [
+          "0A245292A83F0ACC9DEE1CC"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "81424974a186caa76bb265470b1e6c2cd8f29817",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "aml_dhp.ko",
+        "sha256": "7e5e4d90547f70b49d1ec4019d539214d31c1027a6d168fa94e79f1bcdafed5e",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "5e91495b3689bfd929b52aa4fdeaeacaf95170e6",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "aml_hardware_dmx.ko",
+        "sha256": "77df584ae957f3d7c5476d4f21f621f84fc63974ff94753a88683a6534c20b01",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "040c1b0af912b4e3f7ee95db8739edc2ca08a148",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "aml_watermark.ko",
+        "sha256": "49bcda6cc9b90ee65bf5c6d6ff98b5d260e3fc2a5028702e3a8a11e2b3cc8a4c",
+        "signature_trailer": false,
+        "srcversion": [
+          "AE47D76C44E3D8FD8C35385"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "d1d76a0d1b78274100eef485e73155bb880a7a6e",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-audio-utils.ko",
+        "sha256": "1df6b46618f199bd58804b8ea5122408690ee8457c15f9d3e2e1ce4f1e700a96",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "8547de3ee3fca723ab457dd86d15ee9570dd044e",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-crypto-dma.ko",
+        "sha256": "12510903d3136b5dec908085280418f5a5bb16e4a2a4f86a39a6e560a156542f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "7b0f6993ff48f2cd5f3efcb7adeb8c3b0d6d20dd",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-dummy-fe.ko",
+        "sha256": "3cbf09305969ce8ab8b2272e90718c6f306f79e893d8a00a76bbf9837ec0899d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "2c3c94802f47036b75961b7c200f6dc8e47c8872",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-dvb-ci.ko",
+        "sha256": "80ecb72df1ed9ca957c2b62b4fa27f08d904a797463d9e27bb1e8f865642c502",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "d1259f0150b3b20e94d2361586dffb14be25d65c",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-dvb-demux.ko",
+        "sha256": "31626a26e4afa328dbf381448cf60209141a710d434271266322cffb572ab80d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "92641303306beff48516542723a58853aa9cc268",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-host.ko",
+        "sha256": "dc39ac216e6feda0c79d0485edc8449561b8ae54c05b6f04cff49dc068cabdd6",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "f72e98ce22c754d095b091282c17fcd70745a137",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-jtag.ko",
+        "sha256": "c97e6a2e9fad05c43cf6fddf2135844c8c9c6f6edb5d43d34be02b57ca42d15d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "cdc1217fcb75f44b450431139d497c99659785c1",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-led.ko",
+        "sha256": "e678fead1f342da72bffc310b840a3478193fe82677afbce0a93128b7bfa43dd",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e7b195fd4126747163cf49111cd9b79468170e21",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-mdio-g12a.ko",
+        "sha256": "91f322afcad544b67ac2f123e05069e13f95565f2fa9986b61f33875ac96f125",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "500b1f73cb957031dbe03fe99ed029d3822a3182",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-pcie.ko",
+        "sha256": "7abd7aec9cf918fd7658fb99d7d7e70890f22efc1d622bf113c75e26ffc0567f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "b3f84f2855b9a2ed609b788eb89cce2f4335f681",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-realtek.ko",
+        "sha256": "354a24fb57ee213837afe3d6696d33203f5e4bc756a9bf03065cd5f15e631c99",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e8668f42d6de3055acd03a1ce7988a077250b611",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-rtc.ko",
+        "sha256": "aa65c5be3e0a44ff5e58ff7c0eb5066122bf205a6063313c528ecd797fd73389",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "828bad9142c3b0034d8c4a8c60f97dfce63a809d",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-seckey.ko",
+        "sha256": "02d6d433cf0e9c78c2bff4eb4b7e13f8e64589cd0648efc360d49c405e060aa1",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "441491e373b609bbfdd2fb28496cd0192a5a3bf9",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-snd-codec-dummy.ko",
+        "sha256": "01d07d9c11d8e1bc86352741228f509e326491d1b816f7807d648351920d5018",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "ead51e16c179b7caa0338dceb645c703c39526c5",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amlogic-snd-codec-sy6026l.ko",
+        "sha256": "6cf49971be960190583f698ba2d510a5e2140409a8156f8ea8b6da92b33843d8",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "93de39866e8e713ceed7f628262ed975fdcc99db",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-snd-codec-t9015.ko",
+        "sha256": "a8d99a85c38e78a7850ae25aa0f29b5f8545d1cf7011f5d73e496b9e1e0e324a",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "82d9c2be4dbde6767151d4c4680926748738fc5f",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "GPL v2",
+          "GPL"
+        ],
+        "name": "amlogic-snd-soc.ko",
+        "sha256": "887defc17c1cf7772185ebacecb39344c32abba2c53282bed1bb6a3e384d0bc9",
+        "signature_trailer": false,
+        "srcversion": [
+          "1E7DD22B737396853AECC6E"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "67eec779ee953dd9637f191541638f03aa7be84f",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-socinfo.ko",
+        "sha256": "c5396e6db642c2773efd31cbe5f5470389a2ef0b0168ee1206fabd5fb5ac0c7f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3954a70ba99d9445c021ee01e19019fcaafb80e3",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amlogic-usb-cam.ko",
+        "sha256": "fee2fecb78b1e4be7c9456863fc823f17e855193dd3a5049e993b36cacad55b7",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e5686f84317ba2abe0ccb96174a14ae3dafeb035",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2",
+          "GPL v2"
+        ],
+        "name": "amlogic-wireless.ko",
+        "sha256": "25dcd14680cd6d9994fcfc3d3010b2850d6b41b74d3a4d8e8fe36e8b1dc7338b",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "af653e6c980d99c33998b3c3b689556c17ae0837",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "Copyright (C) 2015 Amlogic, Inc. All rights reserved."
+        ],
+        "name": "amlogic_fbc_lib.ko",
+        "sha256": "2eac715a4ec5cda23a66b059a7ce6be31c24f83c65d10ec2bf644a96accd9fe7",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g0f5f1e32f6f4-ab21793 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "09740a9364baa83778578bbb76f22558ac2180e8",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_av1.ko",
+        "sha256": "635e8226ea124bb95b3c64dc6404bf2ff189efb7504b80b6528e6f626cf3e480",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "7e5ba50c01807dc23405b930fffb4a4453f324d5",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_av1_fb.ko",
+        "sha256": "1436fc5ef2898606adf9aaf457f61762fa46807eb4148d08dacbb33946728e5d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "0e4030aec409de0283e265ace5ccdc1ec8852f07",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_av1_fb_v4l.ko",
+        "sha256": "d54a5daef6e95a8d13e438c2d5ebfbea53fa6c029763279026cfd31f8afa4e20",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "af0a60dc8bc824dabf0f8d72e17989bb2f77814d",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_av1_t5d_v4l.ko",
+        "sha256": "e7a6e95f96d4025ddafedea2aa07d6389b15d3d93bfa5bcc088efd28634d9eaa",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "ee17b9bc2fad084e84e8ae1b3cd6d7f4668ff660",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_av1_v4l.ko",
+        "sha256": "a879ef908b30703d153001d6a25f630f5e490740b30db1582dc6d0700822d3ce",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "7c37ca3349d93eba7e1cadc27d430210aaba3082",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_avs2.ko",
+        "sha256": "ac1c4ea8ccb5868b411b788d2cb1d18e7a1f718a4e46976ba3a66904484ad406",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "2ff96704d4942df91fa0b4318859f0d5095527b0",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_avs2_fb.ko",
+        "sha256": "228674f48f28b07c1fe0cc091f0a1e59ca70b228337e2247e33f17696172c4a7",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "16dfb4415038595ec3dae38229af4164e4e23a5f",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_avs2_fb_v4l.ko",
+        "sha256": "3f557346a5cc4ef502fa471113173cfc7744e9fad9c1559c6b2402d1435807a5",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "9206c670e4976388ed191ab798a5b677dd561430",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_avs2_v4l.ko",
+        "sha256": "fbfcc05bc9169a31bd192c69ec169ff70d6d5c7734ba006351ef70ccda980660",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "70b1b1cee184141b28fb83d52a704edf3537be70",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_avs3.ko",
+        "sha256": "8a1445406595d253ad78df6dc66dc3ec656174ec1b2bec020b07679ba06aacd3",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "6bbead34d442fe7f2dba2b136fb2332771f61d1a",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_avs3_v4l.ko",
+        "sha256": "b9a0466cfa2ccaa0164c07783b5a114d8376eed7a6063c261c37ec9ee7610d7d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3cb327a0368ab3c108446abeaf6a32202a824fdd",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_debug_port.ko",
+        "sha256": "92053425e59b71ebf09d1cbcd7e9967131fe6d22352927d42bfe820b342853ff",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "4002a9ae27ea1ec9c9184424405a4234cd390c3b",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_h264mvc.ko",
+        "sha256": "b31143440d781571f40163097cc97dc21900ed38bf2c115d18dfd10cfa233063",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "0857f0ebfe50e95c138e1e66e827e19ad9516778",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_h265.ko",
+        "sha256": "96edcc96400f861ec1d5d9463c859d729547ff332269613621a42691f80b4756",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "1b4eacc2f44fd1084077de8756e5a9d20368c7f9",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_h265_fb.ko",
+        "sha256": "d1327d83c5a957c3917ded53b47d9842fe0c4e2c46f4983bbf558c17349b0cfb",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "f41adc42b9fb8ddeb137f6cc952a38c243df2f9b",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_h265_fb_v4l.ko",
+        "sha256": "0cf4634540882253fda0c298565a93898c6d72df0b22b4cf8c3beb051628551f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "1dd3c83e1848ec5bec5d139708d5170f4c1940ad",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_h265_v4l.ko",
+        "sha256": "c4bf9899b0c5a7038408763fbb07eb2078cc6c0235e959ab135067f67b114e40",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "46d3302daf3b24b27f5609b6a8cb4ebbb5e9945a",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mavs.ko",
+        "sha256": "8951084a95cb51ac7aaf8ae392e5d7fe14cbb262d946c70f8c8481d7ff731703",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "9b1e60ec100bad433a2e23c8af9810a4fee4adae",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mavs_v4l.ko",
+        "sha256": "7ff6e21a5119a5d1eea2721ad94dee30a0c3710dfc3c631810c4e90b76ee5447",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "fef12322cb37179e656c21a7d845cd6841a517a4",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mh264.ko",
+        "sha256": "117375494a8f1fe1a5b58d3f92a580c4f459d4c6d9d3e56562d3d742965db480",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "f517cc9178ba8e60876222e8ec842af5dbd5d408",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mh264_v4l.ko",
+        "sha256": "463e3f858671237d5d9253343d8a1a9723f1464d4920aa85ebde71cfa75ff9d3",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "57ae5f5f7cbf06949612fb4db72eab5b98b50305",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mmjpeg.ko",
+        "sha256": "548a04792d622427f7cb787267a75e38d9f10099376dc05d65ff2fb3e6247a88",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "5f15514c43ec18c15ad38bcdc15fe1ea5c253097",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mmjpeg_v4l.ko",
+        "sha256": "fd16d31699a913713820283a3cdd74c8ef5235721eda8ae7473128c00ebd8911",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "c0b5b9f64fb67674dfe4ccf370be703a55370f36",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mmpeg12.ko",
+        "sha256": "6493d03302d21378a4d140f8dc20ab4e2464c8769ad091307e86df7c0293261c",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "b79209ad39c3a496e79404870914b799863abd21",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mmpeg12_v4l.ko",
+        "sha256": "0ecac92e99fbbe09ebb578383eeeeb2e469f6ef1270fdd780532d5a9bd38a259",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "39e4eade316afadec386dd329e26f1502ca7173b",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mmpeg4.ko",
+        "sha256": "285e87866fbcbbe190a17d42b3e75bbcabc9d3fc7db184888a9566e2df5f4b6b",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "582cee7e5a82e393ceddc84f4f48873b79982102",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_mmpeg4_v4l.ko",
+        "sha256": "aaf59ab6bf5badfb6d069798b710b6ef2f9a986576ace0145deffa362631491b",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "9df8484be4ca8cddbd063c3b73cfc2852397463a",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "amvdec_ports.ko",
+        "sha256": "2653e4b0bb44ff68a5210aded6f5aae5ed2a57488108682b066ca4a076d72426",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "bb5081da47e551e27c9c7bc6c583df224dd237db",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_vc1.ko",
+        "sha256": "f224512ec6df3e08aa7266120a834d3e0b99f3f909e0666d352f866c8d8421d5",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "a82a19a355639ce016bd7d3bfccfd80d1dfbf158",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_vc1_v4l.ko",
+        "sha256": "54383a3a1d00dd22dc90a78441982fe7c61edf8962e6f8b2f7e4a4654de9f340",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "fb298ef5bb8264d03b42de0d389f0692ff846a71",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_vp9.ko",
+        "sha256": "57561e012d2d36b4792f98b562b927fcb11ef27ea79ac8fc17ecdcf5dbbe41c5",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "37c51c1e79e9049d39d3411435b3eeba952b1893",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_vp9_fb.ko",
+        "sha256": "9e57c3a4a4b8e27633fdd0c95e73b9ab2f52bef68bc2f4fefe8fc2b8022f34f1",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "97ba23f9a142b54c10fdddf7ceef4cb4ca525221",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_vp9_fb_v4l.ko",
+        "sha256": "6451d529c39bdb4ff22b65cb67332bced4dc67cbf5466ddbe103c3543af9aa0d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "810e4a8c9863277e77705d619d04b6a0e6884328",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvdec_vp9_v4l.ko",
+        "sha256": "14cda5b397f3b8b653f5211abbbcd27f28cce1f206a0320d422f989fc8aaf51d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e3b1a4b2e292d69772d85e0ec1831fc1cc64edc7",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "amvenc_multi.ko",
+        "sha256": "2a39a33012edfc4009418fbb0b9e81024600aadd0bacb0781542e4902513a699",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e0167ecd204b0b60ab384e9ee4ae40a0249510c3",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "btmtk_usb.ko",
+        "sha256": "7423ebeac25cff53db337ca2143113365a714dd1ea90ae9eb2ae58e437658de6",
+        "signature_trailer": false,
+        "srcversion": [
+          "31C2EB45133C0D462FF6926"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "f0efe79c7bcbdcf928854f15d47adf97efbd0f40",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "cfg80211.ko",
+        "sha256": "fd36ee3c03169cb2a5a93a897ccff6c7f142e60a88739b3d02aec77292a8b98c",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3462e69f36dcd47dee72ec6aabbe13845b4a9a87",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "AMLOGIC"
+        ],
+        "name": "cuva_hdr_alg.ko",
+        "sha256": "65d81c1a97c1ed6913ed26e851abe422fee0df694d431bb2709b0d24f96dea2d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.192-android14-11-g111d38ff6d7b-ab19762 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "73625970d868bce65aad141a887286594e28b7ee",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL",
+          "GPL",
+          "GPL",
+          "GPL"
+        ],
+        "name": "decoder_common.ko",
+        "sha256": "582ce80a6d840c4160adc0a723a79927ffe53d96a6d6bd5c9ee54df1c14bdbf9",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3c3faf46ce6d99fe8a651557f621250c85b931d9",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "dwc_otg.ko",
+        "sha256": "7e046cdd33e0335178a4d4b25b5a13facf4a6dfb787c62d426fb03ad587f612e",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "434b2375304081c0ea2ec655ff6b6ef3f725ee96",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "dwmac-dwc-qos-eth.ko",
+        "sha256": "7ca4fcb96ad85a739946bb02b0f720e598a49d7b458a01ccc3a2472e3f738195",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "b726303bc1fc2e0580c902617a1f83c518449095",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "dwmac-meson.ko",
+        "sha256": "1a25c1ee8e771372e84f8466b8d60721e132d245914fe42d3a20b20595a96c86",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "5c930f71245f408fa3d0ceedf3d4ec77b5a27212",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "dwmac-meson8b.ko",
+        "sha256": "b0a7a68a3d1bd703751e6401c6c650a5c7f2d35aabafa58eba10db12423dbe7d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e3f2e689d0be380c7d81539880200db149b7035d",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "encoder.ko",
+        "sha256": "eeb4d95f2fa595834085485c8ca1167582546a1e3208110023b647bea760c17c",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "0d2fe5dd86394ffcde9919ba67362acc5f1c8721",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "encoder_common.ko",
+        "sha256": "2c86f78883fb87259fa502c8c3de488ff7dcf5cd0b4305b133328722824d35f4",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "33e66b193caab5bd1a7c807785b5eedec9950323",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "firmware.ko",
+        "sha256": "629c67bf46af6e70055f3e40f6af97b3f282f11cfc228c67a75b0683681eea0a",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "6f22fbbbe9a91c39329171d740730273ca1238c3",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "AMLOGIC"
+        ],
+        "name": "hdr10_tmo_alg.ko",
+        "sha256": "fca1f1203bfd32ef5fbb5129cb0f4b53ba848f745966d6e8414832854856aa0d",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.192-android14-11-g111d38ff6d7b-ab19762 SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3504ece70981df4c960eef3964d5148040a9efc7",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "i2c-dev.ko",
+        "sha256": "536c00b5102d86ed29af68b3798e875a5ff3699dc0b139f5c01f71d5efce29c2",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "95931ff3ae98cfb5b2667ea1b38d960252ef9905",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "jpegenc.ko",
+        "sha256": "f599f8dc357f20e2fef81613561d5886af099036765197a7e7c815e39208f32e",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "ab0519dbc53919ad4c4e04b1f15104dec3b25fc3",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "leds-gpio.ko",
+        "sha256": "9efeda9e40be9c1051fa7a3636cd56dbbef8c2fcfbc996cc3b9a21ce2c67e7e5",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "eb488bce39e1271880a6a5eb57d89890a78fe737",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "leds-sk9822.ko",
+        "sha256": "731eecfac5b250f5fdd365c150b570f422dd2839abe536f509b275bc7dce8f17",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "29d739c44f93600b983c40eb9dece8518925b269",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "mac80211.ko",
+        "sha256": "912fdb859571fd241d55bf9d32ba5e463594fd6e1218f2f1ba68ed377c2aceed",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "ff2a7ea07c5174f64ab4e0c455776467099fc3ad",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "mali.ko",
+        "sha256": "7be7923cb9c9621e70d59aa6b4c5208cd3f30f6ac4f4018950757c437ab9f555",
+        "signature_trailer": false,
+        "srcversion": [
+          "339ADCE6C3A67637F0AE807"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "1d33d6dcd8c7b79078f23364fd4450b055a8697d",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "mdio-mux.ko",
+        "sha256": "bcec374667ac927286d96468fc235d4095278fffcacb1449388b7d6ed70f547c",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "c9d931fde71be341c5a90e0616410cbaca252455",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL",
+          "GPL"
+        ],
+        "name": "media_clock.ko",
+        "sha256": "1489aec62b9e2989b898640ecc6baf7063b1754716dcd4dacd61f7e7b4aef52b",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "4cfcbbc703e852a426e910bf94acca9ea8955b67",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "media_sync.ko",
+        "sha256": "64c6a2d953d429dfb7a45868bdc95293d78a12df525227fea818e12085072f67",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "52406aa17223b42d8cf91e12b0abce1983f62898",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "mem_debug.ko",
+        "sha256": "e8702ef320d5d968a0a735d397c8f435800177c015b4c5b363a117d7ddc53f2f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3b29982f994c2f44609743b21f05f8cbd5966374",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "memalloc.ko",
+        "sha256": "13bb1c8ea37db5643ae40c1ddb6f2040c9890229cdf37070474999c4019979c2",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "503963de22ec032234f2e358dc8e8d6f7eeedfaf",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "ntfs3.ko",
+        "sha256": "3efa05a4ab08adf99d56d970c36b8ab8a40005cb7e8769075fc26d8283562890",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "1854644c6553f044a04d553c5f12b188cb504ad3",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "pcs_xpcs.ko",
+        "sha256": "fd22e95e289cc6d85116ad9639a76f963cacb4efd1e9b1614df3a56ebe54fcfe",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "2b81f73a3701c1473eea5dc314d969da9e231cfe",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "protected_memory_allocator.ko",
+        "sha256": "298bbf392b688cb717393cc3a91a0083c45ef6873210abc927741dd1c219c3a8",
+        "signature_trailer": false,
+        "srcversion": [
+          "78A76BB4CEBE11D576DBB1D"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "8f09992b82a92c2efe1ef70e69cafd1d5cd21f3e",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "pts_server.ko",
+        "sha256": "11b70fd9db44fe511b0f393de5d0d64d8cbd365fa0819615f4bfb67879748795",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "df97556efc6ee9f3a543cdb0bd6462a0f85c70da",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "rtk_btusb.ko",
+        "sha256": "8743211f45ebd358422be8620548ff5ae304b53dc3b31d6386ec47db0327d6f5",
+        "signature_trailer": false,
+        "srcversion": [
+          "85E9971BC78D6E3F1B87322"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "c0ebec588b892659a87ba1309985a123fec11206",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "rtkm_s.ko",
+        "sha256": "6135235f631430439171378c4f122d3104e93fc44e074ac326d66bf46350679e",
+        "signature_trailer": false,
+        "srcversion": [
+          "6226CA69160CB028746743A"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "e21f6d598a0017074aaa8fb21f3c56b9a6397ea2",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "sdio_bt.ko",
+        "sha256": "16ea441d98ef95f7b88e66300572bc27b9893f3e214ff8a85b48fd622993fa0f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "bd55e1412b1424d40d41649474f2e99d50ff3809",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "sha1-ce.ko",
+        "sha256": "e99e5a7f36e4957cde46c24cc8cac5c681a2f0e1f30d74cd48ae8e4d9fc26490",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "51b18ab0e9aa773d403c447ef05d0002c6df2aff",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "snd-aloop.ko",
+        "sha256": "d6041d9c94faee274349383f1f08556d39e47bc10011a662e983f394df4d37b0",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "c441d07830d13410e91a319b3bb95eb324bb83c5",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "stmmac-platform.ko",
+        "sha256": "c397d435b8c11011006c408aff972f1b8e3866432b0b21b88f0e2dc927604e81",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "61cc3d293641390df5b172a66f183a45b32ca85e",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "stmmac.ko",
+        "sha256": "a620296ca5836faa2a05095850acd02e8a0b2d1b2fd3eda88beb9b2415dab0b5",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "ae0a9b88130117059f29b2b48999202a2f107352",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "stream_input.ko",
+        "sha256": "8b52c054dea65e58bd25f2b016c9fb77079c67124895a71e94993adf0ba62a82",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "80ebc20f38e0d18a4e3db77162c921aa2aafb1b8",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "system_heap.ko",
+        "sha256": "ae5ee65abe51277f3b74a45b4c7da32aa3ec84342074a3233b52d83564250896",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "f385f119d5ea36b9f164a6ed9f51264f2142ee9e",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL v2"
+        ],
+        "name": "user_fault.ko",
+        "sha256": "bd36a336a972c041be92137a1e75e86dfb906353b2b4a621177b128f856c86e9",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "b4e0d6ebfb76024dc523cff5ed0efff8ede60792",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "v4l2-async.ko",
+        "sha256": "2859487c586b00205b7763a1dd7d02ffd3110ea39146b23dda3f3dc141380026",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "3afa97e47efbe0abdf6f5a581b0cd368cca6de0e",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "v4l2-fwnode.ko",
+        "sha256": "36b3ac30dc1cea9e1fe19c4686937380b5d3ec2fa177f43f124f49d3f8041412",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "9efe08212202fdb5826104107e8a59135f2ba689",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "vc8000.ko",
+        "sha256": "e9ee9ad9a8529977086bfdea53516b35df042450da4e8885a38633d73bac2cd1",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "a22bcd9086506211a0a5cfaa4b17d3e5924c1338",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "video_framerate_adapter.ko",
+        "sha256": "12252f8df26b4e9e710ad484fdc7c4542fa96216bdace3e7ad11afc0f6efdd1a",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "8e1a9b65a846a1f239574125c0268d04dc3c2054",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "videobuf-vmalloc.ko",
+        "sha256": "913dfb67b08b054eadc4110692d823b6922c80dd3e92cb599af7d9e35b431b7f",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "7616a9d6f0fd882dd04ff4a7cdf759cccf3fbf25",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "vpu.ko",
+        "sha256": "32e30c0f0f4ec0f99c9fcf9f42443bb591a3d560e4f07873d4c55108607282d2",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "888fe75d477a0ff085838931ea0d5881241f3f9a",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "w1u_bt.ko",
+        "sha256": "72394344c4f2c2f4c9aaa33b6c47c84b6f56fe55f73b2998454edb2f3e8f1d2c",
+        "signature_trailer": false,
+        "srcversion": [
+          "C8D5CB268D6AC05AC6C7753"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "554a40bcddbc47d6422be616a518cd4f5ca274f9",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "w2l.ko",
+        "sha256": "0e9ce72e8878d34d7188639c3e4544d7f6a7d4171a3611b12542111afe8a8d16",
+        "signature_trailer": false,
+        "srcversion": [
+          "1B2C8EE08E3893D45479F91"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "15f037724f32a61e3b5a28b5ce2ca823522c1330",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "w2l_bt.ko",
+        "sha256": "b931860bfb3e75e93647039dd0c6ba2d76851ad036604202df61a8458f625755",
+        "signature_trailer": false,
+        "srcversion": [
+          "8062E24017B83394F5C287A"
+        ],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      },
+      {
+        "build_id": "c88884c1b9d6f73c96ad1533717be431f8a341e3",
+        "gki_14657224_comparison": "absent_from_gki_archive_by_name",
+        "license": [
+          "GPL"
+        ],
+        "name": "w2l_comm.ko",
+        "sha256": "14e884dd2a3edd32a263a21284e424e84d0dfdd4e2c3b96eca38828d347e09b1",
+        "signature_trailer": false,
+        "srcversion": [],
+        "vermagic": "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64"
+      }
+    ]
+  },
+  "scope": "Modules in verified stock OTA 15640252",
+  "signed_recovery_trial": {
+    "archive_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+    "platform_ramdisk_sha256": "b4488ec04bec9f8019b0767360bac83dee6bad82496ca748cac5e0938d02ebe2",
+    "prepared_vendor_boot_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703",
+    "preserved_exact_platform_ramdisk": true,
+    "rom_archive_bundles_no_stock_boot_or_module_images": true
+  },
+  "source_manifest_sha256": "5e5ec3a1e82e9883da4e572132bad06114fe221808863f60b312fadde1351339",
+  "stock_input_sha256": {
+    "odm.img": "94cdfd27e14f3662f96217f127206e0bb44ec8f3e33e4a7943916c6a8c91712f",
+    "odm_dlkm.img": "0080ce969cbc049126ba152bf149a049c72169de7fe52db63c557e9681dcb8ad",
+    "system_dlkm.img": "b03ab6a657562aaace24842fd0b9b6c85481e80bf04de102d5862d0350ef3ea7",
+    "vendor.img": "852f34c0aafaf28b4d56c39f715fa553bdd9a05ad487446c9e38d9e9318f0562",
+    "vendor_boot.img": "c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a",
+    "vendor_dlkm.img": "0cea6c50a18794ae6aa8c97d84ee73aee90c5d39de5a532879b869bdd5e45f96"
+  },
+  "summary": {
+    "odm": {
+      "comparison": {},
+      "count": 0,
+      "licenses": {},
+      "vermagic": {}
+    },
+    "odm_dlkm": {
+      "comparison": {},
+      "count": 0,
+      "licenses": {},
+      "vermagic": {}
+    },
+    "system_dlkm": {
+      "comparison": {
+        "identical": 15
+      },
+      "count": 15,
+      "licenses": {
+        "Dual BSD/GPL": 3,
+        "GPL": 12
+      },
+      "vermagic": {
+        "5.15.196-android14-11-g3d26c188ef7e-ab14657224 SMP preempt mod_unload modversions aarch64": 15
+      }
+    },
+    "vendor": {
+      "comparison": {},
+      "count": 0,
+      "licenses": {},
+      "vermagic": {}
+    },
+    "vendor_boot_platform_ramdisk": {
+      "comparison": {
+        "absent_from_gki_archive_by_name": 52
+      },
+      "count": 52,
+      "licenses": {
+        "Dual BSD/GPL": 2,
+        "GPL": 14,
+        "GPL v2": 29,
+        "GPL v2 + Dual BSD/GPL + Dual BSD/GPL": 1,
+        "GPL v2 + GPL": 1,
+        "GPL v2 + GPL + GPL": 1,
+        "GPL v2 + GPL + GPL + GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL + GPL": 1,
+        "GPL v2 + GPL v2 + GPL + GPL + GPL v2 + GPL": 1,
+        "GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL v2": 1,
+        "GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL v2 + GPL v2": 1
+      },
+      "vermagic": {
+        "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64": 52
+      }
+    },
+    "vendor_boot_recovery_ramdisk": {
+      "comparison": {},
+      "count": 0,
+      "licenses": {},
+      "vermagic": {}
+    },
+    "vendor_dlkm": {
+      "comparison": {
+        "absent_from_gki_archive_by_name": 108
+      },
+      "count": 108,
+      "licenses": {
+        "AMLOGIC": 2,
+        "Copyright (C) 2015 Amlogic, Inc. All rights reserved.": 1,
+        "GPL": 82,
+        "GPL + GPL": 1,
+        "GPL + GPL + GPL + GPL": 1,
+        "GPL v2": 19,
+        "GPL v2 + GPL v2": 1,
+        "GPL v2 + GPL v2 + GPL": 1
+      },
+      "vermagic": {
+        "5.15.192-android14-11-g111d38ff6d7b-ab19762 SMP preempt mod_unload modversions aarch64": 2,
+        "5.15.196-android14-11-g0f5f1e32f6f4-ab21793 SMP preempt mod_unload modversions aarch64": 1,
+        "5.15.196-android14-11-g570709ea67dc SMP preempt mod_unload modversions aarch64": 105
+      }
+    }
+  },
+  "vendor_corresponding_source_verified": false,
+  "vendor_distinct_files": 158,
+  "vendor_distinct_files_with_gpl_family_declaration": 155
+}

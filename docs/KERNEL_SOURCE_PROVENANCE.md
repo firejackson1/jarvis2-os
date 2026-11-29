@@ -147,6 +147,67 @@ printf '%s  %s\n' bd32e56bf00b630e29ac79ec398622781c244375ead25066d2d22f6d5be118
 printf '%s\n' "$work/gki-14657224-source.tar.gz"
 ```
 
+## Stock kernel modules and vendor source boundary
+
+All 15 signed ARM64 modules in the verified stock `system_dlkm` match
+Google's build 14657224 staging archive byte for byte, including their
+signatures. The Google archive contains 58 distinct module names in flat
+and directory-preserving layouts. These stock modules share the core GKI
+release and its pinned source manifest.
+[Google GKI module staging archive](https://ci.android.com/builds/submitted/14657224/kernel_aarch64/latest/raw/system_dlkm_staging_archive.tar.gz)
+[Module inventory and image pins](../manifests/15640252-stock-module-provenance.json)
+
+The same OTA has 108 vendor modules in `vendor_dlkm` and 52 in the
+`vendor_boot` platform ramdisk. Two files appear byte-for-byte in both
+places, giving 158 distinct vendor-side files. The Google archive has none
+of their names. The embedded module declarations include GPL-family strings
+on 155 distinct files and Amlogic-specific strings on three. These strings
+describe the observed ELF metadata. The vendor corresponding source and
+redistribution review remain open.
+
+The exact signed Recovery trial reconstructs the platform ramdisk from the
+recipient's verified stock OTA. Preflight preserved that ramdisk byte for
+byte, including all 52 modules. The trial ROM ZIP carries no stock boot,
+vendor boot or module partition image.
+[Local Recovery reconstruction](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)
+
+To verify the 15 GKI module matches, use the `system_dlkm.img` from
+the verified [stock OTA extraction](STOCK_FOUNDATION.md). Set `stock` to the
+absolute path of that extraction. Use Bash, Python 3, curl and EROFS tools.
+
+```bash
+set -euo pipefail
+umask 077
+work=$(mktemp -d)
+archive="$work/system_dlkm_staging_archive.tar.gz"
+curl --fail --location --output "$archive" \
+  'https://ci.android.com/builds/submitted/14657224/kernel_aarch64/latest/raw/system_dlkm_staging_archive.tar.gz'
+printf '%s  %s\n' 8ee19e9b6ec5915df1f97748ab039762a05705dccd6e848bf3c3f3a3842429bd \
+  "$archive" | sha256sum -c --strict -
+mkdir "$work/stock"
+fsck.erofs --extract="$work/stock" "$stock/system_dlkm.img"
+python3 - "$archive" "$work/stock" <<'JARVIS2_GKI_MODULES'
+from hashlib import sha256
+from pathlib import Path, PurePosixPath
+import sys
+import tarfile
+
+archive, stock = map(Path, sys.argv[1:])
+published = {}
+with tarfile.open(archive, "r:gz") as tar:
+    for member in tar:
+        path = PurePosixPath(member.name)
+        if member.isfile() and path.parent == PurePosixPath("flatten/lib/modules") and path.suffix == ".ko":
+            assert path.name not in published
+            published[path.name] = sha256(tar.extractfile(member).read()).digest()
+local = [p for p in stock.rglob("*.ko") if p.is_file() and not p.is_symlink()]
+assert len(published) == 58 and len(local) == 15
+for p in sorted(local):
+    assert sha256(p.read_bytes()).digest() == published[p.name], p.name
+    print(f"{p.name}: OK")
+JARVIS2_GKI_MODULES
+```
+
 ## Remaining distribution gates
 
 - Exact source and build recipes for the retained vendor modules are still

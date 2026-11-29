@@ -32,6 +32,10 @@ apply independently.
   every tracked blob and verify the matching generated configuration.
   Add the archive to the private trial delivery and recheck all 42 files.
   [Kernel source delivery](../manifests/148a63d-gki-source-delivery.json)
+- [x] Match all 15 signed stock GKI modules to the pinned Google staging
+  archive. Inventory the 158 distinct vendor-side module files and verify
+  that the trial reconstructs its vendor module ramdisk from local stock.
+  [Stock module provenance](../manifests/15640252-stock-module-provenance.json)
 - [x] Verify and stage the 18 selected native source trees and the two WebView
   source inputs against r2. The rest of the ROM source and rights review stays
   open. [Userspace source review](USERSPACE_NOTICES.md#selected-native-source-materials-for-neutral-r2)

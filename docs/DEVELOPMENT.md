@@ -2802,3 +2802,13 @@ without private scripts, server access or an AI operator.
   [GKI source delivery](../manifests/148a63d-gki-source-delivery.json).
   All 232 host tests and eight Java checks passed. Kernel image equality,
   vendor-module source correspondence and hardware qualification remain open.
+
+- Compared the six pinned stock OTA inputs with Google's build 14657224
+  module staging archive. All 15 signed stock system modules matched
+  the published bytes. A fresh replay of the documented command passed.
+- Inventoried 158 distinct vendor-side module files and their embedded
+  declarations. The signed Recovery trial kept the stock platform
+  ramdisk and all 52 early modules byte-identical during local assembly.
+  [Stock module provenance](../manifests/15640252-stock-module-provenance.json).
+  All 232 host tests and eight Java checks passed. The GKI source
+  evidence leaves vendor module source and redistribution review open.
