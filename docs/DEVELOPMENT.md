@@ -2982,3 +2982,13 @@ without private scripts, server access or an AI operator.
   [Recovery helper evidence](../manifests/148a63d-recovery-dmctl-startup.json).
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
   offline AVB fixture and the source privacy audit.
+
+## 2026-11-29 — Recovery shell installer access
+
+- Queried the exact signed Recovery shell trial policy with libsepol. The
+  ordinary shell cannot open mapper devices, inspect the persisted OTA
+  directory, or obtain `CAP_SYS_ADMIN` under this policy. The recovery
+  domain separately permits mapper access. Preserved the stock authentication
+  and non-debuggable defaults. [Static decisions](../manifests/148a63d-recovery-installer-access.json).
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.

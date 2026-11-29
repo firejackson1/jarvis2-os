@@ -1,0 +1,264 @@
+{
+  "format": 1,
+  "scope": "Static SELinux access for installer prerequisites in the exact signed Recovery shell trial",
+  "trial_zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "trial_vendor_boot_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703",
+  "trial_recovery_policy_sha256": "8c63502b8b213fbc3af3faffeec9b40fa798805003c7189d84c582e63ab7e8d0",
+  "recovery_prop_default_sha256": "c1ce1f3d2c54eba94edc21da0ebadd5ace288d3620d72049c523ed6cd11db91e",
+  "packaged_properties": {
+    "ro.adb.secure": "1",
+    "ro.secure": "1",
+    "ro.debuggable": "0"
+  },
+  "reference_adbd_source_revision": "8f1f33d623ca6cffd6c415b43b317fd274660601",
+  "packaged_path_labels_checked": {
+    "/dev/device-mapper": "u:object_r:dm_device:s0",
+    "/dev/block/dm-[0-9]+": "u:object_r:dm_device:s0",
+    "/metadata/ota": "u:object_r:ota_metadata_file:s0"
+  },
+  "local_libsepol_version": "3.8.1",
+  "static_decisions": {
+    "shell": {
+      "u:object_r:dm_device:s0:chr_file": {
+        "getattr": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "open": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "write": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "ioctl": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:object_r:dm_device:s0:blk_file": {
+        "getattr": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "open": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "write": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "ioctl": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:object_r:ota_metadata_file:s0:dir": {
+        "getattr": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "search": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:object_r:metadata_file:s0:dir": {
+        "getattr": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "search": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:r:shell:s0:capability": {
+        "sys_admin": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      }
+    },
+    "recovery": {
+      "u:object_r:dm_device:s0:chr_file": {
+        "getattr": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "open": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "read": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "write": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "ioctl": {
+          "allow": true,
+          "denial_mask": 0
+        }
+      },
+      "u:object_r:dm_device:s0:blk_file": {
+        "getattr": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "open": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "read": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "write": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "ioctl": {
+          "allow": true,
+          "denial_mask": 0
+        }
+      },
+      "u:object_r:ota_metadata_file:s0:dir": {
+        "getattr": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "search": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "read": {
+          "allow": true,
+          "denial_mask": 0
+        }
+      },
+      "u:object_r:metadata_file:s0:dir": {
+        "getattr": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "search": {
+          "allow": true,
+          "denial_mask": 0
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:r:recovery:s0:capability": {
+        "sys_admin": {
+          "allow": true,
+          "denial_mask": 0
+        }
+      }
+    },
+    "adbd": {
+      "u:object_r:dm_device:s0:chr_file": {
+        "getattr": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "open": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "write": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "ioctl": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:object_r:dm_device:s0:blk_file": {
+        "getattr": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "open": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "write": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "ioctl": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:object_r:ota_metadata_file:s0:dir": {
+        "getattr": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "search": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:object_r:metadata_file:s0:dir": {
+        "getattr": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "search": {
+          "allow": false,
+          "denial_mask": 1
+        },
+        "read": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      },
+      "u:r:adbd:s0:capability": {
+        "sys_admin": {
+          "allow": false,
+          "denial_mask": 1
+        }
+      }
+    }
+  },
+  "hardware_execution_tested": false,
+  "ordinary_shell_qualifies_installer": false
+}

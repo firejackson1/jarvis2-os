@@ -405,6 +405,16 @@ still uses its original Recovery and `vbmeta.img`. The trial's fit uses a
 saved slot A capture, with fresh snapshot and hardware checks still pending.
 [Signed Recovery trial](../manifests/148a63d-recovery-shell-avb-trial.json)
 
+The shell trial is limited to authenticated shell diagnostics. Its exact
+policy denies the ordinary ADB shell permission to open the mapper control
+node and mapped block devices, search the OTA metadata directory, or use
+`CAP_SYS_ADMIN`. The recovery process has separate permissions. The
+trial retains `ro.secure=1`, `ro.debuggable=0` and `ro.adb.secure=1`.
+A successful shell or helper startup therefore leaves the writer's idle
+root Recovery and block-access requirements unfulfilled. The separate
+guarded RAM environment is the qualified read-only layout route to date.
+[Signed-trial access check](../manifests/148a63d-recovery-installer-access.json)
+
 A separate operator must qualify recovery transport and stage a reviewed native
 `dmctl` executable in recovery RAM or a supported existing location. Its exact
 path/hash is pinned by the capture. The writer does not stage that executable,

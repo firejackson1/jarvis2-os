@@ -387,7 +387,11 @@ publication by this policy decision alone.
 - [x] Replay the exact [trial recipient instructions](CANDIDATE_INSTALLATION.md#reproduce-the-private-recovery-shell-trial)
   from a fresh Linux host workspace. Verify the download set, local
   reconstruction and saved slot A fit against their pinned receipts.
-- [ ] Verify recovery entry, USB ADB/fastbootd, Android reboot and stock restoration paths.
+- [x] Verify the exact signed shell trial's mapper and OTA metadata policy
+  boundaries. Its ordinary authenticated shell lacks the writer access.
+  [Signed-trial access check](../manifests/148a63d-recovery-installer-access.json)
+- [ ] Verify recovery entry, USB ADB/fastbootd, Android reboot and an
+  independently qualified root transport for stock restoration.
 - [x] Document the exact verified-boot failures between writes and what
   remains unverified before Recovery. The `148a63d` and r2 audits each
   rejected all 126 mixed combinations.
