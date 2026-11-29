@@ -181,6 +181,21 @@ This verifies restoration through the modeled transport. Recovery re-entry,
 USB enumeration and restoration after a physical interruption still require
 an authorized hardware test.
 
+### Fresh capture through both dry runs
+
+The [capture-to-dry-run receipt](../manifests/148a63d-capture-to-dryrun.json)
+covers the signed `148a63d` trial and its packaged operator tools. The
+capture tool read about 2.36 GiB through a simulated Recovery transport
+backed by regular host files. It produced a fresh 1 MiB `super` prefix and
+seven restore files with the same hashes as the backing fixture.
+
+Native `lpdump` confirmed that the metadata views agreed. Preparation
+verified the seven candidate sizes, seven restore images and nine untouched
+stock references. The writer classified all seven targets as old in both the
+install and resumed restore dry runs. It created eight read-only mappings in
+the model and recorded one journal header. No partition writes were
+requested. A fresh device preflight and physical restoration remain open.
+
 ### Archived bootloader transport evidence
 
 On the unlocked slot A development unit, installed Recovery enumerated over

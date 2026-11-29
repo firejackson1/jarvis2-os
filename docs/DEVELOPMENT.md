@@ -1,5 +1,13 @@
 # Development ledger
 
+## 2026-11-29 — capture through rollback dry run
+
+- Ran the packaged capture, preparation, staging and writer tools with the
+  exact signed `148a63d` trial against a file-backed copy of the saved slot A
+  layout. All seven backups matched their fixture hashes. Both dry runs
+  matched all seven old targets and requested zero partition writes.
+  [Rehearsal receipt](../manifests/148a63d-capture-to-dryrun.json)
+
 ## 2026-11-29 — release source test
 
 - At `cc62bdd4232b`, `tools/test-host.sh` passed all 232 Python cases
