@@ -97,6 +97,10 @@ publication by this policy decision alone.
 ## 1. Capture and reproduce the current working state — next
 
 - [ ] Inventory installed APK versions/hashes, ROM fingerprints, active slot, RAM mounts, modules and live settings using read-only checks.
+- [x] Verify the current f38 slot A USB connection read-only and compare six
+  shipped apps and two factory modules with the signed recovery trial's
+  userspace. Distinguish actual app changes from generated DEX metadata.
+  [Read-only USB baseline](../manifests/148a63d-usb-runtime-baseline.json)
 - [ ] Identify every feature supplied by app updates/RAM patches rather than the booted ROM.
 - [ ] Map installed features to source, dependencies, licenses and reproducible build commands.
 - [ ] Preserve a coherent baseline and rollback artifacts on the build host; verify backups by hash.

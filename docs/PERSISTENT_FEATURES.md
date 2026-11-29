@@ -98,6 +98,14 @@ composition's 27 files are separate from the vanilla userspace.
   development-device installs. The public-preview animation is the neutral
   four-dot design. The branded animation remains in the private variant.
 
+The read-only USB comparison used booted f38 on slot A. Launcher, Setup
+Wizard and TV Settings base APKs and the two packaged ADB and Bluetooth
+APEX files match the signed 148a63d trial. TV SystemUI's DEX matches when
+the three generated build strings and dependent header fields are
+recomputed. Controls 1.1 and the Music session cleanup have actual bytecode
+changes and still need tests after a clean install of the trial.
+[Read-only USB baseline](../manifests/148a63d-usb-runtime-baseline.json)
+
 ## Feature evidence
 
 | Feature | Reproducible source/build state | Remaining release evidence |

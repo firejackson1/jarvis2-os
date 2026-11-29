@@ -2584,3 +2584,14 @@ without private scripts, server access or an AI operator.
   the seven journals. Jarvis2 installation and rollback remain unverified.
   [Trial delivery and rollback receipt](../manifests/148a63d-recovery-shell-trial-delivery.json).
   All 224 repository host tests and eight Java checks passed.
+
+- Compared six base APKs and two APEX factory files over authenticated
+  USB on the running f38 slot A build. Three APKs and both APEX factory
+  files matched the signed trial bytes. TV SystemUI also matched after
+  replacing three generated DEX strings and recalculating its DEX header.
+  Controls 1.1 adds the onboarding action, and the candidate Music
+  callback releases and clears its session before superclass cleanup.
+  The live Android shell remained at UID 2000 and SELinux enforcing.
+  The trial and current Recovery snapshot state remain unverified.
+  [Read-only USB baseline](../manifests/148a63d-usb-runtime-baseline.json).
+  All 224 host tests and eight Java checks passed.

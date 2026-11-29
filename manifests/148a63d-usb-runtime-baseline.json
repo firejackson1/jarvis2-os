@@ -1,0 +1,208 @@
+{
+  "active_slot": "_a",
+  "actual_feature_deltas_in_packaged_bytecode": {
+    "controls_onboarding_action_label_present_only_in_candidate": true,
+    "format": 1,
+    "music_candidate_releases_and_clears_session_before_super": true,
+    "music_live_onDestroy_single_return": true,
+    "new_runtime_behavior_verified": false,
+    "scope": "Observed old and signed candidate DEX signals for two actual source changes."
+  },
+  "apex_factory_files": {
+    "ADB": {
+      "candidate_factory_file_sha256": "20e2ebb5fc53511be5f41f68c0bb851c73a642c0bcbe3bb86cce26443d6467fc",
+      "factory_file_bytes_match": true,
+      "installed_factory_file_sha256": "20e2ebb5fc53511be5f41f68c0bb851c73a642c0bcbe3bb86cce26443d6467fc"
+    },
+    "Bluetooth": {
+      "candidate_factory_file_sha256": "bf45bc6064eac46d3b6c4ed81363caa565322a34ea778b3190fbce19f097110b",
+      "factory_file_bytes_match": true,
+      "installed_factory_file_sha256": "bf45bc6064eac46d3b6c4ed81363caa565322a34ea778b3190fbce19f097110b"
+    }
+  },
+  "authenticated_usb_shell_uid": 2000,
+  "base_apks": {
+    "Controls": {
+      "base_apk_bytes_match": false,
+      "candidate_base_apk_sha256": "bf1095343e624ca9d363b360b9e24b8dbfbc1ba8fdf24224e356a820b91c50ec",
+      "candidate_version": [
+        "1.1",
+        2
+      ],
+      "installed_base_apk_sha256": "5333c870c8754e264fbd633e41db47fc0d7bd2cda8ef8363ea4d3ae8a9621b30",
+      "installed_version": [
+        "1.0",
+        1
+      ],
+      "package": "app.jarvis2.remote"
+    },
+    "Launcher": {
+      "base_apk_bytes_match": true,
+      "candidate_base_apk_sha256": "ac585d5a0bb3c13c2ea346d052d1fa5140a6bb35bbe90a20002f776f92c03347",
+      "candidate_version": [
+        "2026.11.23",
+        8117
+      ],
+      "installed_base_apk_sha256": "ac585d5a0bb3c13c2ea346d052d1fa5140a6bb35bbe90a20002f776f92c03347",
+      "installed_version": [
+        "2026.11.23",
+        8117
+      ],
+      "package": "com.leanbitlab.ltvL"
+    },
+    "Music": {
+      "base_apk_bytes_match": false,
+      "candidate_base_apk_sha256": "4daa60710f0556d46a4f326ccfea7b78a131267a21b61a25de3d92d47d8d2cc7",
+      "candidate_version": [
+        "14",
+        34
+      ],
+      "installed_base_apk_sha256": "d7408f7be674b5f5cdfd8eb1635844296427e9679a8ca1d84ac014cb68a4208c",
+      "installed_version": [
+        "14",
+        34
+      ],
+      "package": "com.android.music"
+    },
+    "Setup Wizard": {
+      "base_apk_bytes_match": true,
+      "candidate_base_apk_sha256": "58bc26cec1b8e65ac460a9c63421a7679aab5246dd504c41fd2ffa273f3d12d7",
+      "candidate_version": [
+        "14",
+        5
+      ],
+      "installed_base_apk_sha256": "58bc26cec1b8e65ac460a9c63421a7679aab5246dd504c41fd2ffa273f3d12d7",
+      "installed_version": [
+        "14",
+        5
+      ],
+      "package": "org.lineageos.setupwizard"
+    },
+    "TV Settings": {
+      "base_apk_bytes_match": true,
+      "candidate_base_apk_sha256": "4e264cc9d09882df995177da98608b3002fdccfd90b3823eae04991c287bc5af",
+      "candidate_version": [
+        "1.0",
+        1
+      ],
+      "installed_base_apk_sha256": "4e264cc9d09882df995177da98608b3002fdccfd90b3823eae04991c287bc5af",
+      "installed_version": [
+        "1.0",
+        1
+      ],
+      "package": "com.android.tv.settings"
+    },
+    "TV SystemUI": {
+      "base_apk_bytes_match": false,
+      "candidate_base_apk_sha256": "36a566a72db51d9174cbc6f81c0ab6e17a5b1fb210e8a5aa87696b7ca950cc41",
+      "candidate_version": [
+        "14",
+        34
+      ],
+      "installed_base_apk_sha256": "3e43e56916482f2483842b6d7392a2b68a9ef4d1c487294bd9c2bea3f98a2e72",
+      "installed_version": [
+        "14",
+        34
+      ],
+      "package": "com.android.systemui"
+    }
+  },
+  "boot_completed": true,
+  "boot_unchanged_before_and_after": true,
+  "candidate_recovery_shell_trial_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135",
+  "clean_setup_or_new_candidate_runtime_verified": false,
+  "format": 1,
+  "live_capture_sha256": "b791ae71bcddaddfd991401cde7db178421f48e5bbba9cac5214a4b7842b279d",
+  "live_snapshot_state_verification_unavailable_in_ordinary_android_shell": true,
+  "matching_apk_count": 3,
+  "no_reboot_or_persistent_writes": true,
+  "nonmatching_apk_payload_differences": {
+    "Controls": {
+      "all_non_signature_zip_payloads_match": false,
+      "candidate_zip_payload_entries": 7,
+      "decompressed_changed_entries": {
+        "dex": [
+          "classes.dex"
+        ],
+        "manifest_or_resources": [
+          "AndroidManifest.xml"
+        ],
+        "other_members": [],
+        "signature_members": [
+          "META-INF/CERT.RSA",
+          "META-INF/CERT.SF",
+          "META-INF/MANIFEST.MF"
+        ]
+      },
+      "old_zip_payload_entries": 7,
+      "signed_apk_bytes_match": false
+    },
+    "Music": {
+      "all_non_signature_zip_payloads_match": false,
+      "candidate_zip_payload_entries": 184,
+      "decompressed_changed_entries": {
+        "dex": [
+          "classes.dex"
+        ],
+        "manifest_or_resources": [],
+        "other_members": [],
+        "signature_members": [
+          "META-INF/CERT.RSA",
+          "META-INF/CERT.SF",
+          "META-INF/MANIFEST.MF"
+        ]
+      },
+      "old_zip_payload_entries": 184,
+      "signed_apk_bytes_match": false
+    },
+    "TV SystemUI": {
+      "all_non_signature_zip_payloads_match": false,
+      "candidate_zip_payload_entries": 3249,
+      "decompressed_changed_entries": {
+        "dex": [
+          "classes.dex"
+        ],
+        "manifest_or_resources": [],
+        "other_members": [],
+        "signature_members": [
+          "META-INF/CERT.RSA",
+          "META-INF/CERT.SF",
+          "META-INF/MANIFEST.MF"
+        ]
+      },
+      "old_zip_payload_entries": 3249,
+      "signed_apk_bytes_match": false
+    }
+  },
+  "offline_candidate_preflight_sha256": "c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56",
+  "recovery_shell_or_live_snapshots_verified": false,
+  "running_build": "jarvis2.f38da52af274",
+  "scope": "Read-only Android USB baseline of the development box compared with selected 148a63d signed userspace files.",
+  "selinux": "Enforcing",
+  "tv_systemui_bytecode_comparison": {
+    "all_displayed_dex_lines_match_after_normalizing_paths_and_verified_build_metadata": true,
+    "both_internal_dex_signatures_and_checksums_verified": true,
+    "candidate_dex_sha256": "f1c7789b30f636780a17faf2d50e519987f5da9a24fc7f07177d16f428169893",
+    "dex_size_bytes": 9983076,
+    "differences_in_executable_instruction_bytes": false,
+    "format": 1,
+    "live_dex_sha256": "8506f80a055103e39e95ebae04d44172dd7bc662541cb06ad0b50705a9439686",
+    "native_runtime_or_clean_setup_verified": false,
+    "normalized_fields": [
+      {
+        "kind": "R8 source retrace digest",
+        "occurrences": 1
+      },
+      {
+        "kind": "generated ProtoLog class name",
+        "occurrences": 1
+      },
+      {
+        "kind": "R8 compiler mapping identifier",
+        "occurrences": 1
+      }
+    ],
+    "normalizing_fields_and_recomputing_header_reproduces_candidate_dex_exactly": true,
+    "scope": "Full TV SystemUI DEX byte comparison of installed f38 and signed 148a63d."
+  }
+}
