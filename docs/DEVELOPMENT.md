@@ -1,5 +1,22 @@
 # Development ledger
 
+## 2026-11-29 — vendor policy in the offline AVB assembler
+
+- Added the reviewed vendor payload to stock-template mode. The assembler
+  authenticates the original vendor and root binding before signing, then
+  checks the replacement's full partition hash and verifies the final chain.
+- Rehearsed the existing LCARS Recovery option using the archived userspace
+  and verified stock inputs. The five-image control and both six-image runs
+  passed. The two opt-in runs had identical output hashes. Comparing with the
+  control isolated vendor and its root descriptor. Both mismatched vendor
+  and root combinations failed verity checks.
+- The assembly test uses temporary software keys and archived userspace.
+  Strict platform policy integration, live Recovery and the installer
+  changes remain pending.
+  [Assembly instructions](AVB_IMAGE_ASSEMBLY.md#reproduce-the-vendor-policy-payload)
+- `tools/test-host.sh` passed 236 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — reproducible vendor policy payload
 
 - Added an unprivileged build command that applies the reviewed CIL delta to

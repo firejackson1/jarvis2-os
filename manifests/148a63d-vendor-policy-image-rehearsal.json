@@ -39,7 +39,9 @@
     "rebuilt_root_digest": "c4cd1277729277292a73eee3609388611eb1c894b77e254c9359aa48f1ff07d3",
     "rebuilds_byte_identical": 2,
     "updated_chain_passed": true,
-    "root_replacements": ["vendor"],
+    "root_replacements": [
+      "vendor"
+    ],
     "unchanged_root_descriptors": 28,
     "root_signing_key": "disposable_software_test",
     "mixed_root_vendor_pairs_rejected": 2,
@@ -56,5 +58,26 @@
   "shipping_policy_changed": false,
   "installer_supports_vendor_a_write": false,
   "live_vendor_hash_verified": false,
-  "hardware_boot_or_restore_tested": false
+  "hardware_boot_or_restore_tested": false,
+  "assembler": {
+    "mode": "stock-templates",
+    "stock_control_images": 5,
+    "opt_in_result_images": 6,
+    "repeat_assemblies": 2,
+    "default_control_chain_verified": true,
+    "opt_in_chains_verified": true,
+    "changed_outputs_vs_control": [
+      "vbmeta.img",
+      "vendor.img"
+    ],
+    "unchanged_lcars_vendor_boot_binding": true,
+    "only_changed_root_descriptor": "vendor",
+    "mixed_pairs_rejected": 2,
+    "archived_userspace_build": "148a63d",
+    "strict_userspace_controls_included": false,
+    "stock_control_report_sha256": "e2e0dbf2ce0ecbf8cf6167f8e72608b07312f6f1b760d3e29c8de0dff8d01ade",
+    "opt_in_report_sha256": "3388595be2b32fe298d269d5ddc64d55ed726963fb8a67d63061ccc750eec166",
+    "root_comparison_sha256": "9a8c852e31f82cdbd1674067feee56d874f63e6c2268b273b425698d09e01096",
+    "signing_keys": "disposable_software_test"
+  }
 }

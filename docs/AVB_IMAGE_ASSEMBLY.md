@@ -218,8 +218,20 @@ python3 tools/rebuild-vendor-policy-image.py \
 This produces a 79,581,184-byte raw filesystem. The change works with the
 matching platform, System Ext and Product controls from the
 [native strict policy replay](../manifests/148a63d-native-user-strict-replay.json).
-The AVB assembler and installer still use stock vendor. The rehearsal's AVB
-footer, signed root and rollback were tested separately on host files.
+In stock-template assembly, pass `--vendor-policy-payload /work/vendor.erofs`
+to include that exact payload. Keep the original `vendor.img` in
+`--references` so the assembler can authenticate the stock chain and use its
+vendor hashtree policy. The command adds a sixth output, `images/vendor.img`,
+and updates the root vbmeta vendor binding. It retains the existing LCARS
+Recovery option and the nine userspace property updates.
+
+Use the matching `fec` from the pinned
+[Google kernel build tools](../manifests/kernel-gki-14657224.xml), project
+`prebuilts/kernel-build-tools`, at `linux-x86/bin/fec`. Preserve its matching
+`lib64` runtime. The assembler pins the raw vendor payload, the `fec` tool
+and the complete 81,158,144-byte vendor output. The installer and rollback
+operator still cover seven targets. The six-image output is an offline
+assembly candidate.
 
 ## Evidence and limits
 

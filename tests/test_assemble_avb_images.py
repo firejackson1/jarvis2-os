@@ -42,6 +42,27 @@ class RawPayloadTests(unittest.TestCase):
   cmd=m.footer_command(Path('/tool'),Path('/image'),'system',100000,h,tree,[],object())
   for pair in [('--partition_size','100000'),('--salt','ab'),('--hash_algorithm','sha512'),('--rollback_index','7'),('--internal_release_string','keep'),('--fec_num_roots','2'),('--block_size','4096')]:self.assertEqual(pair[1],cmd[cmd.index(pair[0])+1])
 
+class VendorPolicyPayloadTests(unittest.TestCase):
+ def test_vendor_policy_payload_requires_reviewed_stock_and_payload_hashes(self):
+  import json
+  pin = json.loads((ROOT/'manifests/148a63d-vendor-policy-image-rehearsal.json').read_text())
+  stock = {'sha256':pin['stock_vendor_sha256'], 'bytes':pin['saved_geometry']['partition_bytes']}
+  with tempfile.TemporaryDirectory() as temporary:
+   path = RawPayloadTests().raw(Path(temporary)/'vendor.erofs')
+   with self.assertRaisesRegex(ValueError, 'stock vendor'):
+    m.vendor_policy_payload(path, dict(stock, sha256='0'*64))
+   with self.assertRaisesRegex(ValueError, 'reviewed vendor payload'):
+    m.vendor_policy_payload(path, stock)
+
+ def test_coherent_baseline_cannot_use_vendor_policy_payload(self):
+  from types import SimpleNamespace
+  args = SimpleNamespace(vendor_policy_payload=Path('/unused/vendor.erofs'),
+                         baseline_root_sha256='1'*64, output_root_sha256='1'*64,
+                         avbtool_source_sha256='1'*64)
+  with self.assertRaisesRegex(ValueError, 'stock-template'):
+   m.assemble(args)
+
+
 class StockPolicyTests(unittest.TestCase):
  def test_profile_rejects_bool_sizes_extra_keys_and_wrong_digest(self):
   import copy

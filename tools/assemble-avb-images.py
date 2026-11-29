@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Assemble three caller-verified raw EROFS payloads into a pinned AVB baseline.
+"""Assemble caller-verified raw EROFS payloads into a pinned AVB baseline.
 
 Offline only: no filesystem rebuild, install, slots or device access. Authenticate
 baseline, references, new payloads and tools independently. Root pins do not
@@ -42,6 +42,17 @@ def validate_raw(path):
  with PROFILE.ErofsMetadata(path) as reader:geometry=reader.geometry
  if path.stat().st_size!=geometry['filesystem_bytes']:raise ValueError('Raw EROFS length must exactly match its block geometry; no trailing bytes/footer')
  return geometry
+
+
+def vendor_policy_payload(path, stock_reference):
+ pin=PROFILE.json_unique((ROOT/'manifests/148a63d-vendor-policy-image-rehearsal.json').read_bytes())
+ if stock_reference!={'bytes':pin['saved_geometry']['partition_bytes'],'sha256':pin['stock_vendor_sha256']}:
+  raise ValueError('Vendor policy payload requires the reviewed stock vendor reference')
+ path=strict_file(path)
+ filesystem=pin['filesystem']
+ if path.stat().st_size!=filesystem['rebuilt_payload_bytes'] or PROFILE.digest(path)!=filesystem['rebuilt_payload_sha256']:
+  raise ValueError('Input does not match the reviewed vendor payload')
+ return path,pin['avb']
 
 
 def footer_command(tool,target,part,budget,header,tree,descs,avbtool):
@@ -208,6 +219,9 @@ def recovery_hash_for_root(avbtool, root_descriptors, stock, recovery, recovery_
 def assemble(args):
  for pin in [args.baseline_root_sha256,args.output_root_sha256,args.avbtool_source_sha256]:PROFILE.sha256_value(pin)
  stock_mode=getattr(args,'stock_templates',None) is not None
+ vendor_path=getattr(args,'vendor_policy_payload',None)
+ if vendor_path is not None and not stock_mode:
+  raise ValueError('Vendor policy payload requires stock-template mode')
  recovery_path=getattr(args,'lcars_vendor_boot',None)
  recovery_pin=getattr(args,'lcars_vendor_boot_sha256',None)
  if (recovery_path is None) != (recovery_pin is None) or (recovery_path is not None and not stock_mode):
@@ -226,8 +240,12 @@ def assemble(args):
   if not getattr(args,'stock_profile',None) or not getattr(args,'stock_profile_sha256',None):raise ValueError('Stock profile and SHA256 pin required')
   stock_profile=C.pinned_json(strict_file(args.stock_profile),args.stock_profile_sha256);validate_stock_profile(stock_profile)
  elif getattr(args,'stock_profile',None) or getattr(args,'stock_profile_sha256',None):raise ValueError('Stock profile requires stock-template mode')
+ input_directories=[]
+ if vendor_path is not None:
+  vendor_path,vendor_avb=vendor_policy_payload(vendor_path,stock_profile['references'].get('vendor'))
+  input_directories.append(vendor_path.parent)
  baseline_dir=args.stock_templates if stock_mode else args.base_images
- output=C.check_output(args.output,[baseline_dir,args.payloads,args.references,args.tool_tree]+([Path(policy_path).parent] if policy_path else [])+([args.stock_profile.parent] if stock_mode else []))
+ output=C.check_output(args.output,[baseline_dir,args.payloads,args.references,args.tool_tree]+([Path(policy_path).parent] if policy_path else [])+([args.stock_profile.parent] if stock_mode else [])+input_directories)
  keys=[strict_file(args.root_key),strict_file(args.system_key)]
  if any(ROOT.resolve()==p or ROOT.resolve() in p.parents or output==p or output in p.parents for p in keys):raise ValueError('User keys must stay outside repository/tool bundle and output')
  source=strict_file(args.tool_tree/'external/avb/avbtool.py')
@@ -235,6 +253,10 @@ def assemble(args):
  avbtool=C.load_module('jarvis2_assembler_pinned_avbtool',source);avb=avbtool.Avb()
  tools=args.tool_tree/'out/host/linux-x86/bin'
  required={name:C.regular((tools/name).resolve()) for name in ['fsck.erofs','avbtool']}
+ if vendor_path is not None:
+  required['fec']=C.regular((tools/'fec').resolve())
+  if PROFILE.digest(required['fec'])!=vendor_avb['fec_tool_sha256']:
+   raise ValueError('Vendor policy payload requires the reviewed fec tool')
  env=dict(os.environ,PATH=str(tools)+':'+os.environ['PATH'])
  images={part:strict_file(baseline_dir/(part+'.img')) for part in (('vbmeta','vbmeta_system') if stock_mode else (*PARTS,'vbmeta','vbmeta_system'))}
  if stock_mode:
@@ -242,6 +264,8 @@ def assemble(args):
   for part,item in dict(stock_profile['templates'],**stock_profile['references']).items():
    if images[part].stat().st_size!=item['bytes'] or PROFILE.digest(images[part])!=item['sha256']:raise ValueError('Stock template/reference does not match pinned profile')
  payloads={part:strict_file(args.payloads/(part+'.img')) for part in PARTS}
+ if vendor_path is not None:
+  payloads['vendor']=vendor_path
  baseline_hashes={part:PROFILE.digest(path) for part,path in images.items()}
  payload_hashes={part:PROFILE.digest(path) for part,path in payloads.items()}
  payload_geometry={part:validate_raw(path) for part,path in payloads.items()}
@@ -281,6 +305,8 @@ def assemble(args):
   if len(named)!=len(set(named)):raise ValueError('Duplicate named AVB descriptor')
   for d in descs:
    if getattr(d,'partition_name',None) in PARTS and (part not in ('vbmeta','vbmeta_system') or not isinstance(d,avbtool.AvbHashtreeDescriptor)):raise ValueError('Ambiguous changed-image descriptor role')
+   if vendor_path is not None and getattr(d,'partition_name',None)=='vendor' and (part!='vbmeta' or not isinstance(d,avbtool.AvbHashtreeDescriptor)):
+    raise ValueError('Vendor policy payload requires one root-bound vendor hashtree')
   active.remove(part);seen.add(part)
  collect('vbmeta')
  templates={}
@@ -293,7 +319,10 @@ def assemble(args):
  chains=[d for d in templates['vbmeta'][1] if isinstance(d,avbtool.AvbChainPartitionDescriptor) and d.partition_name=='vbmeta_system']
  if len(chains)!=1:raise ValueError('Exactly one root-bound vbmeta_system child is required')
  leaves={}
- for part in (() if stock_mode else PARTS):
+ baseline_leaves=('vendor',) if vendor_path is not None else ()
+ if not stock_mode:
+  baseline_leaves=PARTS
+ for part in baseline_leaves:
   footer,header,descs,_=parse(images[part]);trees=[d for d in descs if isinstance(d,avbtool.AvbHashtreeDescriptor)]
   if header.algorithm_type!=0 or header.rollback_index_location or header.flags or len(trees)!=1 or trees[0].partition_name!=part or trees[0].flags or trees[0].hash_algorithm not in ('sha256','sha512') or any(not isinstance(d,(avbtool.AvbHashtreeDescriptor,avbtool.AvbPropertyDescriptor)) for d in descs):raise ValueError('Unsupported leaf AVB footer policy')
   C.require_tree_geometry(trees[0])
@@ -301,6 +330,10 @@ def assemble(args):
   with PROFILE.ErofsMetadata(images[part]) as reader:
    if reader.geometry['filesystem_bytes']!=footer.original_image_size:raise ValueError('Baseline EROFS/footer geometry mismatch')
   leaves[part]=(header,trees[0],descs)
+ if vendor_path is not None:
+  root_vendor=[d for d in templates['vbmeta'][1] if isinstance(d,avbtool.AvbHashtreeDescriptor) and d.partition_name=='vendor']
+  if len(root_vendor)!=1 or root_vendor[0].encode()!=leaves['vendor'][1].encode():
+   raise ValueError('Stock vendor footer differs from the signed root binding')
  if stock_mode:
   for parent,parts in expected.items():
    for part in parts:
@@ -318,9 +351,11 @@ def assemble(args):
   input_files.append(recovery_path)
  distinct_files({str(i):path for i,path in enumerate(input_files)})
  output.mkdir(mode=0o700);(output/'images').mkdir();(output/'logs').mkdir()
- report={'status':'running','format':1,'mode':'stock-templates' if stock_mode else 'coherent-baseline','replaced_baseline_leaf_bytes_verified':not stock_mode,'userspace_property_policy_sha256':policy_pin,'stock_profile_sha256':getattr(args,'stock_profile_sha256',None),'device_modified':False,'hardware_root_trust_verified':False,'restore_tested':False,'ota_installer':False,'full_target_files_complete':False,'payload_content_intent_verified':False,'payload_metadata_intent_verified':False,'baseline_root_sha256':args.baseline_root_sha256,'output_root_sha256':args.output_root_sha256,'root_key_changed':args.baseline_root_sha256!=args.output_root_sha256,'baseline_image_sha256':baseline_hashes,'unchanged_reference_image_sha256':reference_hashes,'payload_image_sha256':payload_hashes,'partitions':{},'files':{},'tool_hashes':{name:PROFILE.digest(path) for name,path in dict(required,avbtool_python=source).items()},'limitations':['Caller must independently authenticate baseline, references, payloads and tools.','EROFS structure is checked; intended changed content and metadata are caller responsibilities.','Output root pin is not hardware trust, OTA or installation qualification.']}
+ report={'status':'running','format':1,'mode':'stock-templates' if stock_mode else 'coherent-baseline','replaced_baseline_leaf_bytes_verified':not stock_mode,'userspace_property_policy_sha256':policy_pin,'stock_profile_sha256':getattr(args,'stock_profile_sha256',None),'device_modified':False,'hardware_root_trust_verified':False,'restore_tested':False,'ota_installer':False,'full_target_files_complete':False,'payload_content_intent_verified':False,'payload_metadata_intent_verified':False,'baseline_root_sha256':args.baseline_root_sha256,'output_root_sha256':args.output_root_sha256,'root_key_changed':args.baseline_root_sha256!=args.output_root_sha256,'baseline_image_sha256':baseline_hashes,'unchanged_reference_image_sha256':reference_hashes.copy(),'payload_image_sha256':payload_hashes,'partitions':{},'files':{},'tool_hashes':{name:PROFILE.digest(path) for name,path in dict(required,avbtool_python=source).items()},'limitations':['Caller must independently authenticate baseline, references, payloads and tools.','EROFS structure is checked; intended changed content and metadata are caller responsibilities.','Output root pin is not hardware trust, OTA or installation qualification.']}
+ if vendor_path is not None:
+  report['unchanged_reference_image_sha256'].pop('vendor')
  if recovery_path is not None:
-  report['unchanged_reference_image_sha256']={name:sha for name,sha in reference_hashes.items() if name!='vendor_boot'}
+  report['unchanged_reference_image_sha256'].pop('vendor_boot')
   report['lcars_vendor_boot']={'bytes':recovery_path.stat().st_size,'sha256':recovery_pin,
                               'stock_sha256':reference_hashes['vendor_boot']}
  redactions={str(keys[0]):'<user-root-key>',str(keys[1]):'<user-system-key>'}
@@ -347,7 +382,8 @@ def assemble(args):
   values={}
   if policy:
    props={}
-   for part,path in payloads.items():
+   for part in PARTS:
+    path=payloads[part]
     with tempfile.TemporaryDirectory(prefix='properties-',dir=output) as work:
      run([required['fsck.erofs'],'--no-preserve','--extract='+work,path],'extract-properties-'+part+'.log')
      prop_path=strict_file(Path(work)/policy['build_prop_paths'][part])
@@ -360,10 +396,10 @@ def assemble(args):
   root_public=avbtool.RSAPublicKey(str(keys[0])).encode();child_public=avbtool.RSAPublicKey(str(keys[1])).encode()
   root_sha=hashlib.sha256(root_public).hexdigest();C.validate_root_policy(args.baseline_root_sha256,root_sha,args.output_root_sha256,args.allow_root_key_change)
   report['system_public_key_sha256']=hashlib.sha256(child_public).hexdigest();save()
-  for part in PARTS:
+  for part in payloads:
    target=output/'images'/(part+'.img');shutil.copyfile(payloads[part],target)
    run([required['fsck.erofs'],target],'fsck-'+part+'.log')
-   raw_bytes=target.stat().st_size;raw_sha=PROFILE.digest(target);header,tree,descs=leaves[part];budget=stock_profile['output_bytes'][part] if stock_mode else images[part].stat().st_size
+   raw_bytes=target.stat().st_size;raw_sha=PROFILE.digest(target);header,tree,descs=leaves[part];budget=stock_profile['output_bytes'][part] if stock_mode and part in PARTS else images[part].stat().st_size
    run(footer_command(required['avbtool'],target,part,budget,header,tree,descs,avbtool),'footer-'+part+'.log')
    if C.prefix_digest(target,raw_bytes)!=raw_sha or target.stat().st_size!=budget:raise ValueError('AVB append changed payload bytes or exact image size')
    _,new_header,new_descs,_=parse(target)
@@ -374,8 +410,13 @@ def assemble(args):
    new_tree=new_trees[0];C.require_tree_geometry(new_tree)
    fields=['salt','hash_algorithm','flags','fec_num_roots','data_block_size','hash_block_size','dm_verity_version','partition_name']
    if any(getattr(new_tree,key)!=getattr(tree,key) for key in fields):raise ValueError('Leaf AVB policy changed')
+   if part=='vendor' and PROFILE.digest(target)!=vendor_avb['footer_output_sha256']:
+    raise ValueError('Rebuilt AVB vendor image differs from the reviewed footer output')
    report['partitions'][part]={'raw_bytes':raw_bytes,'raw_sha256':raw_sha,'erofs_geometry':payload_geometry[part],'exact_prefix_verified':True,'partition_bytes':budget};save()
-  for part,changed,key in [('vbmeta_system',{'system','system_ext'},keys[1]),('vbmeta',{'product'},keys[0])]:
+  root_changed={'product'}
+  if vendor_path is not None:
+   root_changed.add('vendor')
+  for part,changed,key in [('vbmeta_system',{'system','system_ext'},keys[1]),('vbmeta',root_changed,keys[0])]:
    header,descs=templates[part];new=[]
    for descriptor in descs:
     value=copy.deepcopy(descriptor)
@@ -391,7 +432,7 @@ def assemble(args):
    target=output/'images'/(part+'.img');target.write_bytes(blob+b'\0'*(size-len(blob)));_,actual,actual_descs,_=parse(target)
    if (actual.flags,actual.rollback_index,actual.rollback_index_location,actual.algorithm_type,actual.required_libavb_version_minor,actual.release_string)!=(header.flags,header.rollback_index,header.rollback_index_location,header.algorithm_type,header.required_libavb_version_minor,header.release_string) or [d.encode() for d in actual_descs]!=[d.encode() for d in new]:raise ValueError('Signed descriptor/rollback/flag preservation failed')
   final=output/'final-reference-tree';final.mkdir()
-  final_images={**images,**{part:output/'images'/(part+'.img') for part in (*PARTS,'vbmeta','vbmeta_system')}}
+  final_images={**images,**{part:output/'images'/(part+'.img') for part in (*payloads,'vbmeta','vbmeta_system')}}
   if recovery_path is not None:
    final_images['vendor_boot']=recovery_path
   for part,path in final_images.items():(final/(part+'.img')).symlink_to(path)
@@ -412,7 +453,7 @@ def main():
  group=parser.add_mutually_exclusive_group(required=True);group.add_argument('--base-images',type=Path);group.add_argument('--stock-templates',type=Path)
  for flag in ['payloads','references','tool-tree','root-key','system-key','output']:parser.add_argument('--'+flag,type=Path,required=True)
  for flag in ['baseline-root-sha256','output-root-sha256','avbtool-source-sha256']:parser.add_argument('--'+flag,required=True)
- for flag in ['stock-profile','userspace-policy','lcars-vendor-boot']:parser.add_argument('--'+flag,type=Path)
+ for flag in ['stock-profile','userspace-policy','lcars-vendor-boot','vendor-policy-payload']:parser.add_argument('--'+flag,type=Path)
  for flag in ['stock-profile-sha256','userspace-policy-sha256','lcars-vendor-boot-sha256']:parser.add_argument('--'+flag)
  parser.add_argument('--allow-root-key-change',action='store_true');args=parser.parse_args();result=assemble(args);print(json.dumps({'status':result['status'],'files':result['files'],'hardware_root_trust_verified':False},indent=2))
 

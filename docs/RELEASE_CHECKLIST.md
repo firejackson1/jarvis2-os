@@ -292,6 +292,10 @@ publication by this policy decision alone.
   command and authenticated local stock input. Add a regression test for
   original SELinux labels and symlink modes.
   [Rebuild command](AVB_IMAGE_ASSEMBLY.md#reproduce-the-vendor-policy-payload)
+- [x] Add the reviewed vendor payload to stock-template AVB assembly. Reproduce
+  the six-image outputs twice, preserve the LCARS recovery binding and reject
+  both mismatched vendor/root pairs.
+  [Assembly rehearsal](../manifests/148a63d-vendor-policy-image-rehearsal.json)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.
