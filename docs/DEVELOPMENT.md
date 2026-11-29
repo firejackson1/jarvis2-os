@@ -2738,3 +2738,12 @@ without private scripts, server access or an AI operator.
   [Native configuration evidence](../manifests/148a63d-lineage-version-date.json).
   All 231 host tests and eight Java checks passed. The corrected archive
   rebuild and comparison remain pending.
+
+- Replayed the hosted build instructions from a Bash shell with nounset
+  inherited from the earlier checks. The old startup reached
+  `TOP: unbound variable` in Android's setup. A Bash subshell with
+  nounset disabled reached the pinned Jarvis2 product, userdebug
+  variant and LineageOS version. The parent retained nounset.
+- Updated both build guides and syntax-checked their exact recipe blocks.
+  All 231 host tests and eight Java checks passed. The startup rehearsal
+  ends at native product configuration before the full build targets.

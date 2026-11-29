@@ -97,7 +97,7 @@ Run from the Android source root after staging all reviewed inputs. Use the
 exact device-source revision and its commit time, rather than an automatically
 generated engineering username/time build number:
 
-```sh
+```bash
 release_revision=$(git -C device/onn/jarvis2 rev-parse HEAD)
 export BUILD_NUMBER="jarvis2.${release_revision:0:12}"
 export BUILD_DATETIME=$(git -C device/onn/jarvis2 show -s --format=%ct "$release_revision")
@@ -105,9 +105,13 @@ export SOURCE_DATE_EPOCH="$BUILD_DATETIME"
 export LINEAGE_BUILD_DATE="$(date -u -d "@$BUILD_DATETIME" +%Y%m%d)"
 export BUILD_USERNAME=jarvis2 BUILD_HOSTNAME=builder LINEAGE_BUILDTYPE=UNOFFICIAL
 export LC_ALL=C TZ=UTC
-source build/envsetup.sh
-lunch lineage_jarvis2-ap2a-userdebug
-m -j4 sign_target_files_apks target-files-package
+(
+  set -eo pipefail
+  set +u
+  source build/envsetup.sh
+  lunch lineage_jarvis2-ap2a-userdebug
+  m -j4 sign_target_files_apks target-files-package
+)
 ```
 
 The pinned Soong frontend reads BUILD_NUMBER and BUILD_DATETIME explicitly.
