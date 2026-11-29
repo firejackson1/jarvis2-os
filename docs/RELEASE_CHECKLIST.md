@@ -292,6 +292,10 @@ publication by this policy decision alone.
   Installed Recovery remains a separate gate. See the [layout and Fastbootd audit](PERSISTENT_FEATURES.md#installed-recovery-audit).
 - [ ] Obtain authorization for the exact slot A installation plan; never infer permission to modify slot B.
 - [ ] Test first boot/clean setup and upgrades using a suitable test device/data plan; do not wipe the owner's device automatically.
+- [x] Identify the denied ADB shell permission in the exact stock-derived
+  LCARS payload and build an offline unsigned test image with one policy
+  permission added. Preserve authentication and verify the partition fit.
+  [Installed Recovery ADB evidence](../manifests/148a63d-installed-recovery-adbd.json)
 - [ ] Verify recovery entry, USB ADB/fastbootd, Android reboot and stock restoration paths.
 - [x] Document the exact verified-boot failures between writes and what
   remains unverified before Recovery. The `148a63d` and r2 audits each

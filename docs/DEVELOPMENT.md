@@ -2543,3 +2543,12 @@ without private scripts, server access or an AI operator.
   tuner behavior still need hardware qualification.
   [Strict policy replay](../manifests/148a63d-strict-policy-replay.json).
   All 222 host tests and eight Java checks passed.
+
+- Traced the installed stock-derived Recovery shell failure to the missing
+  `adbd self:process setcurrent` permission. The exact LCARS candidate carries
+  stock `adbd`, policy, properties and init service configuration. Queried
+  the packed policy and built a private unsigned vendor-boot test image with
+  one policy bit changed. It preserves authentication and the existing root
+  boundary. Two repacks matched, and on-device shell behavior remains open.
+  [Installed Recovery ADB evidence](../manifests/148a63d-installed-recovery-adbd.json).
+  All 222 host tests and eight Java checks passed.

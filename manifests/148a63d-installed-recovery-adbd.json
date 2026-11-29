@@ -1,0 +1,171 @@
+{
+  "before_permissions": {
+    "adbd:adbd:process:setcurrent": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:init:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:recovery:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:shell:process2:nnp_transition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:shell:process2:nosuid_transition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:shell:process:dyntransition": {
+      "allowed": true,
+      "context_exists": true,
+      "denial_mask": 0
+    },
+    "adbd:shell:process:transition": {
+      "allowed": true,
+      "context_exists": true,
+      "denial_mask": 0
+    },
+    "adbd:su:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "shell:init:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "shell:shell:process:setcurrent": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "shell:su:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    }
+  },
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "decoded_rules_differ_only_by_adbd_self_setcurrent": true,
+  "device_contacted_for_offline_trial": false,
+  "exact_candidate_matches_stock_for": {
+    "adbd_sha256": "87ccc20cc92251dea4db9b8de21e04c4c96199f4eab31badab3a006fa39f223a",
+    "init_service_script": true,
+    "prop.default_sha256": "c1ce1f3d2c54eba94edc21da0ebadd5ace288d3620d72049c523ed6cd11db91e",
+    "required_normal_auth_and_non_debuggable_properties": {
+      "ro.adb.secure": "1",
+      "ro.debuggable": "0",
+      "ro.secure": "1"
+    },
+    "sepolicy_sha256": "4ee48e2831f4e2efda2192249a0cbf7750bc1290b953410158ff0d15bf62bcd5"
+  },
+  "format": 1,
+  "hardware_evidence": {
+    "installed_stock_derived_recovery_usb_enumerated": true,
+    "separate_guarded_ram_recovery_live_read_only_rehearsal_passed": true,
+    "shell_independent_adb_reboot_returned_to_android": true,
+    "shell_subprocess_reported_could_not_set_selinux_context": true
+  },
+  "policy_control_sha256": "8c63502b8b213fbc3af3faffeec9b40fa798805003c7189d84c582e63ab7e8d0",
+  "reference_adb_source_revision": "8f1f33d623ca6cffd6c415b43b317fd274660601",
+  "repack": {
+    "candidate_cpio_sha256": "5ef76de7a03b8eae1eac4af169dbd383d01e44a67ba00e7000f4348c556c1118",
+    "cpio_length_original_and_new": 26243584,
+    "exact_previous_candidate_vendor_boot_sha256": "c9cc31121ee165b5cc45adc85af500589d34cf9cbb4a7b6bed499e3212c7d65e",
+    "existing_recovery_cpio_records": 483,
+    "format": 1,
+    "modified_cpio_sha256": "4b307e5a6ba1b135d36354035b3e38313b9276b7a4df3e5465162feedc34e19b",
+    "only_changed_cpio_record": "sepolicy",
+    "policy_bit_changes": 1,
+    "repeat_unsigned_has_same_digest": true,
+    "unsigned_image": {
+      "android17_binary_verified": false,
+      "avb_signed": false,
+      "boot_tested": false,
+      "device_contacted": false,
+      "header_version": 4,
+      "image_bytes": 27183104,
+      "image_sha256": "8bf3d5ed48743ddf02ae81670f75d3ca80f8c31db483f2c75c669929ff6797f7",
+      "inputs_unchanged": true,
+      "partition_bytes": 67108864,
+      "protected_payloads_unchanged": true,
+      "ramdisk_sha256": "753da2293b0a9ee873186ece671176b8a70c6e3ca3348cc8dd047ce50283728a",
+      "recognized_header_fields_unchanged": true
+    }
+  },
+  "root_debugging_enabled": false,
+  "runtime_fix_verified": false,
+  "same_binary_length_and_single_policy_bit_diff": true,
+  "scope": "Offline diagnosis of the authenticated shell subprocess in the installed stock-derived recovery.",
+  "source_transition": "Recovery adbd in its ordinary domain calls setcon for u:r:shell:s0 in the subprocess before exec.",
+  "trial_image_shipped": false,
+  "unsigned_test_permissions": {
+    "adbd:adbd:process:setcurrent": {
+      "allowed": true,
+      "context_exists": true,
+      "denial_mask": 0
+    },
+    "adbd:init:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:recovery:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:shell:process2:nnp_transition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:shell:process2:nosuid_transition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "adbd:shell:process:dyntransition": {
+      "allowed": true,
+      "context_exists": true,
+      "denial_mask": 0
+    },
+    "adbd:shell:process:transition": {
+      "allowed": true,
+      "context_exists": true,
+      "denial_mask": 0
+    },
+    "adbd:su:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "shell:init:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "shell:shell:process:setcurrent": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    },
+    "shell:su:process:dyntransition": {
+      "allowed": false,
+      "context_exists": true,
+      "denial_mask": 1
+    }
+  },
+  "whole_policy_decode_rebuild_rejected_for_exact_trial": true
+}

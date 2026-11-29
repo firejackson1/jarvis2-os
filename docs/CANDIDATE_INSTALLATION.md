@@ -214,6 +214,16 @@ and Alpine inputs using the published recovery source and recipe. Both
 hardware dry runs kept eMMC read-only.
 [Guard v6 replay and ARM64 helper recipe](https://github.com/firejackson1/jarvis2-os/blob/fd1b5ba46717326c8d9ede4ee355dd70eced9078/replay/guard-v6/README.md)
 
+Installed stock-derived Recovery can enumerate and accept a reboot even when
+its shell subprocess fails. The exact LCARS ramdisk preserves the stock ADB
+configuration and policy, which denies the daemon's `setcurrent` request.
+An unsigned offline control adds that permission for the existing transition
+to the ordinary shell domain. The control preserves authentication and root
+settings. The guarded RAM Recovery is the path that passed the root-shell
+read-only rehearsal, and an installed-recovery shell fix needs hardware
+qualification.
+[Installed Recovery ADB evidence](../manifests/148a63d-installed-recovery-adbd.json)
+
 A separate operator must qualify recovery transport and stage a reviewed native
 `dmctl` executable in recovery RAM or a supported existing location. Its exact
 path/hash is pinned by the capture. The writer does not stage that executable,
