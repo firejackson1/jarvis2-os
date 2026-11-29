@@ -2686,3 +2686,13 @@ without private scripts, server access or an AI operator.
   [Host authentication evidence](../manifests/148a63d-ram-shell-host-auth.json).
   Hardware USB authentication and shell execution remain open. All 227
   host tests and eight Java checks passed.
+
+- Rechecked the independent compile while the eight-patch baseline was
+  running. Matched 1,430 upstream Git HEADs, rehashed all 18 staged inputs,
+  compared all 282 installed package versions, and verified the ARM WebView
+  and neutral animation. Scratch replay of the queued ninth patch matched
+  the producing build's patch report for all 13 paths.
+  [Independent build checkpoint](../manifests/148a63d-independent-build-input-recheck.json).
+  The compile, filesystem readback and complete archive comparison remain
+  open.
+  All 227 host tests and eight Java checks passed.

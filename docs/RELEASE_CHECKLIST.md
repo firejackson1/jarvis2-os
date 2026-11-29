@@ -123,6 +123,11 @@ publication by this policy decision alone.
 - [x] Check the 1,430 upstream project pins, the 13 modified source files
   and the exact local build inputs for `148a63d`. Record the
   [current reproduction procedure](CURRENT_REPRODUCTION.md).
+- [x] Recheck the live independent build's input pins, verify its eight
+  baseline patches and replay the queued ninth patch in scratch space.
+  [Independent build checkpoint](CURRENT_REPRODUCTION.md#independent-build-checkpoint)
+- [ ] Finish the independent compile, verify its EROFS readback and compare its
+  unsigned target-files archive with the producing build.
 - [x] Initialize the exact public manifest in a fresh Repo workspace and
   rehearse the neutral builder's stock OTA, launcher, and generated animation
   inputs. [Builder preflight](../manifests/neutral-r2-builder-preflight.json)

@@ -185,6 +185,22 @@ Follow [release signing](RELEASE_SIGNING.md) for package and OTA trust,
 [candidate packaging](CANDIDATE_PACKAGING.md) for the verified artifact set.
 Use the matching [ARM32 LCARS source and recipe](https://github.com/firejackson1/jarvis2-os/blob/708e088ed57eb83805753d9213717965a3c61e2c/docs/STOCK_LCARS.md).
 
+## Independent build checkpoint
+
+The independent run starts with a fresh output tree at `cb9334e` and
+queues the `148a63d` rebuild on that output. A read-only check matched the
+1,430 live upstream Git HEADs, 18 staged input checksums, 282 installed
+package versions, the ARM WebView and the neutral animation to the pins.
+The eight baseline patches matched the live files. Applying the ninth
+patch to a scratch copy produced the same contents and executable modes
+as replaying the series from pinned source. The resulting nine-patch,
+13-path report matched the producing build's report SHA-256.
+
+The queued job checks the three EROFS filesystems and 21 tracked feature
+files against its own archive, then compares the complete unsigned
+target-files archive with the producing reference. Those output checks
+remain pending. [Build input checkpoint](../manifests/148a63d-independent-build-input-recheck.json)
+
 ## Recorded output hashes
 
 | Output from the producing build | SHA-256 |

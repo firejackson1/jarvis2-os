@@ -1,0 +1,23 @@
+{
+  "active_device_source_revision": "cb9334ee26ccd80d9f5e5d9276905440b93eaeba",
+  "android_webview_lfs_payload_verified": true,
+  "baseline_patch_coverage_sha256": "a26cb736826c379589538a3156aa8b122a1511f8fd8cbcb99df6284556a39da2",
+  "baseline_patches_verified": 8,
+  "build_root_package_versions_verified": 282,
+  "clean_successor_build_completed": false,
+  "format": 1,
+  "hardware_contacted": false,
+  "inventory_source_revision": "1b28bf1861773e3f1c43f4c81f959d4d47676094",
+  "live_build_invocation_preserved": true,
+  "live_source_unchanged": true,
+  "live_upstream_revisions_verified": 1430,
+  "manifest_sha256": "5260701a7c1d99f297bad23371118b9bac2f03bcabc82d5d3f9d80bebc4a44f7",
+  "neutral_boot_animation_verified": true,
+  "prepared_input_files_rehashed": 18,
+  "queued_device_source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "queued_patch_on_live_baseline_matches_clean_replay": true,
+  "queued_patch_report_sha256": "b67c1cbd9734c1a3ad7fde89e2ee19b4381fb6939ed86b4f3ef9d7eb399532af",
+  "queued_patches_verified_in_scratch": 9,
+  "queued_touched_paths_checked_in_scratch": 13,
+  "scope": "Read-only checkpoint of the independent build tree and scratch replay of the queued nine-patch handoff."
+}
