@@ -266,6 +266,32 @@ The platform policy context in the deltas comes from the pinned
 LineageOS `android_system_sepolicy` source. The notice is retained next to
 the deltas. [Upstream notice](https://github.com/LineageOS/android_system_sepolicy/blob/83bf38d56eac5d44b59bad9b497521274734ee34/NOTICE)
 
+## Verify the assembled SELinux policy
+
+Run the policy checker on the final assembled `system`, `system_ext`,
+`product` and `vendor` images with the exact stock ODM image. Use
+`fsck.erofs` 1.8.6 and a tool directory containing the reviewed Android host
+`secilc`, `checkpolicy` and `lib64/libc++.so`. The checker verifies the
+compiler and decoder inputs against the
+[security manifest](../manifests/148a63d-static-security.json).
+
+```sh
+python3 tools/verify-release-policy.py \
+  --images /work/final/images \
+  --stock-odm /inputs/stock-15640252-images/odm.img \
+  --tool-dir /work/pinned-policy-tools \
+  --fsck-erofs /tools/erofs-1.8.6/fsck.erofs > /work/final/policy-readback.json
+```
+
+The checker extracts each filesystem into temporary host storage, verifies
+the eight reviewed CIL inputs and checks that the new stamps differ from
+the stock ODM precompiled policy stamps. It recompiles with all neverallow
+assertions enabled, compares the compiled policy with the pinned init-mode
+build and decodes it to check for permissive domains. The JSON records the
+input image and policy hashes. Check it again after rebuilding or changing
+any of the five inputs. AVB verification and boot-time SELinux loading are
+separate checks.
+
 ## Evidence and limits
 
 A bounded native rehearsal used freshly built tiny vanilla EROFS payloads,

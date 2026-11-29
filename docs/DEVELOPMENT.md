@@ -1,5 +1,19 @@
 # Development ledger
 
+## 2026-11-29 — assembled SELinux policy verification
+
+- Added a read-only host command that extracts the four assembled images and
+  pinned stock ODM. It verifies the eight policy inputs, checks the ODM
+  precompiled stamps and compares the strict and init-mode compilation.
+- Ran the command on the archived strict assembly. It reproduced the
+  785,445-byte policy with zero permissive domains. Substituting unmodified
+  stock Vendor failed the versioned CIL check. The passing report SHA-256
+  is `2cd9e956deb0d895a6873fe848eade901c8f4c90e8ecfdcd6fe64d140aa18e92`.
+  [Image policy check](AVB_IMAGE_ASSEMBLY.md#verify-the-assembled-selinux-policy)
+- The host suite passed 249 Python tests, eight Java checks, the offline AVB
+  fixture and the full source privacy audit. Runtime policy loading remains
+  a hardware check.
+
 ## 2026-11-29 — release build variant readback
 
 - Strict policy signing preparation now checks the build type in all three
