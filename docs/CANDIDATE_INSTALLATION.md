@@ -224,6 +224,14 @@ read-only rehearsal, and an installed-recovery shell fix needs hardware
 qualification.
 [Installed Recovery ADB evidence](../manifests/148a63d-installed-recovery-adbd.json)
 
+A later private trial pairs the updated Recovery with a regenerated
+`vbmeta.img`. The matching signed pair passed host AVB checks with
+the exact other 148a63d images. Both mixed pairs failed. The two files
+belong to that exact complete image set. The original candidate download
+still uses its original Recovery and `vbmeta.img`. The trial's fit uses a
+saved slot A capture, with fresh snapshot and hardware checks still pending.
+[Signed Recovery trial](../manifests/148a63d-recovery-shell-avb-trial.json)
+
 A separate operator must qualify recovery transport and stage a reviewed native
 `dmctl` executable in recovery RAM or a supported existing location. Its exact
 path/hash is pinned by the capture. The writer does not stage that executable,

@@ -1,0 +1,179 @@
+{
+  "avb_chain": {
+    "all_four_signed_nodes_audited": true,
+    "changed_images": {
+      "vbmeta.img": {
+        "bytes": 2097152,
+        "sha256": "ac45b2eba18d59708bb6118a28b3294b2e4f5ff891d12ce137a0a9c4b0a8096f"
+      },
+      "vendor_boot.img": {
+        "bytes": 67108864,
+        "sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703"
+      }
+    },
+    "device_contacted": false,
+    "format": 1,
+    "hardware_root_trust_verified": false,
+    "negative_controls": {
+      "new_root_with_prior_recovery_fails": true,
+      "prior_root_with_new_recovery_fails": true
+    },
+    "only_changed_root_descriptor": "vendor_boot hash",
+    "original_candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+    "original_root_key_sha256": "82018d6c8ef4c7332a2cf640dfc2aa7233474214ba5372bdcaadc0901154a7df",
+    "prior_images": {
+      "boot.img": {
+        "bytes": 67108864,
+        "sha256": "3019140bb97cc167d244b72d9d048a21f5b06876ad2a8f39c755198259bf29f2"
+      },
+      "dtbo.img": {
+        "bytes": 2097152,
+        "sha256": "20c0de71706c4549430d146af81118d39a776e407ea3d7e006965b8df3b55f99"
+      },
+      "init_boot.img": {
+        "bytes": 8388608,
+        "sha256": "2bda4f31dd2fae6afef022e845c3e0ac0ac99a0dbccba78a00735b1a3986bf30"
+      },
+      "odm.img": {
+        "bytes": 512000,
+        "sha256": "94cdfd27e14f3662f96217f127206e0bb44ec8f3e33e4a7943916c6a8c91712f"
+      },
+      "odm_dlkm.img": {
+        "bytes": 348160,
+        "sha256": "0080ce969cbc049126ba152bf149a049c72169de7fe52db63c557e9681dcb8ad"
+      },
+      "odm_ext.img": {
+        "bytes": 16777216,
+        "sha256": "5798508d9d81ce5dc1d9758ad2c322beac1b5cb1aef69544a50e3b26541a49c4"
+      },
+      "oem.img": {
+        "bytes": 33554432,
+        "sha256": "1b4dfd61d0a6c99ef6ba8514c66a6faee7d56e554f1569050ce9c98e63999823"
+      },
+      "product.img": {
+        "bytes": 541949952,
+        "sha256": "84b9851e1e180f4c8fd64287064b9555254c17fc4037d6bca9d2f8f9e3029773"
+      },
+      "system.img": {
+        "bytes": 483131392,
+        "sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e"
+      },
+      "system_dlkm.img": {
+        "bytes": 757760,
+        "sha256": "b03ab6a657562aaace24842fd0b9b6c85481e80bf04de102d5862d0350ef3ea7"
+      },
+      "system_ext.img": {
+        "bytes": 96161792,
+        "sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3"
+      },
+      "vbmeta.img": {
+        "bytes": 2097152,
+        "sha256": "5ceb8f46991769158a76ef1fe556a1ac2de7aa0f424013d3c6f864c68cb800ad"
+      },
+      "vbmeta_system.img": {
+        "bytes": 2097152,
+        "sha256": "074273619945fda86b9a05b31ce8ee26c3f01ec0bd407f3e601f9f52a4c220b8"
+      },
+      "vendor.img": {
+        "bytes": 81158144,
+        "sha256": "852f34c0aafaf28b4d56c39f715fa553bdd9a05ad487446c9e38d9e9318f0562"
+      },
+      "vendor_boot.img": {
+        "bytes": 67108864,
+        "sha256": "c9cc31121ee165b5cc45adc85af500589d34cf9cbb4a7b6bed499e3212c7d65e"
+      },
+      "vendor_dlkm.img": {
+        "bytes": 18874368,
+        "sha256": "0cea6c50a18794ae6aa8c97d84ee73aee90c5d39de5a532879b869bdd5e45f96"
+      }
+    },
+    "release_zip_replaced": false,
+    "repeated_signed_pair_matches": true,
+    "root_flags_and_rollback_policy_unchanged": true,
+    "scope": "Private AVB root and installed-recovery leaf regeneration for the unprivileged ADB shell test.",
+    "unchanged_images_are_same_exact_bytes": true,
+    "unsigned_recovery_sha256": "8bf3d5ed48743ddf02ae81670f75d3ca80f8c31db483f2c75c669929ff6797f7"
+  },
+  "complete_image_subsets_receipt_sha256": "9447bfc23039f45eb5fecb8477425dab5c6dd2f09f93f7f666b59d13d54ae3c8",
+  "format": 1,
+  "hardware_and_live_snapshot_qualification_pending": true,
+  "intermediate_results_match_original_candidate": true,
+  "intermediate_states": {
+    "combinations": 128,
+    "combinations_with_parent_key_mismatch": 64,
+    "combinations_with_vendor_boot_leaf_mismatch": 64,
+    "mixed_combinations_rejected": 126,
+    "mixed_masks_with_full_chain_pass": [],
+    "verified_endpoint_masks": [
+      "all_saved",
+      "all_candidate"
+    ]
+  },
+  "new_binaries_published": false,
+  "portable_recovery_recipe_in_original_zip_reproduces_trial": false,
+  "saved_fit": {
+    "active_installation_approved": false,
+    "device_contacted": false,
+    "format": 1,
+    "live_snapshot_state_verified": false,
+    "previous_candidate_snapshot_fit_sha256": "e026938931f32954d152c66924b20ab641002532c5fba011b17b38a50808425a",
+    "saved_capture_fit": {
+      "candidate_images_fit": 7,
+      "capture_sha256": "5dd1b92f006a1ee451b1da6285f13514be4c5cd948ff04c09b1a335c663f8b0b",
+      "installation_authorized": false,
+      "live_device_verified": false,
+      "lpdump_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+      "matched_shared_metadata_views": true,
+      "other_slot_foundation_allocated": false,
+      "restore_images_verified": 7,
+      "super_prefix_sha256": "3cdf92f104aeaccbd7ffb0054facb10f57370faff38d587917a71b3d77dbc173",
+      "target_slot": "a",
+      "untargeted_stock_references_verified": [
+        "boot",
+        "dtbo",
+        "odm",
+        "odm_dlkm",
+        "odm_ext",
+        "oem",
+        "system_dlkm",
+        "vendor",
+        "vendor_dlkm"
+      ]
+    },
+    "scope": "Read-only physical size and shared logical/native LP fit on the saved recovery capture.",
+    "signed_recovery_pair_receipt_sha256": "469a49439878d70ca7e7d942a5d48844fdbc8a67671aec37954de9badaa29b22",
+    "verified_target_files": {
+      "images/product.img": {
+        "bytes": 541949952,
+        "sha256": "84b9851e1e180f4c8fd64287064b9555254c17fc4037d6bca9d2f8f9e3029773"
+      },
+      "images/system.img": {
+        "bytes": 483131392,
+        "sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e"
+      },
+      "images/system_ext.img": {
+        "bytes": 96161792,
+        "sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3"
+      },
+      "images/vbmeta.img": {
+        "bytes": 2097152,
+        "sha256": "ac45b2eba18d59708bb6118a28b3294b2e4f5ff891d12ce137a0a9c4b0a8096f"
+      },
+      "images/vbmeta_system.img": {
+        "bytes": 2097152,
+        "sha256": "074273619945fda86b9a05b31ce8ee26c3f01ec0bd407f3e601f9f52a4c220b8"
+      },
+      "transition-images/init_boot.img": {
+        "bytes": 8388608,
+        "sha256": "2bda4f31dd2fae6afef022e845c3e0ac0ac99a0dbccba78a00735b1a3986bf30"
+      },
+      "transition-images/vendor_boot.img": {
+        "bytes": 67108864,
+        "sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703"
+      }
+    }
+  },
+  "saved_slot_a_fit_receipt_sha256": "e25ed9c9b17cd224518b8887f570dfb4b132685640403aa8de3a71aa1beceb11",
+  "scope": "Private offline AVB qualification of the installed Recovery shell trial.",
+  "signed_avb_trial_receipt_sha256": "469a49439878d70ca7e7d942a5d48844fdbc8a67671aec37954de9badaa29b22"
+}

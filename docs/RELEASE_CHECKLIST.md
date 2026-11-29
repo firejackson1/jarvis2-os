@@ -296,6 +296,10 @@ publication by this policy decision alone.
   LCARS payload and build an offline unsigned test image with one policy
   permission added. Preserve authentication and verify the partition fit.
   [Installed Recovery ADB evidence](../manifests/148a63d-installed-recovery-adbd.json)
+- [x] Reproduce the private signed Recovery shell trial, preserve the other
+  14 AVB image bytes and verify that both mismatched pairs fail. Recheck
+  seven target sizes, seven saved restore hashes and all 128 AVB states.
+  [Signed Recovery trial](../manifests/148a63d-recovery-shell-avb-trial.json)
 - [ ] Verify recovery entry, USB ADB/fastbootd, Android reboot and stock restoration paths.
 - [x] Document the exact verified-boot failures between writes and what
   remains unverified before Recovery. The `148a63d` and r2 audits each

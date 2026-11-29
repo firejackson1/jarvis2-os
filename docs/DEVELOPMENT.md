@@ -2552,3 +2552,13 @@ without private scripts, server access or an AI operator.
   boundary. Two repacks matched, and on-device shell behavior remains open.
   [Installed Recovery ADB evidence](../manifests/148a63d-installed-recovery-adbd.json).
   All 222 host tests and eight Java checks passed.
+
+- Built the private AVB pair for the installed Recovery shell test.
+  Re-signed the parent with its existing release key and compared all
+  16 images. Only `vendor_boot.img` and `vbmeta.img` differ. Two independent
+  assemblies matched, and both mixed old/new pairs failed verification.
+  Native lpdump reproduced the saved slot A fit for seven targets and
+  seven restore images. All 126 mixed states in the interruption matrix
+  failed as before. Hardware verification remains open.
+  [Signed Recovery trial](../manifests/148a63d-recovery-shell-avb-trial.json).
+  All 222 host tests and eight Java checks passed.
