@@ -32,7 +32,12 @@ def require_hash(path, expected):
         raise ValueError('Image input does not match expected SHA256')
 
 
-def pack(android_tools, reference, ramdisk, output, bindings, max_download_bytes):
+def pack(android_tools, reference, ramdisk, output, bindings, max_download_bytes,
+         *, hdmi_recovery_mode=False, internal_mmc_aliases=False,
+         fastboot_current_slot=None):
+    if fastboot_current_slot is not None and (
+            not internal_mmc_aliases or fastboot_current_slot not in ('a', 'b')):
+        raise ValueError('Fastboot slot handoff requires slot a or b and internal MMC aliases')
     android_tools, reference, ramdisk, output = map(lambda p: Path(p).resolve(),
                                                   (android_tools,reference,ramdisk,output))
     if output.exists() or output.is_relative_to(android_tools):
@@ -80,7 +85,12 @@ def pack(android_tools, reference, ramdisk, output, bindings, max_download_bytes
         if flag not in before: raise ValueError('Reference lacks a required protected payload')
         require_hash(before[flag],bindings[key])
     original = protected(before)
-    args = {**before,'--ramdisk':str(ramdisk),'--cmdline':CMDLINE}
+    cmdline = CMDLINE + (' reboot_mode=recovery' if hdmi_recovery_mode else '')
+    if internal_mmc_aliases:
+        cmdline += ' androidboot.boot_devices=soc/fe08c000.mmc'
+    if fastboot_current_slot is not None:
+        cmdline += f' androidboot.slot_suffix=_{fastboot_current_slot}'
+    args = {**before,'--ramdisk':str(ramdisk),'--cmdline':cmdline}
     image = output/'ramboot-unsigned.img'
     try:
         subprocess.run(command('mkbootimg',*[item for pair in args.items() for item in pair],
@@ -88,7 +98,7 @@ def pack(android_tools, reference, ramdisk, output, bindings, max_download_bytes
         if image.stat().st_size > max_download_bytes:
             raise ValueError('Boot image exceeds the supplied download budget')
         after = unpack(image,output/'after')
-        if (protected(after) != original or after.get('--cmdline') != CMDLINE
+        if (protected(after) != original or after.get('--cmdline') != cmdline
                 or IMAGE.digest(after['--ramdisk']) != bindings['ramdisk']):
             raise ValueError('RAM image roundtrip changed protected fields or payloads')
         for path,key in ((reference,'reference_boot'),(ramdisk,'ramdisk')):
@@ -103,7 +113,7 @@ def pack(android_tools, reference, ramdisk, output, bindings, max_download_bytes
               'protected_payloads_unchanged':True,
               'recognized_header_fields_unchanged_except_cmdline':True,
               'changed_header_fields':['--cmdline'], 'replaced_payloads':['ramdisk'],
-              'inputs_unchanged':True,'cmdline':CMDLINE,
+              'inputs_unchanged':True,'cmdline':cmdline,
               'bootloader_relocation_verified':False,'runtime_startup_qualified':False,
               'avb_signed':False,'boot_tested':False,'device_contacted':False}
     (output/'report.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -118,6 +128,15 @@ if __name__ == '__main__':
     parser.add_argument('--bindings',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--max-download-bytes',type=int,default=128*1024*1024)
+    parser.add_argument('--hdmi-recovery-mode', action='store_true',
+                        help='Try the Amlogic recovery HDMI policy in this RAM image')
+    parser.add_argument('--internal-mmc-aliases', action='store_true',
+                        help='Identify the verified Jarvis2 MMC controller to ueventd')
+    parser.add_argument('--fastboot-current-slot', choices=('a', 'b'),
+                        help='Use the current slot reported by the identified bootloader')
     args = parser.parse_args()
     print(json.dumps(pack(args.android_tools,args.reference_boot,args.ramdisk,args.output,
-                           json.loads(args.bindings.read_text()),args.max_download_bytes),indent=2))
+                           json.loads(args.bindings.read_text()),args.max_download_bytes,
+                           hdmi_recovery_mode=args.hdmi_recovery_mode,
+                           internal_mmc_aliases=args.internal_mmc_aliases,
+                           fastboot_current_slot=args.fastboot_current_slot),indent=2))

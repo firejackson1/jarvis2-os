@@ -1,0 +1,114 @@
+builddir = out/jarvis2-recovery-overlay-v6
+
+g.android.soong.cc.config.Arm64Cflags = -Werror=implicit-function-declaration -fstack-clash-protection -D__BIONIC_NO_PAGE_SIZE_MACRO
+g.android.soong.cc.config.Arm64Cppflags =
+g.android.soong.cc.config.Arm64Ldflags = -Wl,-z,separate-code -Wl,-z,separate-loadable-segments -Wl,-z,max-page-size=16384
+g.android.soong.cc.config.Arm64armv8-aVariantCflags = -march=armv8-a
+g.android.soong.cc.config.CcWrapper =
+g.android.soong.cc.config.ClangBase = prebuilts/clang/host
+g.android.soong.cc.config.HostPrebuiltTag = linux-x86
+g.android.soong.cc.config.ClangVersion = clang-r584948b
+g.android.soong.cc.config.ClangPath = ${g.android.soong.cc.config.ClangBase}/${g.android.soong.cc.config.HostPrebuiltTag}/${g.android.soong.cc.config.ClangVersion}
+g.android.soong.cc.config.ClangBin = ${g.android.soong.cc.config.ClangPath}/bin
+g.android.soong.cc.config.CommonGlobalCflags = -O2 -Wall -Wextra -Wpointer-arith -Wunguarded-availability -Werror=bool-operation -Werror=date-time -Werror=format-security -Werror=int-conversion -Werror=multichar -Werror=pragma-pack -Werror=pragma-pack-suspicious-include -Werror=sizeof-array-div -Werror=sizeof-pointer-memaccess -Werror=string-plus-int -Werror=unreachable-code-loop-increment -Wno-error=deprecated-declarations -Wno-c23-extensions -Wno-c99-designator -Wno-gnu-folding-constant -Wno-inconsistent-missing-override -Wno-error=reorder-init-list -Wno-reorder-init-list -Wno-sign-compare -Wno-unused -DANDROID -DNDEBUG -UDEBUG -D__compiler_offsetof=__builtin_offsetof -D__ANDROID_UNAVAILABLE_SYMBOLS_ARE_WEAK__ -faddrsig -fdebug-default-version=5 -fcolor-diagnostics -ffp-contract=off -fno-exceptions -fno-strict-aliasing -fmessage-length=0 -gsimple-template-names -gz=zstd -no-canonical-prefixes -fdebug-prefix-map=/proc/self/cwd= -ftrivial-auto-var-init=zero -g
+g.android.soong.cc.config.CommonGlobalCppflags = -Wimplicit-fallthrough -D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS -Wno-gnu-include-next
+g.android.soong.cc.config.CommonGlobalIncludes = -Isystem/core/include -Isystem/logging/liblog/include -Isystem/media/audio/include -Ihardware/libhardware/include -Ihardware/libhardware_legacy/include -Ihardware/ril/include -Iframeworks/native/include -Iframeworks/native/opengl/include -Iframeworks/av/include
+g.android.soong.cc.config.DeviceGlobalCflags = -ffunction-sections -fdata-sections -fno-short-enums -funwind-tables -Wa,--noexecstack -D_FORTIFY_SOURCE=3 -fstack-protector-strong -Werror=non-virtual-dtor -Werror=address -Werror=sequence-point
+g.android.soong.cc.config.DeviceGlobalCppflags = -fvisibility-inlines-hidden
+g.android.soong.cc.config.DeviceGlobalLdflags = -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=md5 -Wl,--fatal-warnings -Wl,--no-undefined-version -Wl,--exclude-libs,libgcc.a -Wl,--exclude-libs,libgcc_stripped.a -Wl,--exclude-libs,libunwind_llvm.a -Wl,--exclude-libs,libunwind.a -Wl,--compress-debug-sections=zstd -fuse-ld=lld -Wl,--icf=safe -Wl,--no-demangle
+g.android.soong.cc.config.NoOverride64GlobalCflags =
+g.android.soong.cc.config.NoOverrideGlobalCflags = -Werror=address-of-temporary -Werror=dangling -Werror=format-insufficient-args -Werror=fortify-source -Werror=incompatible-function-pointer-types -Werror=int-in-bool-context -Werror=int-to-pointer-cast -Werror=null-dereference -Werror=return-type -Werror=xor-used-as-pow -Wno-missing-field-initializers -Wno-packed-non-pod -Wno-error=tautological-constant-compare -Wno-implicit-int-float-conversion -Wno-tautological-overlap-compare -Wno-deprecated-copy -Wno-zero-as-null-pointer-constant -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wno-error=pessimizing-move -Wno-non-c-typedef-for-linkage -Wno-align-mismatch -Wno-error=unused-but-set-parameter -Wno-error=deprecated -Wno-error=invalid-offsetof -Wno-nontrivial-memcall -Wno-invalid-specialization -Wno-unterminated-string-initialization -Wno-implicit-int-conversion-on-negation -Wno-default-const-init-field-unsafe -Wno-default-const-init-var-unsafe -Wno-preferred-type-bitfield-enum-conversion -Wno-implicit-enum-enum-cast -Wno-character-conversion -Wno-error=uninitialized-const-pointer -Wno-incompatible-pointer-types -Wno-c2y-extensions -Wno-vla-cxx-extension -Wno-cast-function-type-mismatch
+g.cc.createMiniDebugInfo = prebuilts/build-tools/${g.android.soong.cc.config.HostPrebuiltTag}/bin/create_minidebuginfo
+g.cc.relPwd = PWD=/proc/self/cwd
+g.cc.stripPath = build/soong/scripts/strip.sh
+g.cc.xzCmd = prebuilts/build-tools/${g.android.soong.cc.config.HostPrebuiltTag}/bin/xz
+
+rule g.cc.ar
+    command = prebuilts/build-tools/path/linux-x86/rm -f ${out} && ${g.android.soong.cc.config.ClangBin}/llvm-ar ${arFlags} ${out} @${out}.rsp
+    rspfile = ${out}.rsp
+    rspfile_content = ${in}
+
+rule g.cc.cc
+    command = ${g.cc.relPwd} ${g.android.soong.cc.config.CcWrapper}${ccCmd} -c ${cFlags} -MD -MF ${out}.d -o ${out} ${in}${postCmd}
+    depfile = ${out}.d
+    deps = gcc
+
+rule g.cc.ld
+    command = ${ldCmd} ${crtBegin} @${out}.rsp ${crtEnd} -o ${out} ${ldFlags} ${extraLibFlags}
+    restat = true
+    rspfile = ${out}.rsp
+    rspfile_content = ${in} ${libFlags}
+
+rule g.cc.strip
+    command = XZ=${g.cc.xzCmd} CREATE_MINIDEBUGINFO=${g.cc.createMiniDebugInfo} CLANG_BIN=${g.android.soong.cc.config.ClangBin} ${g.cc.stripPath} ${args} -i ${in} -o ${out} -d ${out}.d
+    depfile = ${out}.d
+    deps = gcc
+
+build Rm-deps: phony
+
+m.librecovery_ui_ext_android_recovery_arm64_armv8-a_shared.moduleDesc = //bootable/recovery:librecovery_ui_ext
+m.librecovery_ui_ext_android_recovery_arm64_armv8-a_shared.moduleDescSuffix =
+
+build $
+        out/jarvis2-recovery-overlay-v6/librecovery_ui_ext.so: $
+        g.cc.strip $
+        out/jarvis2-recovery-overlay-v6/librecovery_ui_ext.unstripped.so $
+        | ${g.cc.stripPath} ${g.cc.xzCmd} ${g.cc.createMiniDebugInfo}
+    description = ${m.librecovery_ui_ext_android_recovery_arm64_armv8-a_shared.moduleDesc}strip librecovery_ui_ext.so${m.librecovery_ui_ext_android_recovery_arm64_armv8-a_shared.moduleDescSuffix}
+    tags = module_name=librecovery_ui_ext;module_type=cc_library_shared;rule_name=strip
+    args = $ --keep-mini-debug-info
+
+build $
+        out/jarvis2-recovery-overlay-v6/librecovery_ui_ext.unstripped.so: $
+        g.cc.ld | $
+        out/soong/.intermediates/system/libbase/libbase/android_recovery_arm64_armv8-a_shared/before_final_validations/libbase.so.toc $
+        out/soong/.intermediates/system/logging/liblog/liblog/android_recovery_arm64_armv8-a_shared/before_final_validations/liblog.so.toc $
+        out/soong/.intermediates/bootable/recovery/recovery_ui/librecovery_ui/android_recovery_arm64_armv8-a_shared/before_final_validations/librecovery_ui.so.toc $
+        out/soong/.intermediates/prebuilts/clang/host/linux-x86/libc++/android_recovery_arm64_armv8-a_shared/libc++.so.toc $
+        out/soong/.intermediates/bionic/libc/libc/android_recovery_arm64_armv8-a_shared_current/before_final_validations/libc.so.toc $
+        out/soong/.intermediates/bionic/libm/libm/android_recovery_arm64_armv8-a_shared_current/before_final_validations/libm.so.toc $
+        out/soong/.intermediates/bionic/libdl/libdl/android_recovery_arm64_armv8-a_shared_current/before_final_validations/libdl.so.toc $
+        prebuilts/clang/host/linux-x86/clang-r584948b/android_libc++/platform/aarch64/lib/libc++demangle.a $
+        prebuilts/clang/host/linux-x86/clang-r584948b/lib/clang/22/lib/linux/libclang_rt.builtins-aarch64-android.a $
+        out/jarvis2-recovery-overlay-v6/librecovery_ui_jarvis2.a $
+        out/soong/.intermediates/bionic/libc/crtbegin_so/android_recovery_arm64_armv8-a/crtbegin_so.o $
+        out/soong/.intermediates/bionic/libc/crtend_so/android_recovery_arm64_armv8-a/crtend_so.o $
+        out/soong/.intermediates/bionic/libc/crt_pad_segment/android_recovery_arm64_armv8-a/crt_pad_segment.o $
+        ${ldCmd} || $
+        out/soong/.intermediates/system/libbase/libbase/android_recovery_arm64_armv8-a_shared/libbase.so $
+        out/soong/.intermediates/system/logging/liblog/liblog/android_recovery_arm64_armv8-a_shared/liblog.so $
+        out/soong/.intermediates/bootable/recovery/recovery_ui/librecovery_ui/android_recovery_arm64_armv8-a_shared/librecovery_ui.so $
+        out/soong/.intermediates/prebuilts/clang/host/linux-x86/libc++/android_recovery_arm64_armv8-a_shared/libc++.so $
+        out/soong/.intermediates/bionic/libc/libc/android_recovery_arm64_armv8-a_shared_current/libc.so $
+        out/soong/.intermediates/bionic/libm/libm/android_recovery_arm64_armv8-a_shared_current/libm.so $
+        out/soong/.intermediates/bionic/libdl/libdl/android_recovery_arm64_armv8-a_shared_current/libdl.so
+    description = ${m.librecovery_ui_ext_android_recovery_arm64_armv8-a_shared.moduleDesc}link librecovery_ui_ext.so${m.librecovery_ui_ext_android_recovery_arm64_armv8-a_shared.moduleDescSuffix}
+    tags = module_name=librecovery_ui_ext;module_type=cc_library_shared;rule_name=ld
+    crtBegin = out/soong/.intermediates/bionic/libc/crtbegin_so/android_recovery_arm64_armv8-a/crtbegin_so.o
+    crtEnd = out/soong/.intermediates/bionic/libc/crtend_so/android_recovery_arm64_armv8-a/crtend_so.o out/soong/.intermediates/bionic/libc/crt_pad_segment/android_recovery_arm64_armv8-a/crt_pad_segment.o
+    extraLibFlags =
+    ldCmd = ${g.android.soong.cc.config.ClangBin}/clang++
+    ldFlags = -target aarch64-linux-android10000 ${g.android.soong.cc.config.DeviceGlobalLdflags} -Wl,--no-undefined ${g.android.soong.cc.config.Arm64Ldflags} ${g.android.soong.cc.config.Arm64Ldflags}  -Wl,--pack-dyn-relocs=android+relr -nostdlib -Wl,--gc-sections -shared -Wl,-soname,librecovery_ui_ext.so -flto=thin -fsplit-lto-unit -Wl,-plugin-opt,-import-instr-limit=5 -Wl,-mllvm,-regalloc-enable-advisor=release -Wl,--exclude-libs=libclang_rt.builtins-aarch64-android.a
+    libFlags = -Wl,--whole-archive  out/jarvis2-recovery-overlay-v6/librecovery_ui_jarvis2.a -Wl,--no-whole-archive  prebuilts/clang/host/linux-x86/clang-r584948b/android_libc++/platform/aarch64/lib/libc++demangle.a prebuilts/clang/host/linux-x86/clang-r584948b/lib/clang/22/lib/linux/libclang_rt.builtins-aarch64-android.a out/soong/.intermediates/system/libbase/libbase/android_recovery_arm64_armv8-a_shared/libbase.so out/soong/.intermediates/system/logging/liblog/liblog/android_recovery_arm64_armv8-a_shared/liblog.so out/soong/.intermediates/bootable/recovery/recovery_ui/librecovery_ui/android_recovery_arm64_armv8-a_shared/librecovery_ui.so out/soong/.intermediates/prebuilts/clang/host/linux-x86/libc++/android_recovery_arm64_armv8-a_shared/libc++.so out/soong/.intermediates/bionic/libc/libc/android_recovery_arm64_armv8-a_shared_current/libc.so out/soong/.intermediates/bionic/libm/libm/android_recovery_arm64_armv8-a_shared_current/libm.so out/soong/.intermediates/bionic/libdl/libdl/android_recovery_arm64_armv8-a_shared_current/libdl.so
+
+m.librecovery_ui_jarvis2_android_recovery_arm64_armv8-a_static.moduleDesc = //device/onn/jarvis2_recovery:librecovery_ui_jarvis2
+m.librecovery_ui_jarvis2_android_recovery_arm64_armv8-a_static.moduleDescSuffix =
+
+build $
+        out/jarvis2-recovery-overlay-v6/recovery_ui.o: $
+        g.cc.cc device/onn/jarvis2_recovery/recovery/recovery_ui.cpp | $
+        ${ccCmd}
+    description = ${m.librecovery_ui_jarvis2_android_recovery_arm64_armv8-a_static.moduleDesc}clang++ recovery/recovery_ui.cpp${m.librecovery_ui_jarvis2_android_recovery_arm64_armv8-a_static.moduleDescSuffix}
+    tags = module_name=librecovery_ui_jarvis2;module_type=cc_library_static;rule_name=cc
+    cFlags = -nostdlibinc -D__ANDROID_RECOVERY__ -D__ANDROID_RAMDISK__  ${g.android.soong.cc.config.Arm64Cflags} ${g.android.soong.cc.config.CommonGlobalCflags} ${g.android.soong.cc.config.DeviceGlobalCflags} ${g.android.soong.cc.config.Arm64armv8-aVariantCflags}  -target aarch64-linux-android10000 -DANDROID_STRICT -fPIC ${g.android.soong.cc.config.CommonGlobalCppflags} ${g.android.soong.cc.config.DeviceGlobalCppflags} ${g.android.soong.cc.config.Arm64Cppflags} -Idevice/onn/jarvis2_recovery -D__LIBC_API__=10000 -D__LIBM_API__=10000 -D__LIBDL_API__=10000 -Iprebuilts/clang/host/linux-x86/clang-r584948b/android_libc++/platform/aarch64/include/c++/v1 -Iprebuilts/clang/host/linux-x86/clang-r584948b/include/c++/v1 -Ibootable/recovery/recovery_ui/include -Ibootable/recovery/minui/include -Iexternal/libdrm/include/drm -Iexternal/libdrm/android -Isystem/core/libsync/include -Ibionic/libc/async_safe/include -Isystem/logging/liblog/include -Ibionic/libc/system_properties/include -Isystem/core/property_service/libpropertyinfoparser/include -isystem external/libdrm -isystem bionic/libc/include -isystem bionic/libc/kernel/uapi/asm-arm64 -isystem bionic/libc/kernel/uapi -isystem bionic/libc/kernel/android/scsi -isystem bionic/libc/kernel/android/uapi -D_FILE_OFFSET_BITS=64 -DRECOVERY_API_VERSION=3 -Wall -Werror -flto=thin -fsplit-lto-unit -std=gnu++23 -fno-rtti ${g.android.soong.cc.config.CommonGlobalIncludes}  ${g.android.soong.cc.config.NoOverrideGlobalCflags} ${g.android.soong.cc.config.NoOverride64GlobalCflags}
+    ccCmd = ${g.android.soong.cc.config.ClangBin}/clang++
+    postCmd =
+
+build $
+        out/jarvis2-recovery-overlay-v6/librecovery_ui_jarvis2.a: $
+        g.cc.ar $
+        out/jarvis2-recovery-overlay-v6/recovery_ui.o $
+        | ${g.android.soong.cc.config.ClangBin}/llvm-ar Rm-deps
+    description = ${m.librecovery_ui_jarvis2_android_recovery_arm64_armv8-a_static.moduleDesc}static link librecovery_ui_jarvis2.a${m.librecovery_ui_jarvis2_android_recovery_arm64_armv8-a_static.moduleDescSuffix}
+    tags = module_name=librecovery_ui_jarvis2;module_type=cc_library_static;rule_name=ar
+    arFlags = crsPD --format=gnu

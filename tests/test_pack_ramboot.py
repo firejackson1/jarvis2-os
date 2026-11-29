@@ -70,6 +70,56 @@ class PackRambootTests(unittest.TestCase):
             self.assertFalse((self.root/'output').exists())
             self.bindings[name]=previous
 
+    def test_recovery_hdmi_mode_changes_only_the_boot_command_line(self):
+        default = self.pack()
+        output = self.root / 'recovery-hdmi'
+        report = self.tool.pack(self.tools, self.reference, self.new_rd, output,
+                                self.bindings, 128 * 1024 * 1024,
+                                hdmi_recovery_mode=True)
+        self.assertEqual(report['cmdline'], default['cmdline'] + ' reboot_mode=recovery')
+        self.assertEqual(report['changed_header_fields'], ['--cmdline'])
+        for name in ('kernel', 'dtb', 'ramdisk'):
+            self.assertEqual((output / 'after' / name).read_bytes(),
+                             (self.root / 'output' / 'after' / name).read_bytes())
+
+    def test_internal_mmc_aliases_use_the_native_boot_device_binding(self):
+        report = self.tool.pack(self.tools, self.reference, self.new_rd,
+                                self.root / 'recovery-mmc', self.bindings,
+                                128 * 1024 * 1024, internal_mmc_aliases=True)
+        self.assertTrue(report['cmdline'].endswith(
+            ' androidboot.boot_devices=soc/fe08c000.mmc'))
+        self.assertNotIn('androidboot.slot_suffix', report['cmdline'])
+
+    def test_fastboot_slot_handoff_preserves_the_other_payloads(self):
+        self.pack()
+        for slot in ('a', 'b'):
+            with self.subTest(slot=slot):
+                output = self.root / f'slot-{slot}'
+                report = self.tool.pack(
+                    self.tools, self.reference, self.new_rd, output, self.bindings,
+                    128 * 1024 * 1024, hdmi_recovery_mode=True,
+                    internal_mmc_aliases=True, fastboot_current_slot=slot)
+                self.assertEqual(
+                    report['cmdline'],
+                    'rdinit=/ramboot-init panic=0 reboot_mode=recovery'
+                    ' androidboot.boot_devices=soc/fe08c000.mmc'
+                    f' androidboot.slot_suffix=_{slot}')
+                for name in ('kernel', 'dtb', 'ramdisk'):
+                    self.assertEqual((output / 'after' / name).read_bytes(),
+                                     (self.root / 'output/after' / name).read_bytes())
+
+    def test_fastboot_slot_handoff_rejects_unknown_slots_and_missing_aliases(self):
+        output = self.root / 'invalid-slot'
+        for slot, aliases in (('a', False), ('_a', True), ('', True),
+                              ('a androidboot.slot_suffix=_b', True)):
+            with self.subTest(slot=slot, aliases=aliases):
+                with self.assertRaisesRegex(ValueError, 'Fastboot slot'):
+                    self.tool.pack(
+                        self.tools, self.reference, self.new_rd, output, self.bindings,
+                        128 * 1024 * 1024, internal_mmc_aliases=aliases,
+                        fastboot_current_slot=slot)
+                self.assertFalse(output.exists())
+
     def test_wrong_kernel_binding_rejects_before_creating_candidate(self):
         self.bindings['kernel']='0'*64
         with self.assertRaises(ValueError): self.pack()

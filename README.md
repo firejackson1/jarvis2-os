@@ -1,5 +1,8 @@
 # Jarvis2 recovery bring-up for Android 17
 
+The [guard v6 replay](replay/guard-v6/README.md) documents and reproduces the exact
+read-only RAM fixture used in the slot A installer dry runs.
+
 Separate experimental source tree for LineageOS 24 recovery on the onn Jarvis2
 (S905X5M). The first full ARM64 recovery ramdisk now builds. It has not booted
 or been installed. This work does not change device partitions.
