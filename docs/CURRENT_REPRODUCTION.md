@@ -270,6 +270,27 @@ comparison across all 6,131 members. Comparing its signed counterpart
 produced a difference report that agreed with the queued build-host tool.
 [Comparison control](../manifests/148a63d-target-files-comparison-control.json)
 
+### Compare with published archive group digests
+
+The [unsigned archive group manifest](../manifests/148a63d-unsigned-target-files-groups.json)
+covers all 6,131 members. It records the producing ZIP's SHA-256 and
+separate digests for the member payloads, Unix attributes and ZIP metadata
+under each top-level group. It contains group names, counts and digests.
+
+Use the `rebuilt`, `REBUILT_SHA256` and `release_source` values above.
+This check needs only the rebuilt archive and the public source checkout.
+
+```bash
+python3 "$release_source/tools/compare-target-files.py" --summary \
+  --rebuilt "$rebuilt" --rebuilt-sha256 "$REBUILT_SHA256" > rebuilt-groups.json
+diff -u "$release_source/manifests/148a63d-unsigned-target-files-groups.json" rebuilt-groups.json
+```
+
+If the full ZIP hash differs, the group digests show where member contents
+or attributes changed. Equal group digests with a different ZIP hash still
+mean the archives differ at the container level. Comparing individual
+members requires both ZIPs.
+
 ## Recorded output hashes
 
 | Output from the producing build | SHA-256 |

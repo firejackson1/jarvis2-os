@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Compare two independently pinned target-files ZIPs without extracting them."""
+"""Compare pinned target-files ZIPs or summarize one ZIP without extracting it."""
 
 import argparse
 import hashlib
@@ -40,6 +40,25 @@ def inventory(path, expected):
     return entries
 
 
+
+def summarize(path, pin):
+    entries = inventory(path, pin)
+    groups = {}
+    for name in sorted(entries):
+        parent, separator, _ = name.partition("/")
+        groups.setdefault(parent if separator else ".", []).append(name)
+
+    summary = {}
+    for parent, names in groups.items():
+        record = {"members": len(names)}
+        for field in ("payload", "attributes", "metadata"):
+            rows = [(name, entries[name][field]) for name in names]
+            encoded = json.dumps(rows, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+            record[f"{field}_sha256"] = hashlib.sha256(encoded).hexdigest()
+        summary[parent] = record
+    return {"format": 1, "archive_sha256": pin, "members": len(entries), "groups": summary}
+
+
 def compare(reference, reference_pin, rebuilt, rebuilt_pin):
     original = inventory(reference, reference_pin)
     reproduced = inventory(rebuilt, rebuilt_pin)
@@ -67,14 +86,21 @@ def compare(reference, reference_pin, rebuilt, rebuilt_pin):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reference", type=Path, required=True)
-    parser.add_argument("--reference-sha256", required=True)
+    parser.add_argument("--summary", action="store_true", help="Report group digests for a single ZIP")
+    parser.add_argument("--reference", type=Path)
+    parser.add_argument("--reference-sha256")
     parser.add_argument("--rebuilt", type=Path, required=True)
     parser.add_argument("--rebuilt-sha256", required=True)
     args = parser.parse_args()
+    if args.summary:
+        if args.reference is not None or args.reference_sha256 is not None:
+            parser.error("--summary does not accept reference arguments")
+    elif args.reference is None or args.reference_sha256 is None:
+        parser.error("a comparison requires --reference and --reference-sha256")
     try:
-        report = compare(args.reference, args.reference_sha256, args.rebuilt, args.rebuilt_sha256)
+        report = (summarize(args.rebuilt, args.rebuilt_sha256) if args.summary else
+                  compare(args.reference, args.reference_sha256, args.rebuilt, args.rebuilt_sha256))
     except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error) as error:
         parser.exit(1, f"Target-files comparison failed: {error}\n")
     print(json.dumps(report, sort_keys=True, indent=2))
-    raise SystemExit(0 if report["archive_bytes_identical"] else 2)
+    raise SystemExit(0 if args.summary or report["archive_bytes_identical"] else 2)

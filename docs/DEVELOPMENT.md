@@ -2747,3 +2747,13 @@ without private scripts, server access or an AI operator.
 - Updated both build guides and syntax-checked their exact recipe blocks.
   All 231 host tests and eight Java checks passed. The startup rehearsal
   ends at native product configuration before the full build targets.
+
+- Generated ten public archive group digests from the pinned unsigned
+  producing ZIP. The verifier read all 6,131 members. Independently
+  reducing the earlier pinned member inventory reproduced the exact
+  summary. The signed archive control changed seven payload groups.
+- Added a summary mode for builders with only their own rebuilt ZIP.
+  The host fixture verifies that a payload change affects its group and
+  that a timestamp change leaves the payload digest unchanged.
+  [Published group digests](../manifests/148a63d-unsigned-target-files-groups.json).
+  All 232 host tests and eight Java checks passed.

@@ -141,6 +141,9 @@ publication by this policy decision alone.
   [Native product configuration](../manifests/148a63d-lineage-version-date.json)
 - [ ] Rebuild with the producing LineageOS date and confirm the actual
   archive carries the pinned labels and version-code input.
+- [x] Publish verified group digests so builders can diagnose mismatches
+  without the private producing target-files ZIP.
+  [Archive group digests](CURRENT_REPRODUCTION.md#compare-with-published-archive-group-digests)
 - [ ] Finish the independent compile, verify its EROFS readback and compare its
   unsigned target-files archive with the producing build.
 - [x] Initialize the exact public manifest in a fresh Repo workspace and

@@ -75,6 +75,35 @@ class CompareTargetFilesTests(unittest.TestCase):
         self.assertEqual(report["added"], ["added"])
         self.assertEqual(report["removed"], ["removed"])
 
+    def test_summary_localizes_changes_without_a_reference_zip(self):
+        members = [("SYSTEM/app.bin", b"old"), ("PRODUCT/payload.bin", b"keep")]
+
+        def summary(path, pin):
+            result = subprocess.run([
+                sys.executable, TOOL, "--summary", "--rebuilt", path, "--rebuilt-sha256", pin,
+            ], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads(result.stdout)
+
+        original_pin = self.make_zip(self.reference, members)
+        changed_pin = self.make_zip(
+            self.rebuilt, [("PRODUCT/payload.bin", b"keep"), ("SYSTEM/app.bin", b"new")],
+            timestamp=(2026, 11, 25, 0, 0, 0),
+        )
+        original = summary(self.reference, original_pin)
+        changed = summary(self.rebuilt, changed_pin)
+        self.assertEqual(original["archive_sha256"], original_pin)
+        self.assertEqual(original["members"], 2)
+        self.assertEqual(set(original["groups"]), {"SYSTEM", "PRODUCT"})
+        self.assertEqual(original["groups"]["SYSTEM"]["members"], 1)
+        self.assertNotEqual(original["groups"]["SYSTEM"]["payload_sha256"],
+                            changed["groups"]["SYSTEM"]["payload_sha256"])
+        self.assertEqual(original["groups"]["PRODUCT"]["payload_sha256"],
+                         changed["groups"]["PRODUCT"]["payload_sha256"])
+        self.assertNotEqual(original["groups"]["PRODUCT"]["metadata_sha256"],
+                            changed["groups"]["PRODUCT"]["metadata_sha256"])
+        self.assertNotIn("payload.bin", json.dumps(original))
+
     def test_wrong_pin_and_duplicate_names_fail_before_reporting(self):
         reference_pin = self.make_zip(self.reference, [("image", b"good")])
         with warnings.catch_warnings():
