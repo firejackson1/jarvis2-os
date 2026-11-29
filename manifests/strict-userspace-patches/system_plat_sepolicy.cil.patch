@@ -1,0 +1,84 @@
+--- system/plat_sepolicy.cil
++++ system/plat_sepolicy.cil
+@@ -8126,7 +8126,7 @@
+ (allow domain debugfs_tracing (dir (search)))
+ (allow domain debugfs_tracing_debug (dir (search)))
+ (allow domain debugfs_trace_marker (file (write lock append map open)))
+-(allow domain self (lockdown (integrity confidentiality)))
++(allow domain self (lockdown (confidentiality)))
+ (allow domain fs_type (filesystem (getattr)))
+ (allow domain fs_type (dir (getattr)))
+ (allowx domain domain (ioctl tcp_socket ((range 0x5401 0x5404) 0x540b (range 0x540e 0x5411) (range 0x5413 0x5414) (range 0x5450 0x5451))))
+@@ -14238,9 +14238,9 @@
+ (allow modprobe system_dlkm_file (dir (search)))
+ (allow modprobe system_dlkm_file (file (ioctl read getattr lock map open watch watch_reads)))
+ (allow modprobe system_dlkm_file (system (module_load)))
+-(allow netdomain self (tcp_socket (ioctl read write create getattr setattr lock append map bind connect listen accept getopt setopt shutdown)))
+-(allow netdomain self (udp_socket (ioctl read write create getattr setattr lock append map bind connect getopt setopt shutdown)))
+-(allow netdomain self (rawip_socket (ioctl read write create getattr setattr lock append map bind connect getopt setopt shutdown)))
++(allow jarvis2_non_tuner_for_ip_socket_control self (tcp_socket (ioctl read write create getattr setattr lock append map bind connect listen accept getopt setopt shutdown)))
++(allow jarvis2_non_tuner_for_ip_socket_control self (udp_socket (ioctl read write create getattr setattr lock append map bind connect getopt setopt shutdown)))
++(allow jarvis2_non_tuner_for_ip_socket_control self (rawip_socket (ioctl read write create getattr setattr lock append map bind connect getopt setopt shutdown)))
+ (allow netdomain self (icmp_socket (ioctl read write create getattr setattr lock append map bind connect getopt setopt shutdown)))
+ (allow netdomain port_type (tcp_socket (name_connect)))
+ (allow netdomain self (netlink_route_socket (read write create getattr setattr lock append connect getopt setopt shutdown nlmsg_read)))
+@@ -21118,7 +21118,7 @@
+ (allow crosvm port (tcp_socket (name_bind)))
+ (allow crosvm adbd (unix_stream_socket (ioctl)))
+ (allow crosvm node (tcp_socket (node_bind)))
+-(allow crosvm vfio_device (chr_file (ioctl read write getattr lock append map open watch watch_reads)))
++(allow crosvm vfio_device (chr_file (ioctl getattr lock append map watch watch_reads)))
+ (allow crosvm vfio_device (dir (ioctl read getattr lock open watch watch_reads search)))
+ (allow crosvm virtualizationmanager (fd (use)))
+ (allow crosvm virtualizationservice_data_file (file (read)))
+@@ -21499,8 +21499,8 @@
+ (allow domain log_file_logger_prop (file (read getattr map open)))
+ (allow domain prng_seeder_socket (sock_file (write)))
+ (allow domain prng_seeder (unix_stream_socket (connectto)))
+-(allow base_typeattr_720 shell_exec (file (ioctl read getattr lock map execute open watch watch_reads execute_no_trans)))
+-(allow base_typeattr_720 toolbox_exec (file (ioctl read getattr lock map execute open watch watch_reads execute_no_trans)))
++(allow jarvis2_legacy_shell_control_21502 shell_exec (file (ioctl read getattr lock map execute open watch watch_reads)))
++(allow jarvis2_legacy_shell_control_21503 toolbox_exec (file (ioctl read getattr lock map execute open watch watch_reads)))
+ ;;* lmx 230 system/sepolicy/private/domain.te
+ 
+ (neverallow base_typeattr_721 misc_block_device (blk_file (ioctl read write lock relabelfrom append link rename open)))
+@@ -23570,8 +23570,8 @@
+ (allow isolated_app_all app_zygote (process (sigchld)))
+ (allow isolated_app_all app_zygote (unix_dgram_socket (write)))
+ (dontaudit isolated_app_all shell_data_file (dir (search)))
+-(allow isolated_app_all apk_tmp_file (file (read getattr)))
+-(allow isolated_app_all apk_private_tmp_file (file (read getattr)))
++
++
+ ;;* lmx 44 system/sepolicy/private/isolated_app_all.te
+ 
+ (neverallow isolated_app_all app_data_file_type (file (open)))
+@@ -33413,3 +33413,28 @@
+ ;     typeattribute { system_property_type && vendor_property_type } system_and_vendor_property_type;
+ (typeattribute system_and_vendor_property_type)
+ (typeattributeset system_and_vendor_property_type ((and (system_property_type) (vendor_property_type))))
++
++(typeattribute jarvis2_diagnostic_base_typeattr_720_shell_exec)
++(typeattributeset jarvis2_diagnostic_base_typeattr_720_shell_exec (and (base_typeattr_720) (not (base_typeattr_436_34_0))))
++(allow jarvis2_legacy_shell_control_33419 shell_exec (file (execute_no_trans)))
++(typeattribute jarvis2_diagnostic_base_typeattr_720_toolbox_exec)
++(typeattributeset jarvis2_diagnostic_base_typeattr_720_toolbox_exec (and (base_typeattr_720) (not (base_typeattr_436_34_0))))
++(allow jarvis2_legacy_shell_control_33422 toolbox_exec (file (execute_no_trans)))
++(typeattribute jarvis2_diagnostic_isolated_app_all_apk_tmp_file)
++(typeattributeset jarvis2_diagnostic_isolated_app_all_apk_tmp_file (and (isolated_app_all) (not (base_typeattr_224_34_0))))
++(allow jarvis2_diagnostic_isolated_app_all_apk_tmp_file apk_tmp_file (file (read getattr)))
++(typeattribute jarvis2_diagnostic_isolated_app_all_apk_private_tmp_file)
++(typeattributeset jarvis2_diagnostic_isolated_app_all_apk_private_tmp_file (and (isolated_app_all) (not (base_typeattr_224_34_0))))
++(allow jarvis2_diagnostic_isolated_app_all_apk_private_tmp_file apk_private_tmp_file (file (read getattr)))
++
++(typeattribute jarvis2_legacy_shell_control_21502)
++(typeattributeset jarvis2_legacy_shell_control_21502 (and (base_typeattr_720) (not (base_typeattr_279_34_0))))
++(typeattribute jarvis2_legacy_shell_control_21503)
++(typeattributeset jarvis2_legacy_shell_control_21503 (and (base_typeattr_720) (not (base_typeattr_279_34_0))))
++(typeattribute jarvis2_legacy_shell_control_33419)
++(typeattributeset jarvis2_legacy_shell_control_33419 (and (jarvis2_diagnostic_base_typeattr_720_shell_exec) (not (base_typeattr_279_34_0))))
++(typeattribute jarvis2_legacy_shell_control_33422)
++(typeattributeset jarvis2_legacy_shell_control_33422 (and (jarvis2_diagnostic_base_typeattr_720_toolbox_exec) (not (base_typeattr_279_34_0))))
++
++(typeattribute jarvis2_non_tuner_for_ip_socket_control)
++(typeattributeset jarvis2_non_tuner_for_ip_socket_control (and (netdomain) (not (hal_tv_tuner_default))))

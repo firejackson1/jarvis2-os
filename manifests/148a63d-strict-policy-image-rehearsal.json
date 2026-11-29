@@ -114,5 +114,16 @@
       "symlinks": 0
     }
   },
-  "stock_vendor_release": "15640252"
+  "stock_vendor_release": "15640252",
+  "userspace_policy_overlay": {
+    "archive_members": 7,
+    "archive_sha256": "e8c90272e38441d58110d8dd75cca51ad1e543b397234176fe9a7c309cef8791",
+    "byte_identical_production_runs": 2,
+    "compiled_policy_matches_strict_readback": true,
+    "member_inventory_sha256": "df50e9a40b19bbbe5616cd9575bfa671ba2ee9116551f6ecd90effad2252ddfd",
+    "members_match_rebuilt_image_readback": true,
+    "upstream_notice_sha256": "b47111d28fd993d66e60fcfd547c07b66ace8d7039c75844fd800325128b7fa9",
+    "upstream_sepolicy_revision": "83bf38d56eac5d44b59bad9b497521274734ee34",
+    "userdebug_input_rejected_before_output": true
+  }
 }

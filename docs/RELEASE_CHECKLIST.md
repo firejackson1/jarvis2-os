@@ -305,6 +305,10 @@ publication by this policy decision alone.
   restore set and check that the live installer rejects the added vendor
   target before transport. Hardware recovery re-entry remains open.
   [Rollback rehearsal](../manifests/148a63d-strict-policy-eight-target-rollback.json)
+- [x] Stage all seven strict userspace policy replacements from pinned native
+  inputs. Match each replacement to the image rehearsal and verify repeatable
+  output and strict compilation.
+  [Staging command](AVB_IMAGE_ASSEMBLY.md#stage-the-strict-userspace-policy)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

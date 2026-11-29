@@ -233,6 +233,34 @@ and the complete 81,158,144-byte vendor output. The installer and rollback
 operator still cover seven targets. The six-image output is an offline
 assembly candidate.
 
+## Stage the strict userspace policy
+
+Use the outputs of the pinned `lineage_jarvis2-ap2a-user` build. The
+staging command checks the four original CIL files against the exact input
+hashes, applies the pinned deltas with GNU `patch`, and checks all four
+outputs and retained assertions. It regenerates the three stamps by
+hashing each controlled CIL followed by its original `202404.cil` mapping.
+Product's mapping comes from its generated build intermediate.
+
+```sh
+python3 tools/stage-strict-userspace-policy.py \
+  --product-out "$OUT_DIR/target/product/jarvis2" \
+  --product-mapping "$OUT_DIR/soong/.intermediates/system/sepolicy/product_mapping_file/android_common/jarvis2/202404.cil" \
+  --output /work/strict-userspace-policy.zip
+```
+
+The archive contains seven replacements at the `SYSTEM/`, `SYSTEM_EXT/`
+and `PRODUCT/` paths of a target-files tree. Use these files in a fresh
+image build with the matching vendor policy payload. Regenerate the
+filesystems and AVB bindings for that build. This command only produces
+the overlay archive. The final native ROM package, verified deployment
+and startup checks remain open.
+[Userspace image and staging evidence](../manifests/148a63d-strict-policy-image-rehearsal.json)
+
+The platform policy context in the deltas comes from the pinned
+LineageOS `android_system_sepolicy` source. The notice is retained next to
+the deltas. [Upstream notice](https://github.com/LineageOS/android_system_sepolicy/blob/83bf38d56eac5d44b59bad9b497521274734ee34/NOTICE)
+
 ## Evidence and limits
 
 A bounded native rehearsal used freshly built tiny vanilla EROFS payloads,

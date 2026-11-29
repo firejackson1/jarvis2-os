@@ -1,0 +1,26 @@
+--- system_ext/system_ext_sepolicy.cil
++++ system_ext/system_ext_sepolicy.cil
+@@ -189,7 +189,7 @@
+ (allow adbroot ctl_adbd_prop (file (read getattr map open)))
+ (allow appdomain vendor_persist_camera_prop (file (read getattr map open)))
+ (neverallow base_typeattr_572 backuptool (process (transition)))
+-(allow fsck_untrusted self (capability (sys_admin)))
++
+ (typetransition mediashell_app tmpfs file appdomain_tmpfs)
+ (allow mediashell_app mediashell_app_userfaultfd (anon_inode (ioctl read create)))
+ (dontaudit su mediashell_app_userfaultfd (anon_inode (ioctl read write create getattr setattr lock relabelfrom relabelto append map unlink link rename execute quotaon mounton audit_access open execmod watch watch_mount watch_sb watch_with_perm watch_reads)))
+@@ -289,7 +289,7 @@
+ (allow vold mkfs_exec (file (ioctl read getattr lock map execute open watch watch_reads execute_no_trans)))
+ (allow vold mnt_media_rw_stub_file (dir (ioctl read getattr lock open watch watch_reads search)))
+ (allow vold storage_stub_file (dir (ioctl read write getattr lock open watch watch_reads add_name remove_name search)))
+-(allow vold sdcard_posix (filesystem (relabelfrom relabelto)))
++(allow vold sdcard_posix (filesystem (relabelfrom)))
+ (allow vold labeledfs (filesystem (relabelfrom)))
+ (allow hal_lineage_camera_motor_client hal_lineage_camera_motor_server (binder (call transfer)))
+ (allow hal_lineage_camera_motor_server hal_lineage_camera_motor_client (binder (transfer)))
+@@ -371,3 +371,5 @@
+ (typeattribute base_typeattr_1015)
+ (typeattributeset base_typeattr_1015 (and (domain ) (not (adbroot ))))
+ 
++
++

@@ -1,5 +1,21 @@
 # Development ledger
 
+## 2026-11-29 — reproducible strict userspace policy overlay
+
+- Added a host command to stage the exact four reviewed CIL changes and
+  regenerate the three stamps from pinned mapping inputs. The seven ZIP
+  paths match the files used in the archive image rehearsal.
+- Two runs reproduced the same overlay ZIP. Each member matched the
+  verified image readback. A strict compile using those members matched
+  the accepted policy binary. The command rejected a `userdebug` CIL
+  substitute before creating an output.
+- Retained the upstream SELinux notice alongside the deltas and documented
+  the native build inputs. The full native `user` ROM and a verified
+  installation remain open.
+  [Staging command](AVB_IMAGE_ASSEMBLY.md#stage-the-strict-userspace-policy)
+- `tools/test-host.sh` passed 239 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
+
 ## 2026-11-29 — eight-target slot A rollback rehearsal
 
 - Matched all of the archived rollback inputs, including the complete
