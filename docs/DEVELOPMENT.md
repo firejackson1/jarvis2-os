@@ -1,5 +1,23 @@
 # Development ledger
 
+## 2026-11-29 — release build variant readback
+
+- Strict policy signing preparation now checks the build type in all three
+  target-files partitions. A mixed Product variant fails before preparation
+  writes the output.
+- The final image inspector accepts a variant pin and checks the global System
+  build type, all three partition type properties and their fingerprints.
+  Fresh EROFS fixtures passed for three matching `user` images and rejected
+  a matched archive and Product image carrying `userdebug` with the same
+  build number and date.
+- Rechecked the archived signed `148a63d` images against the pinned
+  target-files ZIP on Beercan. All three filesystem bindings and the
+  historical `userdebug` identity passed. The release `user` pin flagged
+  all seven variant fields in the same extracted images.
+- The host suite passed 247 Python tests, eight Java checks, the offline AVB
+  fixture and the source privacy audit. The final native release images
+  remain pending.
+
 ## 2026-11-29 — native user release build inputs
 
 - Found that the cached native build used the original four ProtoLog inputs.

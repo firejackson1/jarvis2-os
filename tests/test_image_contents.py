@@ -92,6 +92,42 @@ class ImageContentsTests(unittest.TestCase):
    system.write_text(system.read_text() + 'ro.system.build.date.utc=1795575971\n')
    self.assertTrue(any('ro.system.build.date.utc' in error for error in module.inspect_trees(root, policy)))
 
+ def test_explicit_user_variant_rejects_mixed_partition_identity(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root = Path(directory)
+   self.fixture(root)
+   policy = {'launcher_sha256': hashlib.sha256(b'fixture apk').hexdigest(),
+             'expected_build_number': 'jarvis2.current', 'expected_build_epoch': '1795575971',
+             'expected_build_variant': 'user'}
+   paths = {'system': root/'system/system/build.prop',
+            'system_ext': root/'system_ext/etc/build.prop',
+            'product': root/'product/etc/build.prop'}
+   for part, path in paths.items():
+    path.parent.mkdir(parents=True, exist_ok=True)
+    prefix = f'ro.{part}.build'
+    path.write_text(f'{prefix}.version.incremental=jarvis2.current\n'
+                    f'{prefix}.date.utc=1795575971\n'
+                    f'{prefix}.type=user\n'
+                    f'{prefix}.fingerprint=onn/lineage_jarvis2/jarvis2:14/AP2A.240905.003/'
+                    'jarvis2.current:user/release-keys\n'
+                    + ('ro.build.type=user\n' if part == 'system' else ''))
+   self.assertEqual([], module.inspect_trees(root, policy))
+   product, system_ext, system = paths['product'], paths['system_ext'], paths['system']
+   product.write_text(product.read_text().replace('ro.product.build.type=user', 'ro.product.build.type=userdebug'))
+   system_ext.write_text(system_ext.read_text().replace(':user/', ':userdebug/'))
+   system.write_text(system.read_text() + 'ro.build.type=user\n')
+   errors = module.inspect_trees(root, policy)
+   for key in ('ro.product.build.type', 'ro.system_ext.build.fingerprint', 'ro.build.type'):
+    self.assertTrue(any(key in error for error in errors), errors)
+
+ def test_variant_pin_requires_complete_build_identity_before_extraction(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root = Path(directory)
+   output = root/'fresh'
+   with self.assertRaisesRegex(ValueError, 'variant.*requires'):
+    module.inspect_images(root/'images', output, Path('/unused'), expected_build_variant='user')
+   self.assertFalse(output.exists())
+
  def test_signed_archive_binding_covers_all_three_complete_filesystems(self):
   with tempfile.TemporaryDirectory() as temporary:
    root = Path(temporary)

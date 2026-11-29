@@ -172,10 +172,17 @@ def read_policy_entry(archive, path, limit):
 
 
 def strict_policy_replacements(source, overlay_path):
-    props = read_policy_entry(source, 'SYSTEM/build.prop', 1024 * 1024).decode('utf-8')
-    for key in ('ro.build.type', 'ro.system.build.type'):
-        if [line for line in props.splitlines() if line.startswith(key + '=')] != [key + '=user']:
-            raise ValueError('Strict policy overlay requires a native user target-files build')
+    build_types = {
+        'SYSTEM/build.prop': ('ro.build.type', 'ro.system.build.type'),
+        'SYSTEM_EXT/etc/build.prop': ('ro.system_ext.build.type',),
+        'PRODUCT/etc/build.prop': ('ro.product.build.type',),
+    }
+    for path, keys in build_types.items():
+        props = read_policy_entry(source, path, 1024 * 1024).decode('utf-8')
+        pairs = [line.partition('=') for line in props.splitlines()]
+        for key in keys:
+            if [value for field, _, value in pairs if field.strip() == key] != ['user']:
+                raise ValueError(f'Strict policy overlay requires a native user build in {path}: {key}')
 
     if overlay_path.is_symlink() or not overlay_path.is_file():
         raise ValueError('Strict policy overlay must be a regular file')

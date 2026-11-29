@@ -251,3 +251,15 @@ class SigningMetadataTests(unittest.TestCase):
             module.prepare(self.input, self.output, ('unused',) * 3,
                            strict_policy_overlay=Path('/test/unused-overlay.zip'))
         self.assertFalse(self.output.exists())
+
+    def test_strict_policy_handoff_rejects_mixed_product_variant(self):
+        self.archive(entries={
+            'SYSTEM/app/App/App.apk': b'unchanged apk',
+            'SYSTEM/build.prop': b'ro.build.type=user\nro.system.build.type=user\n',
+            'SYSTEM_EXT/etc/build.prop': b'ro.system_ext.build.type=user\n',
+            'PRODUCT/etc/build.prop': b'ro.product.build.type=userdebug\n',
+        })
+        with self.assertRaisesRegex(ValueError, 'native user.*PRODUCT/etc/build.prop'):
+            module.prepare(self.input, self.output, ('unused',) * 3,
+                           strict_policy_overlay=Path('/test/unused-overlay.zip'))
+        self.assertFalse(self.output.exists())

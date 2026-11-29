@@ -72,18 +72,25 @@ def verify_archive_filesystems(images, target_files, target_files_sha256):
     return {'target_files_sha256': target_files_sha256, 'filesystems': filesystems}
 
 
-def inspect_build_identity(work, build_number, build_epoch):
+def inspect_build_identity(work, build_number, build_epoch, build_variant=None):
     errors = []
+    variant = r'[^:/\s]+' if build_variant is None else re.escape(build_variant)
     expected_fingerprint = re.compile(
         r'[^:/\s]+/[^:/\s]+/[^:/\s]+:[^:/\s]+/[^:/\s]+/'
-        + re.escape(build_number) + r':[^:/\s]+/[^:/\s]+'
+        + re.escape(build_number) + ':' + variant + r'/[^:/\s]+'
     )
     for part in PARTS:
         relative = Path(part) / ('system' if part == 'system' else 'etc') / 'build.prop'
         path = work / relative
         prefix = f'ro.{part}.build'
-        keys = (f'{prefix}.version.incremental', f'{prefix}.date.utc', f'{prefix}.fingerprint')
-        properties = {key: [] for key in keys}
+        expected_properties = {f'{prefix}.version.incremental': build_number,
+                               f'{prefix}.date.utc': build_epoch}
+        if build_variant is not None:
+            expected_properties[f'{prefix}.type'] = build_variant
+            if part == 'system':
+                expected_properties['ro.build.type'] = build_variant
+        fingerprint_key = f'{prefix}.fingerprint'
+        properties = {key: [] for key in (*expected_properties, fingerprint_key)}
         try:
             if path.resolve() != work.resolve() / relative or not path.is_file():
                 raise ValueError('missing or linked canonical build.prop')
@@ -94,12 +101,13 @@ def inspect_build_identity(work, build_number, build_epoch):
         except (OSError, ValueError):
             errors.append(f'Missing or invalid canonical build properties: {relative}')
             continue
-        for key, expected in zip(keys[:2], (build_number, build_epoch)):
+        for key, expected in expected_properties.items():
             if properties[key] != [expected]:
                 errors.append(f'{relative}: {key} differs from expected {expected} or is missing or repeated')
-        fingerprints = properties[keys[2]]
+        fingerprints = properties[fingerprint_key]
         if len(fingerprints) != 1 or not expected_fingerprint.fullmatch(fingerprints[0]):
-            errors.append(f'{relative}: {keys[2]} does not identify build {build_number} exactly once')
+            identity = build_number if build_variant is None else f'{build_number} ({build_variant})'
+            errors.append(f'{relative}: {fingerprint_key} does not identify build {identity} exactly once')
     return errors
 
 
@@ -135,11 +143,11 @@ def inspect_trees(work,policy):
         errors.append('Missing or invalid remote privilege allowlist XML')
     if 'expected_build_number' in policy:
         errors.extend(inspect_build_identity(work, policy['expected_build_number'],
-                                             policy['expected_build_epoch']))
+                                             policy['expected_build_epoch'], policy.get('expected_build_variant')))
     return errors
 
 def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None,
-                   expected_build_number=None,expected_build_epoch=None):
+                   expected_build_number=None,expected_build_epoch=None,expected_build_variant=None):
     images=images.resolve();work=work.resolve()
     if any(work==base or base in work.parents for base in (images,ROOT.resolve())):
         raise ValueError('Extraction output must be outside input directories')
@@ -148,6 +156,11 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
         raise ValueError('Both signed target-files archive and its SHA-256 pin are required')
     if (expected_build_number is None) != (expected_build_epoch is None):
         raise ValueError('Both the expected build number and UTC epoch are required')
+    if expected_build_variant is not None:
+        if expected_build_number is None:
+            raise ValueError('A build variant pin requires the expected build number and UTC epoch')
+        if expected_build_variant not in ('user', 'userdebug', 'eng'):
+            raise ValueError('Invalid expected build variant')
     if expected_build_number is not None and (
         not re.fullmatch(r'[A-Za-z0-9._-]+', expected_build_number)
         or not re.fullmatch(r'[1-9][0-9]*', expected_build_epoch)
@@ -178,6 +191,8 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
     policy = {'launcher_sha256': expected}
     if expected_build_number is not None:
         policy.update(expected_build_number=expected_build_number, expected_build_epoch=expected_build_epoch)
+    if expected_build_variant is not None:
+        policy['expected_build_variant'] = expected_build_variant
     errors=inspect_trees(work,policy)
     report={'format':1,'unofficial':True,'image_files':files,'errors':errors,
             'scope':'EROFS integrity, required/forbidden package filenames, launcher payload hash, debug trust filenames, remote privilege allowlist XML',
@@ -187,6 +202,8 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
     if expected_build_number is not None:
         report['expected_userspace_build'] = {'number': expected_build_number, 'epoch_utc': expected_build_epoch,
                                               'partitions_checked': list(PARTS)}
+    if expected_build_variant is not None:
+        report['expected_userspace_build']['variant'] = expected_build_variant
     (work/'image-content-report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
     if errors:raise SystemExit(1)
@@ -198,7 +215,9 @@ if __name__=='__main__':
     p.add_argument('--signed-target-files-sha256')
     p.add_argument('--expected-build-number')
     p.add_argument('--expected-build-epoch')
+    p.add_argument('--expected-build-variant', choices=('user', 'userdebug', 'eng'))
     a=p.parse_args()
     inspect_images(a.images,a.output,a.fsck_erofs.resolve(),target_files=a.signed_target_files,
                    target_files_sha256=a.signed_target_files_sha256,
-                   expected_build_number=a.expected_build_number,expected_build_epoch=a.expected_build_epoch)
+                   expected_build_number=a.expected_build_number,expected_build_epoch=a.expected_build_epoch,
+                   expected_build_variant=a.expected_build_variant)

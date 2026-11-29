@@ -252,9 +252,11 @@ Add `--strict-policy-overlay /work/strict-userspace-policy.zip` to the
 metadata preparation command above. Use an authenticated target-files ZIP
 from the pinned native `user` build and the
 [staged policy overlay](AVB_IMAGE_ASSEMBLY.md#stage-the-strict-userspace-policy).
-The command checks the build variant, original policy and mapping hashes,
-three original stamps and all seven overlay members before writing the
-prepared archive.
+The command requires the native `user` build type in System, System Ext
+and Product. It also checks the original policy and mapping hashes, three
+original stamps and all seven overlay members before writing the prepared
+archive. After signing, use the [image inspector](BUILD.md#inspect-the-generated-images-themselves)
+to check the variant properties and fingerprints in the extracted images.
 
 With the overlay enabled, preparation omits existing `IMAGES/` entries and
 generated OTA images. Pass the prepared archive to the pinned
