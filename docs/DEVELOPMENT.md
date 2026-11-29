@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-29 — extracted operator source replay
+
+- Two exports of the same commit produced identical gzip archives. All 39
+  files matched their Git blobs and modes. All 107 Python tests passed from
+  the extracted source companion.
+- The extracted tools reproduced the earlier Debian 12 preflight receipt
+  and all eight candidate images byte for byte. They verified the saved
+  slot A fit and eight restore files. The writer refused the rehearsal
+  before creating writer inputs. No hardware was used.
+  [Operator source receipt](../manifests/148a63d-operator-source-replay.json)
+
 ## 2026-11-29 — interrupted host journal append
 
 - The file-backed writer reproduced an interrupted final journal line after

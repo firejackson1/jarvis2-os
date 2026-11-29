@@ -273,9 +273,11 @@ format. It requires all eight restore files, including the original
 receipt reports on the saved geometry and local files. The live writer
 continues to accept only its existing five- and seven-image sets.
 
-An isolated Debian 12 replay reconstructed byte-identical images from the
-temporary-key format 4 archive. It passed all eight candidate and restore
-checks using the file-backed Recovery capture. [Debian 12 Vendor receipt](../manifests/148a63d-vendor-bookworm-preflight.json)
+An isolated Debian 12 replay from the extracted
+[operator source companion](CANDIDATE_PACKAGING.md#build-the-refreshed-operator-source-companion)
+reconstructed all eight images byte for byte. The saved layout and restore
+checks passed for slot A. The writer refused the temporary-key rehearsal
+before creating writer inputs. [Operator source replay](../manifests/148a63d-operator-source-replay.json)
 
 ### Check a saved layout and restore files
 

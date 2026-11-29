@@ -334,7 +334,46 @@ The added archive contains the ten pinned GKI core and build-source projects
 and verified kernel configuration. The pinned toolchain downloads are separate.
 [Recreate the source companion](KERNEL_SOURCE_PROVENANCE.md#recreate-the-core-source-companion)
 
-### Recreate the current operator source archive
+### Build the refreshed operator source companion
+
+The [operator source receipt](../manifests/148a63d-operator-source-replay.json)
+pins the exact Git revision and 39 files for the refreshed companion. It
+includes the interrupted-journal fix and the tools needed to reconstruct
+Vendor during format 4 offline preflight. Use Bash, Python 3, Git and gzip
+from the repository root.
+
+```bash
+set -euo pipefail
+receipt=manifests/148a63d-operator-source-replay.json
+revision=9524662cb529fe509cbd187c6bae7cfd6a1e774c
+operator=jarvis2-lcars-operator-tools-9524662
+work=$(mktemp -d)
+mapfile -t source_paths < <(python3 - "$receipt" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+
+for path in json.loads(Path(sys.argv[1]).read_bytes())["operator_source_paths"]:
+    print(path)
+PYTHON
+)
+test "${#source_paths[@]}" -eq 39
+git -c tar.umask=0022 archive --format=tar --prefix="$operator/" \
+  "$revision" -- "${source_paths[@]}" | gzip -n > "$work/$operator.tar.gz"
+printf '%s  %s\n' \
+  db0207ef5042301be97a7ac52b9b8987b94d739e322aacaf3532771e2b0ae622 \
+  "$work/$operator.tar.gz" | sha256sum -c --strict -
+```
+
+The private 41- and 42-file delivery receipts still identify their original
+operator archive. Use the refreshed companion separately for the
+[offline Vendor policy preflight](CANDIDATE_INSTALLATION.md#prepare-a-vendor-policy-archive-offline).
+On Debian 12 it reproduced all eight prepared images, verified the saved
+slot A fit and restore files, and refused to stage writer inputs for the
+temporary-key rehearsal. Installed Recovery and live rollback remain
+separate qualification steps.
+
+### Recreate the historical trial operator source archive
 
 Use a Git checkout with access to the pinned source commit and this
 [delivery evidence](../manifests/148a63d-writability-delivery.json).
