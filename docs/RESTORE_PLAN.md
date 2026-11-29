@@ -160,6 +160,27 @@ physical fixtures and five untouched logical extents stayed byte-identical.
 Re-entry to Recovery after an actual power loss, live USB availability and
 physical restoration remain separate hardware gates.
 
+### Interrupted writes on all seven 148a63d targets
+
+The [148a63d matrix receipt](../manifests/148a63d-rollback-matrix.json) repeats
+the seven-case rehearsal with the currently staged ROM and its shipped
+operator installer. The preparer verified the AVB chain, matched all seven
+image hashes from the stock-OTA preflight, and checked the saved layout with
+native `lpdump`. The harness used the saved geometry and restore images,
+regular host files for every write, and a simulated Recovery transport.
+
+The dry run issued zero persistent requests. Each interruption produced a
+partially written image, refused restoration while the simulated writer was
+active, and recovered all seven original target hashes after it stopped.
+Across 56 simulated write requests, the saved metadata prefix, 16 protected
+physical fixtures and five untouched logical extents stayed byte-identical.
+The child and root metadata tests used 3,072-byte and 8,192-byte write cuts
+respectively. All seven journal hashes were independently rechecked.
+
+This verifies restoration through the modeled transport. Recovery re-entry,
+USB enumeration and restoration after a physical interruption still require
+an authorized hardware test.
+
 ### Verified boot between writes
 
 An offline audit combined every possible set of whole r2 images with the

@@ -234,6 +234,10 @@ publication by this policy decision alone.
 - [x] Interrupt all seven r2 target writes individually and directly restore
   the saved file-backed state. Verify the protected ranges in every case.
   [r2 interruption matrix](RESTORE_PLAN.md#interrupted-writes-on-all-seven-r2-targets)
+- [x] Repeat all seven interruption and restoration cases with the staged
+  `148a63d` ROM and shipped operator installer. Verify the saved fit, target
+  readback, writer guard and protected ranges.
+  [148a63d interruption matrix](RESTORE_PLAN.md#interrupted-writes-on-all-seven-148a63d-targets)
 - [x] Generate the paired writer proofs from a
   [pinned transition review](CANDIDATE_INSTALLATION.md#stage-writer-inputs-from-a-pinned-review)
   and consume them in the exact candidate's file-backed dry run.

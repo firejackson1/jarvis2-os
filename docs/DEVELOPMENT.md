@@ -2414,3 +2414,13 @@ without private scripts, server access or an AI operator.
   The revised public page leaves the pinned ZIP unchanged. Local document
   links, all 222 host tests with the pinned AVB fixture and eight Java checks
   passed. Live install, rollback and distribution review remain open.
+
+- Replayed all seven interrupted slot-A target writes for the exact staged
+  `148a63d` archive with the shipped installer, native saved layout and
+  file-backed Recovery transport. A new saved-fit preflight reproduced the
+  seven prepared hashes. The dry run issued zero writes. Each partial write
+  restored the seven original hashes and preserved all protected ranges.
+  Verified all seven journal digests and regular-file backing independently.
+  See [the matrix receipt](../manifests/148a63d-rollback-matrix.json).
+  All 222 host tests with the pinned AVB fixture and eight Java checks passed.
+  Hardware rollback and bootloader Recovery re-entry are still pending.

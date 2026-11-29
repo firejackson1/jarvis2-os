@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "scope": "Actual staged operator installer with native LP geometry and exact 148a63d/old images. Every mutable backing path is a regular host file.",
+  "archive_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "saved_fit_preflight_sha256": "631c08ab54254a766fd6a2cc1e69b6d56ea3ab7d5772194a725fff40ea299030",
+  "installer_sha256": "9fa393418f75f3e5e4bfb6e6322dc4ff2531ee2bf61a81a3791ddd4ab7891fc7",
+  "layout_reader_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+  "partition_write_order": [
+    "system_a",
+    "system_ext_a",
+    "product_a",
+    "init_boot_a",
+    "vendor_boot_a",
+    "vbmeta_system_a",
+    "vbmeta_a"
+  ],
+  "dry_run_targets": 7,
+  "dry_run_persistent_requests": 0,
+  "interruption_cases": {
+    "system_a": {
+      "mixed_write_prefix_bytes": 241565696,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 1,
+      "restore_targets_written": 1,
+      "journal_sha256": "cf83c8dc58f0da44a9b555bcaeb7406cd9d5088b8ed9610c31936d170cb902da"
+    },
+    "system_ext_a": {
+      "mixed_write_prefix_bytes": 48078848,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 2,
+      "restore_targets_written": 2,
+      "journal_sha256": "e1fe16ca8493a093bd03a11cd58dd9dacc348f7a9e70fb8dc10feb850cbbeddd"
+    },
+    "product_a": {
+      "mixed_write_prefix_bytes": 270974976,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 3,
+      "restore_targets_written": 3,
+      "journal_sha256": "35ddaf78a8889220ff11a6ccca898eb81a78a328d69626f5bfd09bbded732117"
+    },
+    "init_boot_a": {
+      "mixed_write_prefix_bytes": 4194304,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 4,
+      "restore_targets_written": 4,
+      "journal_sha256": "2074d9e0b284c2ef4abc3024827afbf7d305af937ecf8e7867331f35973e48d5"
+    },
+    "vendor_boot_a": {
+      "mixed_write_prefix_bytes": 33554432,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 5,
+      "restore_targets_written": 5,
+      "journal_sha256": "fb6f89ba68a971ead74211ae49cf5ed9eed90628f540f769cc343837d21e894f"
+    },
+    "vbmeta_system_a": {
+      "mixed_write_prefix_bytes": 3072,
+      "prefix_alignment": 512,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 6,
+      "restore_targets_written": 6,
+      "journal_sha256": "f3e5fedbbfcb19d738b238f4caa3314499498313be7c8a69d2ce13db1a676cb1"
+    },
+    "vbmeta_a": {
+      "mixed_write_prefix_bytes": 8192,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 7,
+      "restore_targets_written": 7,
+      "journal_sha256": "2836c461600addffcac20b3c937272d5589af20cd6658b03023d1539ea528e21"
+    }
+  },
+  "simulated_write_requests": 56,
+  "protected_physical_fixture_files": 16,
+  "protected_logical_extents": 5,
+  "saved_prefix_sha256": "3cdf92f104aeaccbd7ffb0054facb10f57370faff38d587917a71b3d77dbc173",
+  "historical_slot_b_has_logical_extents": false,
+  "hardware_contacted": false,
+  "recovery_reentry_tested": false,
+  "physical_power_loss_tested": false
+}

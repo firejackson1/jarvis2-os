@@ -57,10 +57,10 @@ release receipt to identify the exact build.
 
 The ZIP is a raw-image package for offline validation. The LCARS image must be
 reconstructed locally from the matching stock OTA. The staged candidate's AVB
-chain and saved fit passed. The earlier file-backed install and rollback
-rehearsals are recorded separately. The exact package still needs key acceptance,
-install and restoration on physical hardware.
-[Restore evidence](RESTORE_PLAN.md)
+chain and saved fit passed. A file-backed rehearsal recovered all seven
+original hashes after an interruption at each target write. The exact package
+still needs key acceptance, install and restoration on physical hardware.
+[Restore evidence](RESTORE_PLAN.md#interrupted-writes-on-all-seven-148a63d-targets)
 
 The ROM has no LineageOS Updater client or sideload OTA payload. The earlier
 r2 audit read the declared security patch levels as 2026-11-01 for Android
