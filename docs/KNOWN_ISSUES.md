@@ -67,10 +67,12 @@ r2 audit read the declared security patch levels as 2026-11-01 for Android
 and 2026-06-01 for the stock foundation. That audit read build properties
 and left individual security fixes unverified.
 
-The r2 `userdebug` policy keeps `su` and `backuptool` permissive. The
-offline merge with stock vendor and ODM compiles with Android's boot flags.
-Strict policy compatibility and runtime SELinux enforcement are still under
-review. [SELinux replay](../manifests/neutral-r2-selinux-replay.json)
+The staged `148a63d` build uses `userdebug`. Replaying the exact signed split
+policy with stock vendor and ODM produced the same binary as the earlier r2
+replay. The decoded policy has two permissive domains, `su` and `backuptool`.
+The strict compiler reports 53 failed assertions. Runtime enforcement and
+strict compatibility still need qualification.
+[Signed security and SELinux receipt](../manifests/148a63d-static-security.json)
 
 The saved slot A layout fit all seven target and restore images. A saved slot B
 view had no allocated logical foundation, so it cannot serve as a verified

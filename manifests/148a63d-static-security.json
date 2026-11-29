@@ -1,0 +1,267 @@
+{
+  "adbd_apex_daemon": {
+    "bytes": 1785160,
+    "file": "bin/adbd",
+    "sha256": "9b18db687eb441fd656c16b8ed190f5be57ecd46528cc17684636adb033a708a"
+  },
+  "candidate_preflight_sha256": "cd8f243634177fd73da168faa29e4bf3460cc3cb510eee477475bbab0958249c",
+  "device_contacted": false,
+  "format": 1,
+  "image_readback_members_verified": 9,
+  "policy": {
+    "init_predicted_to_recompile": true,
+    "offline_init_recompile": {
+      "bytes": 819438,
+      "declared_types": 2255,
+      "flags": [
+        "-m",
+        "-M",
+        "true",
+        "-G",
+        "-N",
+        "-c",
+        "30"
+      ],
+      "permissive_domains": [
+        "backuptool",
+        "su"
+      ],
+      "repeat_match": true,
+      "sha256": "3ddb313a5dc5a893a929466f014e8541cbf983e69ac4ccc59bcba640c5b7caa3"
+    },
+    "policy_identifier_comparisons": {
+      "plat": {
+        "candidate": "5a28f0473a801c9f1adfe7e3e73b7325eea9d57965863146e866e02bd3f64e0d",
+        "match": false,
+        "stock": "1037b57430a2c84eb050572baf95b558fe265a8b68e6b0adf05d932488c53cb1"
+      },
+      "product": {
+        "candidate": "56ddb4bf8c4097ee26b4ac91d01b2c1d97c48bedc36e39eae40f8114f2b9900d",
+        "match": false,
+        "stock": "69ccccafde88d94211eeddc7c6e56fd44bd2a1317652e598261349c5396e07e3"
+      },
+      "system_ext": {
+        "candidate": "5ea2c809b3ae546cc540e4d34738f99e410eba0f04ad225d2b7b0bdeb217964f",
+        "match": false,
+        "stock": "84d84a9e1c2e30e84afa28360a2275a9a22ff4778554fe96d9ed8e1a3554a1dc"
+      }
+    },
+    "split_inputs": {
+      "product/product_sepolicy.cil": {
+        "bytes": 129,
+        "sha256": "89eeff5cbabfb592996bf45fe3d8a12206a9b1091d9dc5ab2ffd8e35b24c5292"
+      },
+      "system/mapping/34.0.cil": {
+        "bytes": 156200,
+        "sha256": "988b6aa579718fad8eaffb366c93e36f41d9f76cce431ef76fd6d7c45cdae3b6"
+      },
+      "system/mapping/34.0.compat.cil": {
+        "bytes": 156,
+        "sha256": "1cb1bee70a89479ef053fb3f4c496cf1cb2dbb740f97c8ba794931e317e3cc8f"
+      },
+      "system/plat_sepolicy.cil": {
+        "bytes": 2302144,
+        "sha256": "da5f03ff09ecb2779fbc96db84cb24dcc2d3c63e850eab2dedf23c41efb1d0d9"
+      },
+      "system_ext/mapping/34.0.compat.cil": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "system_ext/system_ext_sepolicy.cil": {
+        "bytes": 96986,
+        "sha256": "95a22e6135148b34658d914354dbbb262afea140ac3844f95ec3ee4a8db69344"
+      },
+      "vendor/plat_pub_versioned.cil": {
+        "bytes": 959174,
+        "sha256": "d83432557d92f845a285fd1f10adb0aa3f831eb1f1b5d18f0999e060e8b45955"
+      },
+      "vendor/vendor_sepolicy.cil": {
+        "bytes": 436472,
+        "sha256": "45b8590e8b2b75ea6a6a109c7d4714c715eaeedcb76f182695cd7a09222e4ab4"
+      }
+    },
+    "stock_mapping_version": "34.0",
+    "stock_precompiled_observed": {
+      "declared_types": 2154,
+      "permissive_domains": []
+    },
+    "strict_log_sha256": "75d9d370208c438f7405f1ec66bfac80baa074afa6823e54a0519db2dcb1f024",
+    "strict_neverallow_check_passed": false,
+    "strict_neverallow_failed_assertions": 53,
+    "tools": {
+      "checkpolicy": {
+        "bytes": 1157880,
+        "sha256": "9fe8688ca9a8d22b21fc34ea00bb1503d3f51698358b4ab95c4962d021d16780"
+      },
+      "libcxx": {
+        "bytes": 2201088,
+        "sha256": "feea415e5f80fd034edc01c80a83deab4b1ecb99ad2432fc98007c2aaa855025"
+      },
+      "secilc": {
+        "bytes": 1319168,
+        "sha256": "5d765568ed6dd73bc03a9baa433348a6d4fe980ef54e5c9d2635e349b7b0e181"
+      }
+    }
+  },
+  "preauthorized_adb_key_files_found": false,
+  "rom_zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "root_debugging_runtime_verified": false,
+  "root_setting_helper": {
+    "bytes": 19776,
+    "file": "system_ext/bin/adb_root",
+    "sha256": "f4d0db3628fe2fb8abd8ac3e78afe2c329c5c12a66e005e8074f224b34486d42"
+  },
+  "scope": "Exact signed 148a63d image readback and host replay of stock-merged split SELinux policy.",
+  "selinux_runtime_verified": false,
+  "static_security_receipt": {
+    "aapt2_sha256": "62a0505dfe02ede6256580590cb64f81f0e45006a3c242330f0db303a504506b",
+    "adb_source": {
+      "files": {
+        "daemon/main.cpp": {
+          "bytes": 11320,
+          "differs_from_unpatched_git_blob": true,
+          "sha256": "17c6bf9fb7779054cfc45100ef04e793899dd019db67e3dccf2e981a5fc3cf82"
+        },
+        "daemon/restart_service.cpp": {
+          "bytes": 3276,
+          "differs_from_unpatched_git_blob": false,
+          "sha256": "c5e382aa4501376c04408abe8574a6c06959bb1bbfbb93090fcbf7c662c65df7"
+        },
+        "root/adb_root.rc": {
+          "bytes": 142,
+          "differs_from_unpatched_git_blob": false,
+          "sha256": "bc48b60e0fdc752b44942add1a76427ddadba71ef2b221b36d7408747090d09f"
+        },
+        "root/adbroot_service.cpp": {
+          "bytes": 4654,
+          "differs_from_unpatched_git_blob": false,
+          "sha256": "a7d2a3e9e4bd649a02a615f0801877d2ec2be9c1cbe5117ad353c12eff38168a"
+        }
+      },
+      "revision": "8f1f33d623ca6cffd6c415b43b317fd274660601",
+      "root_service_default_enabled": false
+    },
+    "checked_members": {
+      "PRODUCT/etc/build.prop": {
+        "bytes": 1389,
+        "sha256": "b885d0d035732ffcf585229af1dfeb391522136628d4a8063c481fd9963247a5"
+      },
+      "SYSTEM/apex/com.android.adbd.capex": {
+        "bytes": 2503209,
+        "sha256": "20e2ebb5fc53511be5f41f68c0bb851c73a642c0bcbe3bb86cce26443d6467fc"
+      },
+      "SYSTEM/build.prop": {
+        "bytes": 5879,
+        "sha256": "4cbf57f239d03fe27c3bab033db0e4282fcaf0e58c380ab9d9acead1d841776a"
+      },
+      "SYSTEM/etc/security/otacerts.zip": {
+        "bytes": 2051,
+        "sha256": "82b806e48fe1f91679712147eaa5d05604eab48e9c8b464ba27b32da18b34797"
+      },
+      "SYSTEM_EXT/bin/adb_root": {
+        "bytes": 19776,
+        "sha256": "f4d0db3628fe2fb8abd8ac3e78afe2c329c5c12a66e005e8074f224b34486d42"
+      },
+      "SYSTEM_EXT/etc/build.prop": {
+        "bytes": 1016,
+        "sha256": "31489b0d85f03f3c327e8739fa4007744d8050f7113d6c2d88cb5ea84a9ffcb6"
+      },
+      "SYSTEM_EXT/etc/init/adb_root.rc": {
+        "bytes": 142,
+        "sha256": "bc48b60e0fdc752b44942add1a76427ddadba71ef2b221b36d7408747090d09f"
+      },
+      "SYSTEM_EXT/etc/permissions/privapp-permissions-jarvis2-remote.xml": {
+        "bytes": 319,
+        "sha256": "3edf1d3754e2a0dd64428f0f190e21549d8af2bd921e5b1a5a2e990719ae3cac"
+      },
+      "SYSTEM_EXT/priv-app/Jarvis2RemoteSettings/Jarvis2RemoteSettings.apk": {
+        "bytes": 160220,
+        "sha256": "bf1095343e624ca9d363b360b9e24b8dbfbc1ba8fdf24224e356a820b91c50ec"
+      }
+    },
+    "controls_accessibility_service": {
+      "exported": "true",
+      "name": ".Keys",
+      "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE"
+    },
+    "controls_backup_enabled": false,
+    "controls_exported_activities": {
+      ".ButtonEditor": false,
+      ".ControllerSettings": true,
+      ".LauncherSettings": true,
+      ".Panel": true,
+      ".RemotePreferences": true,
+      ".VoiceSettings": true,
+      ".WidgetPanel": true
+    },
+    "controls_permission_names": [
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.BLUETOOTH",
+      "android.permission.BLUETOOTH_ADMIN",
+      "android.permission.BLUETOOTH_PRIVILEGED",
+      "android.permission.INJECT_EVENTS",
+      "android.permission.MANAGE_ROLE_HOLDERS",
+      "android.permission.MEDIA_CONTENT_CONTROL",
+      "android.permission.MODIFY_AUDIO_ROUTING",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.WRITE_SETTINGS"
+    ],
+    "controls_privapp_grants": [
+      "android.permission.BLUETOOTH_PRIVILEGED",
+      "android.permission.MEDIA_CONTENT_CONTROL",
+      "android.permission.MODIFY_AUDIO_ROUTING"
+    ],
+    "controls_record_audio_requested": false,
+    "device_contacted": false,
+    "format": 1,
+    "negative_property_controls_rejected": [
+      "unauthenticated_usb",
+      "enabled_tcp",
+      "startup_root"
+    ],
+    "ota_release_certificate_sha256": "121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46",
+    "packaged_forbidden_root_or_network_overrides_found": false,
+    "properties": {
+      "persist.sys.usb.config": [
+        "system",
+        "mtp,adb"
+      ],
+      "ro.adb.secure": [
+        "system",
+        "1"
+      ],
+      "ro.build.tags": [
+        "system",
+        "release-keys"
+      ],
+      "ro.build.type": [
+        "system",
+        "userdebug"
+      ],
+      "ro.control_privapp_permissions": [
+        "system",
+        "enforce"
+      ],
+      "ro.debuggable": [
+        "system",
+        "1"
+      ],
+      "ro.lineage.releasetype": [
+        "system",
+        "UNOFFICIAL"
+      ],
+      "ro.secure": [
+        "system",
+        "1"
+      ],
+      "service.adb.tcp.port": [
+        "product",
+        "-1"
+      ]
+    },
+    "rom_zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+    "runtime_debug_transport_verified": false,
+    "scope": "Static properties, OTA trust and Controls security behavior read from the signed candidate payload.",
+    "signed_target_files_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44"
+  }
+}

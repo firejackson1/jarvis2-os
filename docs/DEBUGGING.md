@@ -4,6 +4,14 @@ The public configuration requires normal host authorization and starts with
 network ADB off. Rooted debugging is a separate choice. Neither root nor a
 factory reset is needed to enable an ordinary debugging connection.
 
+The staged `148a63d` image sets `ro.adb.secure=1` and starts with the network
+port set to `-1`. Its `userdebug` root-setting helper defaults to disabled on
+fresh userdata. Existing userdata can carry the user's earlier root setting
+across an install. The signed image audit checked the packaged defaults and
+authorized-key file paths. Runtime debugging and SELinux enforcement on this
+candidate still need verification.
+[Signed security receipt](../manifests/148a63d-static-security.json)
+
 ## Restore network ADB after a reboot
 
 In this LineageOS TV Settings build, **ADB over network resets on reboot**.

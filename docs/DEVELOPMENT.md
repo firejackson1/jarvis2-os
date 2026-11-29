@@ -2481,3 +2481,16 @@ without private scripts, server access or an AI operator.
   run of the documented preflight recreated the same seven images. All
   222 host tests and eight Java checks passed. Android runtime audio and
   receiver playback remain unverified.
+
+- Audited the signed `148a63d` debugging defaults, single OTA certificate,
+  and Controls app manifest and privilege allowlist. Nine target-files
+  entries matched exact EROFS readback. Verified the adbd APEX and the
+  separate `system_ext` root-setting helper. The candidate contains no
+  preauthorized ADB key files in its extracted userspace.
+- Recompiled the exact signed SELinux inputs with stock vendor and ODM.
+  Both outputs matched the earlier r2 binary, with `su` and `backuptool`
+  permissive. The strict pass reported 53 failed assertions. See
+  [the signed security receipt](../manifests/148a63d-static-security.json).
+  The shipped verifier accepted all 35 staged files, and a fresh preflight
+  reproduced all seven candidate images. All 222 host tests and eight
+  Java checks passed. Runtime debugging and policy still need device tests.

@@ -164,6 +164,11 @@ publication by this policy decision alone.
 - [x] Read back the r2 userspace debugging and trust properties, the sole
   OTA public certificate, and the Controls manifest and privilege allowlist.
   [Static security receipt](../manifests/neutral-r2-static-security.json)
+- [x] Read back nine security-related files from the signed `148a63d`
+  userspace images. Verify debugging defaults, the OTA certificate, the
+  Controls manifest and the root-setting helper. Replay the exact SELinux
+  policy and record the two permissive domains and 53 strict failures.
+  [Signed audit](../manifests/148a63d-static-security.json)
 - [x] Verify the exact staged public signing export against the signed package
   audit. Parse every public key and certificate, re-encode every AVB blob,
   and reject unexpected ZIP members. [Public export receipt](../manifests/neutral-r2-public-signing-export.json)
@@ -299,7 +304,7 @@ publication by this policy decision alone.
 - [x] Rebuild the exact r2 ZIP, manifest and packaging receipt from the
   pinned source metadata and reviewed signed inputs.
   [Exact ZIP reproduction](CANDIDATE_PACKAGING.md#reproduce-the-staged-neutral-r2-zip)
-- [x] Verify all 34 privately staged `148a63d` files and recreate the seven
+- [x] Verify all 35 privately staged `148a63d` files and recreate the seven
   candidate images with the shipped operator tools and exact stock OTA.
   [Current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
 - [x] Download and verify the complete older f38 draft, including its source
