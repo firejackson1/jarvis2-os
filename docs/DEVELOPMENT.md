@@ -1,5 +1,14 @@
 # Development ledger
 
+## 2026-11-29 — signed HIDL manager guest test
+
+- With the signed Android platform and system-ext hardware service contexts
+  present, the exact ARM32 manager claimed the real hardware Binder context
+  in the stock-kernel guest. It stopped with a SELinux handle failure when
+  the files were absent. Static checks found the expected grants in signed
+  Recovery policy. Enforcing startup, Bluetooth HAL registration and pairing
+  remain open. [Guest and policy receipt](../manifests/148a63d-recovery-hidl-manager-guest.json)
+
 ## 2026-11-29 — stock kernel Binder guest test
 
 - Booted the exact stock GKI in isolated ARM64 QEMU. A pinned NDK-built ARM32

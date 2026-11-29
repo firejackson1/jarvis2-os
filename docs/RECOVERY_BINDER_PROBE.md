@@ -55,6 +55,28 @@ binder: BINDER_SET_CONTEXT_MGR already set
 JARVIS2_BINDER_GUEST_PASS ARM32 handshake and separate context managers
 ```
 
+## Signed service-manager follow-up
+
+A second guest used the ARM32 `hwservicemanager` from the signed Android
+trial and the [separate Bluetooth linker section](PERSISTENT_FEATURES.md#isolated-bluetooth-namespace-and-vendor-library-lookup).
+The probe verified protocol 8 and compared startup with and without the exact
+Android platform and system-ext `hwservice_contexts` files.
+
+- With both files absent, the manager reported a SELinux handle failure and
+  exited. A probe could claim the vacant hardware Binder context afterward.
+- With both files present, the manager logged both context paths and stayed
+  alive. The driver refused a competing hardware context claim with `EBUSY`.
+  The same guest still reported missing VINTF manifests and `/dev/urandom`.
+
+Libsepol 3.8.1 separately evaluated the exact signed Recovery policy. With
+the expected labels, it resolves the init transition to `hwservicemanager`,
+permits the manager to use the hwbinder node and set its readiness property,
+and permits the Bluetooth HAL domain to call the manager and add/find its
+declared hardware service. The signed Recovery ramdisk lacks both context
+files. The guest did not load the Recovery policy or start the Bluetooth HAL.
+Startup needs to be verified with the actual labels, policy, property service
+and HAL. [Guest and policy receipt](../manifests/148a63d-recovery-hidl-manager-guest.json)
+
 ## Probe sources
 
 `init.c`

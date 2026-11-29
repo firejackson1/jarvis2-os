@@ -1,0 +1,44 @@
+{
+  "bluetooth_hal_started": false,
+  "controls": {
+    "no_hwservice_context_files": {
+      "hardware_binder_context_claimed_by_manager": false,
+      "manager_alive_at_end_of_observation": false,
+      "manager_reported_selinux_handle_failure": true
+    },
+    "signed_android_hwservice_context_files": {
+      "both_files_loaded": true,
+      "competing_claim_errno": 16,
+      "hardware_binder_context_claimed_by_manager": true,
+      "manager_alive_at_end_of_observation": true,
+      "manager_reported_missing_vintf_and_urandom": true,
+      "plat_hwservice_contexts_sha256": "5eae772c38b35c0538a55a38d337923db67c79960845775e940bd6484a688c50",
+      "system_ext_hwservice_contexts_sha256": "4c2b3d93a0ee01efe64c8e77994f965aff7eba81274de4a42dcc1a37b0adcd90"
+    }
+  },
+  "format": 1,
+  "guest_binder_protocol": 8,
+  "guest_packer_source_sha256": "c0d532f5b5e39aeaa79dd375efe93171a173158331d59b4f6056a601cf38f27b",
+  "guest_probe_source_sha256": "d09310a28f834ed0454ebfa2b687df6be23b2d9083daa7d5f68dca8d4a48fbc3",
+  "hardware_contacted": false,
+  "manager_libhidlbase_sha256": "b7d883ab2f0b7d3cf69defd73ccf71fb743c35fff7642b9a4ea7ce3a74db5eea",
+  "manager_sha256": "9e153323b8f5c674fe5c321c1d7557ab0903f3303727906df1730b640f40abb5",
+  "namespace_config_sha256": "b2d26ecc0f311d8a107ccecc3d929d4de0eb6d5a35374ba5bbc4640f520e6039",
+  "property_service_integration_tested": false,
+  "recovery_policy_loaded_in_guest": false,
+  "remote_pairing_tested": false,
+  "scope": "Exact signed HIDL service-manager binary in a diskless ARM64 guest using the stock GKI and a separate static check of the signed Recovery policy.",
+  "signed_recovery_policy_sha256": "8c63502b8b213fbc3af3faffeec9b40fa798805003c7189d84c582e63ab7e8d0",
+  "signed_trial_vendor_boot_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703",
+  "static_libsepol_version": "3.8.1",
+  "static_policy_queries": {
+    "binderfs_hwbinder_type": "hwbinder_device",
+    "bluetooth_hal_add_and_find_hal_bluetooth_hwservice_allowed": true,
+    "bluetooth_hal_binder_call_and_transfer_to_manager_allowed": true,
+    "init_transition_for_hwservicemanager_exec": "u:r:hwservicemanager:s0",
+    "manager_hwbinder_open_read_write_ioctl_map_allowed": true,
+    "manager_hwservicemanager_prop_set_allowed": true,
+    "manager_self_set_context_mgr_allowed": true
+  },
+  "stock_gki_image_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444"
+}
