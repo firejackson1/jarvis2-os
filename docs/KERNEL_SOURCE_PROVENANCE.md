@@ -362,10 +362,16 @@ JARVIS2_GKI_MODULES
   list 2,670 distinct paths across the five partitions. They contain
   no kernel-module path or link identifying the exact vendor source.
   Direct public commit lookups also failed to resolve the two vendor
-  revision prefixes embedded in module metadata. Known short commits
-  resolved in each queried repository. This search covers those archives
-  and repositories. The manufacturer's source delivery remains unverified.
+  revision prefixes embedded in module metadata. The controls resolved in
+  each queried repository. The additional driver checks include Hardkernel's
+  S7D branch for the ODROID-C5, CoreELEC's 5.15.196 driver branch, and the
+  Amlogic-Lineage VIM driver fork. Each branch resolved to a full commit
+  SHA and both Jarvis2 revision lookups returned “No commit found.”
+  The manufacturer's source delivery remains unverified.
   [Vendor source search receipt](../manifests/15640252-vendor-source-search.json)
+  · [ODROID driver tree](https://github.com/hardkernel/kernel_common_drivers/commit/c144d0600360a887926aaecec83f3d68c16ae776)
+  · [CoreELEC driver tree](https://github.com/CoreELEC/common_drivers/commit/65ce064f74b308376b6379d9fae23659842df0f4)
+  · [Amlogic-Lineage driver tree](https://github.com/Amlogic-Lineage/common_drivers/commit/9215501e6a5bca89d29e66c2a5036ff155600f98)
 - Exact source and build recipes for the retained vendor modules are still
   unestablished. Their different vermagic cannot be resolved by assuming the
   generic kernel source includes them.

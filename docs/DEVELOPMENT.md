@@ -2933,3 +2933,12 @@ without private scripts, server access or an AI operator.
   [Vendor source search receipt](../manifests/15640252-vendor-source-search.json)
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the offline
   AVB fixture and the source privacy audit.
+
+## 2026-11-29 — related vendor driver branches
+
+- Resolved public branch tips for Hardkernel's ODROID-C5 S7D drivers,
+  CoreELEC's 5.15.196 drivers and the Amlogic-Lineage VIM fork. Both exact
+  Jarvis2 stock prefixes returned HTTP 422 with no matching commit in all
+  three trees. [Updated source search receipt](../manifests/15640252-vendor-source-search.json)
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.
