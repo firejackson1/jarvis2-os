@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "scope": "Offline stock 15640252 speaker mute and T9015 codec sequencing",
+  "stock_vendor_boot_sha256": "c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a",
+  "lcars_shell_trial_vendor_boot_sha256": "be1ead18d212d55d123b7eb875afb037ace337b39f70c5e12030db4c02e39703",
+  "shared_base_fdt_sha256": "1542247558722727962aadeb648c855845cd1f9e5c391c70658650a0c92cca2d",
+  "stock_dtbo_sha256": "20c0de71706c4549430d146af81118d39a776e407ea3d7e006965b8df3b55f99",
+  "stock_dtbo_entries": 1,
+  "overlay_fdt_sha256": "9bd109269c55e4df3ccded2980d0a81c29e434294d5af3dd1ea3a60c33173f0e",
+  "overlay_added_root_nodes": [
+    "dummy-battery",
+    "dummy-charger"
+  ],
+  "overlay_changed_existing_audio_nodes": false,
+  "card": {
+    "node": "/auge_sound",
+    "speaker": {
+      "gpio_offset": 33,
+      "active_low": true,
+      "delay_property": "spk_mute_sleep_time",
+      "stock_property_present": false,
+      "compiled_default_ms": 300
+    },
+    "av_out": {
+      "gpio_offset": 41,
+      "active_low": false,
+      "delay_property": "av_mute_sleep_time",
+      "stock_property_ms": 700
+    },
+    "module": "amlogic-snd-soc.ko",
+    "module_sha256": "887defc17c1cf7772185ebacecb39344c32abba2c53282bed1bb6a3e384d0bc9",
+    "resume_worker_checks_mixer_mute": true
+  },
+  "codec": {
+    "node": "/soc/t9015",
+    "compatible": "amlogic, s4_codec_T9015",
+    "audio_card_link": "alsaPORT-i2s2hdmi",
+    "module": "amlogic-snd-codec-t9015.ko",
+    "module_sha256": "a8d99a85c38e78a7850ae25aa0f29b5f8545d1cf7011f5d73e496b9e1e0e324a",
+    "resume_reset_and_regcache_sync_calls": true,
+    "resume_sleep_ms": [
+      200,
+      50
+    ],
+    "resume_short_sleep_us": [
+      1000,
+      1050
+    ]
+  },
+  "android_gki_soc_core": {
+    "source_commit": "3d26c188ef7e87e52ea1fa0092db760a55e2ae4c",
+    "source_sha256": "b7aa8c85267cd96073747b476168232a63496aa97d01d66b25efda270b957a98",
+    "resumes_suspended_components_before_card_resume_post": true
+  },
+  "related_khadas_source_default_ms": 200,
+  "external_amplifier_model_confirmed": false,
+  "hardware_contacted": false,
+  "acoustic_fix_verified": false
+}

@@ -51,6 +51,34 @@ that unmute. The running driver also repeats control-registration/GPIO-request
 operations and logs duplicate-control/request errors during these cycles.
 Those errors alone do not identify the initiating wake source.
 
+## Stock codec and mute timing
+
+The exact stock and historical LCARS shell-trial `vendor_boot.img` files
+carry the same base DTB. The single overlay in stock `dtbo.img` adds the
+dummy battery and charger nodes. Applying it offline leaves the audio nodes
+unchanged. In both base trees and the merged tree, the sound card exposes two
+separate GPIO lines on the same controller.
+
+| Line | Controller offset | Polarity | Delay before unmute |
+| --- | ---: | --- | --- |
+| `spk_mute-gpios` | 33 | Active low | The stock driver defaults to 300 ms because `spk_mute_sleep_time` is absent |
+| `avout_mute-gpios` | 41 | Active high | The DT sets `av_mute_sleep_time` to 700 ms |
+
+The stock module's GPIO worker reads the speaker delay property, sleeps, and
+checks the mixer flag before writing the speaker line. The AV-output path reads
+the other property later. The related Khadas source uses a 200 ms speaker
+default, another difference from this exact module. [Related sound card source](https://github.com/khadas/common_drivers/blob/3a11a86a02e759fc57fc79410215f7c0c3a0d8e0/sound/soc/amlogic/auge/card.c)
+
+The card's `alsaPORT-i2s2hdmi` link references the enabled T9015 codec.
+The stock T9015 resume callback includes reset and register writes, waits of
+200 ms and 50 ms, a 1–1.05 ms wait, and a register-cache sync call. The pinned
+GKI ASoC resume path invokes suspended components' resume callbacks before
+the card's `resume_post` callback queues the GPIO worker. The board's external
+amplifier model, its electrical settling time and the precise audible edge
+remain unverified. The 700 ms AV setting does not control the speaker.
+[Stock board and driver readback](../manifests/15640252-stock-speaker-power-path.json)
+· [Pinned GKI ASoC resume source](https://android.googlesource.com/kernel/common/+/3d26c188ef7e87e52ea1fa0092db760a55e2ae4c/sound/soc/soc-core.c#670)
+
 ## Controlled traces
 
 Two isolated tracefs instances used the `boot` clock and existing power/GPIO

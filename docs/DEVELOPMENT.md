@@ -1,5 +1,14 @@
 # Development ledger
 
+## 2026-11-29 — stock speaker and codec power path
+
+- Verified the pinned stock DTB and single DTBO overlay. Overlay application
+  adds battery and charger stubs and leaves the audio topology intact.
+- Identified the T9015 codec resume sequence and the two separate mute paths
+  in the stock ARM64 modules. The speaker uses a 300 ms default and the
+  AV-output property is 700 ms. No configuration or driver changes were made.
+  [Stock power-path evidence](../manifests/15640252-stock-speaker-power-path.json)
+
 ## 2026-11-29 — historical recovery OTA trust
 
 - The archived stock and LCARS shell-trial recovery fragments contain

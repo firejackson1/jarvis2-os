@@ -67,6 +67,11 @@ it is **not** verified corresponding source for the shipped module. Retained
 reference file SHA256:
 `2160fa12f2cfcb330f5c87bbf38604f94e9f25a8e76890f814eae94952e077c7`.
 
+The [exact stock board readback](SLEEP_AUDIO_INVESTIGATION.md#stock-codec-and-mute-timing)
+separates the 300 ms speaker delay from the 700 ms AV-output delay and
+identifies the T9015 codec resume sequence. The existing captured unmute edge
+can still occur during a kernel resume while the Android framework is asleep.
+
 A real candidate needs to sequence amplifier mute against the speaker's audio
 path, including background playback, instead of unmuting on every CPU resume.
 Do not substitute permanent mute, disabled wake or a permanent suspend blocker.
