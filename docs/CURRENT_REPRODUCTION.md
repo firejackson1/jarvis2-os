@@ -313,6 +313,27 @@ files against its own archive, then compares the complete unsigned
 target-files archive with the producing reference. Those output checks
 remain pending. [Build input checkpoint](../manifests/148a63d-independent-build-input-recheck.json)
 
+### Independent baseline archive readback
+
+The clean eight-patch build finished and produced an unsigned archive with
+6,131 unique members. All member integrity checks passed. The packaged
+Product manifest matches the copy read from its EROFS image, and contains
+all 1,430 pinned project revisions. All three userspace build-property
+members carry the expected baseline identity.
+
+The nine-patch producing reference shares 6,094 payloads, plus the same
+member order, Unix attributes, timestamps and compression methods. The
+manifest difference reduces to a relative fetch URL and an unused remote
+in the producing build. The project records match byte for byte after
+accounting for those two remote declarations.
+
+All 20 differing ART OAT files have identical executable sections. In 18,
+the complete file matches after masking the `services.jar` classpath
+checksum, the OAT header checksum and the ELF build ID. We recomputed the
+classpath checksum from the three DEX entries in each archive's
+`services.jar`. Exact archive comparison of the nine-patch rebuild still
+includes these fields. [Baseline readback receipt](../manifests/148a63d-independent-baseline-readback.json)
+
 ### WindowManager Shell ProtoLog variation
 
 The independent build produced a 9,983,076-byte TV SystemUI DEX. Its

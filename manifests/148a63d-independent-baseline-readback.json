@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "scope": "Independent eight-patch clean baseline compared with the producing nine-patch release",
+  "baseline": {
+    "source_revision": "cb9334ee26ccd80d9f5e5d9276905440b93eaeba",
+    "archive_sha256": "17f87597f091432811fdbb21802c6ab6132b3801838862eb202d80db8a8f1f03",
+    "archive_bytes": 1219565189,
+    "unique_members_with_valid_crc": 6131,
+    "build_number": "jarvis2.cb9334ee26cc",
+    "build_epoch_utc": 1795575971,
+    "verified_userspace_build_property_members": 3,
+    "product_erofs_sha256": "641b7dc850eebdc4cc99024fd7af313460cae56c25bc0b67f61d07936907fe29",
+    "product_build_manifest_sha256": "a7377581df9bd2c6c96aee4519d61c7ffce731a887ee44c0619468de97e71143",
+    "archive_manifest_matches_product_erofs": true,
+    "verified_project_revisions": 1430
+  },
+  "producing_reference": {
+    "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+    "archive_sha256": "91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed",
+    "reference_member_inventory_sha256": "ac1f86e00f3b6732d4aeecb0e733f9fae91a6e622aa8e6ac6c5b3f39b9be8477"
+  },
+  "archive_comparison": {
+    "matching_uncompressed_member_contents": 6094,
+    "changed_uncompressed_member_contents": 37,
+    "unchanged_member_order": true,
+    "unchanged_unix_member_attributes": true,
+    "unchanged_member_timestamps_and_compression_methods": true,
+    "added_members": 0,
+    "removed_members": 0
+  },
+  "manifest_comparison": {
+    "identical_project_records": 1430,
+    "historical_relative_default_git_fetch": true,
+    "historical_unused_ssh_remote": true,
+    "in_memory_two_remote_record_adjustment_reproduced_baseline": true
+  },
+  "art_oat_comparison": {
+    "verified_producing_member_hashes": 47,
+    "differing_oat_members": 20,
+    "matching_executable_sections_in_differing_oat_members": 20,
+    "services_jar_classpath_checksum_change": 18,
+    "matching_entire_file_after_three_metadata_masks": 18,
+    "masked_fields": [
+      "services.jar classpath checksum",
+      "OAT header checksum",
+      "ELF GNU build ID"
+    ]
+  },
+  "hardware_contacted": false,
+  "release_signing_performed": false,
+  "release_archive_reproduction_complete": false
+}

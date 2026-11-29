@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-29 — clean baseline archive and ART readback
+
+- Verified all 6,131 members of the independent eight-patch baseline. Its
+  Product EROFS contains the exact packaged manifest with 1,430 pinned
+  project revisions.
+- Compared every member with the producing nine-patch archive. Of the
+  37 payload differences, 18 are OAT files that match after masking three
+  metadata fields. All 20 differing OAT files have matching executable
+  sections. The nine-patch rebuild is still in progress.
+  [Baseline archive receipt](../manifests/148a63d-independent-baseline-readback.json)
+
 ## 2026-11-29 — extracted operator source replay
 
 - Two exports of the same commit produced identical gzip archives. All 39

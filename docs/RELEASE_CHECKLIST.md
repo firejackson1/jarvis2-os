@@ -175,6 +175,10 @@ publication by this policy decision alone.
 - [x] Publish verified group digests so builders can diagnose mismatches
   without the private producing target-files ZIP.
   [Archive group digests](CURRENT_REPRODUCTION.md#compare-with-published-archive-group-digests)
+- [x] Verify the independent eight-patch baseline ZIP, its Project manifest
+  in Product EROFS, and every archive member against the producing
+  nine-patch reference. The release rebuild still needs its own exact
+  comparison. [Baseline readback](CURRENT_REPRODUCTION.md#independent-baseline-archive-readback)
 - [ ] Finish the independent compile, verify its EROFS readback and compare its
   unsigned target-files archive with the producing build.
 - [x] Initialize the exact public manifest in a fresh Repo workspace and
