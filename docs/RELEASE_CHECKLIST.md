@@ -130,6 +130,9 @@ publication by this policy decision alone.
 - [x] Recheck the live independent build's input pins, verify its eight
   baseline patches and replay the queued ninth patch in scratch space.
   [Independent build checkpoint](CURRENT_REPRODUCTION.md#independent-build-checkpoint)
+- [x] Provide a host command for exact unsigned archive comparison. Verify
+  byte equality and changed members separately.
+  [Archive comparison](CURRENT_REPRODUCTION.md#compare-a-rebuilt-target-files-archive)
 - [ ] Finish the independent compile, verify its EROFS readback and compare its
   unsigned target-files archive with the producing build.
 - [x] Initialize the exact public manifest in a fresh Repo workspace and

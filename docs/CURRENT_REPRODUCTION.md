@@ -201,6 +201,35 @@ files against its own archive, then compares the complete unsigned
 target-files archive with the producing reference. Those output checks
 remain pending. [Build input checkpoint](../manifests/148a63d-independent-build-input-recheck.json)
 
+### Compare a rebuilt target-files archive
+
+With both unsigned archives available, compare each ZIP member before
+signing. Use the producing archive pin below and the candidate archive
+digest from the independent build's readback report. Run the tool from a
+separate checkout of the current release source.
+
+```bash
+release_source=/path/to/current/jarvis2-os
+reference=/path/to/producing-target-files.zip
+rebuilt=/path/to/rebuilt-target-files.zip
+python3 "$release_source/tools/compare-target-files.py" \
+  --reference "$reference" \
+  --reference-sha256 91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed \
+  --rebuilt "$rebuilt" \
+  --rebuilt-sha256 "${REBUILT_SHA256:?Set the rebuilt archive digest from its readback report}"
+```
+
+The verifier reads both archives without extracting them. Its JSON report
+distinguishes byte-for-byte ZIP equality, uncompressed payload changes,
+Unix attribute changes, member order, timestamps and compression. Exit
+status `0` confirms exact ZIP equality. A comparison with differences
+prints the report and exits `2`. An invalid, unreadable or duplicate-member
+archive fails without a report. Use the image and signing checks for their
+separate verification steps. The producing archive passed the exact
+comparison across all 6,131 members. Comparing its signed counterpart
+produced a difference report that agreed with the queued build-host tool.
+[Comparison control](../manifests/148a63d-target-files-comparison-control.json)
+
 ## Recorded output hashes
 
 | Output from the producing build | SHA-256 |

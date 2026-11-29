@@ -2707,3 +2707,14 @@ without private scripts, server access or an AI operator.
   enabled. Those settings do not qualify clean setup or suspend.
   [Factory runtime comparison](../manifests/148a63d-factory-runtime-recheck.json).
   All 227 host tests and eight Java checks passed.
+
+- Published a read-only target-files ZIP comparison command. It verifies
+  both archive pins, streams member hashes, and reports ZIP-only changes
+  separately from changed contents. Regression tests exercise exact matches,
+  metadata and file differences, wrong pins and duplicate members.
+- The producing unsigned archive matched itself across 6,131 ZIP members.
+  Its comparison with the signed archive reported 150 changed payloads and
+  six removed members, exactly matching the queued build-host comparator.
+  [Comparison control](../manifests/148a63d-target-files-comparison-control.json).
+  All 231 host tests and eight Java checks passed. The independent archive
+  comparison still awaits the running build.

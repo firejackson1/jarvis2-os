@@ -1,0 +1,21 @@
+{
+  "different_archive_added_members": 0,
+  "different_archive_changed_payloads": 150,
+  "different_archive_control_exit_status": 2,
+  "different_archive_removed_members": 6,
+  "different_archive_report_sha256": "0d77c7cf2e3f16ccaa59efde142748599339eb6edd8f941d6e4fdf03a95958d7",
+  "exact_archive_report_sha256": "26adc2dc09cbf6a137bebaee1302569095248022d369ed16a988577335efceb2",
+  "format": 1,
+  "independent_rebuild_completed": false,
+  "queued_comparison_implementation_agrees": true,
+  "reference": {
+    "members": 6131,
+    "sha256": "91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed"
+  },
+  "scope": "On-disk comparison of the pinned unsigned producing archive with itself and with its signed counterpart.",
+  "signed_comparison_control": {
+    "members": 6125,
+    "sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44"
+  },
+  "tool_sha256": "734169d9b76fa83143102e8206c5969b47d40a55ecd3350338a1d20c12d6bbee"
+}
