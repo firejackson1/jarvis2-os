@@ -70,6 +70,38 @@ depot_tools and verifies the patch replay and ARM32 APK readback. It also
 documents the corrected icon paths and the density difference between the
 documented build and the shipped prebuilt.
 
+## Partition license graphs and native source for 148a63d
+
+The [148a63d source coverage receipt](../manifests/148a63d-userspace-source-coverage.json)
+binds the producing build's three userspace license graphs to the staged ROM,
+the unsigned and signed target-files archives, and the pinned Android manifest.
+Android's `listshare` resolved 464 project paths for `system`, 120 for
+`system_ext`, and 106 for `product`. The union contains 477 paths. The
+Android manifest pins 476 of them and the ROM revision pins
+`device/onn/jarvis2`. Android's `checkshare` reported `PASS` on all three
+graphs. These graphs include host tools and transitive dependencies. The tool
+results alone do not determine distribution rights for all components.
+
+The private `jarvis2-148a63d-native-source-supplement.tar.gz` carries all
+14,758 tracked files and symlinks from eight pinned Android projects.
+The companion covers FreeType, fsverity-utils, iputils, libchrome, libcups,
+libxml2, OpenThread and SELinux. All 14 selected installed files matched the
+unsigned archive, signed archive and final filesystem readback. Two source
+exports matched byte for byte. The export uses raw Git objects to preserve
+modes, symlinks and files excluded by upstream archive filters.
+
+To reproduce the three project inventories, build Android's `listshare`,
+`dumpgraph` and `checkshare` commands from `build/make/tools/compliance`
+with the pinned Go prebuilt and the Android tree's local Go modules. Run
+them from the producing Android source root with each `metadata_root`
+from the receipt. Use `dumpgraph -label_conditions`. Compare the CSV and
+edge-list digests with the receipt. The raw Git source archives and all
+three CSVs are included in the companion.
+
+The modern `system` libxml2 source here is separate from the historical
+VNDK libxml2 source below. The selected archive set leaves other source
+obligations and the whole-ROM rights review open.
+
 ## APEX source and license inventory for neutral r2
 
 The [APEX source receipt](../manifests/neutral-r2-apex-sources.json) binds all

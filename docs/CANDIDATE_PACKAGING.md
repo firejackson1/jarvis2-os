@@ -270,12 +270,13 @@ The staged launcher matches the APK recorded in the ROM's feature coverage.
 The APEX source index references the staged Cronet archive, and the public
 key export contains the exact key embedded in the ROM's root `vbmeta`.
 A control rejected a valid source archive paired with a different revision
-pin. For `148a63d` the staged set contains 26 payloads plus the checksum list
+pin. For `148a63d` the staged set contains 29 payloads plus the checksum list
 and receipt. The [current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
-uses its exact reviewed receipt and verifies all 28 files before deriving the
-seven candidate images. The two additions are the exact guard v6 replay source
-archive and [stock package comparison](../manifests/148a63d-stock-package-boundary.json).
-All 24 earlier payloads retain their original hashes.
+verifies all 31 files before deriving the seven candidate images. This stage
+adds the [native source supplement](USERSPACE_NOTICES.md#partition-license-graphs-and-native-source-for-148a63d)
+and the two current [rollback and boot-chain reports](RESTORE_PLAN.md#interrupted-writes-on-all-seven-148a63d-targets).
+All 26 earlier payloads retain their original hashes, including the ROM ZIP,
+guard v6 replay source and [stock package comparison](../manifests/148a63d-stock-package-boundary.json).
 
 Keep license review, signature trust and device qualification as separate
 release checks.

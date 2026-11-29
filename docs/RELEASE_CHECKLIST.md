@@ -27,6 +27,9 @@ apply independently.
 - [x] Verify and stage the 18 selected native source trees and the two WebView
   source inputs against r2. The rest of the ROM source and rights review stays
   open. [Userspace source review](USERSPACE_NOTICES.md#selected-native-source-materials-for-neutral-r2)
+- [x] Replay the three `148a63d` userspace license graphs and stage eight
+  more verified Android source trees covering 14 shipped files.
+  [148a63d source coverage](USERSPACE_NOTICES.md#partition-license-graphs-and-native-source-for-148a63d)
 - [x] Match all 31 r2 APEX packages to their build license metadata and pin
   the resolved project list and VNDK v34 prebuilt library origins.
   [APEX source inventory](USERSPACE_NOTICES.md#apex-source-and-license-inventory-for-neutral-r2)
@@ -287,7 +290,7 @@ publication by this policy decision alone.
 - [x] Rebuild the exact r2 ZIP, manifest and packaging receipt from the
   pinned source metadata and reviewed signed inputs.
   [Exact ZIP reproduction](CANDIDATE_PACKAGING.md#reproduce-the-staged-neutral-r2-zip)
-- [x] Verify all 28 privately staged `148a63d` files and recreate the seven
+- [x] Verify all 31 privately staged `148a63d` files and recreate the seven
   candidate images with the shipped operator tools and exact stock OTA.
   [Current host preflight](CANDIDATE_INSTALLATION.md#reproduce-the-148a63d-host-preflight)
 - [x] Download and verify the complete older f38 draft, including its source

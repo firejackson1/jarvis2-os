@@ -1,0 +1,324 @@
+{
+  "candidate_rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "corresponding_source_complete": false,
+  "direct_project_archives": {
+    "external/freetype": {
+      "archive": {
+        "bytes": 2496026,
+        "file": "freetype-a284fbd7d8e6.tar.gz",
+        "sha256": "ea98076b10e61b4627c2b93061816794ef9eeb77a0521d7710781d111b2d3346"
+      },
+      "commit": "a284fbd7d8e6e5790baae0b3b1c56ca107a623a5",
+      "installed_files": {
+        "system/lib/libft2.so": {
+          "bytes": 592736,
+          "metadata_nodes": [
+            {
+              "metadata": "out/soong/.intermediates/external/freetype/libft2/android_arm_armv7-a-neon_shared/0e7aadb4ccf134e3003f27a606ef3a68/meta_lic",
+              "sha256": "d71c1ddd8abb01f86ce71e3ae507638637b82f3c59cf8685ce5338521158700a"
+            },
+            {
+              "metadata": "out/target/product/jarvis2/obj/METASHARED_LIBRARIES/libft2_intermediates/libft2.meta_lic",
+              "sha256": "e876b14f700ff14173bca9ad7cf7773cf64219fd2cc89b2c6e094edd1a49a32d"
+            }
+          ],
+          "sha256": "703f8beea6f4856dff53dc360432ad1124394c427fae5bcde574f3d7f4bc02a9"
+        }
+      },
+      "repository": "https://github.com/LineageOS/android_external_freetype",
+      "tracked_blobs": 755,
+      "tree": "93f46f8b76e077b2be6572f7362cd384a85e7f8f"
+    },
+    "external/fsverity-utils": {
+      "archive": {
+        "bytes": 43900,
+        "file": "fsverity-utils-347779721eee.tar.gz",
+        "sha256": "9cd8aee574ce9218314cd327db6a16c1858c54cb638bc8e72d2edb9b8616eca0"
+      },
+      "commit": "347779721eee1b676a732f8c48ad3cd7f00b3703",
+      "installed_files": {
+        "system/lib/libfsverity.so": {
+          "bytes": 16092,
+          "metadata_nodes": [
+            {
+              "metadata": "out/soong/.intermediates/external/fsverity-utils/libfsverity/android_arm_armv7-a-neon_shared/0e7aadb4ccf134e3003f27a606ef3a68/meta_lic",
+              "sha256": "92cf6208d1aead2c00260ef436ce2faf2857f18b5b7c69bd08e6c8b79547d68d"
+            },
+            {
+              "metadata": "out/target/product/jarvis2/obj/METASHARED_LIBRARIES/libfsverity_intermediates/libfsverity.meta_lic",
+              "sha256": "e099e26cba4ebb1a6d1087351053e93ebe90a2b74f8266bdf4a47b847201931d"
+            }
+          ],
+          "sha256": "cb09942542ec52f6f34453af9f7934d0b183e81762caaad912cfe8c1a6ce6d12"
+        }
+      },
+      "repository": "https://android.googlesource.com/platform/external/fsverity-utils",
+      "tracked_blobs": 41,
+      "tree": "eb42766331f9c916ae8dc96949bbe4086f35817e"
+    },
+    "external/iputils": {
+      "archive": {
+        "bytes": 191828,
+        "file": "iputils-7f821b33e969.tar.gz",
+        "sha256": "81723182badb1ab61533b048fc99806cfd8defe45cab7feb4998191f60e5f6ac"
+      },
+      "commit": "7f821b33e969aa43a55aad061f8bc94f2d85affc",
+      "installed_files": {
+        "system/bin/arping": {
+          "bytes": 11580,
+          "metadata_nodes": [
+            {
+              "metadata": "out/target/product/jarvis2/obj/METAEXECUTABLES/arping_intermediates/arping.meta_lic",
+              "sha256": "9704bf1e412782f386265ff1b8e114549aae273e4fa4a7f63fcc0b6f4b8fa49c"
+            }
+          ],
+          "sha256": "1ef2f8c5fee7b91a1abe2b070f8f7cde22c96d8671b80eda0033ed45e227c890"
+        },
+        "system/bin/ping": {
+          "bytes": 29672,
+          "metadata_nodes": [
+            {
+              "metadata": "out/target/product/jarvis2/obj/METAEXECUTABLES/ping_intermediates/ping.meta_lic",
+              "sha256": "f5f1a4888d032de0e0482798e16db9e8696eca182ef5c58e549b0abd0d2e8e88"
+            }
+          ],
+          "sha256": "d6c797d8a9019d7f9cc9a6d7005fb90866bd608084b46731df8947d3a93e23c3"
+        },
+        "system/bin/ping6": {
+          "bytes": 31540,
+          "metadata_nodes": [
+            {
+              "metadata": "out/target/product/jarvis2/obj/METAEXECUTABLES/ping6_intermediates/ping6.meta_lic",
+              "sha256": "2cda109f3b63325c2b0bec177ae1a2b4fd4a06754185a00e1a61cca568a8defe"
+            }
+          ],
+          "sha256": "cbc0c24d06468af1d6474255dd54553621066ceba27c552dc17d6bac919c8e59"
+        },
+        "system/bin/tracepath": {
+          "bytes": 7752,
+          "metadata_nodes": [
+            {
+              "metadata": "out/target/product/jarvis2/obj/METAEXECUTABLES/tracepath_intermediates/tracepath.meta_lic",
+              "sha256": "f79149eb3e605ec46fc620183c9ac2a833ddfd11f8b8a3732302692ce61e07a3"
+            }
+          ],
+          "sha256": "4a9880e7997639125825370a005be8f889f0156c7ff1a77b015ac4306223c9fb"
+        },
+        "system/bin/tracepath6": {
+          "bytes": 8828,
+          "metadata_nodes": [
+            {
+              "metadata": "out/target/product/jarvis2/obj/METAEXECUTABLES/tracepath6_intermediates/tracepath6.meta_lic",
+              "sha256": "a50ef19fb573e7bfb2c6abe8d28cae6d39cfb9deac7ef17feaee42512198bf6c"
+            }
+          ],
+          "sha256": "8e7b1072195205ec9ab2ded69eb8a9c967ca4bb44053a96d115bc9f0041ba5ae"
+        },
+        "system/bin/traceroute6": {
+          "bytes": 10392,
+          "metadata_nodes": [
+            {
+              "metadata": "out/target/product/jarvis2/obj/METAEXECUTABLES/traceroute6_intermediates/traceroute6.meta_lic",
+              "sha256": "2582242a1551cc910e83e9432fa1a286c4c70cd07f6897be8079d620aba7a28f"
+            }
+          ],
+          "sha256": "9d1f042e05fdfee1db009bb1ffe4d5108555c8c2a601a926b8b087d2e8e5ba64"
+        }
+      },
+      "repository": "https://android.googlesource.com/platform/external/iputils",
+      "tracked_blobs": 61,
+      "tree": "4cc05ea756f6d57bacce011e01845f0d55788aab"
+    },
+    "external/libchrome": {
+      "archive": {
+        "bytes": 4049376,
+        "file": "libchrome-be65431a8bdf.tar.gz",
+        "sha256": "4fec605ea1cd888c051d3ead8878ed31fecbcb92ebbc3ea04747926ae8463a14"
+      },
+      "commit": "be65431a8bdf069f5b5aea9804d7f2119a897b17",
+      "installed_files": {
+        "system/lib/libchrome.so": {
+          "bytes": 913072,
+          "metadata_nodes": [
+            {
+              "metadata": "out/soong/.intermediates/external/libchrome/libchrome/android_arm_armv7-a-neon_shared/0e7aadb4ccf134e3003f27a606ef3a68/meta_lic",
+              "sha256": "92ce18941069b299bcabc0bbb52196ce299ff10bef98b2617de23ca14e09b134"
+            },
+            {
+              "metadata": "out/target/product/jarvis2/obj/METASHARED_LIBRARIES/libchrome_intermediates/libchrome.meta_lic",
+              "sha256": "e369ae554cc008387c3f6b7b23f61e153cc528f099f8bacf09b4fe3e85759ea1"
+            }
+          ],
+          "sha256": "2646d1d1a29303e44f9c4014d6885bd6770d485cf981cbbfa695d20b2973dc41"
+        }
+      },
+      "repository": "https://android.googlesource.com/platform/external/libchrome",
+      "tracked_blobs": 3245,
+      "tree": "916f88584d377052ec3607e7657fcd40cfc3682c"
+    },
+    "external/libcups": {
+      "archive": {
+        "bytes": 8203288,
+        "file": "libcups-262fcac61dcd.tar.gz",
+        "sha256": "5bdc7e59ae8d25d98f23517a31227ff98124e7764837bc3744c298564ddb6be6"
+      },
+      "commit": "262fcac61dcd80a7418beb62995e7f4a8c056617",
+      "installed_files": {
+        "system/lib/libcups.so": {
+          "bytes": 349004,
+          "metadata_nodes": [
+            {
+              "metadata": "out/soong/.intermediates/external/libcups/libcups/android_arm_armv7-a-neon_shared/0e7aadb4ccf134e3003f27a606ef3a68/meta_lic",
+              "sha256": "7b90a3b736d4a6f6648c6f55833e0c4a49e8e0dc01696566bfa8637ff0bc2b34"
+            },
+            {
+              "metadata": "out/target/product/jarvis2/obj/METASHARED_LIBRARIES/libcups_intermediates/libcups.meta_lic",
+              "sha256": "55dd8be7962ba68554400dc1fe9f01cd86e24dfb75aa943d546cb5a0208ad72a"
+            }
+          ],
+          "sha256": "a9e8863bf2e27e32a36b02331eb45d0b3c2f362259bcc05f0584e60172a863d2"
+        }
+      },
+      "repository": "https://android.googlesource.com/platform/external/libcups",
+      "tracked_blobs": 1317,
+      "tree": "0185bbcd84908a3510e5d49af5bad888e2906c76"
+    },
+    "external/libxml2": {
+      "archive": {
+        "bytes": 3704713,
+        "file": "libxml2-b600abc3400f.tar.gz",
+        "sha256": "1d8faf9ef5a841d1157e59f8439d44fa37e57517bc21b17050eea02ee5d68bdb"
+      },
+      "commit": "b600abc3400fbdefa2ed8f7fcf01176aa676ff08",
+      "installed_files": {
+        "system/lib/libxml2.so": {
+          "bytes": 844792,
+          "metadata_nodes": [
+            {
+              "metadata": "out/soong/.intermediates/external/libxml2/libxml2/android_arm_armv7-a-neon_shared/0e7aadb4ccf134e3003f27a606ef3a68/meta_lic",
+              "sha256": "7a54ac72e9d09c8e25f900aa2d46da092db52fcfdb8ca471cff7e9187ead676b"
+            },
+            {
+              "metadata": "out/target/product/jarvis2/obj/METASHARED_LIBRARIES/libxml2_intermediates/libxml2.meta_lic",
+              "sha256": "020007335bf6aae69fa23982b6c1ed79c16d009ed9034ff9198c625cca0e82e3"
+            }
+          ],
+          "sha256": "0b3895db609ea8a95e43e7fe2367cba74f00b647cbd942519b6157672aff6d34"
+        }
+      },
+      "repository": "https://android.googlesource.com/platform/external/libxml2",
+      "tracked_blobs": 4053,
+      "tree": "3669947f4b031e38aedd1fb64f9d9112d7cab4ed"
+    },
+    "external/openthread": {
+      "archive": {
+        "bytes": 7225466,
+        "file": "openthread-bdc1bee6246e.tar.gz",
+        "sha256": "b26428edf33adfc392cc05a621a502d63e9cff190874947a8d487c53c5f44f27"
+      },
+      "commit": "bdc1bee6246e6105b6bde0a94ee5441f0653c035",
+      "installed_files": {
+        "system/bin/ot-cli-ftd": {
+          "bytes": 395016,
+          "metadata_nodes": [
+            {
+              "metadata": "out/target/product/jarvis2/obj/METAEXECUTABLES/ot-cli-ftd_intermediates/ot-cli-ftd.meta_lic",
+              "sha256": "cd44161dd7ec425f37ba107c792c0ffc0c463a66b41a75a4b609cf6db7a324a9"
+            }
+          ],
+          "sha256": "352586ea2c2081361f49ce226c587c730d5f310d3680c056837505441290c602"
+        },
+        "system/bin/ot-ctl": {
+          "bytes": 6560,
+          "metadata_nodes": [
+            {
+              "metadata": "out/target/product/jarvis2/obj/METAEXECUTABLES/ot-ctl_intermediates/ot-ctl.meta_lic",
+              "sha256": "b4ec82882be82974531fbee5bc8b22f6aadabd743b924c5b7a95411016a174fa"
+            }
+          ],
+          "sha256": "733651cecc03117ddcbe8a850abc86dc4dd05832e59eaecd398003ee90299c49"
+        }
+      },
+      "repository": "https://android.googlesource.com/platform/external/openthread",
+      "tracked_blobs": 3379,
+      "tree": "947ef844cf05d006d2ad3ceb9d2ba4c774c63bcd"
+    },
+    "external/selinux": {
+      "archive": {
+        "bytes": 5951182,
+        "file": "selinux-c13ae2c6572b.tar.gz",
+        "sha256": "1044b27be186ea011d7dd0a8eca500e75c2712fc7322456520ef290addf77ac4"
+      },
+      "commit": "c13ae2c6572b0e295630f44d6727aa3a567b392d",
+      "installed_files": {
+        "system/lib/libselinux.so": {
+          "bytes": 76944,
+          "metadata_nodes": [
+            {
+              "metadata": "out/soong/.intermediates/external/selinux/libselinux/libselinux/android_arm_armv7-a-neon_shared/0e7aadb4ccf134e3003f27a606ef3a68/meta_lic",
+              "sha256": "afe89c1a7e55b5062aab7ae5bf962d77cd9e0ccb9a078533cfa8420dd5235676"
+            },
+            {
+              "metadata": "out/target/product/jarvis2/obj/METASHARED_LIBRARIES/libselinux_intermediates/libselinux.meta_lic",
+              "sha256": "8864079184b77f5b4558fa822c5e4ea1ca446f2c57ba8a0836f4c2b79466a24e"
+            }
+          ],
+          "sha256": "62abaae3a23b3488842d21a744552bd890950623e189099517279401bb26e8f4"
+        }
+      },
+      "repository": "https://android.googlesource.com/platform/external/selinux",
+      "tracked_blobs": 1907,
+      "tree": "c62fbe5f81aa1d2f053caaf999b4ff98e9a2a50c"
+    }
+  },
+  "format": 1,
+  "partitions": {
+    "product": {
+      "checkshare_status": "PASS",
+      "edges_sha256": "0a060b08e309e2749e7d1d85cb797baacad56bc49e6f417850ac7a0b62fd4ea3",
+      "graph_edges": 27873,
+      "graph_nodes": 4614,
+      "metadata_root": "out/target/product/jarvis2/gen/META/lic_intermediates/out/target/product/jarvis2/product.img.meta_lic",
+      "metadata_root_sha256": "033012d5aae4fa2f5771224d51ec707ef04ce88b4c6b40ee76b3e73af47a1d6f",
+      "nodes_declare_source_sharing": 715,
+      "projects_resolved": 106,
+      "source_sharing_sha256": "a80ab00e62072909c293f68890dd8191002984dfd7b7e6a05905f874ec8b6ade"
+    },
+    "system": {
+      "checkshare_status": "PASS",
+      "edges_sha256": "06004c3446df7284165de13972b2913d113d0717e8da97d5ea0badde8d2e4b63",
+      "graph_edges": 81002,
+      "graph_nodes": 10460,
+      "metadata_root": "out/target/product/jarvis2/gen/META/lic_intermediates/out/target/product/jarvis2/system.img.meta_lic",
+      "metadata_root_sha256": "6a1e2f67cab003386d0743043bd2d118ad312136f5cf9ee6a35aa05b7f4ab82f",
+      "nodes_declare_source_sharing": 1373,
+      "projects_resolved": 464,
+      "source_sharing_sha256": "c6705a26afa64fda3504f8b1e9a477c46d2deec3699aaec5df909bcffd7afb61"
+    },
+    "system_ext": {
+      "checkshare_status": "PASS",
+      "edges_sha256": "fb22de195a7ed23eca28da651a22a643b1af88e2c6fd455e93c5abf7e372ce05",
+      "graph_edges": 18136,
+      "graph_nodes": 3868,
+      "metadata_root": "out/target/product/jarvis2/gen/META/lic_intermediates/out/target/product/jarvis2/system_ext.img.meta_lic",
+      "metadata_root_sha256": "32e6f61aef183aea3e95cc644b8121dbab244423ad722a69741c9bcf16b78251",
+      "nodes_declare_source_sharing": 736,
+      "projects_resolved": 120,
+      "source_sharing_sha256": "f615ae88d32e1161090c28cbcc433b8225bf3feaf21a64b537ded507f083b24e"
+    }
+  },
+  "pinned_android_manifest_sha256": "5260701a7c1d99f297bad23371118b9bac2f03bcabc82d5d3f9d80bebc4a44f7",
+  "product_source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "project_pin_exception": "device/onn/jarvis2 is bound by product_source_revision",
+  "projects_resolved_union": 477,
+  "scope": "Producing-build partition license graphs and source archives for eight installed Android projects. The project resolution includes transitive and host build dependencies.",
+  "signed_system_image_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+  "signed_target_files_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+  "tool_source_revision": "bc95152efc6a43f3b103b1848c946e9bf8d4e493",
+  "tools_sha256": {
+    "checkshare": "cc24a8c393eec0a64ffd07c46226019a2e33ef8162e717fbc739e125496c8177",
+    "dumpgraph": "a467ca6473f97b25625e345545bd22b6e4635769a19ed2eafff8774b70c088d7",
+    "listshare": "fdb9f7ac42d9d05d43369dbf0fcc3ca0bb8cfaae9f44a7d3f4814637e7e8adb4"
+  },
+  "unsigned_target_files_sha256": "91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed"
+}

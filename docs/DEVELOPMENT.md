@@ -2433,3 +2433,17 @@ without private scripts, server access or an AI operator.
   [AVB intermediate states](../manifests/148a63d-avb-intermediate-states.json)
   records the results. All 222 host tests and eight Java checks passed.
   Recovery re-entry after an interrupted hardware write remains unverified.
+
+- Replayed the three `148a63d` userspace license graphs on the producing build.
+  All 477 resolved project paths map to the pinned Android or device source.
+  Eight complete Git source archives reproduced byte for byte and their
+  14 selected installed files matched the exact final ROM. The delta audit
+  distinguished upstream key markers from the delivered modules and found
+  no complete PEM key blocks in the 14 checked files.
+  [Coverage receipt](../manifests/148a63d-userspace-source-coverage.json)
+  records the scope and remaining source gap.
+- Private staging now includes the native supplement and the current rollback
+  and AVB transition receipts. All 26 earlier payloads retained their hashes.
+  The shipped verifier accepted all 31 files and rejected the old receipt pin.
+  Fresh host preflight reproduced the same seven images and verified all 13
+  AVB bindings. All 222 host tests and eight Java checks passed.
