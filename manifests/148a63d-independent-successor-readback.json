@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "scope": "Completed independent nine-patch Android target-files build and unsigned archive comparison",
+  "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "patch_report_sha256": "b67c1cbd9734c1a3ad7fde89e2ee19b4381fb6939ed86b4f3ef9d7eb399532af",
+  "build_number": "jarvis2.148a63dfe989",
+  "build_epoch_utc": 1795601128,
+  "independent_archive": {
+    "sha256": "668c81c994a5102690e32812b932d86033287829fc2af16022dbe0db3e9e1705",
+    "bytes": 1219565191
+  },
+  "producing_archive_sha256": "91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed",
+  "archive_members": 6131,
+  "same_uncompressed_payloads": 6099,
+  "changed_uncompressed_payloads": 32,
+  "added_removed_and_metadata_changes": 0,
+  "same_archive_order": true,
+  "same_unix_attributes": true,
+  "now_matching_prior_baseline_differences": [
+    "BOOT/RAMDISK/system/etc/ramdisk/build.prop",
+    "IMAGES/init_boot.img",
+    "INIT_BOOT/RAMDISK/system/etc/ramdisk/build.prop",
+    "PRODUCT/etc/build.prop",
+    "SYSTEM_EXT/etc/build.prop"
+  ],
+  "comparison_receipt_sha256": "fc4956d40199bd3de253b66797e50dc2894a447e40c69f3f7fdee8ab59314f9c",
+  "image_readback": {
+    "receipt_sha256": "71749608248b15172fbd90856e81cb8114543f6a9b0bc748c1c97a8c8e78e410",
+    "images": {
+      "system.img": {
+        "sha256": "ec99821ac39e5daf8e9eca1359bed5230ce62446b2e94752de2a80476314ff5c",
+        "bytes": 440680448
+      },
+      "system_ext.img": {
+        "sha256": "b864a6a74385725eca98d10c4622e2d896b2a85c9f01c4071c26ea1ade224e83",
+        "bytes": 61980672
+      },
+      "product.img": {
+        "sha256": "83c626efcf16ce693ab723c4bdb0a348149a58d76104509a5eedaea5b2a6c049",
+        "bytes": 109912064
+      }
+    },
+    "matched_partition_build_properties": 3,
+    "matched_tracked_files_between_zip_and_images": 21,
+    "tracked_files_also_matching_the_producing_reference": 20,
+    "reference_feature_difference": "SYSTEM_EXT/priv-app/TvSystemUI/TvSystemUI.apk"
+  },
+  "lineage_build_date": {
+    "independent": "20261129",
+    "producing": "20261128",
+    "changed_system_build_properties": [
+      "ro.lineage.version",
+      "ro.modversion",
+      "ro.lineage.display.version"
+    ]
+  },
+  "product_manifest_replay": {
+    "source_input_manifest_sha256": "5260701a7c1d99f297bad23371118b9bac2f03bcabc82d5d3f9d80bebc4a44f7",
+    "repo_revision": "d7c431b9968d928373fe9b463a51d304d3b2c48a",
+    "matching_project_records": 1430,
+    "native_historical_manifest_sha256": "fae0b39b02abbf18883f901533ed1dd45358c91bc614c49b236254cadb15af8e",
+    "native_public_manifest_sha256": "a7377581df9bd2c6c96aee4519d61c7ffce731a887ee44c0619468de97e71143",
+    "historical_product_sha256": "e5ab217d1414296881954d91974e2bf33700108e8f25b25409605e635011ea7a",
+    "public_manifest_product_sha256": "83c626efcf16ce693ab723c4bdb0a348149a58d76104509a5eedaea5b2a6c049",
+    "shared_block_map_sha256": "3237ce336d52aeb9e3ad5cfd7a6448262e207c6fb6832bb0db5905d829ae882b",
+    "image_bytes": 109912064,
+    "staged_paths_compared": 197,
+    "erofs_paths_compared": 197,
+    "changed_product_file": "etc/build-manifest.xml",
+    "receipt_sha256": "dc0a5b45caf422a1447f0b615b7a34ab71664943befdaf33ced8b247482161c9",
+    "matches_independent_build_product_image": true
+  },
+  "archive_bytes_identical": false,
+  "integrated_date_protolog_rebuild_verified": false,
+  "hardware_contacted": false,
+  "release_signing_performed": false
+}

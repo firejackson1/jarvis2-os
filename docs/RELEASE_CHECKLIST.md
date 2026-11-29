@@ -190,8 +190,14 @@ publication by this policy decision alone.
 - [x] Explain and reproduce the 24 changed ODEX, VDEX and ART app-image
   members using the archived DEX and OAT dependencies.
   [Baseline readback](CURRENT_REPRODUCTION.md#independent-baseline-archive-readback)
-- [ ] Finish the independent compile, verify its EROFS readback and compare its
-  unsigned target-files archive with the producing build.
+- [x] Complete the independent nine-patch build, verify the EROFS readback
+  and compare all 6,131 unsigned target-files members with the producing
+  build. Record 32 changed payloads for the integrated replay.
+  [Independent successor readback](../manifests/148a63d-independent-successor-readback.json)
+- [x] Reproduce both source manifest variants with native Repo. Verify the
+  independent Product image from a native packaging replay that changes
+  only the manifest.
+  [Product manifest evidence](../manifests/148a63d-independent-successor-readback.json)
 - [x] Initialize the exact public manifest in a fresh Repo workspace and
   rehearse the neutral builder's stock OTA, launcher, and generated animation
   inputs. [Builder preflight](../manifests/neutral-r2-builder-preflight.json)

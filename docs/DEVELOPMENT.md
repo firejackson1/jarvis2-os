@@ -3487,3 +3487,14 @@ without private scripts, server access or an AI operator.
   direct ODEX files bind the individual DEX checksums and signatures.
   [Digests and scope](../manifests/148a63d-independent-baseline-readback.json).
   Fresh source archive comparison remains open.
+
+## 2026-11-29 — independent nine-patch archive
+
+- Completed the unsigned target-files build. Verified three userspace EROFS
+  images and 21 tracked feature files. Compared all 6,131 archive members
+  against the producing build. There are 32 payload differences, and five
+  prior differences now match.
+- Replayed Product packaging with the native public manifest. The Product
+  image matches the independent build and preserves the original block map.
+  [Archive and Product readback](../manifests/148a63d-independent-successor-readback.json).
+  The integrated date and ProtoLog replay remains open.

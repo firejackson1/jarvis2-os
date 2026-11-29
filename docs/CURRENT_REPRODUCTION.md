@@ -4,7 +4,8 @@ Use device source `148a63dfe989245d725b7a56e660e35faa5c9998` for the
 `jarvis2.148a63dfe989` build. The producing build reused the prepared output
 tree from `cb9334e` and regenerated the three userspace partitions. The recipe
 below starts with fresh output and uses locally supplied signing keys. An
-independent full compile from this recipe remains pending.
+independent build and archive comparison have completed for the original
+nine patches. The integrated date and ProtoLog replay remains open.
 
 The older [neutral r2 receipt](../manifests/current-neutral-artwork.json)
 covers `cb9334e`, whose product and system_ext identities were stale. The
@@ -308,10 +309,26 @@ patch to a scratch copy produced the same contents and executable modes
 as replaying the series from pinned source. The resulting nine-patch,
 13-path report matched the producing build's report SHA-256.
 
-The queued job checks the three EROFS filesystems and 21 tracked feature
-files against its own archive, then compares the complete unsigned
-target-files archive with the producing reference. Those output checks
-remain pending. [Build input checkpoint](../manifests/148a63d-independent-build-input-recheck.json)
+The independent nine-patch build completed. Its unsigned target-files ZIP
+contains 6,131 unique members. Readback verified the three EROFS images,
+including all three partition identities and 21 tracked feature files.
+Of those 21 files, 20 also match the producing reference. TV SystemUI
+retains the independent baseline APK and needs the integrated ProtoLog
+replay. [Independent successor readback](../manifests/148a63d-independent-successor-readback.json)
+
+The complete ZIP comparison found 6,099 matching payloads and 32 changed
+payloads. Member order, attributes, timestamps and compression match.
+The init boot image and its two archived property copies now match, along
+with the Product and SystemExt property files. The remaining System
+build-property delta is the date in three LineageOS values.
+
+The build uses the public source manifest. Native Repo reproduced both
+manifest variants with 1,430 matching project records. A packaging replay
+reproduced the producing Product image, then rebuilt it with only the
+public manifest substituted. The second image exactly matches the
+independent build's Product image, with the same block map as the
+producing image. All 197 decoded Product paths match except the manifest
+payload. [Build input checkpoint](../manifests/148a63d-independent-build-input-recheck.json)
 
 ### Independent baseline archive readback
 
