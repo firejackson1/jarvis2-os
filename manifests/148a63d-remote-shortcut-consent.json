@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "scope": "Static Settings-to-Accessibility consent route in the exact signed 148a63d userspace",
+  "rom_zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "system_ext_image_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+  "system_ext_apks_reextracted_and_matched": {
+    "priv-app/TvSettingsTwoPanel/TvSettingsTwoPanel.apk": "4e264cc9d09882df995177da98608b3002fdccfd90b3823eae04991c287bc5af",
+    "priv-app/Jarvis2RemoteSettings/Jarvis2RemoteSettings.apk": "bf1095343e624ca9d363b360b9e24b8dbfbc1ba8fdf24224e356a820b91c50ec",
+    "overlay/Jarvis2TvControlsOverlay.apk": "041ebab5c9e4f8aebf8aba23716671764e992344882cc3866d73b4c89485a36c"
+  },
+  "inspection_tools": {
+    "aapt2_sha256": "0c694742a84ef758551e991b30db4a85a27c6763425f8a49c3a1311e4e7b1b22",
+    "baksmali_version": "2.5.2.git2771eae-debian"
+  },
+  "overlay": {
+    "package": "app.jarvis2.controls.overlay",
+    "target_package": "com.android.tv.settings",
+    "static": true,
+    "required_device_property": "ro.lineage.device=jarvis2",
+    "property_present_in_candidate": true,
+    "preference": "jarvis_controller_buttons",
+    "title": "Remote & controller buttons",
+    "launches": "app.jarvis2.remote/.ControllerSettings",
+    "preference_files": [
+      "res/xml/main_prefs.xml",
+      "res/xml/main_prefs_vendor.xml",
+      "res/xml/main_prefs_x.xml"
+    ]
+  },
+  "controls": {
+    "version_name": "1.1",
+    "version_code": 2,
+    "disabled_button": "Enable remote shortcuts",
+    "enabled_button": "Manage remote shortcuts",
+    "launch_action": "android.settings.ACCESSIBILITY_SETTINGS",
+    "status_uses_exact_enabled_service_component": "app.jarvis2.remote/.Keys",
+    "status_renders_on_return": true,
+    "service_binding_permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "service_requests_key_filtering": true
+  },
+  "tv_settings": {
+    "handler": "com.android.tv.settings.oemlink.AccessibilitySettingsActivity",
+    "exported_and_default_category": true,
+    "opens": "com.android.tv.settings.accessibility.AccessibilityFragment",
+    "lists_installed_accessibility_services": true,
+    "uses_standard_service_details": true
+  },
+  "device_contacted": false,
+  "clean_install_consent_and_remote_keys_verified": false
+}

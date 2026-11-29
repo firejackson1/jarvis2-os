@@ -282,7 +282,12 @@ publication by this policy decision alone.
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.
-- [ ] Add and test remote-shortcut service activation in first-run/Settings without ADB or an AI. The clean f38 trial included the app but left its accessibility service disabled; owner-verified side panels returned after enabling it. Never bake in an owner's service list.
+- [x] Verify the Settings-to-Accessibility consent route in the exact signed
+  Controls 1.1 image. All three layouts resolve the button editor and the
+  Accessibility handler. [Signed-image route](../manifests/148a63d-remote-shortcut-consent.json)
+- [ ] Test remote-shortcut consent and both Settings gestures on a clean
+  install using the remote. The earlier f38 trial verified both gestures
+  after enabling the service. Never bake in an owner's service list.
 - [x] Add exact-service status and Enable/Manage activation entry to controller-settings source; compile and verify the private signed 1.1 app. This does not complete the preceding installation and normal-user UI test.
 - [ ] Check update/install compatibility and document which data is shared between slots.
 

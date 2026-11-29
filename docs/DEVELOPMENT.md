@@ -2942,3 +2942,14 @@ without private scripts, server access or an AI operator.
   three trees. [Updated source search receipt](../manifests/15640252-vendor-source-search.json)
 - `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
   offline AVB fixture and the source privacy audit.
+
+## 2026-11-29 — remote shortcut consent in the signed image
+
+- Re-extracted the exact signed `148a63d` system_ext and matched all three
+  APKs. The packaged Settings preferences open the button editor, its
+  Accessibility intent resolves to the standard TV services list and the
+  editor refreshes the enabled state of its own service when returning.
+  [Offline readback](../manifests/148a63d-remote-shortcut-consent.json).
+  Fresh hardware consent and gesture verification remain open.
+- `tools/test-host.sh` passed 232 Python tests, eight Java checks, the
+  offline AVB fixture and the source privacy audit.

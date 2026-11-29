@@ -179,6 +179,22 @@ same project certificate. A DEX class inventory found no missing application
 classes apart from generated resource classes; the candidate adds one UI lambda.
 These scoped checks support an update test but do not prove it installs or works.
 
+### Remote shortcuts on a new installation
+
+Open **Settings → Remote & controller buttons → Enable remote shortcuts**.
+Under Accessibility services, select **Jarvis2 Remote Settings** and approve
+the key-filtering service. When you return to the button editor, it checks
+the enabled service again. The default Settings-button gestures are hold
+for Bluetooth and double-press for widgets.
+
+A fresh extraction of the exact signed `system_ext.img` matched the TV
+Settings, Controls and overlay APKs. All three packaged Settings layouts
+point to the same button editor. The packaged TV Settings manifest resolves
+the button's Accessibility intent to the activity that opens the installed
+services list. Controls checks its own service component for the status and
+refreshes the screen on return. Normal-user consent and both gestures still
+need a clean hardware test.
+[Signed-image consent route](../manifests/148a63d-remote-shortcut-consent.json)
 
 ## Private image integration rehearsal
 
