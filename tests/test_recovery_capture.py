@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import test_candidate_install as fixtures
 import test_recovery_inspection as inspection_fixtures
@@ -112,6 +113,47 @@ class RecoveryCaptureTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.tool.WRITER.image_files(saved, capture['old_files'])
         self.assertFalse(self.adb.writes or self.adb.maps)
+
+    def test_saved_fit_requires_hashes_for_every_allocated_other_slot_partition(self):
+        self.capture(include_vendor=True)
+        capture_path = self.output / 'capture.json'
+        capture = json.loads(capture_path.read_text())
+        spec = importlib.util.spec_from_file_location(
+            'lcars_capture_fit', ROOT / 'tools/prepare-lcars-install.py')
+        preflight = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(preflight)
+        candidate = {
+            ('transition-images/' if name in ('init_boot.img', 'vendor_boot.img') else 'images/') + name: info
+            for name, info in capture['old_files'].items()
+        }
+        profile = {'references': {}}
+        original_load = preflight.load_tool
+
+        def load_tool(name, path):
+            writer = original_load(name, path)
+            if name == 'lcars_restore_checks':
+                writer.PLAN.load_views = lambda *args: copy.deepcopy(self.views)
+            return writer
+
+        def review(data):
+            capture_path.write_text(json.dumps(data))
+            return preflight.verify_saved_fit(
+                candidate, profile, slot='a', inputs=self.output,
+                capture_sha256=self.tool.WRITER.digest(capture_path), lpdump=self.lpdump,
+                lpdump_sha256=self.tool.WRITER.digest(self.lpdump),
+            )
+
+        with patch.object(preflight, 'load_tool', side_effect=load_tool):
+            self.assertTrue(review(capture)['other_slot_foundation_allocated'])
+            self.assertIn('vendor_b', capture['logical_sha256'])
+            missing = copy.deepcopy(capture)
+            del missing['logical_sha256']['vendor_b']
+            with self.assertRaisesRegex(ValueError, 'every allocated logical partition'):
+                review(missing)
+            invalid = copy.deepcopy(capture)
+            invalid['logical_sha256']['vendor_b'] = 'bad'
+            with self.assertRaisesRegex(ValueError, 'SHA256 pin'):
+                review(invalid)
 
     def test_vendor_backup_refuses_slot_b_before_device_access(self):
         with self.assertRaisesRegex(ValueError, 'slot A'):

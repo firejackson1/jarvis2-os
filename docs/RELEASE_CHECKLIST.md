@@ -393,6 +393,10 @@ publication by this policy decision alone.
 - [x] Generate the paired writer proofs from a
   [pinned transition review](CANDIDATE_INSTALLATION.md#stage-writer-inputs-from-a-pinned-review)
   and consume them in the exact candidate's file-backed dry run.
+- [x] Repeat the eight slot A interruptions with both slots populated in
+  a native file-backed layout. Verify all slot B bytes and the shared
+  metadata throughout, and refuse a capture with a missing slot B hash.
+  [Populated slot B rehearsal](../manifests/148a63d-populated-slot-b-rehearsal.json)
 - [x] Verify a live install and rollback dry run for the original
   `148a63d` engineering candidate in guarded RAM Recovery. Rehash all seven
   candidate and restore images, confirm protected bytes stayed unchanged,

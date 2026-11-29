@@ -1,5 +1,18 @@
 # Development ledger
 
+## 2026-11-29 — populated slot B rollback rehearsal
+
+- Saved-fit validation now requires one valid SHA-256 digest for every
+  allocated logical partition. The historical seven-image fit still passes.
+- Native tools generated a two-slot file model. Capture verified 16
+  logical hashes and eight restore files. Saved fit rejected a missing
+  Vendor B hash and refused slot B as the Vendor candidate's target.
+- Interrupted each slot A target and restored it in the file model.
+  All 29 protected regions matched after every interruption and restoration.
+  [Populated slot B rehearsal](../manifests/148a63d-populated-slot-b-rehearsal.json)
+- The host suite passed 260 Python tests, eight Java checks, the AVB fixture
+  and the source privacy audit. Physical install and rollback remain open.
+
 ## 2026-11-29 — VNDK BufferQueue notice
 
 - Matched 30 candidate source and schema files and eight build or notice

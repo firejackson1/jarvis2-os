@@ -296,6 +296,11 @@ def verify_saved_fit(candidate, profile, *, slot, inputs, capture_sha256, lpdump
     sizes = {name: capture['physical'][name]['bytes'] for name in writer.PLAN.PHYSICAL}
     views = writer.PLAN.load_views(str(lpdump), str(metadata), sizes)
     report = review_fit(slot, candidate, capture, views, profile)
+    allocated = {name for name, extents in views[0]['layout']['partitions'].items() if extents}
+    if set(capture['logical_sha256']) != allocated:
+        raise ValueError('Saved capture must hash every allocated logical partition')
+    for digest in capture['logical_sha256'].values():
+        writer.pin(digest)
     old_files = capture['old_files']
     if 'images/vendor.img' in candidate:
         PACK.inventory(inputs / 'old-images', old_files)

@@ -296,8 +296,10 @@ its matching shared libraries. The
 [Linux x86-64 host tool companion](#native-layout-reader-for-linux-x86-64)
 provides that executable and its Android libraries. For the explicit target slot, preflight checks
 both saved LP views, the allocated layout, each candidate and restore size,
-each saved restore hash and every untouched stock-reference hash. It also checks
-that the target extents start beyond the captured metadata prefix. A mismatch
+each saved restore hash and every untouched stock-reference hash. The pinned
+capture must also include a valid digest for every allocated logical
+partition in both slots. The check confirms that target extents start beyond
+the captured metadata prefix. A mismatch
 stops preflight before it stages output.
 
 The `saved_capture_fit` record binds the results to the capture, metadata and

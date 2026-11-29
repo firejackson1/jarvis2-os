@@ -215,6 +215,21 @@ install and resumed restore dry runs. It created eight read-only mappings in
 the model and recorded one journal header. No partition writes were
 requested. A fresh device preflight and physical restoration remain open.
 
+### Eight-image rehearsal with both slots populated
+
+Native Android tools created a file-backed layout with all eight logical
+partitions allocated in each slot. Slot A used the authenticated archived
+contents and slot B used deterministic test data. Recovery capture
+recorded all 16 logical hashes and saved the eight slot A restore images.
+
+Both native views agreed. The Vendor preflight verified the slot A fit
+and refused requests that targeted slot B or omitted its Vendor hash.
+Each of the eight simulated partial writes was restored from the saved
+image. All eight slot B logical regions, untouched physical partitions,
+other stock logical regions and the metadata prefix retained their hashes
+through every test. The rehearsal used regular host files. A physical
+install and recovery re-entry remain separate checks. [Populated slot B rehearsal](../manifests/148a63d-populated-slot-b-rehearsal.json)
+
 ### Archived bootloader transport evidence
 
 On the unlocked slot A development unit, installed Recovery enumerated over

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "file_backed_model_only": true,
+  "hardware_contacted": false,
+  "candidate_archive_sha256": "5e48c9dcdde6bafc3008a924a26025eca3ddd0a659ba1a8e2eac8351f42d9cd5",
+  "source_a_from_archived_hashes": true,
+  "simulated_protected_b_logical_partitions": 8,
+  "capture_logical_hashes": 16,
+  "restore_images_verified": 8,
+  "matched_native_lp_views": 2,
+  "original_candidate_avb_verified": true,
+  "protected_regions_compared_after_each_write_and_restore": 29,
+  "missing_b_hash_refused": true,
+  "b_requested_as_write_target_refused": true,
+  "slot_a_interruption_cases": [
+    {
+      "partition": "system_a",
+      "interrupted_prefix_bytes": 1536,
+      "restored_exactly": true
+    },
+    {
+      "partition": "system_ext_a",
+      "interrupted_prefix_bytes": 1536,
+      "restored_exactly": true
+    },
+    {
+      "partition": "product_a",
+      "interrupted_prefix_bytes": 1536,
+      "restored_exactly": true
+    },
+    {
+      "partition": "vendor_a",
+      "interrupted_prefix_bytes": 1536,
+      "restored_exactly": true
+    },
+    {
+      "partition": "init_boot_a",
+      "interrupted_prefix_bytes": 512,
+      "restored_exactly": true
+    },
+    {
+      "partition": "vendor_boot_a",
+      "interrupted_prefix_bytes": 512,
+      "restored_exactly": true
+    },
+    {
+      "partition": "vbmeta_system_a",
+      "interrupted_prefix_bytes": 512,
+      "restored_exactly": true
+    },
+    {
+      "partition": "vbmeta_a",
+      "interrupted_prefix_bytes": 512,
+      "restored_exactly": true
+    }
+  ],
+  "installation_authorized": false
+}
