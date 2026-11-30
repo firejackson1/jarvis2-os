@@ -492,6 +492,28 @@ three projects, including the original license files. It is staged with
 the 50-file private trial delivery. The complete historical CI manifest
 and readback from the final release-signed build remain open.
 
+### Reproducing VNDK zlib
+
+The ARM `libz.so` in the signed `148a63d` VNDK APEX matches the Android
+CI build 10185551 import. Using the zlib 1.2.13 sources from the image
+codec companion, two replays reproduced all 69,684 bytes outside the
+16-byte GNU build ID. The current compiler and source replay also matched
+the retained system `libz.so` byte for byte.
+
+Use the retained ARMv7 system `libz` compile, archive, link and strip plan.
+Compile the 19 units in the `libz_static` response file with Clang
+`r487747c`, using the pinned zlib source tree and its includes. Set the
+vendor and VNDK defines, omit the newer `CHROMIUM_ZLIB_NO_CASTAGNOLI`
+define and remove the modern shrink-wrap overrides. Keep the archived
+object and link order, omit the newer padded CRT objects, and link with
+a 64 KiB maximum page size. The replay verified all 127 compiler inputs
+against their pinned source objects. The earlier source companion already
+contains zlib's license and Android build definitions.
+[Source pins and readback](../manifests/148a63d-vndk-zlib-rebuild.json)
+
+The CI import identifies the build and branch. The complete original
+CI source manifest and final production image readback remain open.
+
 ### VNDK modules using the snapshot default
 
 The [module attribution receipt](../manifests/neutral-r2-vndk-default-license-sources.json)

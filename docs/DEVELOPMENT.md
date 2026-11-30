@@ -3836,3 +3836,13 @@ without private scripts, server access or an AI operator.
   Google apps format 4 images. Both reproduced the reviewed strict and init-mode
   policy with zero permissive domains.
   [Readback results](../manifests/148a63d-installed-package-readback.json)
+
+## 2026-11-30 — shipped VNDK zlib source replay
+
+- Extracted the ARM library from the signed System Ext VNDK APEX and
+  matched the original Android CI import. Rebuilt the current system
+  library as a byte-for-byte control.
+- Recompiled 19 Android 14 zlib units from two extractions. Both outputs
+  match the shipped ELF outside the GNU build ID. Verified 127 compiler
+  dependencies and the zlib license and build definition.
+  [Source and binary evidence](../manifests/148a63d-vndk-zlib-rebuild.json)

@@ -1,0 +1,95 @@
+{
+  "all_non_build_id_bytes_equal": true,
+  "archived_gnu_build_id": "7972b5f262643e3b2a54a5f63ac231db",
+  "archived_library": {
+    "bytes": 69700,
+    "sha256": "985f955bedfdc509fcf61b16649ad861848ee08aee7c7975286c465938675b09"
+  },
+  "bionic_headers_revision": "442faf6e7583037dfffdd49425f8659f6a3e3694",
+  "clang_prebuilt_revision": "7154d3eddcb62ff7909a6ae2bf0c03e445e65bc4",
+  "clang_release": "clang-r487747c",
+  "compile_units": [
+    "adler32.c",
+    "adler32_simd.c",
+    "compress.c",
+    "cpu_features.c",
+    "crc32.c",
+    "crc32_simd.c",
+    "crc_folding.c",
+    "deflate.c",
+    "gzclose.c",
+    "gzlib.c",
+    "gzread.c",
+    "gzwrite.c",
+    "infback.c",
+    "inffast.c",
+    "inflate.c",
+    "inftrees.c",
+    "trees.c",
+    "uncompr.c",
+    "zutil.c"
+  ],
+  "compiler_dependency_receipt": {
+    "bytes": 18894,
+    "sha256": "c25d6d1b1c44827883407f32a02a9213f2a8e7dc38708e61789895762c9c724c"
+  },
+  "compiler_source_or_header_counts": {
+    "bionic": 87,
+    "clang_resource_headers": 6,
+    "zlib": 34
+  },
+  "final_production_image_verified": false,
+  "firmware_binary_released": false,
+  "format": 1,
+  "gnu_build_id_bytes": 16,
+  "gnu_build_id_offset": 412,
+  "historical_ci_branch": "udc-gsi-release",
+  "historical_ci_build": 10185551,
+  "modern_control_exact": true,
+  "modern_replay_library": {
+    "bytes": 69184,
+    "sha256": "a942e4a09a73d98d6ecbc3d0e1610881c90ace433807f6d460ddf13f5d9984f2"
+  },
+  "original_ci_manifest_recovered": false,
+  "physical_device_contacted": false,
+  "repeat_from_companion_identical": true,
+  "replay_gnu_build_id": "1b6a4a2ea67cc543251c5dac39376f3c",
+  "reproduced_library": {
+    "bytes": 69700,
+    "sha256": "d6e1531ade20b4ccbf44f56c304cfacc0424e658c2b595940b834b9547db4a7c"
+  },
+  "retained_graph_commands": {
+    "bytes": 83888,
+    "sha256": "f46f27353172c010d3d1260476e7b6ce035ce472692dca29c70bbf337fca8cbc"
+  },
+  "scope": "Reproduce the shipped ARM VNDK zlib with pinned zlib 1.2.13 sources",
+  "signed_source_readback": {
+    "bytes": 69700,
+    "git_blob": "2a8dbf31886c0e929f97cb1c178b50b0b6d24a1a",
+    "git_snapshot_revision": "d9d6c32b19b2fc50fb952e8c44d8186a51f22a25",
+    "path": "lib/libz.so",
+    "sha256": "985f955bedfdc509fcf61b16649ad861848ee08aee7c7975286c465938675b09",
+    "signed_target_files_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+    "signed_vndk_apex_sha256": "26d8daa284b4eb457ab8c067b1ca417814a9aa2cf593a03624dbd618f0083ebe"
+  },
+  "source": {
+    "notices_and_build_definition": {
+      "Android.bp": {
+        "bytes": 10095,
+        "sha256": "c3971f53c7808c3da63755be2a76ecf11e18e7b67ebc90238ce3facebe49ebb8"
+      },
+      "LICENSE": {
+        "bytes": 910,
+        "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c"
+      }
+    },
+    "project": "platform/external/zlib",
+    "revision": "c593f6b430ce6137abc4a056fc1483d60d0053a7",
+    "staged_source_companion": {
+      "bytes": 4400119,
+      "sha256": "8e6d7ac7ccf2e8ce52d519eb4df65f8ab8d52ad5ac26a65ac2195ea85d089190"
+    },
+    "tree": "3b2f451c095dda0f9783e6ec0c7a3f502b4224be"
+  },
+  "toolchain_sha256": "6b0fedc031f936640c058fe19096b7c76ea0504fca1e2434999868d7fe0e968a"
+}
