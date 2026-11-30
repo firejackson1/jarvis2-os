@@ -1,5 +1,14 @@
 # Development ledger
 
+## 2026-11-30 — Standard descriptor links in the release build
+
+- Reproduced the native `user` build's Cronet `FileNotFoundError` with the
+  original compiler sandbox command and environment. Restored the three
+  standard stream symlinks in the private `/dev` and checked read/write
+  access through each pathname. Two independent namespace replays produced
+  byte-identical headers. Resumed the pinned build with its original Ninja
+  state. [Build-root verification](CURRENT_REPRODUCTION.md#build-host-and-input-inventory)
+
 ## 2026-11-30 — BufferQueue source and static-link replay
 
 - Rebuilt the Software Codec shared ELF and its static GUI archive byte

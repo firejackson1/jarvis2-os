@@ -48,14 +48,27 @@ SQLite query after mounting the build's private scratch directory at
 `/tmp`. The source mount stayed read-only.
 
 If the chroot has a private `/dev`, mount procfs at `/proc` inside the
-build's PID namespace and provide `/dev/fd` as a symlink to
-`/proc/self/fd` before starting the build. Run this check in a Bash shell
-as the build user inside that namespace.
+build's PID namespace and provide the standard file-descriptor symlinks
+before starting the build. Create these links inside the private mount.
+
+| Link | Target |
+| --- | --- |
+| `/dev/fd` | `/proc/self/fd` |
+| `/dev/stdin` | `/proc/self/fd/0` |
+| `/dev/stdout` | `/proc/self/fd/1` |
+| `/dev/stderr` | `/proc/self/fd/2` |
+
+Run these checks in a Bash shell as the build user inside that namespace.
 
 ```bash
 test -d /proc/self/fd
 python3 -c 'import sys; assert open(sys.argv[1]).read() == "jarvis2-fd\n"' \
   <(printf 'jarvis2-fd\n')
+test "$(readlink /dev/stdin)" = /proc/self/fd/0
+test "$(readlink /dev/stdout)" = /proc/self/fd/1
+test "$(readlink /dev/stderr)" = /proc/self/fd/2
+printf 'jarvis2-stdin\n' |
+  python3 -c 'assert open("/dev/stdin").read() == "jarvis2-stdin\n"'
 ```
 
 Use the host Python from the build root for this check, before sourcing
@@ -65,6 +78,15 @@ sandbox stopped with `FileNotFoundError` on `/dev/fd/63`. After adding
 the link, two isolated runs with the original generator and Ninja `PATH`
 produced byte-identical `libmojo_jni_registrations.h` files. A control
 with the link removed in a separate mount namespace reproduced the error.
+
+The Cronet build-flag generator reads `/dev/stdin` by pathname. A private
+`/dev` with only the `/dev/fd` link reproduced the production failure in
+the original Soong sandbox command. With the stream links present, two
+isolated runs produced the same `base/allocator/buildflags.h` with SHA-256
+`3d6edb58ea35beda12f3eea19a80fefe025c2d245e6dd068fe2a97299ab348fd`.
+The preflight also reopened stdout and stderr and checked their captured
+output. The resumed build reused the same output directory, Ninja log
+and dependency database.
 
 ## Source and inputs
 
