@@ -125,6 +125,15 @@
   The imported AVB verifier now leaves preflight stdout available for JSON.
   [Rehearsal evidence](../manifests/148a63d-recovery-bluetooth-uhid-guest.json)
 
+## 2026-11-30 — Native Bluetooth interface link for Recovery
+
+- Linked the ARM32 Bluetooth stack and HID Host interface from the archived
+  Android build. Bionic resolved the probe's dependency set with matching
+  Binder providers from the signed userspace archive. Using Recovery's
+  older Binder library reproduced a missing-symbol failure. Full execution
+  in userspace emulation timed out before the test reported its result.
+  [Link evidence](../manifests/148a63d-recovery-native-bluetooth-link.json)
+
 ## 2026-11-30 — Recovery Bluetooth LE scan transport
 
 - Exercised the unmodified stock HAL from an ARM32 HIDL client in the

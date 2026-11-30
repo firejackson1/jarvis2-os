@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "scope": "Link and dependency verification of an ARM32 native Bluetooth interface probe in isolated userspace emulation",
+  "android_bluetooth_source_commit": "68c10e675632ac57b1d4d807c38dbd470b73e49e",
+  "archived_link_response_sha256": "f48b37ba29a464553025c0fff0d3ca4e2a69e8fba136fbdde5a8a7c2d32d3228",
+  "archived_userspace_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+  "unstripped_probe_sha256": "e1564db68910b30fdb188b6b96d8a534807c4c836c4287d7326a35baef854c4c",
+  "stripped_probe_sha256": "13adc0bfe84a7f263d02c963006f740bbebb5b9fb519367466d02636188da84b",
+  "stripped_probe_bytes": 8866052,
+  "dependencies_listed_with_paths": 59,
+  "runtime_linker_soname": "ld-android.so",
+  "loaded_providers_from_signed_archive": 55,
+  "loaded_provider_bytes_from_signed_archive": 7627308,
+  "provider_inventory_sha256": "fd43459cfeecaddcf22f62be9f74c89c552fd46d254becfb67e918ae1928e371",
+  "loaded_library_list_sha256": "b2db9168f26f77813434041f4bb696eb898b612047825aad60a7f584e8b0931a",
+  "observed_control_failures": {
+    "mixed_recovery_and_archived_libraries": "android::binder::os::trace_begin",
+    "substitute_recovery_libbinder_only": "android::Parcel::isServiceFuzzing"
+  },
+  "runtime_probe_completed": false,
+  "runtime_probe_note": "Full user-mode emulation timed out before the interface report.",
+  "bluetooth_pairing_or_hid_verified": false,
+  "hardware_contacted": false
+}

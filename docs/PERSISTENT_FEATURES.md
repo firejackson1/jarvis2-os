@@ -548,6 +548,20 @@ HID delivery in the same session.
 [Scan transport receipt](../manifests/148a63d-recovery-bluetooth-le-scan-guest.json)
 · [Bluetooth HCI specification](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/out/en/host-controller-interface/host-controller-interface-functional-specification.html)
 
+### Native Bluetooth pairing and HID Host dependencies
+
+The pinned Android Bluetooth source exposes LE bonding and HID Host through
+its native interface. A standalone ARM32 probe linked against the archived
+stack libraries. Bionic listed 59 shared libraries in the isolated probe
+namespace, with the interpreter providing `ld-android.so`. Of those shared
+libraries, 55 came from the same signed userspace archive. Substituting the
+Recovery Binder library reproduced a missing-symbol error.
+
+The probe timed out in userspace emulation before reaching its interface
+report. Initialization under Recovery init, pairing, and HID report delivery
+still need verification.
+[Native dependency readback](../manifests/148a63d-recovery-native-bluetooth-link.json)
+
 ### Recovery remote input through UHID
 
 A diskless guest with the stock kernel and enforcing test policy started
