@@ -1,0 +1,96 @@
+{
+  "aliased_stock_plugin_sha256": "9efd3fda339f5043b763ef0d5ec9ba45168a4f85265b993508b15cdeb54c4364",
+  "builtin_actions_returned_only": true,
+  "changed_visible_key_results": [
+    {
+      "key": 158,
+      "name": "Back",
+      "patched": -1,
+      "stock": -4
+    },
+    {
+      "key": 1,
+      "name": "Escape",
+      "patched": -1,
+      "stock": -3
+    },
+    {
+      "key": 14,
+      "name": "Backspace",
+      "patched": -1,
+      "stock": -3
+    }
+  ],
+  "device_contacted": false,
+  "format": 1,
+  "format4_rehearsal_zip_sha256": "3ff493b7655e4bddc7588d196f892cbea61bc8be6236fad6d7367daddc988309",
+  "hardware_boot_tested": false,
+  "hdmi_rendering_tested": false,
+  "key_combinations_checked": 30,
+  "key_combinations_matching_stock": 27,
+  "logs": {
+    "current-probe.log": {
+      "bytes": 29421,
+      "sha256": "9dd68afb22c790f9d6d6fbc7191c669e6133652f6f67eef042bb3a411a8ffa66"
+    },
+    "original-probe.log": {
+      "bytes": 15999,
+      "sha256": "e4b6d938ab724507e70b31e21794054afe04b4837b5a12a908c2faac9d9cd80a"
+    },
+    "previous-probe.log": {
+      "bytes": 17057,
+      "sha256": "7b568865566cc5054a7ef0bff36319c828f1e628d1a8b423c523ac08cd38932e"
+    },
+    "repeat-probe.log": {
+      "bytes": 29421,
+      "sha256": "9dd68afb22c790f9d6d6fbc7191c669e6133652f6f67eef042bb3a411a8ffa66"
+    }
+  },
+  "menu": [
+    {
+      "action": 1,
+      "index": 0,
+      "label": "Reboot system now"
+    },
+    {
+      "action": 14,
+      "index": 1,
+      "label": "Enter fastboot"
+    },
+    {
+      "action": 5,
+      "index": 2,
+      "label": "Wipe data/factory reset"
+    },
+    {
+      "action": 8,
+      "index": 3,
+      "label": "Power off"
+    }
+  ],
+  "menu_action_executed": false,
+  "physical_input_tested": false,
+  "previous_plugin_refused_by_safe_back_probe": true,
+  "previous_plugin_sha256": "8d14f4ea2d191fce4424eab196690dc646080f82484d107bd89f77e340ca3f3c",
+  "previous_probe_refused_new_back_behavior": true,
+  "probe_binary": {
+    "bytes": 10276,
+    "sha256": "8343979370eaf498b74629e6273238d052887b31b19c10477f68d4575950ae55"
+  },
+  "probe_source": {
+    "bytes": 3276,
+    "sha256": "f9625c3c3378f1f1b6871d31d08c32efea7b9884f1caf0f007f7ac777bc8f574"
+  },
+  "production_signing_keys_used": false,
+  "qemu_arm_sha256": "94f4d938a299230026c759b348a5c8f8eaf05969ee5d7a6819598de8c6d342bb",
+  "recipient_preflight_sha256": "eb20e3f7f47baf53484dd653a978b660d3cc7c12107d03eb2d059b7cb2301edc",
+  "recovery_fragment_cpio_sha256": "584cbb0a7d9ee349ac9f27aafd183e69701f31a900d5ceab07371f1e2ccb0136",
+  "recovery_plugin_sha256": "0f4413906db1e96ccc8d3af844cca6668a45c6b8c76a830cddc6487c602ee0dd",
+  "recovery_source_revision": "a7e6e8cea212220eb3282c3ae245485f6347ec6d",
+  "repeat_probe_log_byte_identical": true,
+  "scope": "Headless ARM32 Recovery menu and key readback from the exact format 4 candidate",
+  "stock_libraries_and_interpreter_verified": 71,
+  "stock_vendor_boot_sha256": "c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a",
+  "unchanged_recovery_ramdisk_records": 481,
+  "vendor_boot_sha256": "cba3c4d61ce21418ff5f6c0962927a5f574d3b8a8b95c4678ecab5e18733dc5b"
+}

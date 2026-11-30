@@ -3806,3 +3806,12 @@ without private scripts, server access or an AI operator.
 - Rejected independent stock Vendor and stock Recovery substitutions and
   read back every member of the private local ZIP. The run used disposable
   AVB keys. [Evidence](../manifests/148a63d-format4-local-gapps.json)
+
+## 2026-11-30 — packaged format 4 Recovery menu
+
+- Verified the exact reconstructed vendor_boot and its ARM32 wrapper,
+  original stock plug-in, and 71 stock libraries and interpreter files.
+- Ran the menu probe against those bytes in a headless ARM emulator.
+  All four stock menu actions and 30 key cases passed. The old plug-in
+  failed the visible Back case. Repeating the patched test produced the
+  same log. [Exact-image readback](../manifests/148a63d-format4-recovery-menu.json)

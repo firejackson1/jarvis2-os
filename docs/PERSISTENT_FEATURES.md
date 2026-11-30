@@ -289,6 +289,16 @@ the separate RAM-only menu. HDMI, the physical button, authenticated ADB,
 Fastbootd and restoration still need on-device verification.
 [Signed-image menu readback](../manifests/148a63d-recovery-menu-readback.json)
 
+The patched format 4 Recovery also returned the same four actions in the
+same order. The probe loaded the wrapper, the original stock plug-in and
+the libraries extracted from the exact Recovery image. It compared 30
+key and visibility combinations. Back, Escape and Backspace returned
+no action. The other tested keys matched stock. The previous plug-in
+failed the Back check, and the patched plug-in produced identical logs
+on two runs. The probe returned menu action codes without dispatching them.
+[Format 4 menu readback](../manifests/148a63d-format4-recovery-menu.json) ·
+[ARM32 probe source](../tests/fixtures/lcars-stock-menu-probe.cpp)
+
 ### Recovery Bluetooth transport dependencies
 
 The pinned stock vendor image declares an ARM32 Bluetooth service on HIDL
