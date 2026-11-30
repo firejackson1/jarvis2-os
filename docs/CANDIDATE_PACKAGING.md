@@ -176,6 +176,20 @@ and the locally rebuilt complete Vendor image. The prepared ZIP also carries
 the existing Recovery plug-in and notices. The rehearsal class, source and AVB
 root must be reviewed independently. [Recipient preflight](CANDIDATE_INSTALLATION.md#prepare-a-vendor-policy-archive-offline)
 
+The patched LCARS format 4 rehearsal verified all 13 AVB partition bindings.
+Substituting the previous Recovery or stock Vendor failed verification. An
+operator source archive repeated byte for byte and passed all 117 included
+tests. The extracted operator tools reproduced all eight image hashes and the
+preflight receipt on Debian 12. The receipt records saved slot A fit and restore
+checks, and the writer refused it because it uses a temporary root.
+[Patched LCARS and Vendor evidence](../manifests/148a63d-patched-lcars-vendor-rehearsal.json)
+
+To recreate that operator source archive, use the 39 paths and archive command
+from the [operator companion recipe](#build-the-refreshed-operator-source-companion).
+Set the revision to `1b66e20d97465c95c053f2b5426a791bd1224020` and the operator
+name to `jarvis2-lcars-operator-tools-1b66e20`. Check the resulting hash
+against the format 4 receipt above.
+
 ### Reproduce the staged neutral r2 ZIP
 
 Start with the reviewed five signed images and the exact LCARS plug-in and

@@ -1,5 +1,17 @@
 # Development ledger
 
+## 2026-11-30 — Patched LCARS and locally rebuilt Vendor
+
+- Replaced the Recovery binding in the verified archived format 4 chain
+  and signed the new root with a disposable key. The other 28 descriptors
+  matched the baseline. The older Recovery and stock Vendor each failed
+  their own descriptor checks. The recipient rebuilt eight images and
+  verified all eight saved slot A restore files.
+- The extracted operator source archive repeated that preflight on Debian
+  12 with matching images, notices, AVB report and receipt. The writer
+  refused the rehearsal receipt. The native `user` build and its hardware
+  qualification remain pending. [Format 4 evidence](../manifests/148a63d-patched-lcars-vendor-rehearsal.json)
+
 ## 2026-11-30 — Recovery UHID remote controls
 
 - Passed D-pad and Select events from a synthetic Consumer Control HID

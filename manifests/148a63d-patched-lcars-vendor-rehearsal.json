@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "scope": "Format 4 host rehearsal using archived userspace, patched LCARS Recovery and locally reconstructed Vendor",
+  "userspace_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "operator_source_revision": "1b66e20d97465c95c053f2b5426a791bd1224020",
+  "operator_source_tree": "69dc115ef5bc115a4a2dfdddd8d04b82c7798c2b",
+  "operator_source_archive": {
+    "bytes": 133127,
+    "sha256": "652c038900766ab24c255f5dfbde8189798929f625f89c05bda727d22f64a96d",
+    "source_files_verified": 39,
+    "tests_passed": 117,
+    "repeated_export_matches": true
+  },
+  "recovery_source_revision": "a7e6e8cea212220eb3282c3ae245485f6347ec6d",
+  "recovery_plugin_sha256": "0f4413906db1e96ccc8d3af844cca6668a45c6b8c76a830cddc6487c602ee0dd",
+  "recovery_notices_sha256": "f293f5d8201a8f8c5d3bc62b4812f9f1f5994de0b1b3f2e945e0dae4f0aad641",
+  "reconstructed_vendor_boot_sha256": "cba3c4d61ce21418ff5f6c0962927a5f574d3b8a8b95c4678ecab5e18733dc5b",
+  "reconstructed_vendor_sha256": "d81e6dc336458a8222ebf994b94d74477342c330dd0eed1f1c5a372c17990c83",
+  "rom_archive": {
+    "format": 4,
+    "bytes": 547468687,
+    "sha256": "3ff493b7655e4bddc7588d196f892cbea61bc8be6236fad6d7367daddc988309",
+    "image_proof_sha256": "29a98b72749e4588cedbdf7c72ef5b378da3cc78a889dd5e793f49c19489b79d",
+    "whole_vendor_image_included": false
+  },
+  "avb": {
+    "rehearsal_root_key_sha256": "1ffbc00ade59a5ae1bf7222fd0afc3439bdb57841b416cc8bc78ff0266527605",
+    "changed_root_descriptors": ["vendor_boot"],
+    "unchanged_root_descriptors": 28,
+    "partition_bindings_verified": 13,
+    "older_recovery_and_stock_vendor_substitutions_refused": true,
+    "chain_receipt_sha256": "950ec1effd95439f4375dbda4b7123a8367a1b9b7b481a3fb74c9375f02dd73b"
+  },
+  "recipient_preflight": {
+    "second_host_distribution": "Debian 12.15 amd64",
+    "second_lz4_version": "1.9.4",
+    "prepared_images_matched": 8,
+    "equivalent_receipt_sha256": "eb20e3f7f47baf53484dd653a978b660d3cc7c12107d03eb2d059b7cb2301edc",
+    "slot_a_saved_fit_verified": 8,
+    "slot_a_saved_restore_files_verified": 8,
+    "writer_refused_rehearsal": true
+  },
+  "private_rehearsal_receipt_sha256": "5b340c3b24bae49833c91763dd56f0f66523f183d3336a7d2df92e21fc377aed",
+  "rehearsal_only": true,
+  "production_rom_used": false,
+  "release_signing_keys_used": false,
+  "hardware_tested": false,
+  "installation_authorized": false,
+  "binary_released": false
+}

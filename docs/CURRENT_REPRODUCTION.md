@@ -309,7 +309,16 @@ source paths.
 Follow [release signing](RELEASE_SIGNING.md) for package and OTA trust,
 [AVB image assembly](AVB_IMAGE_ASSEMBLY.md) for the final chain, and
 [candidate packaging](CANDIDATE_PACKAGING.md) for the verified artifact set.
-Use the matching [ARM32 LCARS source and recipe](https://github.com/firejackson1/jarvis2-os/blob/708e088ed57eb83805753d9213717965a3c61e2c/docs/STOCK_LCARS.md).
+The proposed native `user` package uses the ARM32 LCARS revision with the
+Back-button fix. Verify the matched plug-in and notices and reproduce the
+footer-wrapped Recovery before assembling it with the signed native ROM and
+reviewed Vendor. [Recovery recipe](https://github.com/firejackson1/jarvis2-os/blob/a7e6e8cea212220eb3282c3ae245485f6347ec6d/docs/STOCK_LCARS.md)
+
+The format 4 rehearsal used the archived `148a63d` userspace and a disposable
+AVB root. It verified the combined Recovery and Vendor bindings, local
+reconstruction, and the eight saved slot A fit and restore records. Repeat
+these checks against the signed native `user` output, then qualify recovery
+re-entry and rollback on hardware. [Format 4 evidence](../manifests/148a63d-patched-lcars-vendor-rehearsal.json)
 
 ## Independent build checkpoint
 
