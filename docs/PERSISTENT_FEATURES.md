@@ -592,6 +592,22 @@ no `ISystemSuspend` service. The guest's enforcing policy was identical to
 the earlier trials.
 [Read-only provider and trace evidence](../manifests/148a63d-recovery-native-bluetooth-link.json)
 
+Tracing the service's first exec found an `EACCES` from the file permission
+check. The EROFS builder stored the executable as mode `0644`, despite the
+source file's mode `0755`. An explicit filesystem configuration restored
+mode `0755`. The exact archived executable then ran in the
+`system_suspend` SELinux domain. It stopped after an access denial on a
+Recovery copy of `libbase.so`, and the Bluetooth probe still could not
+obtain the wake-lock service.
+
+A dedicated, labeled directory and linker namespace let the service load
+its own libraries. Tracing the loader's standard error identified
+`libdl_android.so` as the missing dependency. Adding the matching ARM32
+bootstrap library let the service open Binder and the kernel power
+interfaces. It then terminated with `SIGABRT` before the Bluetooth stack
+could get `ISystemSuspend`. Fastboot AIDL started in both guest runs.
+[Execution and filesystem evidence](../manifests/148a63d-recovery-native-bluetooth-link.json)
+
 ### Recovery remote input through UHID
 
 A diskless guest with the stock kernel and enforcing test policy started

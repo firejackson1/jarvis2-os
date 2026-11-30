@@ -152,6 +152,18 @@
   The init service appeared to start and immediately stopped. The kernel
   exec trace still lacked a suspend-provider execution after removing its
   requested `BLOCK_SUSPEND` capability. Fastboot AIDL started throughout.
+- A static control failed at the same exec boundary. An init `sigstop`
+  control reached the point immediately before exec. Kernel return probes
+  then located `EACCES` in the file permission check. The EROFS inode was
+  mode `0644`. Setting mode `0755` in the image let the original provider
+  execute and enter its SELinux domain. The loader was denied read access
+  to Recovery's `libbase.so`, so the wake-lock service remained unavailable.
+- Isolated the service's libraries in a dedicated linker namespace with
+  labeled EROFS directory and file inodes. The loader reported a missing
+  `libdl_android.so`. Supplying the matching ARM32 bootstrap library from
+  the signed archive cleared that error. The provider reached its Binder
+  and kernel power interfaces, then aborted before the Bluetooth probe
+  could obtain the service. The guest policy remained enforcing.
 
 ## 2026-11-30 — Recovery Bluetooth LE scan transport
 

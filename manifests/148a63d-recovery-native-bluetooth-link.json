@@ -165,7 +165,61 @@
         "successful_provider_exec_observed": false
       }
     },
-    "service_start_failure_cause_proven": false,
+    "service_start_failure_cause_proven": true,
+    "exec_diagnostics": {
+      "static_control": {
+        "initramfs_sha256": "5040d631f6caf78513d9e09f3e9c63bbd38cdaaac964c0bc50e2e6f5d4c58d94",
+        "log_sha256": "a4d748e6aa7b4d28d4b9b2acc1b5c5e061e29d3579dc5dc3227ba12771ff2d24",
+        "exec_security_xattr_verified": true,
+        "successful_provider_exec_observed": false
+      },
+      "preexec_sigstop": {
+        "initramfs_sha256": "bd6fa90e2b170650860af7dae07bfb525356985153fdba5e136337d037bcc1f8",
+        "log_sha256": "6a5b54e125b93fa852c02acdf814bcf811924dead1be340f28d6b9805f649e34",
+        "service_reached_preexec_sigstop": true
+      },
+      "open_trace": {
+        "initramfs_sha256": "0f26bac64abb49a3bde2c0ea22a86204c3460f47d1ab12b3b55a24b74736eb5f",
+        "log_sha256": "cc4e69344b02df8b0a40c92a6ad4cb245f7f878e3d7e3292ea296a03f54dc079",
+        "source_mode_octal": "0755",
+        "erofs_mode_octal": "0644",
+        "generic_permission_errno": "EACCES",
+        "open_exec_errno": "EACCES",
+        "reached_selinux_exec_credential_hook": false
+      },
+      "explicit_executable_mode": {
+        "initramfs_sha256": "3a47438139165d669bfe20907526c9eaf31b85ac9da76cf3a440928ffe5d12e3",
+        "log_sha256": "0a092328113e422159835f5e16da085357472cc54313932aaca967b5bef6ad38",
+        "embedded_erofs_sha256": "b9a37846a456b7ca6c0ae394832a7bba8451f5af329181932631cfaf73f20df8",
+        "erofs_mode_octal": "0755",
+        "successful_provider_exec_observed": true,
+        "service_selinux_domain": "system_suspend",
+        "rootfs_libbase_read_denied": true,
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false
+      },
+      "isolated_loader_trace": {
+        "initramfs_sha256": "edd19611ba8c314717fdd902bc1a28853942f685a0f07e5910f6ec5244e2c58e",
+        "log_sha256": "1e428f8577bdf9b6f5f5c34f100fe3e22606af6d11b920e3f8a044bb737c47f3",
+        "embedded_erofs_sha256": "bfc88c1cd24b4c39f9c3e56095a514880cc40e9bf9f2be148544246c412d6131",
+        "missing_library": "libdl_android.so",
+        "missing_library_needed_by": "libapexsupport.so",
+        "provider_exit_status": 1,
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false
+      },
+      "bootstrap_libdl_android": {
+        "initramfs_sha256": "a3889d02868525ca4d59d2be3210c93817fad7202482129ed26f898f9a880fe7",
+        "log_sha256": "ff61f1f34e87b67d0c6fd3359805088a34f3ad51451743e2f9013f5a51d79126",
+        "embedded_erofs_sha256": "5fd1a5be985da8559a0c47ac0a8da8a9681a8cd03fc6b1bbf10eb1785928ebfd",
+        "library_sha256": "ea8ba101655b455d3d6fee7a6f70b66f5a8d14136b0f63ae31afe855ea3dc5db",
+        "library_archive_member": "SYSTEM/lib/bootstrap/libdl_android.so",
+        "reached_binder_and_kernel_power_interfaces": true,
+        "provider_exit_signal": "SIGABRT",
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false
+      }
+    },
     "physical_device_contacted": false
   }
 }
