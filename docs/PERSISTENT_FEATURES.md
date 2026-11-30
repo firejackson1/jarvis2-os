@@ -482,3 +482,27 @@ Its file labels and trace library were confined to the isolated test. A
 release implementation still needs a scoped file-access rule or qualified
 read-only access to the stock Vendor configuration. Physical controller
 identification, firmware initialization and remote pairing remain open.
+
+### Recovery Bluetooth RTL8852BS firmware transfer
+
+A diskless guest answered the stock HAL's version and chip-identification
+queries with simulated RTL8852BS responses. With both firmware files
+available from verified stock Vendor, the HAL selected the expected names
+and sent all 267 fragments over virtual H5 UART. With the files absent
+under the same peer profile, it stopped before sending any firmware.
+
+Both the logging build and the unmodified vendor library sent exactly
+67,201 bytes. The first 67,133 match the selected stock firmware patch
+byte for byte, and the final 68 match the stock configuration. The stock
+library reported initialization success to the HIDL client. A follow-up
+sent Read Local Version through HIDL, checked the simulated controller's
+response in the client callback, closed the session and pinged the HAL.
+The logging build faulted on close. The guests used the same enforcing
+policy and started Fastboot AIDL.
+
+The peer acknowledged packets in software. These tests verify file
+selection, firmware transfer and HIDL initialization in that guest.
+Physical controller startup, the release Recovery implementation and
+remote pairing still need verification.
+[Firmware transfer inputs and evidence](../manifests/148a63d-recovery-bluetooth-firmware-guest.json)
+· [Linux Realtek firmware transfer implementation](https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/%2B/1f7267d8043e394933b0ed06070bfa7921d7c830/drivers/bluetooth/btrtl.c)

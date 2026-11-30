@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "scope": "Stock RTL8852BS firmware transfer and Bluetooth HIDL readback in a diskless enforcing QEMU Recovery guest",
+  "stock_gki_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444",
+  "stock_bluetooth_hal_sha256": "29da61ccbf2529c327988469e7355d664541998db3bdcc0f211df00e3717af61",
+  "stock_realtek_vendor_library_sha256": "c11af7b339807929155f0bd167d079bc0b0714deb98bb917f2288f34ae751339",
+  "guest_policy_sha256": "e420244f83372995e1f0ba8c9cedfc424eb9ac208841215faebbbed768a73580",
+  "stock_firmware": {
+    "name": "rtl8852bs_fw",
+    "bytes": 200474,
+    "sha256": "280f92b49487986cc35afce4027fc55cf02eeea5aac742e3826b67efd23feb8b",
+    "selected_patch": {
+      "offset": 40,
+      "bytes": 67133,
+      "sha256": "5f589fd6f2d117e440409298c03e1c0caa9b96a0319b34c7e28fc955010762f0"
+    }
+  },
+  "stock_configuration": {
+    "name": "rtl8852bs_config",
+    "bytes": 68,
+    "sha256": "6aefdce624c4248739bd5039f01cf9e5248b54a0e64bdfbef214cd78bbaf52c7"
+  },
+  "download_matches_selected_stock_patch_and_configuration": true,
+  "runs": {
+    "missing_files": {
+      "initramfs_sha256": "5756626439b4ab36e150979458903497eb0e252df284f7cc889b282ccb528441",
+      "peer_program_sha256": "0987bce72b9ad0b3efc1142b552ff66f43f02253ed8693efd76445a74487b752",
+      "peer_summary_sha256": "7e404bdf903f92783cbab205666ea39a1beeb90d39386f8dfbca26b881e89477",
+      "guest_log_sha256": "8149e4d67dfc7328a3da9f87c6be47fec686e931d87a3b487ea78f3063897020",
+      "hci_opcodes": [
+        "0xfc61",
+        "0x1001",
+        "0xfc6d"
+      ],
+      "hci_init_success": false,
+      "fastboot_aidl_started": true,
+      "hal_signal_11": true,
+      "close_and_ping_succeeded": false,
+      "missing_stock_configuration_detected": true,
+      "firmware_fragment_count": 0,
+      "hal_log_sha256": "0ffd71663872bfc0058603b3ad7cffaecc6c9f73c3eead52bca10124176b7dd9"
+    },
+    "instrumented": {
+      "initramfs_sha256": "77f33f3be2029ed38c8732a4a20e85b66b0878112f010687ac8a970d580e7355",
+      "peer_program_sha256": "6a0cf55d929546062af7f4e2ce73fdba880c7ccf9fc37cc513e5230b3fdc7a25",
+      "peer_summary_sha256": "d0a43917ee8f231b07cbc4381efa03f39f3ce8da27a206e183f0b20ed6abc988",
+      "guest_log_sha256": "3e7c829df2eeb1f0466695f40bc5e58bd1e5cb10f129d279f69e0f7939fdd5c3",
+      "hci_opcodes": [
+        "0xfc61",
+        "0x1001",
+        "0xfc6d",
+        "0xfc17",
+        "0xfc20"
+      ],
+      "hci_init_success": true,
+      "fastboot_aidl_started": true,
+      "hal_signal_11": true,
+      "close_and_ping_succeeded": false,
+      "firmware_fragment_count": 267,
+      "firmware_last_fragment": {
+        "index": 140,
+        "bytes": 169
+      },
+      "firmware_download_sha256": "1e7627e82d866d90c22a275e73584cf6760ca222a8b5674136dd3e5f13dccbec",
+      "firmware_download_bytes": 67201,
+      "client_sha256": "fffd91073cf972b0e76f0332f1ef5b7cbb6111d4b2defd86bb1ccea2a9aa3882",
+      "uart_rx_sha256": "babf44f65ca17b643038be04472dbde9ac87664daca44dbfb4870ffb0c48b132",
+      "uart_tx_sha256": "d9e429571141a62353c70c918f9df890d0034c790ccf2e834ec23dae3f3bffd2"
+    },
+    "unmodified": {
+      "initramfs_sha256": "e72d11c0cf3b4f809a4399d3f58b1f58b0237c25018dd42b79013d9c788e8cca",
+      "peer_program_sha256": "6fa523d127593e869aa8a6b2cbac88fdc8d4817f7fe89d3ec5a5847c38bce2d3",
+      "peer_summary_sha256": "7ee236991553873eb9c36d52d1362d96cedc9ff2f33ee922b3cbfc51e8d784f4",
+      "guest_log_sha256": "9f20c2d1e982660f1103fed859cc666e8365a5dfd3cc8dc7322d39d642959876",
+      "hci_opcodes": [
+        "0xfc61",
+        "0x1001",
+        "0xfc6d",
+        "0xfc17",
+        "0xfc20"
+      ],
+      "hci_init_success": true,
+      "fastboot_aidl_started": true,
+      "hal_signal_11": false,
+      "close_and_ping_succeeded": true,
+      "firmware_fragment_count": 267,
+      "firmware_last_fragment": {
+        "index": 140,
+        "bytes": 169
+      },
+      "firmware_download_sha256": "1e7627e82d866d90c22a275e73584cf6760ca222a8b5674136dd3e5f13dccbec",
+      "firmware_download_bytes": 67201,
+      "client_sha256": "fffd91073cf972b0e76f0332f1ef5b7cbb6111d4b2defd86bb1ccea2a9aa3882",
+      "uart_rx_sha256": "1059db1971e2f43ecf0f4b266f90eeb748a20f41e6bb8d9adbbe344a53550d22",
+      "uart_tx_sha256": "1109f20b9086b42a7d3c2e6a972f8384d6ce5c8ef5113ab28c35b1041a766ed7"
+    },
+    "unmodified_post_init": {
+      "initramfs_sha256": "a0f17e074952d5743e057e153ee9475f70d23a0213bd4728ee8bc161903e2247",
+      "peer_program_sha256": "9ad30f0e9dc62aaea89b621e9f0bd7db6dde826cfb4c76447393ba1a06dbbd65",
+      "peer_summary_sha256": "5db1574e9e0199507b486c6f7a807fce610adf048cd8f38d0d465ca55311ee92",
+      "guest_log_sha256": "1ae0307b25305d699dd5d5ffeff2489196bef8503768941a156d4a29bd0982cb",
+      "hci_opcodes": [
+        "0xfc61",
+        "0x1001",
+        "0xfc6d",
+        "0xfc17",
+        "0xfc20"
+      ],
+      "hci_init_success": true,
+      "fastboot_aidl_started": true,
+      "hal_signal_11": false,
+      "close_and_ping_succeeded": true,
+      "firmware_fragment_count": 267,
+      "firmware_last_fragment": {
+        "index": 140,
+        "bytes": 169
+      },
+      "firmware_download_sha256": "1e7627e82d866d90c22a275e73584cf6760ca222a8b5674136dd3e5f13dccbec",
+      "firmware_download_bytes": 67201,
+      "client_sha256": "5cb3c705fe144c35747e008895169fae850701d8dfa3443ed9df9b51b146f7dd",
+      "uart_rx_sha256": "89c5636971a0637ded709bcb4e35c1e730b46733aa029fbfa866532504d01cc5",
+      "uart_tx_sha256": "47881dde5cd4e73a38eae7bc73511271e6f859b192eb711ccaa2c5c93c95020c",
+      "post_init_read_local_version_response_verified": true
+    }
+  },
+  "simulated_controller": true,
+  "physical_uart_rate_verified": false,
+  "physical_controller_initialized": false,
+  "remote_pairing_or_hid_verified": false,
+  "production_policy_changed": false,
+  "hardware_contacted": false
+}

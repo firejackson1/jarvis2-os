@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — Recovery Bluetooth RTL8852BS firmware transfer
+
+- Replayed the stock HAL with a simulated controller, the exact stock
+  configuration and the two pinned firmware files. The unmodified vendor
+  library sent all 267 fragments. The resulting 67,201 bytes matched the
+  selected stock patch and configuration, and the HIDL client verified
+  initialization, a post-init HCI response, close and ping. The no-file
+  control sent no fragments. Physical startup and pairing remain open.
+  [Firmware transfer receipt](../manifests/148a63d-recovery-bluetooth-firmware-guest.json)
+
 ## 2026-11-30 — Recovery Bluetooth stock UART configuration
 
 - Traced the guest HAL's missing and unreadable configuration failures to

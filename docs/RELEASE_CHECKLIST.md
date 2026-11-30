@@ -844,6 +844,11 @@ publication by this policy decision alone.
   file permits H5 setup and delivery of a reliable controller command to the
   emulated peer. Physical initialization remains open.
   [Stock configuration and H5 evidence](PERSISTENT_FEATURES.md#recovery-bluetooth-stock-uart-configuration)
+- [x] Verify the stock RTL8852BS file selection and transfer in the
+  enforcing guest. Check all 267 fragment payloads against the local stock
+  inputs and verify HIDL initialization with the unmodified vendor library.
+  Actual controller initialization remains open.
+  [Firmware transfer evidence](PERSISTENT_FEATURES.md#recovery-bluetooth-rtl8852bs-firmware-transfer)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact
