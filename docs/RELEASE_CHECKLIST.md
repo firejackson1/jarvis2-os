@@ -67,6 +67,11 @@ apply independently.
 - [x] Regenerate, verify and stage the APEX and VNDK notice companion for
   the missing texts and paths in the r2 partition notice archives.
   [APEX notices](USERSPACE_NOTICES.md#apex-notice-companion)
+- [x] Match five signed `148a63d` FLAC library paths to their retained
+  build outputs, reproduce the static archive from the 15 retained objects,
+  and stage all 53 FLAC source, build and notice inputs. Record the three
+  Software Codec paths missing FLAC associations in the older XML.
+  [FLAC source and notice evidence](USERSPACE_NOTICES.md#flac-in-the-media-apex-packages)
 - [ ] Verify the exact source revisions of the historic VNDK v34 builds and
   complete the APEX corresponding-source and redistribution review.
 - [x] Trace all 120 r2 VNDK libraries to their byte-identical public snapshot

@@ -1,0 +1,175 @@
+{
+  "apexes": {
+    "com.android.media": {
+      "libraries": {
+        "lib/extractors/libflacextractor.so": {
+          "bytes": 88716,
+          "libflac_linkage": "static libFLAC.a",
+          "link_response_sha256": "c09015e9115bdcf21ae4008ee0240210f47cd3eb50b8b932751e08e9072600fc",
+          "sha256": "12ff39ece87a9fff56e71f01239e3eb12e64e0c549ccc3fda3c5098a4daa051c"
+        },
+        "lib/libstagefright_flacdec.so": {
+          "bytes": 121316,
+          "libflac_linkage": "static libFLAC.a",
+          "link_response_sha256": "462c7ecdb56fcf60be0e4bf223b34a80e510826e5fead2b748bd7e68df41f19a",
+          "sha256": "b856377f6222e9f2dcaaeddce32d97ce4b54415182be2fc584e4ddfedc40fea5"
+        }
+      },
+      "outer_sha256": "18be8ec54fdb2b9cc6667147dd572885f45a9b542889299f1a4897bf30aabac5",
+      "payload_sha256": "a8fa43ab8ce7431aaa3cbb86807e40e7a145e3ddc2b5294229d56e5beb535478"
+    },
+    "com.android.media.swcodec": {
+      "libraries": {
+        "lib/libcodec2_soft_flacdec.so": {
+          "bytes": 53072,
+          "libflac_linkage": "shared libstagefright_flacdec.so",
+          "link_response_sha256": "94fc190eaf2d3d1c8bec1e921efcb49f03ab24b62bdfeecbe7f0f4123132f716",
+          "sha256": "768feace7267978f2e12d9a7655d8998304add5eae35ff956f40052ce0b7bad1"
+        },
+        "lib/libcodec2_soft_flacenc.so": {
+          "bytes": 177328,
+          "libflac_linkage": "static libFLAC.a",
+          "link_response_sha256": "7f99f27835d1f4ac7720ac7e0fca961351aa1117375d2303900582884c54d33b",
+          "sha256": "2579b7aecd0135bcd5d279c454a8c84331aa5160383f077c6febe206c956f6f1"
+        },
+        "lib/libstagefright_flacdec.so": {
+          "bytes": 121316,
+          "libflac_linkage": "static libFLAC.a",
+          "link_response_sha256": "462c7ecdb56fcf60be0e4bf223b34a80e510826e5fead2b748bd7e68df41f19a",
+          "sha256": "b856377f6222e9f2dcaaeddce32d97ce4b54415182be2fc584e4ddfedc40fea5"
+        }
+      },
+      "outer_sha256": "9a1af4f92cfd4807a3615b9fe08e1652e1ba0d1c59c6039d946545d3acf967e6",
+      "payload_sha256": "2290a7abdf1f322851d10d7ecfba7e21b7a4415a70ef0c3f3350d1640420fdf2"
+    }
+  },
+  "archive_response_sha256": "89ac1af0fd484016a0844cda90c35e171a493b27db13ee2686e7575710f97462",
+  "candidate_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "compiled_libflac_objects": 15,
+  "flac_compile_inputs": [
+    "config.h",
+    "include/FLAC/assert.h",
+    "include/FLAC/export.h",
+    "include/FLAC/format.h",
+    "include/FLAC/ordinals.h",
+    "include/FLAC/stream_decoder.h",
+    "include/FLAC/stream_encoder.h",
+    "include/share/alloc.h",
+    "include/share/compat.h",
+    "include/share/endswap.h",
+    "include/share/private.h",
+    "src/libFLAC/bitmath.c",
+    "src/libFLAC/bitreader.c",
+    "src/libFLAC/bitwriter.c",
+    "src/libFLAC/cpu.c",
+    "src/libFLAC/crc.c",
+    "src/libFLAC/deduplication/bitreader_read_rice_signed_block.c",
+    "src/libFLAC/fixed.c",
+    "src/libFLAC/float.c",
+    "src/libFLAC/format.c",
+    "src/libFLAC/include/private/bitmath.h",
+    "src/libFLAC/include/private/bitreader.h",
+    "src/libFLAC/include/private/bitwriter.h",
+    "src/libFLAC/include/private/cpu.h",
+    "src/libFLAC/include/private/crc.h",
+    "src/libFLAC/include/private/fixed.h",
+    "src/libFLAC/include/private/float.h",
+    "src/libFLAC/include/private/format.h",
+    "src/libFLAC/include/private/lpc.h",
+    "src/libFLAC/include/private/macros.h",
+    "src/libFLAC/include/private/md5.h",
+    "src/libFLAC/include/private/memory.h",
+    "src/libFLAC/include/private/stream_encoder.h",
+    "src/libFLAC/include/private/stream_encoder_framing.h",
+    "src/libFLAC/include/private/window.h",
+    "src/libFLAC/include/protected/stream_decoder.h",
+    "src/libFLAC/include/protected/stream_encoder.h",
+    "src/libFLAC/libFLAC_blocklist.txt",
+    "src/libFLAC/lpc.c",
+    "src/libFLAC/md5.c",
+    "src/libFLAC/memory.c",
+    "src/libFLAC/stream_decoder.c",
+    "src/libFLAC/stream_encoder.c",
+    "src/libFLAC/stream_encoder_framing.c",
+    "src/libFLAC/window.c"
+  ],
+  "format": 1,
+  "fresh_source_build": false,
+  "hardware_contacted": false,
+  "included_unmodified_notice_texts": [
+    "NOTICE",
+    "COPYING.Xiph",
+    "COPYING.LGPL",
+    "COPYING.GPL",
+    "COPYING.FDL"
+  ],
+  "notice_companion_sha256": "29924be5e85c28e4cf85f0f2b93958edef5417bc65513165b27831ce993c0210",
+  "notice_texts": {
+    "COPYING.FDL": {
+      "matching_codec_paths": [
+        "apex/com.android.media/lib/extractors/libflacextractor.so",
+        "apex/com.android.media/lib/libstagefright_flacdec.so"
+      ],
+      "sha256": "f45cc81b400a048b56c9edbd4c3317f7a8958463dfd55aa96f268ecfd6baa12c"
+    },
+    "COPYING.GPL": {
+      "matching_codec_paths": [
+        "apex/com.android.media/lib/extractors/libflacextractor.so",
+        "apex/com.android.media/lib/libstagefright_flacdec.so"
+      ],
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "COPYING.LGPL": {
+      "matching_codec_paths": [
+        "apex/com.android.media/lib/extractors/libflacextractor.so",
+        "apex/com.android.media/lib/libstagefright_flacdec.so"
+      ],
+      "sha256": "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a"
+    },
+    "COPYING.Xiph": {
+      "matching_codec_paths": [
+        "apex/com.android.media/lib/extractors/libflacextractor.so",
+        "apex/com.android.media/lib/libstagefright_flacdec.so"
+      ],
+      "sha256": "12600ea1a7affcbf469bd0d8b2cd725e4167114a2ee834b88f5d2857bfd7ddbf"
+    },
+    "NOTICE": {
+      "matching_codec_paths": [
+        "apex/com.android.media/lib/extractors/libflacextractor.so",
+        "apex/com.android.media/lib/libstagefright_flacdec.so"
+      ],
+      "sha256": "eafd0d3fac93964d4274a2f99be928d41c167a925a9ddb8621ab9aee065f8fee"
+    }
+  },
+  "notice_xml_replaces_lgpl_form_feed": true,
+  "production_user_image_verified": false,
+  "scope": "148a63d offline signed Media APEXes and retained ARM32 libFLAC source inputs",
+  "signed_archive_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+  "source_archive": {
+    "additional_paths": [
+      "Android.bp",
+      "COPYING.FDL",
+      "COPYING.GPL",
+      "COPYING.LGPL",
+      "COPYING.Xiph",
+      "METADATA",
+      "NOTICE",
+      "src/libFLAC/Android.bp"
+    ],
+    "bytes": 182979,
+    "git_tree": "cac5768741035c6b9bc2563f14e59325ee9f1ea9",
+    "name": "jarvis2-148a63d-libflac-source.tar.gz",
+    "prefix": "libFLAC-35887a4126e1/",
+    "sha256": "4b8f5feaa7b3842ed9c4bf6993f58ee352709c1a131be97e47f363a87d7ea1e4",
+    "source_files": 53
+  },
+  "source_archive_reproduced_byte_for_byte": true,
+  "source_revision": "35887a4126e1026ff056b5ac4d2d9b5810ec9843",
+  "static_archive_sha256": "e2a27a0b54308c5ee761c26b939cabb24e0ae0ca961e84e08d960561127fd5be",
+  "swcodec_paths_without_flac_xml_attribution": [
+    "apex/com.android.media.swcodec/lib/libcodec2_soft_flacdec.so",
+    "apex/com.android.media.swcodec/lib/libcodec2_soft_flacenc.so",
+    "apex/com.android.media.swcodec/lib/libstagefright_flacdec.so"
+  ],
+  "system_erofs_sha256": "6e965afab453be72c004052a216e6861b7bff123a74dbb6cf0a91ee0de60a722"
+}

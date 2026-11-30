@@ -167,6 +167,48 @@ names resolved to ARM32 files in the extracted system image or Runtime APEX.
 Android linker namespace behavior and audio output still require device tests.
 See the [experimental audio boundary](LICENSING.md#component-specific-exclusions).
 
+### FLAC in the Media APEX packages
+
+Five ARM32 FLAC library paths in the signed `148a63d` Media and Media
+Software Codec APEX packages match the retained Soong output and independent
+rebuild. Three unique libraries link the same static `libFLAC` archive.
+The Codec2 decoder links `libstagefright_flacdec.so`, which is installed
+in both APEXes. Recreating the static archive from the retained 15 objects
+matched it byte for byte. The compiler dependency files identify 45
+inputs from the pinned FLAC tree. This archive replay reused compiled
+objects. [FLAC readback and source receipt](../manifests/148a63d-apex-flac-source.json)
+
+The pinned FLAC library inputs carry the Xiph BSD terms, with the MD5
+implementation identifying its public-domain origin. The project-wide
+Android license rule also includes terms for other parts of the source
+tree. The supplemental APEX notice text includes all five original FLAC
+texts. Its XML associates those texts with the two Media APEX library
+paths. The receipt explicitly maps the three Media Software Codec paths
+to the same source and notices. Keep the verbatim FLAC texts alongside
+the ROM with the source companion. [Xiph FLAC licensing](https://xiph.org/flac/license.html)
+
+The private `jarvis2-148a63d-libflac-source.tar.gz` contains all 45 FLAC
+compiler inputs plus eight build, metadata and notice files. Two exports
+matched each other and every member matched its pinned Git blob. From a
+clean checkout of the pinned AOSP `external/flac` project, use the
+receipt from the Jarvis2 OS repository to reproduce the exact archive.
+
+```bash
+receipt=/path/to/jarvis2-os/manifests/148a63d-apex-flac-source.json
+checkout=/path/to/external/flac
+commit=$(jq -er '.source_revision' "$receipt")
+prefix=$(jq -er '.source_archive.prefix' "$receipt")
+mapfile -t sources < <(jq -er \
+  '(.flac_compile_inputs + .source_archive.additional_paths) | sort[]' "$receipt")
+set -o pipefail
+git -C "$checkout" archive --format=tar --prefix="$prefix" \
+  "$commit" -- "${sources[@]}" | gzip -n -9 > jarvis2-148a63d-libflac-source.tar.gz
+sha256sum jarvis2-148a63d-libflac-source.tar.gz
+```
+
+Compare the result with `source_archive.sha256` in the receipt. Repeat the
+readback against the exact signed production Media APEX packages.
+
 ## APEX source and license inventory for neutral r2
 
 The [APEX source receipt](../manifests/neutral-r2-apex-sources.json) binds all

@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-30 — signed Media APEX FLAC source review
+
+- Matched five ARM32 library paths in the two signed `148a63d` Media
+  APEXes against the signed target-files archive, installed EROFS image,
+  original Soong output and independent rebuild. Recreated `libFLAC.a`
+  from the 15 retained objects and reproduced the 53-file source and
+  notice archive twice. The receipt records three missing Software Codec
+  associations in the existing APEX notice XML. Production image
+  readback remains pending.
+  [FLAC source and notice receipt](../manifests/148a63d-apex-flac-source.json)
+
 ## 2026-11-30 — native userspace AVB fit
 
 - Rehashed the three native unsigned `userdebug` images and matched each
