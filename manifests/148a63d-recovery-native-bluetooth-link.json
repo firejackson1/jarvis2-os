@@ -84,5 +84,39 @@
     },
     "stack_initialization_completed": false,
     "adapter_enabled": false
+  },
+  "suspend_service_trials": {
+    "archived_service_sha256": "976ed911da3556d5dd31e01152ba39cdcb9f9900a2aca403dbf511d05864404c",
+    "unchanged_service_binary_in_all_trials": true,
+    "runtime_selinux_mode": "enforcing",
+    "policy_binary_unchanged": true,
+    "guest_has_disk_or_network": false,
+    "observations": {
+      "archived_manifest": {
+        "initramfs_sha256": "52129bbe681fadc610be98cc8125f05147a12a0f833b30e106df479ab6ee6d91",
+        "log_sha256": "d65302b994a9c446c6105e5bcb6dca267496e9319ea34ac696e05751f6f23c0b",
+        "manifest_version_rejected": true,
+        "fastboot_aidl_started": false,
+        "exec_relabel_denied": true,
+        "stack_initialization_completed": false
+      },
+      "recovery_version_manifest": {
+        "initramfs_sha256": "31b63c9f649eeefeb9b9232ede0feda10879c3aa509ad23119d1c8206f6748c5",
+        "log_sha256": "4ee7053bf2294d2fc1479f85fb839055a8588edf0e910d1caee078e221567691",
+        "manifest_version_rejected": false,
+        "fastboot_aidl_started": true,
+        "exec_relabel_denied": true,
+        "stack_initialization_completed": false
+      },
+      "early_label_trial": {
+        "initramfs_sha256": "d0f151682e27d9ec043ef9c28330a9774d37739375bf0c53eec056c438a03549",
+        "log_sha256": "136723fa0250ff681e2ed8e7211104dd23588acac91dc186ae5e50c7e1b34421",
+        "manifest_version_rejected": false,
+        "fastboot_aidl_started": true,
+        "exec_relabel_denied": true,
+        "stack_initialization_completed": false,
+        "early_security_xattr_errno": "EOPNOTSUPP"
+      }
+    }
   }
 }

@@ -143,6 +143,11 @@
   priority limit of 1 let the thread start in both repeat boots. Each stopped
   at the missing `ISystemSuspend` wake-lock service, with enforcing SELinux
   and the same policy binary.
+- Tested the archived suspend service in the diskless guest. Its VINTF 8.0
+  manifest prevented Fastboot AIDL from starting. The version-7.0 fragment
+  restored Fastboot. Recovery still denied relabeling the executable, and
+  assigning the expected label before init returned `EOPNOTSUPP` from the
+  ramdisk filesystem. The wake-lock provider remained unavailable.
 
 ## 2026-11-30 — Recovery Bluetooth LE scan transport
 

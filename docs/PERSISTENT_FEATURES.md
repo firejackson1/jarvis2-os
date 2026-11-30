@@ -574,6 +574,15 @@ SELinux policy binary was identical across the three runs. The adapter
 was never enabled.
 [Initialization evidence](../manifests/148a63d-recovery-native-bluetooth-link.json)
 
+The archived suspend provider's manifest uses VINTF 8.0. The stock Recovery
+parser rejected it and Fastboot AIDL failed to start. Changing only the test
+fragment's manifest version to 7.0 restored Fastboot AIDL. The guest still
+denied relabeling the suspend executable for its service domain. An early
+boot check returned `EOPNOTSUPP` when setting the security attribute on the
+ramdisk filesystem. The service binary and enforcing policy stayed identical
+across these tests, and the native stack still could not obtain `ISystemSuspend`.
+[Suspend provider trials](../manifests/148a63d-recovery-native-bluetooth-link.json)
+
 ### Recovery remote input through UHID
 
 A diskless guest with the stock kernel and enforcing test policy started
