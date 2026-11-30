@@ -240,6 +240,28 @@ their original bytes after restore. The tests also refused a mounted Vendor
 alias, an eight-image plan aimed at slot B, and mismatched preflight review
 pins. Hardware install and recovery re-entry for this route remain pending.
 
+### Exact patched Recovery and Vendor rollback rehearsal
+
+The [format 4 rollback receipt](../manifests/148a63d-format4-exact-rollback.json)
+binds the archived slot A layout and restore files to the exact temporary-key
+package with patched LCARS and reconstructed Vendor. The current installer
+used the saved native layout and a simulated Recovery transport. Every
+partition write went to a regular host file.
+
+The dry run requested zero writes. A complete install and restore matched
+all eight candidate and original hashes. Eight additional runs interrupted
+a different target each time, including Vendor and both verified-boot
+images. Each cut produced a hash distinct from both complete images. The
+writer refused to restore while a simulated `dd` was active, then restored
+all eight original hashes once it stopped.
+
+Across 88 modeled write requests, the metadata prefix, 16 protected physical
+fixtures and four untouched logical regions retained their hashes. The
+archived layout has no allocated slot B logical extents. The production
+staging tool rejected the temporary-key package, and the simulated writer
+used a separate model identity and review. Live USB, recovery re-entry
+after power loss and physical rollback remain open.
+
 ### Archived bootloader transport evidence
 
 On the unlocked slot A development unit, installed Recovery enumerated over

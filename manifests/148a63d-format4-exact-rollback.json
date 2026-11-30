@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "scope": "Current installer with native saved slot A geometry, exact patched format 4 images and archived restore images. All partition writes used regular host files.",
+  "installer_source_revision": "201b367fb486e66ff2cbeff3afe03c0612dc6d27",
+  "production_staging_refused_temporary_key": true,
+  "temporary_key_preflight_only": true,
+  "model_only_review_and_identity": true,
+  "complete_install_restore": {
+    "install_bytes_verified": true,
+    "restored_bytes_verified": true,
+    "targets_each_direction": 8,
+    "journal_sha256": "c34926d111ee429bf8d1f4bfcec8642906fe9a85a44fabea40cd84b6b3d46d51"
+  },
+  "archive_sha256": "3ff493b7655e4bddc7588d196f892cbea61bc8be6236fad6d7367daddc988309",
+  "saved_fit_preflight_sha256": "eb20e3f7f47baf53484dd653a978b660d3cc7c12107d03eb2d059b7cb2301edc",
+  "saved_capture_sha256": "16daac581376c15562f5a7ef5d02a1919a323e95aa321e61e79e13a9a0ea3643",
+  "native_layout_views_agree": true,
+  "restore_images_verified": 8,
+  "installation_authorized": false,
+  "installer_sha256": "04ea01d57dca62051538f0c9da9aca1d92d84aa4608cad32658d36c497c78f57",
+  "layout_reader_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+  "partition_write_order": [
+    "system_a",
+    "system_ext_a",
+    "product_a",
+    "vendor_a",
+    "init_boot_a",
+    "vendor_boot_a",
+    "vbmeta_system_a",
+    "vbmeta_a"
+  ],
+  "dry_run_targets": 8,
+  "dry_run_persistent_requests": 0,
+  "interruption_cases": {
+    "system_a": {
+      "mixed_write_prefix_bytes": 241565696,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 1,
+      "restore_targets_written": 1,
+      "journal_sha256": "3dd75ba1621ef84df9613736772d6e977fa0a4979ee378cf1d6a0ec7d8ba4910"
+    },
+    "system_ext_a": {
+      "mixed_write_prefix_bytes": 48078848,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 2,
+      "restore_targets_written": 2,
+      "journal_sha256": "535d683631438abb8c605768c6a630e9d98a8f4a198df05cbfb66ca01acce767"
+    },
+    "product_a": {
+      "mixed_write_prefix_bytes": 270974976,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 3,
+      "restore_targets_written": 3,
+      "journal_sha256": "93288483bff88c76bcdcdf8288bc1e8fca16016f65596c8574aad888420170de"
+    },
+    "vendor_a": {
+      "mixed_write_prefix_bytes": 40579072,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 4,
+      "restore_targets_written": 4,
+      "journal_sha256": "54871660570dfc2657585abece7f011d41ebba4e43b36c0115e726032adcd903"
+    },
+    "init_boot_a": {
+      "mixed_write_prefix_bytes": 4194304,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 5,
+      "restore_targets_written": 5,
+      "journal_sha256": "9eacee5b935f4f04191c95094dc2bcf0ec5f26179cce82b8d649e249f3fe14fb"
+    },
+    "vendor_boot_a": {
+      "mixed_write_prefix_bytes": 33554432,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 6,
+      "restore_targets_written": 6,
+      "journal_sha256": "f2fc0a597179cd49f991f2532c6ffe23bc6fba4223c5c7dff993fecf73678e1f"
+    },
+    "vbmeta_system_a": {
+      "mixed_write_prefix_bytes": 3072,
+      "prefix_alignment": 512,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 7,
+      "restore_targets_written": 7,
+      "journal_sha256": "1181bef5ee1c7bec45920ebdee9ecbcb474c6a8cf10fd93b13dd3f2d888fd899"
+    },
+    "vbmeta_a": {
+      "mixed_write_prefix_bytes": 8192,
+      "prefix_alignment": 4096,
+      "old_new_and_partial_state_verified": true,
+      "active_writer_refused_without_new_writes": true,
+      "direct_restore_exact": true,
+      "protected_prefix_physical_and_logical_bytes_equal": true,
+      "install_targets_attempted": 8,
+      "restore_targets_written": 8,
+      "journal_sha256": "017c849f73051913251786aab83862f689a03a1a274104ac2418ff11dfa440c9"
+    }
+  },
+  "simulated_write_requests": 88,
+  "protected_physical_fixture_files": 16,
+  "protected_logical_extents": 4,
+  "saved_prefix_sha256": "7b95938c4be8ee0d5e0d888571b285441b76030d6d844cc1ef0c73d00ccfb63b",
+  "historical_slot_b_has_logical_extents": false,
+  "hardware_contacted": false,
+  "recovery_reentry_tested": false,
+  "physical_power_loss_tested": false
+}

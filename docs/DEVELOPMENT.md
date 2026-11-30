@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-30 — Exact format 4 install and rollback
+
+- Rechecked the patched LCARS and Vendor package against the archived slot A
+  layout and all eight restore files. Production staging refused the
+  temporary-key preflight.
+- Ran the current installer through a zero-write dry run, a complete
+  install and restore, and a different interrupted write on each target.
+  Independently checked the ten journals and exact readback digests. All
+  88 requests stayed within the modeled slot A targets.
+  [File-backed rollback receipt](../manifests/148a63d-format4-exact-rollback.json)
+
 ## 2026-11-30 — CTS shim source replay
 
 - Matched the shipped CTS shim to its original AOSP import and reproduced

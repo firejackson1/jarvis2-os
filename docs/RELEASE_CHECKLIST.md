@@ -604,6 +604,11 @@ publication by this policy decision alone.
   built EROFS tools. Verify all eight candidate and restore files against
   the file-backed slot A capture. Hardware restore remains open.
   [Debian 12 Vendor receipt](../manifests/148a63d-vendor-bookworm-preflight.json)
+- [x] Run the current writer on the exact patched Recovery and Vendor
+  images in the saved slot A geometry. Verify the zero-write dry run, all
+  eight install and restore readbacks, and recovery from eight simulated
+  interrupted writes. Confirm that production staging refuses the rehearsal
+  package. [Exact format 4 rollback](RESTORE_PLAN.md#exact-patched-recovery-and-vendor-rollback-rehearsal)
 - [x] Reproduce the operator companion with standalone backup verification.
   Verify its saved slot A backup and repeat the eight-image Vendor preflight
   from the extracted bundle on Debian 12.
