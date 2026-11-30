@@ -1,0 +1,47 @@
+{
+  "binary_released": false,
+  "exact_archived_package_and_image_readback": {
+    "image_content_report_sha256": "d797bff9fa8f7afee5f326866967e9e054bf0d06e5a6d860fb66d2a8eacaac5d",
+    "image_files": {
+      "product.img": {
+        "bytes": 541949952,
+        "sha256": "84b9851e1e180f4c8fd64287064b9555254c17fc4037d6bca9d2f8f9e3029773"
+      },
+      "system.img": {
+        "bytes": 483131392,
+        "sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e"
+      },
+      "system_ext.img": {
+        "bytes": 96161792,
+        "sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3"
+      }
+    },
+    "installed_packages_by_type": {
+      ".apex": 12,
+      ".apk": 103,
+      ".capex": 19
+    },
+    "matched_release_feature_files": 21,
+    "signed_target_files_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+    "system_ota_certificate_sha256": "121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46"
+  },
+  "format": 1,
+  "format4_policy": {
+    "compiled_policy_bytes": 785445,
+    "compiled_policy_sha256": "d7cb2ca8bcee0e691476ab481b3ce6a71a770db3ddd7332bf2e4ff917acaf721",
+    "format4_archive_sha256": "3ff493b7655e4bddc7588d196f892cbea61bc8be6236fad6d7367daddc988309",
+    "permissive_domains": 0,
+    "policy_input_files_identical": 8,
+    "private_optional_archive_sha256": "59481f2c8be518e1f549b5c7a4b56274914a2908c869f2e83dbd4821b6cc41df",
+    "private_optional_image_policy_readback_sha256": "a9152c59a04e9cd6930491996292b7e54fd691e00be2bc66f253cceba7fbc32d",
+    "stock_odm_stamp_matches": 0,
+    "strict_and_init_mode_compiled_bytes_match": true,
+    "vanilla_image_policy_readback_sha256": "2cd9e956deb0d895a6873fe848eade901c8f4c90e8ecfdcd6fe64d140aa18e92"
+  },
+  "inspection_code_sha256": "03457fb6ebd22fc3b5cd042f6f3f53c15628af65a5710d9f3688eaa05a662332",
+  "new_signing_performed": false,
+  "physical_device_contacted": false,
+  "production_rom_verified": false,
+  "scope": "Bind every installed standalone package to the signed archive and replay policy on the exact format 4 image sets",
+  "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998"
+}

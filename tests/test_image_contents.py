@@ -160,6 +160,46 @@ class ImageContentsTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError, 'Jarvis2TvControlsOverlay.apk'):
     module.verify_release_features(work, target)
 
+ def test_installed_package_readback_checks_complete_inventory_and_bytes(self):
+  with tempfile.TemporaryDirectory() as temporary:
+   work = Path(temporary)
+   target = work / 'target-files.zip'
+   packages = {
+    'SYSTEM/app/Home/Home.apk': work / 'system/system/app/Home/Home.apk',
+    'SYSTEM_EXT/apex/com.example.apex': work / 'system_ext/apex/com.example.apex',
+    'PRODUCT/apex/com.example.compressed.capex': work / 'product/apex/com.example.compressed.capex',
+   }
+   data = b'expected signed package'
+   with zipfile.ZipFile(target, 'w') as archive:
+    for name, path in packages.items():
+     path.parent.mkdir(parents=True, exist_ok=True)
+     path.write_bytes(data)
+     archive.writestr(name, data)
+   identity = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+   self.assertEqual(dict.fromkeys(packages, identity), module.verify_installed_packages(work, target))
+
+   path = packages['SYSTEM_EXT/apex/com.example.apex']
+   path.write_bytes(b'X' + data[1:])
+   with self.assertRaisesRegex(ValueError, 'com.example.apex'):
+    module.verify_installed_packages(work, target)
+   path.unlink()
+   with self.assertRaisesRegex(ValueError, 'Missing installed package.*com.example.apex'):
+    module.verify_installed_packages(work, target)
+
+   path.write_bytes(data)
+   extra = work / 'system/Unlisted.apk'
+   extra.write_bytes(data)
+   with self.assertRaisesRegex(ValueError, 'Unexpected installed package.*Unlisted.apk'):
+    module.verify_installed_packages(work, target)
+   extra.unlink()
+
+   path.unlink()
+   outside = work / 'external.apex'
+   outside.write_bytes(data)
+   path.symlink_to(outside)
+   with self.assertRaisesRegex(ValueError, 'com.example.apex'):
+    module.verify_installed_packages(work, target)
+
  def test_system_ota_trust_matches_pinned_public_certificate_and_archive(self):
   with tempfile.TemporaryDirectory() as directory:
    work = Path(directory)

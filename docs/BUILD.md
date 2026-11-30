@@ -194,7 +194,12 @@ archive's partition trees with their extracted counterparts in the final
 images. The [feature inventory](../manifests/current-cb9334-inclusion.json)
 supplies the paths. The independently pinned archive supplies the expected
 content for this build. The report includes each matched file's size and
-SHA-256. Keep it with the release patch and signing reports.
+SHA-256. This mode also compares all installed APK, APEX and compressed APEX
+files with their signed archive entries. It rejects missing or extra package
+paths and verifies every matched file's length and SHA-256 in
+`installed_release_packages`. The separate signing audit verifies those
+packages' certificates and payload signatures. Keep both reports with the
+release patch evidence.
 [Signed feature readback](../manifests/148a63d-signed-feature-member-readback.json)
 
 Set `OTA_CERT_SHA256` to the approved certificate's DER SHA-256 from

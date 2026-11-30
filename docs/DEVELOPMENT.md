@@ -3824,3 +3824,15 @@ without private scripts, server access or an AI operator.
   AIDL service. A guest-only trigger started Fastbootd. FunctionFS readiness
   and host USB communication remain unverified.
   [Guest readback](../manifests/148a63d-format4-recovery-fastboot-guest.json)
+
+## 2026-11-30 — installed package readback and strict policy
+
+- Extended the release image inspector to compare every APK, APEX and compressed
+  APEX with its entry in the pinned signed archive. The archived build matched
+  103 APKs, 12 APEXes and 19 compressed APEXes, along with the 21 tracked feature
+  files and the System OTA certificate. The regression covers changed, missing,
+  extra and linked package files.
+- Recompiled the exact eight SELinux inputs from the vanilla and private
+  Google apps format 4 images. Both reproduced the reviewed strict and init-mode
+  policy with zero permissive domains.
+  [Readback results](../manifests/148a63d-installed-package-readback.json)

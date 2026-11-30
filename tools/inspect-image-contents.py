@@ -6,6 +6,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 PARTS=('system','system_ext','product')
+PARTITION_ROOTS = {'SYSTEM': 'system/system', 'SYSTEM_EXT': 'system_ext', 'PRODUCT': 'product'}
+PACKAGE_SUFFIXES = {'.apk', '.apex', '.capex'}
 REQUIRED=('Jarvis2RemoteSettings.apk','Jarvis2TvControlsOverlay.apk',
           'TvSettingsTwoPanel.apk','Jarvis2LtvLauncher.apk','com.android.btservices.apex')
 FORBIDDEN={'Updater.apk':'unsupported official OTA client',
@@ -39,31 +41,59 @@ def unique_archive_members(archive):
     return members
 
 
-def verify_release_features(work, target_files):
-    """Compare tracked files from the authenticated archive with the extracted EROFS."""
-    manifest = json.loads((ROOT / 'manifests/current-cb9334-inclusion.json').read_text())
-    roots = {'SYSTEM': 'system/system', 'SYSTEM_EXT': 'system_ext', 'PRODUCT': 'product'}
-    work = work.resolve()
+def verify_tree_members(work, archive, members, names, kind):
     verified = {}
-    with zipfile.ZipFile(target_files) as archive:
-        members = unique_archive_members(archive)
-        for name in sorted(manifest['matching_feature_members']):
-            partition, relative = name.split('/', 1)
-            if partition not in roots or any(part in ('', '.', '..') for part in relative.split('/')):
-                raise ValueError('Invalid tracked feature path: ' + name)
-            entry = members.get(name)
-            path = work / roots[partition] / relative
-            if (entry is None or entry.flag_bits & 1 or
+    for name in sorted(names):
+        partition, separator, relative = name.partition('/')
+        if (not separator or partition not in PARTITION_ROOTS or
+                any(part in ('', '.', '..') for part in relative.split('/'))):
+            raise ValueError(f'Invalid {kind} path: {name}')
+        entry = members.get(name)
+        path = work / PARTITION_ROOTS[partition] / relative
+        if (entry is None or entry.flag_bits & 1 or
                 stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG) or
                 entry.file_size <= 0 or path.resolve() != path or not path.is_file() or
                 path.stat().st_size != entry.file_size):
-                raise ValueError('Missing or invalid tracked release feature: ' + name)
-            with archive.open(entry) as stream:
-                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-            if sha(path) != digest:
-                raise ValueError('Tracked release feature differs from the signed archive: ' + name)
-            verified[name] = {'bytes': entry.file_size, 'sha256': digest}
+            raise ValueError(f'Missing or invalid {kind}: {name}')
+        with archive.open(entry) as stream:
+            digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if sha(path) != digest:
+            raise ValueError(f'{kind.capitalize()} differs from the signed archive: {name}')
+        verified[name] = {'bytes': entry.file_size, 'sha256': digest}
     return verified
+
+
+def verify_release_features(work, target_files):
+    """Compare tracked files from the authenticated archive with the extracted EROFS."""
+    manifest = json.loads((ROOT / 'manifests/current-cb9334-inclusion.json').read_text())
+    with zipfile.ZipFile(target_files) as archive:
+        return verify_tree_members(work.resolve(), archive, unique_archive_members(archive),
+                                   manifest['matching_feature_members'], 'tracked release feature')
+
+
+def verify_installed_packages(work, target_files):
+    """Bind the signed archive's standalone package entries to the final EROFS trees."""
+    work = work.resolve()
+    installed = set()
+    for part in PARTS:
+        partition = part.upper()
+        expected_root = work / PARTITION_ROOTS[partition]
+        for path in (work / part).rglob('*'):
+            if path.suffix not in PACKAGE_SUFFIXES:
+                continue
+            if not path.is_relative_to(expected_root):
+                raise ValueError('Unexpected installed package: ' + path.relative_to(work).as_posix())
+            installed.add(partition + '/' + path.relative_to(expected_root).as_posix())
+    with zipfile.ZipFile(target_files) as archive:
+        members = unique_archive_members(archive)
+        expected = {name for name in members if Path(name).suffix in PACKAGE_SUFFIXES}
+        if not expected:
+            raise ValueError('Signed archive has no installed package entries')
+        if missing := expected - installed:
+            raise ValueError('Missing installed package: ' + min(missing))
+        if extra := installed - expected:
+            raise ValueError('Unexpected installed package: ' + min(extra))
+        return verify_tree_members(work, archive, members, expected, 'installed package')
 
 
 def verify_archive_filesystems(images, target_files, target_files_sha256):
@@ -280,6 +310,7 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
         if image.stat().st_size!=record['bytes'] or sha(image)!=record['sha256']:
             raise ValueError('Input image changed during inspection: '+name)
     features = verify_release_features(work, target_files) if check_release_features else None
+    packages = verify_installed_packages(work, target_files) if check_release_features else None
     ota_trust = (verify_system_ota_trust(work, expected_system_ota_cert_sha256, target_files=target_files)
                  if expected_system_ota_cert_sha256 is not None else None)
     if binding is not None and sha(target_files) != target_files_sha256:
@@ -297,6 +328,7 @@ def inspect_images(images,work,fsck,*,target_files=None,target_files_sha256=None
         report['signed_target_files_filesystem_binding'] = binding
     if features is not None:
         report['matching_feature_members'] = features
+        report['installed_release_packages'] = packages
     if ota_trust is not None:
         report['system_ota_trust'] = ota_trust
     if expected_build_number is not None:
@@ -314,7 +346,7 @@ if __name__=='__main__':
     p.add_argument('--signed-target-files',type=Path)
     p.add_argument('--signed-target-files-sha256')
     p.add_argument('--verify-release-features', action='store_true',
-                   help='Compare all tracked release files with the pinned signed archive')
+                   help='Compare tracked files and every installed APK/APEX with the pinned signed archive')
     p.add_argument('--expected-system-ota-cert-sha256',
                    help='Verify the pinned public X.509 fingerprint in userspace OTA trust')
     p.add_argument('--expected-build-number')
