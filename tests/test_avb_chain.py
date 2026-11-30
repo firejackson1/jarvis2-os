@@ -1,5 +1,6 @@
 """Real AVB regression fixtures; set JARVIS2_ANDROID_SOURCE to run tool integration."""
-import hashlib,importlib.util,os,subprocess,tempfile,unittest
+import hashlib,importlib.util,io,os,subprocess,tempfile,unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('audit_chain',ROOT/'tools/audit-avb-chain.py')
@@ -24,7 +25,10 @@ class AvbChainTests(unittest.TestCase):
  def test_valid_chain_checks_signatures_and_key_binding(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);self.fixture(root/'images')
-   report=module.audit(root/'images',self.source,root/'audit')
+   stdout=io.StringIO()
+   with redirect_stdout(stdout):
+    report=module.audit(root/'images',self.source,root/'audit')
+   self.assertEqual(stdout.getvalue(),'')
    self.assertTrue(report['parent_child_public_keys_match']);self.assertFalse(report['hardware_root_trust_verified'])
  def test_valid_but_wrong_child_signer_is_rejected(self):
   with tempfile.TemporaryDirectory() as d:

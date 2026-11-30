@@ -45,6 +45,25 @@
     "total_root_descriptors": 29,
     "release_signing_key_used": false
   },
+  "recipient_package_rehearsal": {
+    "format": 3,
+    "packager_source_revision": "0968437dff81389f0e44fb6467cc16e695d2a296",
+    "archived_userspace_revision": "f38da52af274a0e50c92a10cf279e62f44125358",
+    "archive_bytes": 560093826,
+    "archive_members": 22,
+    "archive_sha256": "c64f011808f435ff84757c35b77154f24e7d7db5c61d32a21ac22f3261d23e9c",
+    "notice_archive_sha256": "f293f5d8201a8f8c5d3bc62b4812f9f1f5994de0b1b3f2e945e0dae4f0aad641",
+    "prepared_images": 7,
+    "verified_avb_partitions": 13,
+    "preflight_receipt_sha256": "2a0420dea36f7dcd57e0f7eb481809432a49755897b29d86cba7db0de24dea36",
+    "private_rehearsal_receipt_sha256": "84f8905b7120eaf7d6bbb3019b86c4337d8e93e6dc0f0a998cba0a0e00775dbd",
+    "two_complete_archives_match": true,
+    "preflight_stdout_matches_json_receipt": true,
+    "preflight_requires_rehearsal_option": true,
+    "writer_rejected_rehearsal_receipt": true,
+    "installation_authorized": false,
+    "binary_released": false
+  },
   "runs": {
     "missing_group": {
       "guest_initramfs_sha256": "281da9f14fc0e7209a54564ded8c8dad41c77ea7180859ec53a53380852e95fb",

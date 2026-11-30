@@ -23,6 +23,12 @@
   the same seven-member notice companion, and every member passed readback.
   Packaging and preflight verify the plug-in and companion against their
   exact Recovery revision. [Notice receipts](../manifests/lcars-notice-provenance.json)
+- Built two matching 22-member format 3 rehearsal ZIPs with the archived
+  userspace and the patched Recovery. The recipient tools reproduced
+  seven images and verified 13 AVB bindings. Preflight required the explicit
+  rehearsal option and the writer refused the resulting test-key receipt.
+  The imported AVB verifier now leaves preflight stdout available for JSON.
+  [Rehearsal evidence](../manifests/148a63d-recovery-bluetooth-uhid-guest.json)
 
 ## 2026-11-30 — Recovery Bluetooth RTL8852BS firmware transfer
 

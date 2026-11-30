@@ -52,10 +52,10 @@ def audit(images,source,output,root_key_sha256=None):
             'operator_root_key_pin_checked':root_key_sha256 is not None,
             'hardware_root_trust_verified':False,'restore_tested':False,'flashed':False,'nodes':visited}
     (output/'avb-chain-report.json').write_text(json.dumps(report,indent=2)+'\n')
-    print('Offline signatures, leaf descriptors and parent/child key bindings passed; hardware acceptance/restore untested.')
     return report
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('images',type=Path)
     p.add_argument('android_tree',type=Path);p.add_argument('output',type=Path)
     p.add_argument('--root-public-key-sha256',help='optional externally established AVB public-key-blob hash')
     a=p.parse_args();audit(a.images,a.android_tree,a.output,a.root_public_key_sha256)
+    print('Offline signatures, leaf descriptors and parent/child key bindings passed; hardware acceptance/restore untested.')
