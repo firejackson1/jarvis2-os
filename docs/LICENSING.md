@@ -110,6 +110,16 @@ carry forward because every installed package matched exactly.
 These are offline checks of the temporary-key archive. Production signing,
 device validation and redistribution review are tracked separately.
 
+The [format 4 privacy receipt](../manifests/148a63d-format4-privacy.json)
+binds the three EROFS filesystems to the earlier reviewed image hashes.
+Of 5,355 regular files, 5,348 matched the earlier extraction byte for
+byte. The seven changed policy files, the other 19 ZIP members and all
+seven files inside the Recovery notice archive produced zero new matches
+or decode gaps under the pinned scanner. It detected a synthetic private
+key marker in a control. The findings from the earlier review remain
+recorded for the unchanged files. Repeat the check for the production
+ZIP and the actual hosted companions.
+
 ### CTS shim prebuilt and source replay
 
 The May 2023 Android import of build 10093150 matches the CTS shim in stock

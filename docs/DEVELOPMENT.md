@@ -3857,3 +3857,12 @@ without private scripts, server access or an AI operator.
   `1fa2f9187502d8854356154a66d0b27f762551c04578d65f2eb8209669fe9553`.
   A fresh private `/dev` without the link failed on `/dev/fd/63`.
   [Build-root check](CURRENT_REPRODUCTION.md#build-host-and-input-inventory)
+
+## 2026-11-30 — format 4 privacy readback
+
+- Bound the exact temporary-key ZIP and its three EROFS images to the
+  previous privacy receipt by comparing fresh filesystem extractions.
+  Scanned all seven changed regular files, 19 other outer members and
+  seven nested Recovery notice files. The scan produced zero new
+  match rows or decode gaps and caught a synthetic marker.
+  [Scoped privacy receipt](../manifests/148a63d-format4-privacy.json)

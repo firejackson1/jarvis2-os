@@ -628,6 +628,10 @@ publication by this policy decision alone.
   APEX source and notice companions. Bind both ROMs to the audited System
   payload and rebuild from the reviewed Marisa archive.
   [Private APEX source delivery](CANDIDATE_PACKAGING.md#private-trial-delivery-with-apex-source-and-notices)
+- [x] Review the exact format 4 rehearsal ZIP for changes after the prior
+  privacy audit. Match the unchanged files to the previously scanned images
+  and scan the seven changed policy files, all remaining ZIP members and the
+  nested Recovery notices. [Format 4 receipt](../manifests/148a63d-format4-privacy.json)
 - [ ] Review final hosted release contents for personal data and keys.
 - [ ] Publish the developer preview under the owner’s existing release authorization after the required installation/recovery, rights and final-artifact gates pass.
 - [ ] Require repeatable installation/recovery and resolved critical stability issues before calling it stable.
