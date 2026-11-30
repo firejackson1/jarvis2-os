@@ -502,6 +502,10 @@ publication by this policy decision alone.
   foundation in the saved layout while reserving all captured A extents.
   Verify the smaller image padding against the unchanged AVB chain.
   [Slot B capacity and AVB evidence](SLOT_INSTALLATION.md#slot-b-capacity-on-the-archived-layout)
+- [x] Reverify the archived B physical backups against the device capture.
+  Check the archived logical images and stock bootstrap copies against the
+  full OTA and audit all 13 stock AVB bindings.
+  [Stock B restore inputs](RESTORE_PLAN.md#archived-slot-b-stock-restore-inputs)
 - [x] Verify a live install and rollback dry run for the original
   `148a63d` engineering candidate in guarded RAM Recovery. Rehash all seven
   candidate and restore images, confirm protected bytes stayed unchanged,

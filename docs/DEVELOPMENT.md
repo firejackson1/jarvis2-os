@@ -3886,3 +3886,12 @@ without private scripts, server access or an AI operator.
   padding on three AVB images. Verified all 13 bindings against the same
   signed parents. The capacity proof used files and the saved capture.
   [Slot B evidence](SLOT_INSTALLATION.md#slot-b-capacity-on-the-archived-layout)
+
+## 2026-11-30 — verified archived slot B restore inputs
+
+- Rehashed nine archived B physical images against the device capture and
+  matched the capacity fixture's super prefix against the genuine bytes.
+- Matched all eight extracted B logical images to the full stock OTA.
+  The separate stock init and vendor boot copies restored the expected AVB
+  chain in scratch. The raw backup variants failed the two substitution tests.
+  [Backup and AVB evidence](../manifests/148a63d-slot-b-stock-foundation.json)

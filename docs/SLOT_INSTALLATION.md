@@ -98,7 +98,12 @@ the third record is unverified. The capacity check reserves all captured
 extents. [Capture analysis](../manifests/148a63d-slot-b-capacity.json) ·
 [Pinned Android lpadd](https://github.com/LineageOS/android_system_extras/blob/994315964c73b871ae882fcbc3f1d0ae57084647/partition_tools/lpadd.cc)
 
-That leaves 908,410,880 bytes free. Duplicating the exact A partition sizes
+The first MiB of the independently verified device capture matches the
+capacity fixture byte for byte. The fixture's physical partition hashes
+are simulated. The real capture matches the archived nine-image slot B
+physical backup. [Stock B restore inputs](RESTORE_PLAN.md#archived-slot-b-stock-restore-inputs)
+
+Reserving those extents leaves 908,410,880 bytes free. Duplicating the exact A partition sizes
 would need 1,222,893,568 bytes. Using the existing format 4 filesystems and
 smaller AVB padding on System, System Ext and Product reduces the eight-image
 logical foundation to 724,684,800 bytes. The modeled 4 KiB-aligned extents leave

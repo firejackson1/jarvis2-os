@@ -136,6 +136,21 @@ and verify the backup made from that specific device before writing. A live
 capture, a working restore transport, and an authorized physical restore test
 are still required.
 
+### Archived slot B stock restore inputs
+
+Nine archived B physical images match the device capture by size and SHA-256.
+The stock OTA chain needs the separately saved stock `init_boot_b` and
+`vendor_boot_b` images, whose digests match the verified OTA. Substituting
+either original backed-up image in the stock chain failed verification.
+
+In the older NAS `super` image, native `lpdump` agreed with the archived
+extent list for all eight B logical partitions. Files read directly from
+those extents match the full stock OTA images, and the complete stock B
+set verified all 13 AVB bindings. The older metadata also describes
+copy-on-write snapshot partitions. Whole-`super` restoration, provisioning
+the currently empty B layout and booting the result remain unqualified.
+[Slot B backup verification](../manifests/148a63d-slot-b-stock-foundation.json)
+
 ## Exact neutral candidate rollback rehearsal
 
 The [neutral candidate](../manifests/current-neutral-artwork.json) was tested
