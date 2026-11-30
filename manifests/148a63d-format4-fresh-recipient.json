@@ -1,0 +1,80 @@
+{
+  "asset_verification_sha256": "89796df3b153ec897aebfc2794cf4e00516f03e4417783eb3e3617e45d1db6ca",
+  "assets": [
+    {
+      "bytes": 5671,
+      "file": "format4-privacy.json",
+      "role": "scoped-privacy-evidence",
+      "sha256": "504eb17416fd4dcb200f6ca88291d0c1aee296d21e5f58218680723d7e3abb69"
+    },
+    {
+      "bytes": 133127,
+      "file": "jarvis2-lcars-operator-tools-1b66e20.tar.gz",
+      "role": "operator-source",
+      "sha256": "652c038900766ab24c255f5dfbde8189798929f625f89c05bda727d22f64a96d"
+    },
+    {
+      "bytes": 547468687,
+      "file": "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-vendor-policy-offline-rehearsal.zip",
+      "role": "format-4-offline-rehearsal",
+      "sha256": "3ff493b7655e4bddc7588d196f892cbea61bc8be6236fad6d7367daddc988309"
+    }
+  ],
+  "assets_publicly_uploaded": false,
+  "avb_chain_sha256": "950ec1effd95439f4375dbda4b7123a8367a1b9b7b481a3fb74c9375f02dd73b",
+  "debian_release": "12.15",
+  "delivery_receipt_sha256": "e58a59307ff04005173017a28fa1771abb461e8d4410d2dbf9cb51ce5d7ecc39",
+  "device_contacted": false,
+  "format": 1,
+  "fresh_recovery_source_tree": "aeacdf74904ba80c3149364b0d066df064d0732a",
+  "hardware_qualification": false,
+  "image_readback": {
+    "images/product.img": {
+      "bytes": 541949952,
+      "sha256": "db3d2969b689b55b6949978d2f7e419f45dfeedbc10eb2cd84ac7969f3b89647"
+    },
+    "images/system.img": {
+      "bytes": 483131392,
+      "sha256": "e4b17077baac26224de6215767de85f413149c42327c5efd0a7b3c71d99f9858"
+    },
+    "images/system_ext.img": {
+      "bytes": 96161792,
+      "sha256": "c312a40a5d48e3a96d129ea116c744df4b3874a16aa2972b05d5a0cc22349e33"
+    },
+    "images/vbmeta.img": {
+      "bytes": 2097152,
+      "sha256": "c0ec7762b759ec20dcd68f03f4b8f8b81af3975faf72ca4423f4d5e6491e2764"
+    },
+    "images/vbmeta_system.img": {
+      "bytes": 2097152,
+      "sha256": "7f0b2554ec2028df82f2fb51e3eb7e8308ef7b54d575e9f13aab349c52652386"
+    },
+    "images/vendor.img": {
+      "bytes": 81158144,
+      "sha256": "d81e6dc336458a8222ebf994b94d74477342c330dd0eed1f1c5a372c17990c83"
+    },
+    "transition-images/init_boot.img": {
+      "bytes": 8388608,
+      "sha256": "2bda4f31dd2fae6afef022e845c3e0ac0ac99a0dbccba78a00735b1a3986bf30"
+    },
+    "transition-images/vendor_boot.img": {
+      "bytes": 67108864,
+      "sha256": "cba3c4d61ce21418ff5f6c0962927a5f574d3b8a8b95c4678ecab5e18733dc5b"
+    }
+  },
+  "lz4_version": "1.9.4",
+  "operator_archive_matches_prior_bytes": true,
+  "operator_source_revision": "1b66e20d97465c95c053f2b5426a791bd1224020",
+  "preflight_matches_prior_bytes": true,
+  "preflight_sha256": "eb20e3f7f47baf53484dd653a978b660d3cc7c12107d03eb2d059b7cb2301edc",
+  "product_source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "production_signed": false,
+  "python_version": "3.11.2",
+  "recovery_source_revision": "a7e6e8cea212220eb3282c3ae245485f6347ec6d",
+  "refused_missing_and_modified_asset": true,
+  "saved_slot_a_fit_and_restore_verified": true,
+  "scope": "Exact format 4 rehearsal with fresh public Git inputs and a private download set",
+  "stock_inputs_reused_from_verified_ota": true,
+  "verified_delivery_file_count": 5,
+  "verified_partition_count": 13
+}

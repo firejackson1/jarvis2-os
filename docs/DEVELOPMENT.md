@@ -3866,3 +3866,13 @@ without private scripts, server access or an AI operator.
   seven nested Recovery notice files. The scan produced zero new
   match rows or decode gaps and caught a synthetic marker.
   [Scoped privacy receipt](../manifests/148a63d-format4-privacy.json)
+
+## 2026-11-30 — format 4 recipient download check
+
+- Fetched the pinned Recovery and operator source revisions from GitHub.
+  The rebuilt operator archive matched the reviewed file byte for byte.
+- Verified all five files in a private download set. The packaged verifier
+  rejected the same set with one asset missing or altered. The networkless
+  Debian 12 preflight reproduced all eight images and the 13 verified AVB
+  bindings using the existing pinned stock extraction.
+  [Fresh recipient evidence](../manifests/148a63d-format4-fresh-recipient.json)

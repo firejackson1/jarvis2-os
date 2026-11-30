@@ -632,6 +632,10 @@ publication by this policy decision alone.
   privacy audit. Match the unchanged files to the previously scanned images
   and scan the seven changed policy files, all remaining ZIP members and the
   nested Recovery notices. [Format 4 receipt](../manifests/148a63d-format4-privacy.json)
+- [x] Fetch the pinned format 4 operator and Recovery sources into a fresh
+  checkout and verify the exact private download set. Reproduce the eight
+  images and saved slot A fit on Debian 12 with verified stock inputs.
+  [Fresh format 4 recipient replay](../manifests/148a63d-format4-fresh-recipient.json)
 - [ ] Review final hosted release contents for personal data and keys.
 - [ ] Publish the developer preview under the owner’s existing release authorization after the required installation/recovery, rights and final-artifact gates pass.
 - [ ] Require repeatable installation/recovery and resolved critical stability issues before calling it stable.

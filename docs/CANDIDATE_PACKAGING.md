@@ -190,6 +190,16 @@ Set the revision to `1b66e20d97465c95c053f2b5426a791bd1224020` and the operator
 name to `jarvis2-lcars-operator-tools-1b66e20`. Check the resulting hash
 against the format 4 receipt above.
 
+The [fresh format 4 recipient replay](../manifests/148a63d-format4-fresh-recipient.json)
+fetched both pinned source revisions from the public Git repository and
+regenerated the operator companion byte for byte. The private download set
+contained the rehearsal ZIP, operator source, privacy receipt and two checksum
+files. The shipped verifier accepted all five files and refused the set when
+the privacy receipt was removed or changed. On Debian 12, the replay used
+the already verified stock OTA inputs and reproduced all eight images and
+both the preflight and AVB reports from the saved slot A layout. Physical
+installation and the final signed release still need their own checks.
+
 ### Reproduce the staged neutral r2 ZIP
 
 Start with the reviewed five signed images and the exact LCARS plug-in and
