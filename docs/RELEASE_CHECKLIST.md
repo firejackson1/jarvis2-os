@@ -91,6 +91,12 @@ apply independently.
   Match the runtime in both archived ROMs and stock.
   [Runtime source evidence](../manifests/clang17-ubsan-source.json)
 - [ ] Repeat the UBSan runtime and notice readback on the final signed ROM.
+- [x] Match the archived CTS shim to its original AOSP import and verify
+  the matching source templates. Reproduce its test artifact hash list, APK manifest trees and
+  resources. Stage the matched source and notice archive.
+  [CTS shim provenance](LICENSING.md#cts-shim-prebuilt-and-source-replay)
+- [ ] Verify the preserved CTS shim and source companion against the exact
+  final signed ROM. Keep the historical build limits in the release notes.
 - [x] Match 281 VNDK headers to three pinned candidate source trees and
   verify their staged source archives. Exact CI source correspondence and
   rebuilt library byte equality remain open.

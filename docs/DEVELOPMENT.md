@@ -1,5 +1,17 @@
 # Development ledger
 
+## 2026-11-30 — CTS shim source replay
+
+- Matched the shipped CTS shim to its original AOSP import and reproduced
+  the 23-entry test hash file in the original declared order. Verified
+  the APEX container and AVB signatures and both APK signatures.
+- Linked both Android 14 app manifests with API 34. Both resource tables
+  matched byte for byte and both typed manifest trees matched after normalizing
+  source line positions. The 18-file source companion matches the published
+  Git blobs and passed readback. Added it to the private 49-file delivery.
+  The historical CI manifest and full APEX rebuild remain open.
+  [CTS shim evidence](../manifests/cts-shim-source-replay.json)
+
 ## 2026-11-30 — Android Clang 17 runtime provenance
 
 - Matched the VNDK UBSan runtime in both archived ROMs, the local stock

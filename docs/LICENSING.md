@@ -87,10 +87,30 @@ review remain open.
 Android's Clang 17 prebuilt includes the original toolchain CI manifest.
 The verified UBSan companion carries six exact source trees and the
 prebuilt's NOTICE. It matches the runtime found in both archived ROM
-variants. The CTS shim metadata identifies Android CI build 10093150.
-The historical source manifest for that build was unavailable from both
-checked CI targets, so the exact build-to-source match remains open.
-[Clang 17 runtime and CTS shim evidence](../manifests/clang17-ubsan-source.json)
+variants. [Clang 17 runtime evidence](../manifests/clang17-ubsan-source.json)
+
+### CTS shim prebuilt and source replay
+
+The May 2023 Android import of build 10093150 matches the CTS shim in stock
+and both archived ROMs. Its APEX container signature, AVB payload signature
+and two nested APK signatures passed verification. The 23 companion test
+APEXes from the same import reproduce the shim's embedded hash list in
+the order declared by its build recipe.
+[Original AOSP import](https://android.googlesource.com/platform/system/apex/+/41c9bb443f662c62f49c47038f3746b2c5542e2a)
+
+The pinned Android 14 source templates reproduced both typed APK manifest
+trees and the exact resource tables after linking with API 34. The AXML
+files contain different source line positions. The privileged app's update
+hash matches the archived AOSP CTS upgrade APK. The nonprivileged app's
+update hash came from the published binary and its corresponding APK
+remains unverified.
+[Android 14 app source](https://android.googlesource.com/platform/frameworks/base/+/299fe6f5d6fc6f1af7c3411dcf4e5efdf7217368/packages/CtsShim/build/)
+
+The 18-file source companion carries the app source and NOTICE, plus the
+selected original APEX build rules and drop metadata. All files matched
+their published Git objects. The exact historical CI manifest, native
+library rebuild, and full signed APEX reconstruction remain open.
+[CTS shim source and replay receipt](../manifests/cts-shim-source-replay.json)
 
 ## Component-specific exclusions
 

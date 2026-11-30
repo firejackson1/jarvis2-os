@@ -1,0 +1,175 @@
+{
+  "format": 1,
+  "android_ci_build_id": 10093150,
+  "original_apex_import_revision": "41c9bb443f662c62f49c47038f3746b2c5542e2a",
+  "original_apex_import_sha256": "ed96d5d7c1172de6069cb76ddeae5ed4e9b3016c66058f53bd3d0b84e704bfb5",
+  "android14_framework_recipe_revision": "299fe6f5d6fc6f1af7c3411dcf4e5efdf7217368",
+  "android14_framework_recipe_tree": "d82b43ec5c202e45fae328745e7bf36d275f905f",
+  "android14_framework_notice_sha256": "cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530",
+  "original_apex_build_files": {
+    ".prebuilt_info/prebuilt_info_shim_prebuilts__arm_com_android_apex_cts_shim_v1_apex.asciipb": {
+      "git_blob_sha1": "350b2b9606bcfd130f111717efc9268c05748a48",
+      "sha256": "3e5f65a700c57f20fc61f39708f970911bcb633204a2d551f7b988e479a0ad15"
+    },
+    "shim/Android.bp": {
+      "git_blob_sha1": "d51e7bc99205e858806d8c2e4406a918082d873c",
+      "sha256": "8ef2a0a934a2579aa3d07d50c3bba59b435409d77346663af3b121e25d1e047a"
+    },
+    "shim/README.md": {
+      "git_blob_sha1": "7506a97e8cf73e037d1942960246de28ba2fe578",
+      "sha256": "ce1809f19f794171cad696fbbb822d0a7a4e13e38c87d4b28abf0b7e8868c2ff"
+    },
+    "shim/build/Android.bp": {
+      "git_blob_sha1": "433700b7896a57999a42ed1fc001437a486a14b4",
+      "sha256": "a043fb6c0fcd5615a17f57e2df566b41fefc752f30d6cdb394f407e3fe937d19"
+    },
+    "shim/build/AndroidManifest.xml": {
+      "git_blob_sha1": "071863773c5c5d802b559e665a20137c92c300f1",
+      "sha256": "a0e1506283a208b754e441c9a7209a80ef6a0b702afe149a0eca02ff77282783"
+    },
+    "shim/build/default_shim_allowed_list.txt": {
+      "git_blob_sha1": "a2dada08b4ec66512da056008ffbbdb9a5f121ac",
+      "sha256": "dc58230d5904243e36ff6e68d84ed1ed36c4b0c47bc16ac012d3ce294e1b3646"
+    },
+    "shim/build/manifest.json": {
+      "git_blob_sha1": "48168b1d190093d62d21dc1990509f7ade4fee76",
+      "sha256": "4d575cbe483acbbbf5bf5328bf98b1f13fd744e08405fd8e29414a7fb7f2a232"
+    }
+  },
+  "source_companion": {
+    "name": "jarvis2-cts-shim-source-and-notices.tar.gz",
+    "bytes": 13221,
+    "sha256": "80dfc4ef71bdf0f639b0f7337f7b6e3b1d1cee64d457413dca7153334fb967da",
+    "files": 18,
+    "two_archives_match": true,
+    "privacy_findings": 0
+  },
+  "apex_public_key_sha256": "4f5ffcd4dbdcb5e992c340fefdd300d3118b529aef45bdacdcc659024206b1a0",
+  "apex_container_certificate_sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+  "apex_container_and_payload_verified": true,
+  "content": {
+    "apks": {
+      "CtsShim": {
+        "apk_sha256": "c584f9f57f2ff4dd60c5dbe1cbfb2ad3eb420612f63af099389c77bb7480ac3e",
+        "binary_manifest_sha256": "98b028473528948f445227f171a73fc561ccd55760ab4d0758f53c0719542792",
+        "certificate_sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+        "embedded_dex_count": 0,
+        "manifest": {
+          "source_manifest_sha256": "3db0544c3db519826f66a412d54dce3c52652d4a78529565fd31bab0ab8efb94",
+          "manifest_nodes_matching": 18,
+          "privileged_upgrade_apk_independently_matched": false,
+          "observed_manifest_upgrade_sha512": "bc3134d94de880e4a356de25d8c9887d0b2837eaf41efc76a6b9ec23982bd2e308b50941bc4c47c19adc63a5bd0057e38ee02f6e815428a0c510f57e6eca1f6f"
+        }
+      },
+      "CtsShimPriv": {
+        "apk_sha256": "06510bde86ac9e1bf8d40e317a10995d1fd98a91e9c09876bb475a0903803a51",
+        "binary_manifest_sha256": "2444f8e2c5a19a1726769737bbe564542332cb27a88ae58ce50f70d6782ea02f",
+        "certificate_sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+        "embedded_dex_count": 0,
+        "manifest": {
+          "source_manifest_sha256": "93daf65d95dfb0c55df5e727c361263b315262e35556ce16f684f9d612c92b0c",
+          "manifest_nodes_matching": 77,
+          "privileged_upgrade_apk_independently_matched": true,
+          "observed_manifest_upgrade_sha512": "43a117859a719d8083a5e5721aa577f6d06eb84a58c0beb95029dc407ba7aea6a449f717172464b1501efe1d5d6d0d8a98c27b36fa79a462a5305e880a1f0989"
+        }
+      }
+    },
+    "hash_manifest_sha256": "11834d735bed27596f4f92e0272af8b181df7df8b9cb27c9b561e4e20fa3dbc4",
+    "ordered_test_artifacts": [
+      "com.android.apex.cts.shim.v2.apex",
+      "com.android.apex.cts.shim.v2_without_apk_in_apex.apex",
+      "com.android.apex.cts.shim.v2_additional_file.apex",
+      "com.android.apex.cts.shim.v2_additional_folder.apex",
+      "com.android.apex.cts.shim.v2_different_certificate.apex",
+      "com.android.apex.cts.shim.v2_different_package_name.apex",
+      "com.android.apex.cts.shim.v2_no_hashtree.apex",
+      "com.android.apex.cts.shim.v2_signed_bob.apex",
+      "com.android.apex.cts.shim.v2_signed_bob_rot.apex",
+      "com.android.apex.cts.shim.v2_signed_bob_rot_rollback.apex",
+      "com.android.apex.cts.shim.v2_with_pre_install_hook.apex",
+      "com.android.apex.cts.shim.v2_with_post_install_hook.apex",
+      "com.android.apex.cts.shim.v2_sdk_target_p.apex",
+      "com.android.apex.cts.shim.v2_apk_in_apex_sdk_target_p.apex",
+      "com.android.apex.cts.shim.v2_apk_in_apex_upgrades.apex",
+      "com.android.apex.cts.shim.v2_rebootless.apex",
+      "com.android.apex.cts.shim.v2_install_constraints_empty.apex",
+      "com.android.apex.cts.shim.v2_install_constraints_invalid_fingerprint.apex",
+      "com.android.apex.cts.shim.v2_install_constraints_no_value.apex",
+      "com.android.apex.cts.shim.v3.apex",
+      "com.android.apex.cts.shim.v3_rebootless.apex",
+      "com.android.apex.cts.shim.v3_signed_bob.apex",
+      "com.android.apex.cts.shim.v3_signed_bob_rot.apex"
+    ],
+    "hash_manifest_reproduced": true,
+    "cts_shim_ci_build_id": 10093150,
+    "older_input_apex_sha256": "c3d2afab862d6baa9877a66f66b2951fd2b4f16a986cc2b5685bbfcae02f86d6"
+  },
+  "manifest_rebuild": {
+    "CtsShim": {
+      "typed_manifest_tree_matched": true,
+      "manifest_line_positions_differ": true,
+      "typed_manifest_tree_sha256": "a4d4ffd81b22d4201f8e32e25fb709359a06220427dc00023c748e20643af9aa",
+      "typed_manifest_nodes": 18,
+      "compiled_axml_sha256": "3dabdad01af0cc4f9dbb2c1d4b46ca0e10de75ec60e5b062fab810dbc38ff21d",
+      "resource_table_sha256": "1fa3cb291285348ec1b33c85e7317d989467707f4791c4e5302f2d312d1e18c8",
+      "resource_table_matches": true,
+      "repeat_unsigned_link_identical": true
+    },
+    "CtsShimPriv": {
+      "typed_manifest_tree_matched": true,
+      "manifest_line_positions_differ": true,
+      "typed_manifest_tree_sha256": "8f34d4c76196c7270ba138e7fbdd2bfd717e1b7605726feefe73f84f2941dc72",
+      "typed_manifest_nodes": 77,
+      "compiled_axml_sha256": "82cf140350791b6fc1ad4a9f2ccd90ce1d11bf293bd6515d0af0b8931433a85f",
+      "resource_table_sha256": "1fa3cb291285348ec1b33c85e7317d989467707f4791c4e5302f2d312d1e18c8",
+      "resource_table_matches": true,
+      "repeat_unsigned_link_identical": true
+    },
+    "aapt2_sha256": "241ce216eaa2547b7104f26007ac5cf00fac4c12dee832455341619c0f2843db",
+    "sdk_34_android_jar_sha256": "802de40af3f2967e56c4d1e9b75a19963815bf4b6c73ce2bbd24ecd9f7561e10",
+    "sdk_tree_revision": "7a8acb7d37bfc84892f53931f667f3aa08932455",
+    "compiled_apk_signed": false
+  },
+  "exact_historical_ci_manifest_retrieved": false,
+  "native_libraries_recompiled": false,
+  "test_signing_keys_included": false,
+  "full_signed_apex_reproduced": false,
+  "device_contacted": false,
+  "scope": "Original Android CTS shim prebuilt, its two APK manifest replays and unsigned source companion",
+  "privileged_upgrade_reference": {
+    "project": "platform/cts",
+    "revision": "f1da77ef4dd31b8e01e8583704596027eea02951",
+    "path": "hostsidetests/appsecurity/test-apps/PrivilegedUpdateApp/apk/arm/CtsShimPrivUpgrade.apk",
+    "sha256": "65032987c36fb0620ad794847a92c289ec86a325b85e58d454a55f819731452b"
+  },
+  "nonprivileged_upgrade_blob_independently_recovered": false,
+  "source_provenance_sha256": "dcee3a95fc23c6087c917e8e6cf1831bee58eae6dee455ae7efbf28603c762d4",
+  "manifest_rebuild_receipt_sha256": "85f8f1f17035f828b024c38046a801a06eafffeb865118cce3c8e9dc61c3ddcb",
+  "delivery": {
+    "archive": {
+      "bytes": 13221,
+      "file": "jarvis2-cts-shim-source-and-notices.tar.gz",
+      "role": "android-cts-shim-source-build-inputs-and-notices",
+      "sha256": "80dfc4ef71bdf0f639b0f7337f7b6e3b1d1cee64d457413dca7153334fb967da"
+    },
+    "device_contacted": false,
+    "download_files_verified": 49,
+    "format": 1,
+    "older_receipt_rejected": true,
+    "parent_receipt_sha256": "b0749df076e12534f2b62359a31f1e1c75309275e7b05b7b0c80a4f7f6c8aa8f",
+    "receipt_sha256": "23936a2cd8ffbd317148396b6fe77b04181184ca2312ea67a87ffdd689a4ffe3",
+    "release_qualification_checked": false,
+    "system_targets": {
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip": {
+        "system_image_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+        "zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814"
+      },
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip": {
+        "system_image_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+        "zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135"
+      }
+    },
+    "unchanged_inherited_assets": 46,
+    "private_stage_evidence_sha256": "a006c713e0800b0db92d02493650b2cc5759d7aa546100a2f471490a97fa6abb"
+  }
+}
