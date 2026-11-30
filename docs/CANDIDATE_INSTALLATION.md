@@ -541,6 +541,26 @@ for [local fit verification](#check-a-saved-layout-and-restore-files). Review
 the capture and the exact candidate separately before any device install.
 The capture makes no determination of project trust or installation approval.
 
+### Recheck a backup copy offline
+
+Keep the capture receipt's `capture_sha256` separately from the backup. Put a
+copy of the backup on a second storage device and verify it from the source
+checkout. Use the original hash from the capture receipt.
+
+```sh
+python3 tools/capture-recovery.py verify \
+  --slot a --backup /private/rollback-copy \
+  --capture-sha256 ORIGINAL_CAPTURE_SHA256
+```
+
+This reads the copied super prefix and every required raw restore image.
+It checks their lengths and hashes against the pinned capture, and matches the
+image records to the requested slot. It supports the legacy five-image set,
+the standard seven-image set, and the eight-image slot A Vendor set. No ROM
+download, Recovery connection, ADB, or native layout reader is needed. The
+result verifies the saved bytes. The [saved-layout fit check](#check-a-saved-layout-and-restore-files)
+and an authorized hardware rollback rehearsal are separate steps.
+
 ### Capture and proof records
 
 Capture is JSON with these fields:

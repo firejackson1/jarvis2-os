@@ -1,5 +1,18 @@
 # Development ledger
 
+## 2026-11-30 — offline rollback backup verification
+
+- Verified the recorded super prefix and all seven raw slot A restore
+  images on the original filesystem and an independent private copy.
+  The offline checker needs only the files, the original capture hash
+  and the intended slot. This readback covers the saved generation.
+  Hardware rollback of the final candidate still needs a rehearsal.
+- `tools/test-host.sh` passed all 267 Python cases, the source audit and
+  eight Java suites. The backup tests cover five, seven and eight-image
+  sets and refuse a wrong hash, other-slot evidence, changed image or
+  prefix bytes, and a symlinked image.
+  [Offline backup check](CANDIDATE_INSTALLATION.md#recheck-a-backup-copy-offline)
+
 ## 2026-11-29 — baseline partition metadata and init boot replay
 
 - Compared modes, ownership, and raw extended attributes in all 6,030

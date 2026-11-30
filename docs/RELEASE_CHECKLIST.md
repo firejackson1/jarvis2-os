@@ -1,6 +1,6 @@
 # Jarvis2 public release checklist
 
-Updated November 29, 2026.
+Updated November 30, 2026.
 
 ## Operating rules
 
@@ -135,6 +135,10 @@ publication by this policy decision alone.
 - [ ] Identify every feature supplied by app updates/RAM patches rather than the booted ROM.
 - [ ] Map installed features to source, dependencies, licenses and reproducible build commands.
 - [ ] Preserve a coherent baseline and rollback artifacts on the build host; verify backups by hash.
+- [x] Verify the previously saved seven-image slot A backup and its super
+  metadata copy on two storage devices with the
+  [offline backup checker](CANDIDATE_INSTALLATION.md#recheck-a-backup-copy-offline).
+  A fresh backup for the final candidate remains part of the install rehearsal.
 - [x] Choose the public source repository and exclude private/runtime/build artifacts before any publication. `firejackson1/jarvis2-os` is public after clean working tree, full-history privacy audit and passing CI at `1ac457e`. Binary publication remains pending hardware and recovery qualification.
 - [ ] Complete reboot/default-switch/stability testing for optional launchers on Jarvis2 (ARM32 compatibility, cold launch, D-pad/Home, Settings integration, stability). Prefer an existing open-source base over extending the proprietary launcher; retain current home until a replacement passes testing.
   References: https://gitlab.com/flauncher/flauncher and https://github.com/leanbitlab-org/LtvLauncher . LTvLauncher advertises GPL-3.0, widgets and an OLED-friendly screensaver; this is research, not a hardware compatibility claim.

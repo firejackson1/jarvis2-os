@@ -3,6 +3,8 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -160,6 +162,63 @@ class RecoveryCaptureTests(unittest.TestCase):
             self.capture(slot='b', include_vendor=True)
         self.assertFalse(self.adb.commands)
         self.assertFalse(self.output.exists())
+
+    def verify_backup(self, capture_sha256, slot='a'):
+        return subprocess.run(
+            [sys.executable, str(ROOT / 'tools/capture-recovery.py'), 'verify',
+             '--backup', str(self.output), '--capture-sha256', capture_sha256, '--slot', slot],
+            capture_output=True, text=True,
+        )
+
+    def test_verify_saved_backup_without_device_or_candidate(self):
+        receipt = self.capture()
+        result = self.verify_backup(receipt['capture_sha256'])
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual({'target_slot': 'a', 'restore_files_verified': 7,
+                          'super_prefix_verified': True}, json.loads(result.stdout))
+
+        self.output = self.root / 'capture-with-vendor'
+        receipt = self.capture(include_vendor=True)
+        result = self.verify_backup(receipt['capture_sha256'])
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(8, json.loads(result.stdout)['restore_files_verified'])
+
+    def test_verify_saved_backup_supports_legacy_five_image_capture(self):
+        self.capture()
+        capture_path = self.output / 'capture.json'
+        data = json.loads(capture_path.read_text())
+        for name in ('init_boot.img', 'vendor_boot.img'):
+            (self.output / 'old-images' / name).unlink()
+            del data['old_files'][name]
+        capture_path.write_text(json.dumps(data))
+
+        result = self.verify_backup(self.tool.WRITER.digest(capture_path))
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(5, json.loads(result.stdout)['restore_files_verified'])
+
+    def test_verify_saved_backup_refuses_wrong_slot_pin_or_changed_bytes(self):
+        receipt = self.capture()
+        capture_sha256 = receipt['capture_sha256']
+        for pin, slot in (('0' * 64, 'a'), (capture_sha256, 'b')):
+            result = self.verify_backup(pin, slot)
+            self.assertEqual(1, result.returncode, result.stderr)
+            self.assertEqual('', result.stdout)
+
+        for path in (self.output / 'super-prefix.img', self.output / 'old-images/product.img'):
+            original = path.read_bytes()
+            path.write_bytes(bytes([original[0] ^ 1]) + original[1:])
+            result = self.verify_backup(capture_sha256)
+            self.assertEqual(1, result.returncode, result.stderr)
+            self.assertEqual('', result.stdout)
+            path.write_bytes(original)
+
+        product = self.output / 'old-images/product.img'
+        outside = self.root / 'product.img'
+        product.rename(outside)
+        product.symlink_to(outside)
+        result = self.verify_backup(capture_sha256)
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn('Unsafe local file path', result.stderr)
 
     def test_snapshot_or_device_geometry_failure_prevents_partition_payload_reads(self):
         self.adb.snapshot = True

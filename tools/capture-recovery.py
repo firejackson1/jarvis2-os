@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Back up LCARS rollback images from an already qualified Recovery session."""
+"""Back up LCARS rollback images or verify a saved copy offline."""
 
 import argparse
 from contextlib import nullcontext
@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 
@@ -203,9 +204,71 @@ def capture(serial, slot, adb_path, adb_pin, lpdump, lpdump_pin, dmctl, dmctl_pi
     return receipt
 
 
+def verify_backup(backup, capture_sha256, slot):
+    capture_file = backup / 'capture.json'
+    saved = WRITER.pinned(capture_file, capture_sha256)
+    if (not isinstance(saved, dict) or type(saved.get('format')) is not int or
+        saved['format'] != 1 or slot not in ('a', 'b')):
+        raise ValueError('Invalid saved capture or slot')
+
+    old = saved['old_files']
+    standard = {part + '.img' for part in (*LOGICAL_TARGETS, *PHYSICAL_TARGETS)}
+    supported = [{part + '.img' for part in PLAN.PARTS}, standard]
+    if slot == 'a':
+        supported.append(standard | {'vendor.img'})
+    if not isinstance(old, dict) or set(old) not in supported:
+        raise ValueError('Incomplete or unsupported restore image set')
+    folder = backup / 'old-images'
+    if folder.is_symlink() or not folder.is_dir() or {path.name for path in folder.iterdir()} != set(old):
+        raise ValueError('Restore image directory differs from the pinned capture')
+
+    prefix = saved['metadata_prefix']
+    WRITER.record(prefix)
+    WRITER.device(saved['super'], hashed=False)
+    metadata = WRITER.regular(backup / 'super-prefix.img')
+    length = prefix['bytes']
+    if (length % SECTOR or length > min(16 * 1024 * 1024, saved['super']['bytes']) or
+        metadata.stat().st_size != length or WRITER.digest(metadata) != prefix['sha256']):
+        raise ValueError('Saved super metadata prefix differs from the pinned capture')
+
+    for name, record in old.items():
+        WRITER.regular(folder / name)
+        WRITER.record(record)
+        part = name.removesuffix('.img')
+        partition = part + '_' + slot
+        if part in PHYSICAL_TARGETS:
+            reference = saved['physical'][partition]
+            WRITER.device(reference)
+            matches = record == {key: reference[key] for key in ('bytes', 'sha256')}
+        else:
+            matches = record['sha256'] == saved['logical_sha256'][partition]
+        if record['bytes'] % 4096 or not matches:
+            raise ValueError(partition + ' differs from the captured slot image')
+
+    PLAN.validate_images(folder, {'writes': [{'file': name, **record} for name, record in old.items()]})
+    if WRITER.digest(capture_file) != capture_sha256:
+        raise ValueError('Pinned capture changed during verification')
+    return {'target_slot': slot, 'restore_files_verified': len(old), 'super_prefix_verified': True}
+
+
 def main():
     os.umask(0o077)
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ['verify']:
+        parser = argparse.ArgumentParser(prog='capture-recovery.py verify',
+                                         description='Verify a private backup without a device.')
+        parser.add_argument('--backup', type=Path, required=True)
+        parser.add_argument('--capture-sha256', required=True)
+        parser.add_argument('--slot', choices=('a', 'b'), required=True)
+        args = parser.parse_args(sys.argv[2:])
+        try:
+            report = verify_backup(args.backup, args.capture_sha256, args.slot)
+        except (KeyError, TypeError, OSError, ValueError) as error:
+            parser.exit(1, f'Saved backup verification failed: {error}\n')
+        print(json.dumps(report, indent=2))
+        return
+
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     epilog='Use verify --help to check a saved backup offline.')
     parser.add_argument('--slot', choices=('a', 'b'), required=True)
     parser.add_argument('--include-vendor', action='store_true',
                         help='Save slot A Vendor for eight-image offline fit verification')
