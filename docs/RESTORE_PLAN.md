@@ -151,6 +151,14 @@ copy-on-write snapshot partitions. Whole-`super` restoration, provisioning
 the currently empty B layout and booting the result remain unqualified.
 [Slot B backup verification](../manifests/148a63d-slot-b-stock-foundation.json)
 
+The stock System, System Ext and Product images each exceed their compact
+Lineage B budgets even after trimming AVB padding. Preserving every captured
+extent leaves 908,410,880 bytes, while the stock set needs at least
+1,219,129,344 bytes. The [metadata rehearsal](SLOT_INSTALLATION.md#interrupted-compact-b-metadata-rehearsal)
+restores the original empty B layout. Restoring a bootable stock B requires
+a separate layout and rollback procedure.
+[Stock size limits](../manifests/148a63d-slot-b-stock-compact-limit.json)
+
 ## Exact neutral candidate rollback rehearsal
 
 The [neutral candidate](../manifests/current-neutral-artwork.json) was tested

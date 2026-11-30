@@ -506,6 +506,10 @@ publication by this policy decision alone.
   Check the archived logical images and stock bootstrap copies against the
   full OTA and audit all 13 stock AVB bindings.
   [Stock B restore inputs](RESTORE_PLAN.md#archived-slot-b-stock-restore-inputs)
+- [x] Rehearse compact B metadata changes on a regular file with the saved
+  device prefix, read back every staged image in both boot views and restore
+  the original prefix after modeled interruptions. Hardware work remains open.
+  [Compact B metadata rehearsal](SLOT_INSTALLATION.md#interrupted-compact-b-metadata-rehearsal)
 - [x] Verify a live install and rollback dry run for the original
   `148a63d` engineering candidate in guarded RAM Recovery. Rehash all seven
   candidate and restore images, confirm protected bytes stayed unchanged,

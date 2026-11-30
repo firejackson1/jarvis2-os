@@ -120,6 +120,27 @@ Recovery provisioning, physical partition compatibility and interrupted
 metadata commit recovery remain open for B.
 [Resized image verification](../manifests/148a63d-slot-b-reduced-avb.json)
 
+### Interrupted compact B metadata rehearsal
+
+The regular-file rehearsal starts with the saved device prefix and synthetic
+data in the protected extents. It stages and rehashes all eight compact B
+images before changing either boot-slot view. Native `lpdump` then reads the
+same new extents in both views, and all 16 payload readbacks match. Existing
+A extents and both copies of the third record remain byte-identical.
+
+Two runs checked all 36 forward and 36 reverse metadata-write boundary cases.
+The reader fell back to a valid backup 23 times. The planner refused every
+mixed-view case and both controls with corrupt primary and backup copies.
+For those controls `lpdump --json` exited successfully and returned an empty
+object. Restoring the saved prefix returned B to its original unallocated
+state after each forward case. The full file returned to its original hash
+after also restoring the saved bytes displaced from those unallocated ranges.
+[File-backed rehearsal receipt](../manifests/148a63d-slot-b-compact-metadata-model.json)
+
+These tests cover regular files and modeled partial writes. Device write
+ordering, cache durability and recovery after physical power loss remain
+unverified. The experimental writer still refuses an unallocated foundation.
+
 ## Experimental raw writer checkpoint
 
 [Recovery raw writer](CANDIDATE_INSTALLATION.md) documents the new offline-only

@@ -3895,3 +3895,12 @@ without private scripts, server access or an AI operator.
   The separate stock init and vendor boot copies restored the expected AVB
   chain in scratch. The raw backup variants failed the two substitution tests.
   [Backup and AVB evidence](../manifests/148a63d-slot-b-stock-foundation.json)
+
+## 2026-11-30 — compact B metadata rehearsal
+
+- Staged all eight payloads in a regular file and independently read them
+  back through both native metadata views. Checked 72 forward and reverse
+  write boundary cases and recovered the exact starting prefix after every
+  forward case. The complete rollback matched the original file hash after
+  restoring the displaced bytes too.
+  [Replay evidence](../manifests/148a63d-slot-b-compact-metadata-model.json)

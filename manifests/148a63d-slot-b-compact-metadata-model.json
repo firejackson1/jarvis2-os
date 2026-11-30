@@ -1,0 +1,69 @@
+{
+  "archived_stock_foundation_receipt_sha256": "590dffe2f8a84be937c7d94422c2af1d95215e7fef8ba9d24a9df4d07b33d5e1",
+  "avb_receipt_sha256": "d8ef0eecde2f6758913e76dab92b04d18925b379cf58da360b8b7a3c84e97356",
+  "boot_slot_record_copies_changed": 4,
+  "complete_fit_payload": {
+    "bytes": 724684800,
+    "images": {
+      "odm_b": {
+        "bytes": 512000,
+        "sha256": "94cdfd27e14f3662f96217f127206e0bb44ec8f3e33e4a7943916c6a8c91712f"
+      },
+      "odm_dlkm_b": {
+        "bytes": 348160,
+        "sha256": "0080ce969cbc049126ba152bf149a049c72169de7fe52db63c557e9681dcb8ad"
+      },
+      "product_b": {
+        "bytes": 111833088,
+        "sha256": "a1d5adf0c9c70fb40e91f29866b8df00a2ed053894f89407ea2cbf7a36e9c91c"
+      },
+      "system_b": {
+        "bytes": 448036864,
+        "sha256": "25dcb8246c09d9d2ef46da0a43c92febc07ad5df336d5e3295e99ee8ddcca437"
+      },
+      "system_dlkm_b": {
+        "bytes": 757760,
+        "sha256": "b03ab6a657562aaace24842fd0b9b6c85481e80bf04de102d5862d0350ef3ea7"
+      },
+      "system_ext_b": {
+        "bytes": 63164416,
+        "sha256": "936a72e055f613954b3ee33cd0ce4481a4c728493643060806977cd55a8d4495"
+      },
+      "vendor_b": {
+        "bytes": 81158144,
+        "sha256": "d81e6dc336458a8222ebf994b94d74477342c330dd0eed1f1c5a372c17990c83"
+      },
+      "vendor_dlkm_b": {
+        "bytes": 18874368,
+        "sha256": "0cea6c50a18794ae6aa8c97d84ee73aee90c5d39de5a532879b869bdd5e45f96"
+      }
+    }
+  },
+  "device_contacted": false,
+  "existing_a_extents_preserved_in_all_three_views": true,
+  "format": 1,
+  "forward_and_reverse_reader_cases": {
+    "backup_fallbacks": 23,
+    "both_invalid_controls": 2,
+    "both_invalid_readback_exit_zero": 2,
+    "forward": 36,
+    "invalid_copy_rejections_by_planner": 2,
+    "mixed_boot_views": 37,
+    "mixed_view_rejections_by_planner": 37,
+    "rollback": 36
+  },
+  "full_model_hash_restored_with_saved_displaced_bytes": true,
+  "hardware_power_loss_verified": false,
+  "installer_or_provisioner_published": false,
+  "layout_receipt_sha256": "801f04ff3545182d6625494e8b6c391ff9d12095bf5408745c829e0467937fe3",
+  "native_extent_payload_readbacks": 16,
+  "native_lpdump_tested_both_boot_slots": true,
+  "original_prefix_restored_from_each_forward_cut": 36,
+  "protected_payloads": "Synthetic witness data in archived extents",
+  "saved_prefix_sha256": "3cdf92f104aeaccbd7ffb0054facb10f57370faff38d587917a71b3d77dbc173",
+  "scope": "Compact B provisioning and reversal in a regular-file model",
+  "table_bytes_after": 1680,
+  "table_bytes_before": 1488,
+  "third_primary_and_backup_bytes_preserved": true,
+  "whole_model_before_and_after_sha256": "3b5a2331bf20c464db703daa0b0c0bf6556bf810fdfa4753141aaa21080e4649"
+}

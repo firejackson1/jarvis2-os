@@ -1,0 +1,25 @@
+{
+  "additional_bytes_needed": 310718464,
+  "device_contacted": false,
+  "format": 1,
+  "free_preserving_all_views_bytes": 908410880,
+  "metadata_written": false,
+  "minimum_stock_foundation_bytes": 1219129344,
+  "stock_fit_in_compact_rom_layout": {
+    "product": {
+      "rom_compact_budget_bytes": 111833088,
+      "stock_avb_resize_minimum_bytes": 540164096,
+      "stock_fits_compact_partition": false
+    },
+    "system": {
+      "rom_compact_budget_bytes": 448036864,
+      "stock_avb_resize_minimum_bytes": 481529856,
+      "stock_fits_compact_partition": false
+    },
+    "system_ext": {
+      "rom_compact_budget_bytes": 63164416,
+      "stock_avb_resize_minimum_bytes": 95784960,
+      "stock_fits_compact_partition": false
+    }
+  }
+}
