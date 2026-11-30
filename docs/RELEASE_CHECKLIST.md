@@ -110,6 +110,10 @@ apply independently.
   and add their source archives and the pinned Bionic headers to the
   private delivery. Verify the `libnl` replay from the staged Bionic archive.
   [VNDK libnl and libxml2 evidence](USERSPACE_NOTICES.md#reproducing-the-vndk-libnl-and-libxml2-libraries)
+- [x] Rebuild the VNDK libpng and libjpeg-turbo binaries outside their original
+  GNU build IDs. Repeat from fresh source extractions and stage the two projects,
+  the matching zlib headers and their licenses.
+  [Image codec replay](USERSPACE_NOTICES.md#reproducing-vndk-libpng-and-libjpeg-turbo)
 - [x] Trace the 11 VNDK libraries that use the snapshot's default license
   rule back to their source declarations and check their delivered Apache
   notice attachments. [VNDK module attribution](USERSPACE_NOTICES.md#vndk-modules-using-the-snapshot-default)

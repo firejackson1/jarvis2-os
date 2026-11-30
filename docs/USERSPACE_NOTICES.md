@@ -466,6 +466,32 @@ and a fresh extraction of the library sources matched all 167,184 bytes
 outside the GNU build ID in both the earlier replay and the r2 binary.
 The ROM and the other 18 previously staged payloads retain their hashes.
 
+### Reproducing VNDK libpng and libjpeg-turbo
+
+The archived ARM libraries match the original VNDK v34 CI import. All
+19 exported libpng headers and 39 libjpeg-turbo headers match their pinned
+Android 14 source trees. Both rebuilt ELFs match the archived ROM outside
+the 16-byte GNU build ID descriptor. Two fresh source extractions produced
+the same rebuilt files. [Source pins and readback](../manifests/148a63d-vndk-image-codec-sources.json)
+
+Use the retained ARMv7 system Soong compile, link and strip plan. Replay its
+current compiler and inputs first and compare the resulting system libraries
+with the retained system files. For the VNDK replays, follow the
+[libexif compiler and linker changes](#reproducing-the-vndk-libexif-library)
+with the 19 libpng and 67 libjpeg-turbo units from their respective response
+files. Keep the link inputs in their recorded order and map each extracted
+source tree to its original relative path. For libpng, also point
+`-Iexternal/zlib` at the pinned Android 14 zlib 1.2.13 headers. Using the
+newer headers changed the version string, data and executable bytes.
+[AOSP libpng source](https://android.googlesource.com/platform/external/libpng/+/eafc399bc0f7bce56744f7c57e26d93e34a39cd9),
+[AOSP libjpeg-turbo source](https://android.googlesource.com/platform/external/libjpeg-turbo/+/534cdf8a569733b8de6306a58da35506221511c4),
+[AOSP zlib source](https://android.googlesource.com/platform/external/zlib/+/c593f6b430ce6137abc4a056fc1483d60d0053a7)
+
+The source companion preserves all 963 tracked files and modes across the
+three projects, including the original license files. It is staged with
+the 50-file private trial delivery. The complete historical CI manifest
+and readback from the final release-signed build remain open.
+
 ### VNDK modules using the snapshot default
 
 The [module attribution receipt](../manifests/neutral-r2-vndk-default-license-sources.json)

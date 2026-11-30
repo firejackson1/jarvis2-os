@@ -1,0 +1,135 @@
+{
+  "archived_image_sources": {
+    "libjpeg-turbo": {
+      "git_tree": "49b39ee75287f7453cbe85bdc1b4d2fb0aa70e5a",
+      "license_sha256": {
+        "LICENSE.md": "7d8683a7f048e715e08b4cada8b7f0d9a6ab8afad88ed09c1143ef764ecbc0f2",
+        "README.ijg": "4b7b9f8c03bb8d60270dfd12684e70ab21e4abfd27e73905cd1a7c4cae6f5cdb"
+      },
+      "repository": "https://android.googlesource.com/platform/external/libjpeg-turbo",
+      "snapshot_headers_matched": 39,
+      "source_revision": "534cdf8a569733b8de6306a58da35506221511c4",
+      "tracked_files_verified": 315
+    },
+    "libpng": {
+      "git_tree": "68c45f923408e540b3e415fc671de3d73e3b2b24",
+      "license_sha256": {
+        "LICENSE": "dfe5a536b0e5a531f844fb9c101a3089aca60772a503893b8e15f9457e369960"
+      },
+      "repository": "https://android.googlesource.com/platform/external/libpng",
+      "snapshot_headers_matched": 19,
+      "source_revision": "eafc399bc0f7bce56744f7c57e26d93e34a39cd9",
+      "tracked_files_verified": 504
+    },
+    "zlib": {
+      "git_tree": "3b2f451c095dda0f9783e6ec0c7a3f502b4224be",
+      "license_sha256": {
+        "LICENSE": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c"
+      },
+      "repository": "https://android.googlesource.com/platform/external/zlib",
+      "snapshot_headers_matched": 0,
+      "source_revision": "c593f6b430ce6137abc4a056fc1483d60d0053a7",
+      "tracked_files_verified": 144
+    }
+  },
+  "clang": {
+    "build_id": 10087095,
+    "compiler_sha256": "6b0fedc031f936640c058fe19096b7c76ea0504fca1e2434999868d7fe0e968a",
+    "linker_sha256": "b72afef32ed53f4864ab453b4ee51fa5d1dea9e3af1e08a36077c03868f20bc8",
+    "revision": "clang-r487747c"
+  },
+  "delivery": {
+    "archive": {
+      "bytes": 4400119,
+      "file": "jarvis2-vndk-v34-image-codec-sources.tar.gz",
+      "role": "vndk-v34-image-codec-source-and-notices",
+      "sha256": "8e6d7ac7ccf2e8ce52d519eb4df65f8ab8d52ad5ac26a65ac2195ea85d089190"
+    },
+    "archive_system_ext_bindings": {
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip": {
+        "system_ext_image_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814"
+      },
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip": {
+        "system_ext_image_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135"
+      }
+    },
+    "downloads_verified": 50,
+    "older_receipt_rejected": true,
+    "parent_receipt_sha256": "23936a2cd8ffbd317148396b6fe77b04181184ca2312ea67a87ffdd689a4ffe3",
+    "receipt_sha256": "766e4778a97feea4a012f73a65465194359d89ff2ed7d3af4e9d0f500e45f62c",
+    "release_qualification_checked": false,
+    "unchanged_parent_assets": 47
+  },
+  "format": 1,
+  "hardware_contacted": false,
+  "libpng_zlib_header_version": "1.2.13",
+  "libraries": {
+    "libjpeg": {
+      "apex_member": "lib/libjpeg.so",
+      "bytes": 352612,
+      "fresh_source_extraction_replays_match": true,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_gnu_build_id": "88af0da1316d9761d3fc7df36689ffd5",
+      "historical_so_sha256": "05a242a77d58bf40896f188c507b5585378aaf8a0d1e0f76dbbfd4d98c718a68",
+      "matching_bytes_outside_descriptor": 352596,
+      "modern_soong_control_sha256": "3c655d35ed481c3fa203e65420bf8275b7e1b6e14de2428289030a3c2e818d2f",
+      "normalized_elf_sha256": "0f405b49afdd6a8f1357026be11e9aef102a9aec1c174e660f907f0784fcd51d",
+      "rebuilt_gnu_build_id": "aa12b671772bf7a3a19a24e8b0fbf7ac",
+      "rebuilt_so_sha256": "ed7354a9298ea8f5f04fa99b42ea7e1f27bd53bad885807246eb20bf0316c63a",
+      "soong_link_rsp_sha256": "df374ddd93a1431897650b0e0b99bb71f0484f6d8226084088be3b5df802e1c3",
+      "source_project": "libjpeg-turbo",
+      "translation_units": 67
+    },
+    "libpng": {
+      "apex_member": "lib/libpng.so",
+      "bytes": 171700,
+      "fresh_source_extraction_replays_match": true,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 380,
+      "historical_gnu_build_id": "f05b9e3d9a662276f2d1edbd2ac46d44",
+      "historical_so_sha256": "1227cd72839668d77688f56e3aaf253b34ded0dcfa5e69b3c95b0182e1291d49",
+      "matching_bytes_outside_descriptor": 171684,
+      "modern_soong_control_sha256": "71114394fd82a7a661245e17a526a1616709735fbf8d285ff0630f30a2ae8bac",
+      "normalized_elf_sha256": "1e44be0d52c5be9f57dea4361664b62163267fe80fa381bc2ae8b150af1031d5",
+      "rebuilt_gnu_build_id": "f5a83a77f417a8080ff6189bca112d7a",
+      "rebuilt_so_sha256": "c0f5f23795959d5b710c971a7e3210f4d9f3722a61c3660903ceaefe472bdf79",
+      "soong_link_rsp_sha256": "b415120be209f76573af95b13fb0fd2a7a9f83ed01cfdf4d0170ac8e6370e64f",
+      "source_project": "libpng",
+      "translation_units": 19
+    }
+  },
+  "modern_zlib_negative_control_sha256": "44aa39cbf41b47a04ac731bda0f3b1bf4239536e35449377d4382dff14c4366a",
+  "original_ci_manifest_recovered": false,
+  "original_snapshot_ci_build_id": 10185551,
+  "public_binaries_uploaded": false,
+  "release_signed_user_image_verified": false,
+  "scope": "ARM v34 VNDK image-codec source replays for the archived Jarvis2 candidate",
+  "snapshot_import_revision": "d9d6c32b19b2fc50fb952e8c44d8186a51f22a25",
+  "source_companion": {
+    "bytes": 4400119,
+    "file": "jarvis2-vndk-v34-image-codec-sources.tar.gz",
+    "files": 963,
+    "reproduced_twice": true,
+    "sha256": "8e6d7ac7ccf2e8ce52d519eb4df65f8ab8d52ad5ac26a65ac2195ea85d089190"
+  },
+  "source_privacy": {
+    "archive_sha256": "8e6d7ac7ccf2e8ce52d519eb4df65f8ab8d52ad5ac26a65ac2195ea85d089190",
+    "embedded_upstream_fixture_archives_verified": 19,
+    "entries": 963,
+    "nested_fixture_counts": {
+      "declared_size_mismatch_fixture_members": 3,
+      "decoded": 185,
+      "members": 217,
+      "restricted_fixture_members": 15
+    },
+    "pinned_upstream_address_fixture": true,
+    "source_scan_sha256": "3754634092eb2daf26b28b99b78aafebe74185abf6a88f941718d069932dde29",
+    "top_level_without_binary_only_reviewed": 18,
+    "unreviewed_matches": 0
+  },
+  "source_provenance_sha256": "c394bb13776cbce8f2e8f55e72504cfddc4358b51e0e45945a13759205d6d24c",
+  "vndk_apex_sha256": "26d8daa284b4eb457ab8c067b1ca417814a9aa2cf593a03624dbd618f0083ebe"
+}

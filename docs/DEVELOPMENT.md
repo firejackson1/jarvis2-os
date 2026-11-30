@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — VNDK image codec source replay
+
+- Matched 58 exported headers and rebuilt both ARM VNDK codecs with the
+  historical compiler and link layout. Libpng required the original zlib
+  1.2.13 headers. A second extraction reproduced both outputs, which
+  match the archived libraries outside their GNU build IDs.
+- Verified the three source trees and their licenses, reproduced their
+  combined archive, and read back all 50 staged private delivery files.
+  [Codec source and delivery receipt](../manifests/148a63d-vndk-image-codec-sources.json)
+
 ## 2026-11-30 — Exact format 4 install and rollback
 
 - Rechecked the patched LCARS and Vendor package against the archived slot A
