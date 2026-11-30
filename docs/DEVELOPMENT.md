@@ -1,5 +1,14 @@
 # Development ledger
 
+## 2026-11-30 — completed native APEX and notice readback
+
+- Rehashed the complete native `userdebug` archive before and after
+  extraction. All three userspace images and 21 tracked feature files
+  matched. Cross-checked every archive and installed APEX member, the 120
+  extracted ARM libraries in the VNDK APEX, and the seven notice companion
+  files. Production image and signature verification remain pending.
+  [Native image receipt](../manifests/148a63d-corrected-native-apex-notice-readback.json)
+
 ## 2026-11-30 — native corrected archive reproduction
 
 - The source replay with the pinned date and both ProtoLog IDs completed

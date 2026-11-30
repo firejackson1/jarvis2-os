@@ -1,0 +1,48 @@
+{
+  "archive_and_installed_apexes_verified": 31,
+  "bufferqueue_helper": {
+    "bytes": 210388,
+    "sha256": "96a5ccc2e1a3856437df445963769c6537f03fb67c5135f1679d3d903ffa5a85"
+  },
+  "build_variant": "userdebug",
+  "debugfs_tool_sha256": "deb37b9515718738f369dfe0546a50a74fdd7d5837046adac272ef6a3381ccee",
+  "erofs_tool_sha256": "843f772efacd981222f393a98a6488ed6699f70307748f52daa572dad51450d2",
+  "format": 1,
+  "hardware_contacted": false,
+  "historical_exact_vndk_source_manifest_recovered": false,
+  "images": {
+    "product.img": {
+      "bytes": 109912064,
+      "sha256": "83c626efcf16ce693ab723c4bdb0a348149a58d76104509a5eedaea5b2a6c049"
+    },
+    "system.img": {
+      "bytes": 440680448,
+      "sha256": "d49dd774a7d92501dfcc4503e00fd31fbac2739df34906d0aa8b2fe3eb6bb2ba"
+    },
+    "system_ext.img": {
+      "bytes": 61980672,
+      "sha256": "ceeaa2cb5a488eba65f8aecb650abb7b8157d723a8552c9e6092a9b25db6ab00"
+    }
+  },
+  "native_unsigned_target_files": {
+    "bytes": 1219565240,
+    "sha256": "686e91f94774c718beecd2d1f539e91db3e0d4dce43b0a33a3d35c3401866752"
+  },
+  "notice_companion": {
+    "bytes": 1527917,
+    "sha256": "29924be5e85c28e4cf85f0f2b93958edef5417bc65513165b27831ce993c0210"
+  },
+  "notice_members_verified": 7,
+  "production_user_image_verified": false,
+  "release_signed_image_verified": false,
+  "tracked_feature_paths_verified": 21,
+  "vndk_apex": {
+    "bytes": 17641472,
+    "sha256": "60ccfc88c231f81fc3bd4b89eabfe0b86b76d8644bef496252a1b8c8b7007b7f"
+  },
+  "vndk_arm_libraries_verified": 120,
+  "vndk_payload": {
+    "bytes": 17526784,
+    "sha256": "80af368d1fd259a29bd1ef6675d80ff2f5a652b523aba1e36cf0150c62f61846"
+  }
+}

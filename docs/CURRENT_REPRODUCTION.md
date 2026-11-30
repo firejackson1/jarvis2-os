@@ -477,6 +477,10 @@ archive. The expected hash comes from packaging the archived staging tree.
 The native corrected `userdebug` build from the independent checkpoint
 produced the same 1,219,565,240-byte archive and matched all 6,131 members.
 Image readback matched 21 tracked feature files and three build properties.
+All 31 staged and installed APEX packages match their pinned inventory.
+The VNDK APEX contains the expected 120 ARM libraries, and all seven
+supplemental notice files match their pins. [Native APEX and notice receipt](../manifests/148a63d-corrected-native-apex-notice-readback.json)
+
 The full `user` build, release signing and hardware tests remain open.
 [Projection evidence](../manifests/148a63d-independent-successor-readback.json) ·
 [Native archive evidence](../manifests/148a63d-corrected-native-reproduction.json)

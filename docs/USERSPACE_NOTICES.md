@@ -397,8 +397,13 @@ their two different SystemExt images is byte-identical. Its ext4 payload
 contains the same 120 ARM libraries recorded in the source inventory,
 including BufferQueue. All seven supplemental packet members matched,
 including the verbatim framework notice and the BufferQueue source record.
-Repeat the image readback on the final signed candidate.
 [APEX and notice readback](../manifests/148a63d-independent-apex-notice-readback.json)
+
+The completed native `userdebug` build matches all 31 staged and installed
+APEX hashes. Extracting its VNDK payload matched all 120 ARM libraries, and
+all seven supplemental notice files matched their pins. Repeat the checks
+on the production and signed images. The historical VNDK source revisions
+remain open. [Native APEX and notice receipt](../manifests/148a63d-corrected-native-apex-notice-readback.json)
 
 Source rules are available in the pinned Android trees.
 [Media BufferQueue recipe](https://android.googlesource.com/platform/frameworks/av/+/402dbe885fd58af75e4c1d7e790fbf4bb22f29f9/media/module/bqhelper/Android.bp) ·
