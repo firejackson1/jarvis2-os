@@ -1,5 +1,17 @@
 # Development ledger
 
+## 2026-11-30 — native corrected archive reproduction
+
+- The source replay with the pinned date and both ProtoLog IDs completed
+  using the independent output checkpoint. Its 6,131-member unsigned
+  `userdebug` archive matches the predicted public-manifest ZIP byte for
+  byte. Only the public manifest and Product image differ from the earlier
+  producing archive.
+- The native TV SystemUI APK, DEX and shrunk resources matched. Readback
+  confirmed all 24 previously varying ART outputs in the new overlay and
+  21 tracked features and three build properties in the packaged images.
+  [Native reproduction evidence](../manifests/148a63d-corrected-native-reproduction.json)
+
 ## 2026-11-30 — JVM temporary directory in the isolated build
 
 - The full source replay reached Java compilation and matched both

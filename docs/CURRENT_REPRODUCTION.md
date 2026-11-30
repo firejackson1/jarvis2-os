@@ -5,7 +5,9 @@ Use device source `148a63dfe989245d725b7a56e660e35faa5c9998` for the
 tree from `cb9334e` and regenerated the three userspace partitions. The recipe
 below starts with fresh output and uses locally supplied signing keys. An
 independent build and archive comparison have completed for the original
-nine patches. The integrated date and ProtoLog replay remains open.
+nine patches. The subsequent source replay with the date and ProtoLog pins
+matched the expected public-manifest archive byte for byte.
+[Native reproduction evidence](../manifests/148a63d-corrected-native-reproduction.json)
 
 The older [neutral r2 receipt](../manifests/current-neutral-artwork.json)
 covers `cb9334e`, whose product and system_ext identities were stale. The
@@ -186,7 +188,8 @@ patch preserved both labels and the AAPT input. The full native
 `lineage_jarvis2` product configuration also matched the producing labels and
 generated Soong AAPT value. A second explicit pin with a time suffix
 retained the time in both labels and emitted the date alone in the Soong
-input. The corrected ROM archive comparison remains pending.
+input. The corrected source replay matched the recorded AAPT input and all
+three packaged build-property files.
 [Version date evidence](../manifests/148a63d-lineage-version-date.json)
 
 ## Match the producing ProtoLog class names
@@ -218,8 +221,9 @@ Running the actual generator twice per rule with the original sources and
 group JARs matched each complete source JAR byte for byte. The unpatched
 tool rejected the new option. The patched tool rejected negative,
 out-of-range and nonnumeric IDs, and rejected the option with `read-log`.
-The isolated SystemUI R8 replay also reproduced the DEX and shrunken
-resources. The full target-files comparison remains pending.
+The corrected source replay reproduced both complete source JARs and the TV
+SystemUI APK, DEX and shrunken resources.
+[Native reproduction evidence](../manifests/148a63d-corrected-native-reproduction.json)
 
 ## Build, sign, and package
 
@@ -376,8 +380,8 @@ The matching `services.jar.prof` files differ in the three DEX ZIP checksums.
 Updating those 12 bytes from the producing JAR reproduced the entire
 88,329-byte ART profile. The descriptor, class and method sections match.
 Corrupted DEX bindings and method data were rejected. These tests explain
-differences between archived artifacts. The source rebuild still needs to
-reproduce the full target-files archive.
+differences between archived artifacts. All 24 corrected ART outputs later
+matched the producing hashes in the native build.
 
 The exact System, SystemExt and Product images contain 6,027 compared
 paths. Of those, 31 regular files differ, which matches the three
@@ -425,8 +429,8 @@ matched the producing program JAR. The replay used the producing build's
 R8 tool, auxiliary JARs and arguments. It reproduced the producing
 `classes.dex` and the shrunken resource APK, whose SHA-256 is
 `70945c3f433ce43e7c4ebf2a834f5652689eba4eee41b0b4a466b111c8ae6c0d`.
-This check covers the R8 action. The queued ROM replay will build from
-both source pins and run the full archive comparison.
+The corrected source build with both pins reproduced those outputs and the
+full TV SystemUI APK.
 
 The build-date pin does not control this value. Apply
 [the ProtoLog patch](#match-the-producing-protolog-class-names) for the
@@ -470,8 +474,12 @@ the matching Product image produced an expected archive with SHA-256
 `686e91f94774c718beecd2d1f539e91db3e0d4dce43b0a33a3d35c3401866752`.
 All other 6,129 payloads and all checked ZIP metadata match the producing
 archive. The expected hash comes from packaging the archived staging tree.
-The build from the corrected source still needs to match it.
-[Projection evidence](../manifests/148a63d-independent-successor-readback.json)
+The native corrected `userdebug` build from the independent checkpoint
+produced the same 1,219,565,240-byte archive and matched all 6,131 members.
+Image readback matched 21 tracked feature files and three build properties.
+The full `user` build, release signing and hardware tests remain open.
+[Projection evidence](../manifests/148a63d-independent-successor-readback.json) ·
+[Native archive evidence](../manifests/148a63d-corrected-native-reproduction.json)
 
 Use the `rebuilt`, `REBUILT_SHA256` and `release_source` values above.
 The public-manifest group digests let you check the rebuilt archive

@@ -178,9 +178,14 @@ publication by this policy decision alone.
 - [x] Pin the two release ProtoLog class identifiers. Reproduce both
   generated source JARs twice. Reproduce the SystemUI DEX and shrunken
   resources in the isolated R8 action. [ProtoLog replay](CURRENT_REPRODUCTION.md#match-the-producing-protolog-class-names)
-- [ ] Rebuild with the producing LineageOS date and confirm the actual
+- [x] Rebuild with the producing LineageOS date and confirm the actual
   archive carries the pinned labels and version-code input. Verify both
   ProtoLog outputs and the final SystemUI DEX in the same replay.
+  [Native reproduction evidence](../manifests/148a63d-corrected-native-reproduction.json)
+- [x] Match the corrected native `userdebug` target-files ZIP to the pinned
+  public-manifest archive across all 6,131 members and at the container
+  level. Recheck all 21 tracked feature files in the packaged images.
+  [Archive reproduction](CURRENT_REPRODUCTION.md#compare-with-published-archive-group-digests)
 - [x] Publish verified group digests so builders can diagnose mismatches
   without the private producing target-files ZIP.
   [Archive group digests](CURRENT_REPRODUCTION.md#compare-with-published-archive-group-digests)

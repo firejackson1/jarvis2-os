@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "scope": "Unsigned target-files replay from the independent source-build checkpoint with the producing date and ProtoLog pins",
+  "product_source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "build_variant": "userdebug",
+  "build_number": "jarvis2.148a63dfe989",
+  "build_epoch_utc": 1795601128,
+  "lineage_build_date": "20261128",
+  "aapt_version_code_input": "20261128",
+  "protolog_source_jars": {
+    "wm_shell_protolog.srcjar": "d751baa7704c508b462bf1c855e625f59ec076d08cbf7666c7e4623776a38e4b",
+    "services.core.protolog.srcjar": "ef504160c1a8a8dd7f6bda2b0375b7c0969776e6d97f27af1334eb5349a663c5"
+  },
+  "native_archive": {
+    "bytes": 1219565240,
+    "sha256": "686e91f94774c718beecd2d1f539e91db3e0d4dce43b0a33a3d35c3401866752",
+    "members": 6131,
+    "exact_public_manifest_projection_match": true,
+    "changed_groups": []
+  },
+  "historical_archive_sha256": "91e36e17cf57c301b136dfd5497eb535613cbbdbfa3f6befb1a258f7d984c8ed",
+  "historical_archive_changed_members": [
+    "IMAGES/product.img",
+    "PRODUCT/etc/build-manifest.xml"
+  ],
+  "historical_archive_metadata_changes": [],
+  "image_readback": {
+    "sha256": "98d7971b68f5181adc78f76ebcbf1aa56e068299513b02f048e7ab770916ad68",
+    "matched_feature_files": 21,
+    "matched_property_files": 3,
+    "errors": 0,
+    "partitions": {
+      "system.img": "d49dd774a7d92501dfcc4503e00fd31fbac2739df34906d0aa8b2fe3eb6bb2ba",
+      "system_ext.img": "ceeaa2cb5a488eba65f8aecb650abb7b8157d723a8552c9e6092a9b25db6ab00",
+      "product.img": "83c626efcf16ce693ab723c4bdb0a348149a58d76104509a5eedaea5b2a6c049"
+    }
+  },
+  "tv_systemui_apk_sha256": "b936f3dfdb28878b0c476e8d0af5a842b4ef1a292b0a0177dfbcec637d607bd6",
+  "tv_systemui_dex_sha256": "f1c7789b30f636780a17faf2d50e519987f5da9a24fc7f07177d16f428169893",
+  "previously_varying_art_files_matched": 24,
+  "comparison_receipt_sha256": "df5f798e172c860a64691f5225a1c5718a803acb2bd0e5b31b5951b88edfa253",
+  "historical_comparison_receipt_sha256": "b1dc1c30569460b68d514b9778883c16bd0dcbf56389086ea57eecd0ed3c39ac",
+  "release_signing_performed": false,
+  "hardware_contacted": false
+}

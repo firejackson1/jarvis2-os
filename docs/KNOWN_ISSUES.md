@@ -7,12 +7,13 @@ distribution checks are pending.
 
 The earlier r2 build retained stale build properties in `system_ext` and
 `product`. The producing `148a63d` build verified the new identity in all three
-userspace partitions. An independent clean compile and comparison are still
-pending for the corrected date and ProtoLog inputs. The earlier independent
-nine-patch build matched all 31 unsigned APEX packages and all 120 VNDK
-libraries to the earlier source inventory. This page supersedes the validation
-page embedded in the staged ZIP, which remains pinned to its historical
-packaging inputs.
+userspace partitions. The corrected date and ProtoLog replay from the
+independent build matched the expected unsigned `userdebug` archive byte for
+byte. The full `user` build and signed hardware candidate remain open. The
+earlier independent nine-patch build matched all 31 unsigned APEX packages
+and all 120 VNDK libraries to the earlier source inventory. This page
+supersedes the validation page embedded in the staged ZIP, which keeps its
+historical packaging inputs.
 [Current build and hashes](CURRENT_REPRODUCTION.md)
 
 ## Hardware validation matrix
