@@ -1,0 +1,98 @@
+{
+  "binary_released": false,
+  "device_contacted": false,
+  "existing_content_and_metadata_verified": true,
+  "existing_nodes_compared": {
+    "product": 198,
+    "system": 2597,
+    "system_ext": 3235
+  },
+  "format": 1,
+  "google_apk_signatures_verified": 16,
+  "google_files_verified": 27,
+  "hardware_root_trust_verified": false,
+  "installation_authorized": false,
+  "operator_source_revision": "5e0b8fa766f2c6aa056bf3359b3f8cfc3b1e23ee",
+  "private_zip": {
+    "bytes": 765170839,
+    "sha256": "59481f2c8be518e1f549b5c7a4b56274914a2908c869f2e83dbd4821b6cc41df"
+  },
+  "private_zip_entries": 9,
+  "private_zip_manifest_sha256": "a92986828517dbd91e06c230c33f2ac8cdabcbcbd78a87e3122399311efb5009",
+  "production_signing_keys_used": false,
+  "recovery_source_revision": "a7e6e8cea212220eb3282c3ae245485f6347ec6d",
+  "redistribution_permission_inferred": false,
+  "repeated_output_images_identical": true,
+  "scope": "Private local optional GApps composition against the audited format 4 LCARS rehearsal",
+  "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "stock_image_substitutions_refused": [
+    "vendor",
+    "vendor_boot"
+  ],
+  "verified_inputs_outputs": {
+    "archived_signed_target_files": {
+      "bytes": 1178797536,
+      "sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44"
+    },
+    "baseline_preflight_receipt_sha256": "eb20e3f7f47baf53484dd653a978b660d3cc7c12107d03eb2d059b7cb2301edc",
+    "baseline_rehearsal": {
+      "bytes": 547468687,
+      "sha256": "3ff493b7655e4bddc7588d196f892cbea61bc8be6236fad6d7367daddc988309"
+    },
+    "composition_profile_sha256": "e59b22757f1ce8221532a2045253010cae9e040d41089664068f3dd5885cb871",
+    "files": {
+      "product.img": {
+        "bytes": 541949952,
+        "sha256": "b7db69aa7b4919c337773ab38a89a92a30b7d5c9e96d2e5ca0b8056299290553"
+      },
+      "system.img": {
+        "bytes": 483131392,
+        "sha256": "86d06125ee83a080ee580acb681e5ab2aca30b25f02842cc16fbc05ec39bef53"
+      },
+      "system_ext.img": {
+        "bytes": 96161792,
+        "sha256": "39aac8fbd5d097d74219649f51c9c599b404d776318b27a966f9d9b3df682441"
+      },
+      "vbmeta.img": {
+        "bytes": 2097152,
+        "sha256": "137918de84499a829c5a61d8d7fa1227015ac419af70c75d4fae86a8aada15bc"
+      },
+      "vbmeta_system.img": {
+        "bytes": 2097152,
+        "sha256": "2e8e50a5fec0305ce89842a8a2d1f18289eeeb634b2b2a11b4c5bc85f1a55952"
+      }
+    },
+    "gapps_recipe_sha256": "73b4e1e464bc4cf3cb63a65ad84e09790dfcef0765f24c9b7c11ec59a6b179b4",
+    "local_image_references": {
+      "images/vendor.img": {
+        "bytes": 81158144,
+        "sha256": "d81e6dc336458a8222ebf994b94d74477342c330dd0eed1f1c5a372c17990c83"
+      },
+      "transition-images/init_boot.img": {
+        "bytes": 8388608,
+        "sha256": "2bda4f31dd2fae6afef022e845c3e0ac0ac99a0dbccba78a00735b1a3986bf30"
+      },
+      "transition-images/vendor_boot.img": {
+        "bytes": 67108864,
+        "sha256": "cba3c4d61ce21418ff5f6c0962927a5f574d3b8a8b95c4678ecab5e18733dc5b"
+      }
+    },
+    "output_root_sha256": "843d63362ad14af5dcb01a927b0bf59d2b2d76426e62d1d649eb99c3eb0a8d32",
+    "output_system_key_sha256": "0d69f359eaf5255a2d95dc2276680859c6bcad52581efd99b2815202f5250719",
+    "verified_avb_image_bindings": [
+      "boot",
+      "dtbo",
+      "init_boot",
+      "odm",
+      "odm_dlkm",
+      "oem",
+      "product",
+      "system",
+      "system_dlkm",
+      "system_ext",
+      "vendor",
+      "vendor_boot",
+      "vendor_dlkm"
+    ]
+  }
+}

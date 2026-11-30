@@ -166,6 +166,27 @@ All five output images matched. Independent checks verified the 27 additions,
 and 13 AVB bindings including LCARS. The nine-entry private rehearsal ZIP has
 SHA-256 `d4e5cf6cd212902114b38cc3f930f7486f7902257736d8de6833f50f3304b769`.
 
+### Format 4 with local Vendor and Recovery
+
+For a format 4 baseline, use the outputs of the
+[offline recipient preflight](CANDIDATE_INSTALLATION.md#prepare-a-vendor-policy-archive-offline).
+Use its five packaged images for the composition profile and base images.
+Supply the prepared `vendor.img`, `init_boot.img` and `vendor_boot.img` in
+the reference directory alongside the unchanged stock AVB references.
+Check the three prepared reference hashes against the recipient receipt
+before composing.
+
+Two runs on the [exact format 4 rehearsal](../manifests/148a63d-format4-content-boundary.json)
+produced matching hashes for all five images. Both preserved existing content
+and metadata and verified 27 additions and 16 APK signatures. An independent
+AVB check verified all 13 image bindings. Substituting stock Vendor or stock
+Recovery failed verification. The private nine-member ZIP includes the five
+composed images, the disposable public keys, manifest and readme.
+[Private rehearsal receipt](../manifests/148a63d-format4-local-gapps.json)
+
+The rehearsal uses a temporary AVB root. Live installation, fresh Google
+setup, and hardware acceptance of the composed images remain open.
+
 ## Native rehearsal scope
 
 The reviewed composer completed two bounded Linux rehearsals using the pinned

@@ -3797,3 +3797,12 @@ without private scripts, server access or an AI operator.
 - Checked the archived bytes against the known stock image and GApps
   inputs. The membership and digest checks refused extra Vendor and renamed
   Vendor and GApps fixtures. [Readback](../manifests/148a63d-format4-content-boundary.json)
+
+## 2026-11-30 — optional Google apps on format 4
+
+- Recreated the five composed images twice from the exact patched LCARS and
+  local Vendor rehearsal. Rechecked existing contents and metadata, the 16
+  APK signatures, and all 13 AVB bindings.
+- Rejected independent stock Vendor and stock Recovery substitutions and
+  read back every member of the private local ZIP. The run used disposable
+  AVB keys. [Evidence](../manifests/148a63d-format4-local-gapps.json)
