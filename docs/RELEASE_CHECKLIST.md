@@ -589,6 +589,10 @@ publication by this policy decision alone.
   Verify its saved slot A backup and repeat the eight-image Vendor preflight
   from the extracted bundle on Debian 12.
   [Operator backup replay](../manifests/148a63d-operator-backup-replay.json)
+- [x] Verify all 47 files in the private trial staging set with the new
+  APEX source and notice companions. Bind both ROMs to the audited System
+  payload and rebuild from the reviewed Marisa archive.
+  [Private APEX source delivery](CANDIDATE_PACKAGING.md#private-trial-delivery-with-apex-source-and-notices)
 - [ ] Review final hosted release contents for personal data and keys.
 - [ ] Publish the developer preview under the owner’s existing release authorization after the required installation/recovery, rights and final-artifact gates pass.
 - [ ] Require repeatable installation/recovery and resolved critical stability issues before calling it stable.

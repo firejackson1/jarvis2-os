@@ -1,0 +1,56 @@
+{
+  "archive_members_checked": 417,
+  "files": {
+    "jarvis2-148a63d-embedded-apk-notices.tar.gz": {
+      "internal_symlinks": {},
+      "regular_files": 4,
+      "upstream_example_matches": []
+    },
+    "jarvis2-148a63d-ethtool-source.tar.gz": {
+      "internal_symlinks": {},
+      "regular_files": 193,
+      "upstream_example_matches": [
+        {
+          "category": "private-address",
+          "path": "libmnl/examples/rtnl/rtnl-addr-add.c",
+          "sha256": "4ab521ce8655a7b4adc6dac0584141ba0994226f3bb80a06232ec870142c2e84",
+          "source_git_blob": "f9a69dc44e5fe4136a788da0200880af9d86a5bf"
+        },
+        {
+          "category": "private-address",
+          "path": "libmnl/examples/rtnl/rtnl-route-add.c",
+          "sha256": "e8f9eb4f570dc2a740802b2604c544dc9e7b0bf11e40ebd00e108260714425a7",
+          "source_git_blob": "97578cd12537fb3aae8cc2d6801991a6d4c7741a"
+        },
+        {
+          "category": "device-address",
+          "path": "test-cmdline.c",
+          "sha256": "063e3cafd77bf4ad78d95af7c60de375a80eadb8d4ff15858c0dfe23cda2b21f",
+          "source_git_blob": "cb803ed1a93dd2a663d7305d434382c37cade01e"
+        }
+      ]
+    },
+    "jarvis2-148a63d-libflac-source.tar.gz": {
+      "internal_symlinks": {},
+      "regular_files": 53,
+      "upstream_example_matches": []
+    },
+    "jarvis2-148a63d-libfuse-source.tar.gz": {
+      "internal_symlinks": {
+        "libfuse-d2280b483662/NOTICE": "LGPL2.txt"
+      },
+      "regular_files": 42,
+      "upstream_example_matches": []
+    },
+    "jarvis2-148a63d-marisa-trie-reviewed-source.tar.gz": {
+      "internal_symlinks": {
+        "marisa-trie-c90fe3d1e4f6/LICENSE": "COPYING.md"
+      },
+      "regular_files": 123,
+      "upstream_example_matches": []
+    }
+  },
+  "format": 1,
+  "source_scanner_sha256": "454fe145ae3a34572cca9e1ef2cfd84a066c30f169d644a952753893ff5223d8",
+  "unreviewed_matches": 0
+}

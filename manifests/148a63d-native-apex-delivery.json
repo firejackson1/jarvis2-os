@@ -1,0 +1,76 @@
+{
+  "added_assets": [
+    {
+      "bytes": 182979,
+      "file": "jarvis2-148a63d-libflac-source.tar.gz",
+      "role": "flac-source-build-inputs-and-notices",
+      "sha256": "4b8f5feaa7b3842ed9c4bf6993f58ee352709c1a131be97e47f363a87d7ea1e4"
+    },
+    {
+      "bytes": 398835,
+      "file": "jarvis2-148a63d-ethtool-source.tar.gz",
+      "role": "ethtool-and-libmnl-source-and-notices",
+      "sha256": "8e7bb00a12600b1dd26826b26b75e78b07b5d7f9c3090a61bae4ae6edcbc6a66"
+    },
+    {
+      "bytes": 137713,
+      "file": "jarvis2-148a63d-libfuse-source.tar.gz",
+      "role": "libfuse-source-and-notices",
+      "sha256": "551466d781aada0f23264f26f319d06fbf85fa259176b528087d729acba2fb33"
+    },
+    {
+      "bytes": 11094,
+      "file": "jarvis2-148a63d-embedded-apk-notices.tar.gz",
+      "role": "apex-apk-native-library-notice-supplement",
+      "sha256": "2b9566426bcc78d3c4b5882d3e8c752545bd60e16a0021ab5daa385af533ce80"
+    },
+    {
+      "bytes": 161478,
+      "file": "jarvis2-148a63d-marisa-trie-reviewed-source.tar.gz",
+      "role": "marisa-trie-source-and-notices",
+      "sha256": "abc83b98f23e5ff83d569a685425c473a5ce3aefb126b584002202c3399f1749"
+    }
+  ],
+  "device_contacted": false,
+  "download_files_verified": 47,
+  "download_verification_sha256": "300321dbd3b32514bce74d4afb3f4f579dec3c4c68ad432193800deda8d3a096",
+  "earlier_receipt_pin_refused": true,
+  "existing_saved_fit_sha256": "c02e61ad9c5a6e1c1c9d93261ab965b92439702b841e2a2884bff38004672d56",
+  "format": 1,
+  "marisa_package_omission": {
+    "path": "vs2008/vs2008.suo",
+    "required_by_android_build": false,
+    "upstream_git_blob": "8fb4b3f4e303beb79c5154aecdb966302e1c5fc4"
+  },
+  "marisa_readback_after_omission": {
+    "build_replay_sha256": "666bf9b751a1077d55cf0d9fba6de0709517afb02d5d7bea53f817f51cba9623",
+    "compiled_static_archive_sha256": "8fd521f1f3c965d99973e9801e470ce10d57a7b9d9c91ebee52ff3c9f8cf7f7b",
+    "fresh_archive_extraction_verified": true,
+    "rebuilt_objects_byte_identical": 9
+  },
+  "parent_receipt_sha256": "e97bd37971ef50926027d3a19300c0a30fca54c35c89c75cc0774531b6e0361c",
+  "prepared_trial_images_rehashed": 7,
+  "private_offline_staging_only": true,
+  "production_release_verified": false,
+  "receipt_sha256": "fa9e2ce84f8dfb251ee2268421ee5d318c4f668199956903841c0dd6f495d2f4",
+  "rom_system_bindings": {
+    "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip": {
+      "complete_system_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+      "raw_system_bytes": 440803328,
+      "raw_system_sha256": "6e965afab453be72c004052a216e6861b7bff123a74dbb6cf0a91ee0de60a722",
+      "rom_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814"
+    },
+    "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip": {
+      "complete_system_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+      "raw_system_bytes": 440803328,
+      "raw_system_sha256": "6e965afab453be72c004052a216e6861b7bff123a74dbb6cf0a91ee0de60a722",
+      "rom_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135"
+    }
+  },
+  "source_archive_members_reviewed": 417,
+  "source_evidence_revision": "58b77f8badd619e7bc8c0ce55dad259cab0e4d4c",
+  "source_privacy_review_sha256": "81e9ffaa773bade08187ce70d00ef5a341bbb21061817050b597216b673e58a4",
+  "superseded_staging_receipt_sha256": "e4f7833474cd035558b90b501d059bfe5ea1a99fdb2b8641a29cb5a5802207d4",
+  "three_pinned_upstream_examples_verified": true,
+  "unchanged_inherited_assets": 40
+}

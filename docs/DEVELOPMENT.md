@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — private APEX source and notice staging
+
+- Added the four verified source archives and APK notice supplement
+  to the previous private trial staging set. Verified all 47 files,
+  both exact System image members and the seven saved offline fit
+  files. Reviewed 417 new companion entries and traced three source
+  filter matches to pinned upstream examples. Rebuilt Marisa from
+  a fresh source archive after omitting its upstream IDE state file.
+  [Private staging receipt](../manifests/148a63d-native-apex-delivery.json)
+
 ## 2026-11-30 — native libraries in APEX APKs
 
 - Read three ARM32 libraries from the signed MediaProvider and ExtServices

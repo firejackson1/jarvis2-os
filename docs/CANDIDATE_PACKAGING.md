@@ -334,6 +334,31 @@ The added archive contains the ten pinned GKI core and build-source projects
 and verified kernel configuration. The pinned toolchain downloads are separate.
 [Recreate the source companion](KERNEL_SOURCE_PROVENANCE.md#recreate-the-core-source-companion)
 
+### Private trial delivery with APEX source and notices
+
+The 47-file staging set retains the 40 payloads from the kernel-source
+set and adds four reviewed source archives and the embedded APK notice
+supplement. The two staged ROM ZIPs carry the exact System image used
+for the library audit. Both the raw EROFS prefix and the complete image
+with its AVB footer matched. The seven files in the saved offline trial
+fit also rehashed to their recorded digests.
+[Delivery receipt](../manifests/148a63d-native-apex-delivery.json)
+
+Use receipt SHA-256
+`fa9e2ce84f8dfb251ee2268421ee5d318c4f668199956903841c0dd6f495d2f4`
+with the existing `9000664` operator's download verification command.
+The four source archives and the notice supplement passed a member
+review covering 417 entries and three pinned upstream example matches.
+This is an offline staging set for the earlier trial.
+[Archive privacy receipt](../manifests/148a63d-native-apex-companion-privacy.json)
+
+The reviewed Marisa archive omits the upstream `vs2008/vs2008.suo`
+IDE state file. Its fresh extraction reproduced all nine objects and
+the pinned static archive. Use the source archive command with the
+recorded prefix and add `-- . ':(exclude)vs2008/vs2008.suo'` after the
+Marisa commit to reproduce this delivery variant.
+[Source and notice recipes](USERSPACE_NOTICES.md#libfuse-and-marisa-inside-apex-apks)
+
 ### Build the refreshed operator source companion
 
 The [operator source receipt](../manifests/148a63d-operator-source-replay.json)
