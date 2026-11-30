@@ -1,0 +1,371 @@
+{
+  "all_match_outside_gnu_build_id": true,
+  "all_modern_shrink_wrap_overrides_removed": true,
+  "archived_apex_readback_sha256": "41de30e8e81d42d1725873fd7a42abf566b67df251431f70f730e86cef4d6e93",
+  "archived_vndk_apex_sha256": "26d8daa284b4eb457ab8c067b1ca417814a9aa2cf593a03624dbd618f0083ebe",
+  "binder_vendor_variant_compile_flags": [
+    "-D__ANDROID_VENDOR__",
+    "-D__ANDROID_VNDK__"
+  ],
+  "clang_version": "Android clang-r487747c (17.0.2)",
+  "delivery": {
+    "archive": {
+      "bytes": 167196,
+      "file": "jarvis2-vndk-v34-aidl-sources.tar.gz",
+      "role": "vndk-v34-aidl-frozen-source-generated-snapshot-and-notices",
+      "sha256": "11a797781f3c08bf6a4d72125fb9bef29202bc9d102ffb4e2160f06743cbc1dc"
+    },
+    "archived_roms": {
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip": {
+        "system_ext_image_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814"
+      },
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip": {
+        "system_ext_image_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135"
+      }
+    },
+    "files_verified": 51,
+    "inherited_payloads_unchanged": 48,
+    "previous_receipt_sha256": "766e4778a97feea4a012f73a65465194359d89ff2ed7d3af4e9d0f500e45f62c",
+    "prior_receipt_refused": true,
+    "public_binaries_uploaded": false,
+    "receipt_sha256": "6b78742a7b71475f9bc4d83b05efb6bf0381fbea5449c37b5e295c69c12001c4",
+    "release_qualification_checked": false
+  },
+  "device_contacted": false,
+  "final_release_image_verified": false,
+  "format": 1,
+  "full_aidl_codegen_rebuilt": false,
+  "generated_headers": 357,
+  "historic_binder_headers_revision": "bfcf75076e562945bae131a4929f29a90d0d2481",
+  "libraries": {
+    "android.frameworks.cameraservice.common-V1-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 6,
+      "generated_header_files": 18,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "2f140ed39fd9accfb1812dc83d1617a8",
+      "historical_bytes": 9348,
+      "historical_sha256": "891cc2aa6b88022e52df2fab825804b4fbfd8d6f28321c83bb54372a9d4b8a98",
+      "interface_frozen_hash": "4866f510363316b02a311bd8fa256f1fd073bc1d",
+      "matched_bytes_outside_descriptor": 9332,
+      "normalized_elf_sha256": "55b93d1a319b64d88b824f3866ad318270e75ced11f685e158e2b1f10e793b6a",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": false,
+      "rebuilt_build_id": "dd0b713f8fccbed5af2303d9287ddd77",
+      "rebuilt_sha256": "ca20efa28f27ae94df7e2aa873e153aae80d1cbfc776149e1facd04f2278d0df",
+      "retained_disabled_shrink_wrap_reproduced": true,
+      "soong_response_sha256": "a38e8b5e581b20e2e61e036b6b89fcee728c1f3c6505cf6415d4231225fdf6f7"
+    },
+    "android.frameworks.cameraservice.device-V1-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 15,
+      "generated_header_files": 45,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "5c5557b2b436ee52fe977facfefac39a",
+      "historical_bytes": 68668,
+      "historical_sha256": "841e4a8cb769c23098cfe418b8e47ce940b95134d16bdb33255bc602550c4019",
+      "interface_frozen_hash": "acf6819da94dc452c4fa1e831c96f324a2be805a",
+      "matched_bytes_outside_descriptor": 68652,
+      "normalized_elf_sha256": "f82cd0c1518e255fa89eed3497cb5fe543b35228445b8173d72173766852d8b0",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "android.frameworks.cameraservice.common-V1-ndk.so",
+        "android.hardware.common.fmq-V1-ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": false,
+      "rebuilt_build_id": "43ecde3a0136b5134ed2f39a05bd81c5",
+      "rebuilt_sha256": "e1ceff67bc83e75badbddcc89894d7b47c554c96b6781703345265637603d2a4",
+      "retained_disabled_shrink_wrap_reproduced": false,
+      "soong_response_sha256": "0fbee9937af48096e3aa3d323421910d5d4d1e88a6ab573bee7a410b5408c4a4"
+    },
+    "android.frameworks.cameraservice.service-V1-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 4,
+      "generated_header_files": 12,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "9ddba3233a626cff3eb78609cf2ae38c",
+      "historical_bytes": 42952,
+      "historical_sha256": "afc68be748e87564b426cf5f2358081417ea3cb153bccf2b47d30388333e4a11",
+      "interface_frozen_hash": "9af5caea9ed28139c7005ead2e2c851351a4caa1",
+      "matched_bytes_outside_descriptor": 42936,
+      "normalized_elf_sha256": "2b179d56b21d558b41359bd6721e6ff16b3beb3072ff92e7ab5934f117c6a99d",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "android.frameworks.cameraservice.common-V1-ndk.so",
+        "android.frameworks.cameraservice.device-V1-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": false,
+      "rebuilt_build_id": "fae2235593cf655f845156b2c09cc4a4",
+      "rebuilt_sha256": "8ee41bac54ed3d20b69d2ad74a6ecc8a0284c14f6f926be0f8837adaa4f53594",
+      "retained_disabled_shrink_wrap_reproduced": false,
+      "soong_response_sha256": "bc4a3f1f181602da190ac6b7052a1dcd6fde43e8a0b260ca7db2cc725f391ba1"
+    },
+    "android.hardware.common-V2-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 3,
+      "generated_header_files": 9,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "c07c67f1561817027e448197b7f57698",
+      "historical_bytes": 8288,
+      "historical_sha256": "02243a813fe37e8cd9eef809aaf2cc24c58a8fa0402b238d741257b80dc08079",
+      "interface_frozen_hash": "c32ddfdeb69c6e4a8a45519e6f9a39c4b66fd99f",
+      "matched_bytes_outside_descriptor": 8272,
+      "normalized_elf_sha256": "2041b4b195e74f921b43c93d41050db9858ed2f43e4cfb1be4b618e62be76b82",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": true,
+      "rebuilt_build_id": "4c9fd37da24840143dd6faa41cd36b54",
+      "rebuilt_sha256": "54f121d7a86b31476f72d88a9c2e0aa04a7c98cc907dc17c775415016e3dcac7",
+      "retained_disabled_shrink_wrap_reproduced": true,
+      "retained_modern_system_elf_reproduced_sha256": "6ab0259000eb05f1b2c9eaf628ebc7bebe8aa39827e741c2a868c94945b45d5a",
+      "soong_response_sha256": "a47aa8aea8b3fb065f3c2ba0565775554101f0b50ae5b9f348df5907fb7b013a"
+    },
+    "android.hardware.common.fmq-V1-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 4,
+      "generated_header_files": 12,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "a416ee2a7e552e2c17ac2226a457b434",
+      "historical_bytes": 3924,
+      "historical_sha256": "11cbff6e0a160578b600412b29d134dd4b59b67606e1c65be8599b52a79b3182",
+      "interface_frozen_hash": "6a780550f6e6965d6969fd7964c3ca81b6b0ccdf",
+      "matched_bytes_outside_descriptor": 3908,
+      "normalized_elf_sha256": "1f43066a48d58507094d7fce6c3ab44bd6cda1bb7c50a598cd64172ebffd22bc",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": true,
+      "rebuilt_build_id": "afa060e1682e24d35b33621c5a6b0e41",
+      "rebuilt_sha256": "dcd09da05e816df6b87fed542ac498adbae44001f43ec06cf26ef3685480f249",
+      "retained_disabled_shrink_wrap_reproduced": true,
+      "retained_modern_system_elf_reproduced_sha256": "0f88b00abaa1a03ad379c30e0800210244b6360fabbd0c174cf305923fa2bad8",
+      "soong_response_sha256": "1607695bde8d58ca9a37657ad0ec6a4f4fbf53663ad81e6586b7a990e04246da"
+    },
+    "android.hardware.graphics.allocator-V2-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 4,
+      "generated_header_files": 12,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "1e61277c82c871b8b3da91a02c1b6a86",
+      "historical_bytes": 29364,
+      "historical_sha256": "f487ce4f109e11a70f3180d71f8f39c1db078226eb0f9f26ebe17adce1533ad1",
+      "interface_frozen_hash": "9499fec09c544e9de5be3c87125721600f8ade66",
+      "matched_bytes_outside_descriptor": 29348,
+      "normalized_elf_sha256": "c4870f5e2e96966045e4febaefa07fe1e47a64b987850189ab4d85de721fea0c",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "android.hardware.graphics.common-V4-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": true,
+      "rebuilt_build_id": "09158556769f8960c16473c7815159c1",
+      "rebuilt_sha256": "d23a3daa3d92cde370eb84b0493683b2dfc158503ea3c1e5fa7f750efa20260d",
+      "retained_disabled_shrink_wrap_reproduced": false,
+      "retained_modern_system_elf_reproduced_sha256": "b19159519513c7dcbff193fd0649911c8c3ca4b3ae069dd2fb581931692e0e54",
+      "soong_response_sha256": "022568fe15d92b18af1fff506f4ba6fbeec00f0821f9f434526fd37350192e30"
+    },
+    "android.hardware.graphics.common-V4-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 27,
+      "generated_header_files": 81,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "8e75f77455a8620813f37010dff46779",
+      "historical_bytes": 18160,
+      "historical_sha256": "69f3439bab452a8a658253782c8bab1ac892e3745057ccb2d0d02ca80dedc9a9",
+      "interface_frozen_hash": "9bcf4b83485ce912dc39108201504f77b8c96cef",
+      "matched_bytes_outside_descriptor": 18144,
+      "normalized_elf_sha256": "915d0952f9f57a383d0f60a8c40ec9344e04e3ffa900525cd391c2bd7165c437",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": false,
+      "rebuilt_build_id": "379ffaf5275b7eb943cbb2cc1bb06a67",
+      "rebuilt_sha256": "b48aaed653680fd4d1a07abe7f37df10d5b73ac28882814a17decebbe1fe468a",
+      "retained_disabled_shrink_wrap_reproduced": true,
+      "soong_response_sha256": "af82001fad30731742c455804df879914e0e51f6fdd81e84158a52db0dc210ba"
+    },
+    "android.hardware.graphics.composer3-V1-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 49,
+      "generated_header_files": 147,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "8b7394e3b4c2f63c207972d5364147e6",
+      "historical_bytes": 133064,
+      "historical_sha256": "97877dfe8c841d0017770a53d8575fc603d64c39e14e9447bbc14cee32571553",
+      "interface_frozen_hash": "6e0e98f955d0bf3e7502a30fac0465e56cc98e75",
+      "matched_bytes_outside_descriptor": 133048,
+      "normalized_elf_sha256": "c69b5bd21a1566f6c481c3c019ec95ea14b3fd981bad8126d484b53c947d92e8",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "android.hardware.graphics.common-V4-ndk.so",
+        "android.hardware.common-V2-ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": false,
+      "rebuilt_build_id": "7a4b0f7ae90ee7d5ba9b1e81aaa397cd",
+      "rebuilt_sha256": "e53381cabfa3b307136022a6a2ac2e8e8a624238466ea94194f9a99bf4e53968",
+      "retained_disabled_shrink_wrap_reproduced": false,
+      "soong_response_sha256": "ad898f36a9ca4835dc0168f58fb334fb877f19f61ec59fb9f0722df194344134"
+    },
+    "android.hardware.memtrack-V1-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 4,
+      "generated_header_files": 12,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "2f04fc04861144ba90e1856b8c7828a0",
+      "historical_bytes": 23724,
+      "historical_sha256": "f9df7a7e256ea85f58781b3c8e63ade704eb9e1eeaa0b18c8e27ac438d6872a7",
+      "interface_frozen_hash": "25438132a462bf5b6f4334d966c95b70824e66c0",
+      "matched_bytes_outside_descriptor": 23708,
+      "normalized_elf_sha256": "39fc43e67e0f3def1e4ccdfc72f5ae1fdf0d4a0acb0dd1d8dc8901eb054b09d3",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": true,
+      "rebuilt_build_id": "307fa87e676147c0f48072f4b43faa1c",
+      "rebuilt_sha256": "d40935fbb6b1d351f90f5826a82aa637f0510d883bc2f5d8eb08bf29996accbe",
+      "retained_disabled_shrink_wrap_reproduced": false,
+      "retained_modern_system_elf_reproduced_sha256": "1f36890dc9c824f0b45739d9299df2180d31afa312e047a018c97fca6ee0802c",
+      "soong_response_sha256": "ef2bfd7f24c248cc747bc964740edf97a6c56eb1ae87a2badd5223f7164754fe"
+    },
+    "android.system.suspend-V1-ndk.so": {
+      "companion_extraction_rebuild_identical": true,
+      "generated_cpp_files": 3,
+      "generated_header_files": 9,
+      "gnu_build_id_descriptor_bytes": 16,
+      "gnu_build_id_descriptor_offset": 412,
+      "historical_build_id": "a000808020e96be6fbad996185db124c",
+      "historical_bytes": 27440,
+      "historical_sha256": "299127e90496a701e477fa23489f07ce524a027018add70e598552e0e8f6e462",
+      "interface_frozen_hash": "082a58c2505b703702f34ab8abcb1d1b5e890be4",
+      "matched_bytes_outside_descriptor": 27424,
+      "normalized_elf_sha256": "feafd02444b5d3ae0fb2c3de8e3b800ac915c0839d638274c2c9e3e6212ab1cd",
+      "original_link_needed_order": [
+        "libbinder_ndk.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "original_modern_response_retained": true,
+      "rebuilt_build_id": "a4acefabe411a6dd4e3d4935ff5828aa",
+      "rebuilt_sha256": "e8491aaa6c3ab9402e7a8dfe63e261da6efc2657e1b0f14d1a48c42cf60146d8",
+      "retained_disabled_shrink_wrap_reproduced": false,
+      "retained_modern_system_elf_reproduced_sha256": "88b6fc97ff2dbad75f31b2102150a7eeb3ed27871225b37b178da00b8f15cf80",
+      "soong_response_sha256": "d2f340b852adf4317400a18a8fd993a3ae06b194881b820910bac5ed3b0dae3d"
+    }
+  },
+  "libraries_verified": 10,
+  "link_page_size": 65536,
+  "modern_link_and_compiler_variant_control_mismatches": 6,
+  "original_ci_build_id": 10185551,
+  "original_ci_source_manifest_recovered": false,
+  "reconstructed_build_graph_responses": 5,
+  "repeat_and_companion_rebuilds_identical": true,
+  "retained_modern_link_responses_verified": 5,
+  "scope": "Rebuild ten archived Android VNDK v34 ARM Stable AIDL libraries from matching snapshot sources",
+  "snapshot_origin": "d9d6c32b19b2fc50fb952e8c44d8186a51f22a25",
+  "source_companion": {
+    "aidl_generated_snapshot_header_files": 357,
+    "aidl_generated_snapshot_source_files": 119,
+    "android14_projects": {
+      "build/soong": {
+        "git_tree": "aed98f88ab88cd15c3ea7852d3c68e44f7403fbc",
+        "included_paths": 2,
+        "revision": "9387734632ba3bf381bd57a638ac1216108c59f4"
+      },
+      "frameworks/hardware/interfaces": {
+        "git_tree": "17efbfdf7029d2d63d910c0f81f6a409a4636567",
+        "included_paths": 31,
+        "revision": "b4f96631f81fa8db554093b51810c43e6c43526b"
+      },
+      "frameworks/native": {
+        "git_tree": "c62535b156aa8b8ee2f521fd8dae0bb27fc90c91",
+        "included_paths": 21,
+        "revision": "bfcf75076e562945bae131a4929f29a90d0d2481"
+      },
+      "hardware/interfaces": {
+        "git_tree": "9dfd1977891260461b238ee8f03673fca8b8e6b1",
+        "included_paths": 105,
+        "revision": "40e9f1537e308ed49e3b561ce333e3f2bb64f31e"
+      },
+      "system/hardware/interfaces": {
+        "git_tree": "995dae9931b717ba018c262732501b1bee51522f",
+        "included_paths": 5,
+        "revision": "fc2ed9adc55d8a412abba7ebe1620d366b4bd75b"
+      },
+      "system/tools/aidl": {
+        "git_tree": "e9960dc8e48561a9682449724898f83451fcd717",
+        "included_paths": 1,
+        "revision": "23976e002584bf67d90cd1298c6cde31d7e76068"
+      }
+    },
+    "byte_identical_repeat": true,
+    "bytes": 167196,
+    "category_counts": {
+      "frozen-source-and-notice": 165,
+      "generated": 476
+    },
+    "file": "jarvis2-vndk-v34-aidl-sources.tar.gz",
+    "files": 641,
+    "frozen_api_hashes_reverified": 10,
+    "sha256": "11a797781f3c08bf6a4d72125fb9bef29202bc9d102ffb4e2160f06743cbc1dc"
+  },
+  "source_companion_privacy": {
+    "entries": 641,
+    "findings": 0
+  },
+  "translation_units": 119
+}

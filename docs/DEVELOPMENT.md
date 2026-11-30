@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-30 — Stable AIDL snapshot rebuild
+
+- Rebuilt ten archived ARM VNDK interfaces from 119 generated C++ files.
+  All ten match outside their GNU build ID fields. The original Binder
+  headers, vendor flags and dependencies reproduce the shipped build
+  when both newer shrink-wrap overrides are removed.
+- Recomputed all ten frozen interface hashes, packaged 641 source and
+  notice files, rebuilt from a fresh extraction, and verified the
+  complete 51-file private delivery.
+  [Rebuild and delivery evidence](../manifests/148a63d-vndk-aidl-rebuild.json)
+
 ## 2026-11-30 — VNDK image codec source replay
 
 - Matched 58 exported headers and rebuilt both ARM VNDK codecs with the

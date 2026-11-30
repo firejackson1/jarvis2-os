@@ -528,6 +528,32 @@ Blueprint also references `libgui_bufferqueue_static` for the vendor
 build. The r2 ELF defines BufferQueueProducer and GraphicBufferSource symbols
 and has no shared dependency on `libgui.so`.
 
+#### Rebuilding the ten Stable AIDL libraries
+
+The ARM rebuild uses all 119 generated C++ files and 357 headers from the
+original 10185551 snapshot. The ten frozen Android 14 interface hashes were
+independently recomputed. All ten rebuilt ELFs match their archived copies
+outside the 16-byte GNU build ID fields, including code, relocations and
+mini debug data. A fresh extraction of the source companion reproduced
+all ten outputs. [Rebuild, source and delivery evidence](../manifests/148a63d-vndk-aidl-rebuild.json)
+
+Replay the retained ARMv7 Soong compile, link and strip commands. Five
+retained response files also reproduce the current system libraries. For
+the other five, take the object order and library flags from the Soong
+link graph. Use Clang r487747c and the 64 KiB link layout described in the
+[libexif replay](#reproducing-the-vndk-libexif-library). Use the snapshot
+generated sources and include paths, the pinned Android 14 Binder NDK
+headers, and `__ANDROID_VENDOR__` and `__ANDROID_VNDK__` defines. The vendor
+variant supplies the original Binder transaction flags. Match the archived
+dependency names and order, including the older graphics common V4
+library. The compile commands contain two newer shrink-wrap overrides.
+Remove both. Retaining one changed six ELFs.
+
+The 641-file source companion includes the frozen AIDL schemas, generated
+C++ and header inputs, original Binder headers, build declarations and
+notices. Rebuilding the historical AIDL generator and checking the final
+production-signed ROM remain open.
+
 ### Supplemental VNDK BufferQueue notice
 
 The archived signed r2 and `148a63d` images carry the same VNDK APEX.

@@ -117,6 +117,9 @@ apply independently.
 - [x] Trace the 11 VNDK libraries that use the snapshot's default license
   rule back to their source declarations and check their delivered Apache
   notice attachments. [VNDK module attribution](USERSPACE_NOTICES.md#vndk-modules-using-the-snapshot-default)
+- [x] Rebuild the ten versioned Stable AIDL libraries outside their original
+  GNU build IDs. Repeat from the staged source and notice companion.
+  [AIDL source replay](USERSPACE_NOTICES.md#rebuilding-the-ten-stable-aidl-libraries)
 - [x] Trace the declared VNDK BufferQueue static inputs against pinned
   source blobs and check the archived ARM library. Rebuild the companion with
   its verbatim framework notice and source record. The final native image
