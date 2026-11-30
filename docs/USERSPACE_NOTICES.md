@@ -344,6 +344,29 @@ All 120 library paths match the r2 APEX, including the library below
 the current r2 payload. ABI compatibility and installation behavior would
 need separate evidence for any future replacement.
 
+### Android Clang 17 UBSan runtime
+
+The ARM32 UBSan shared library in both archived `148a63d` ROM archives
+matches the library in stock and the Android toolchain prebuilt. The prebuilt
+records Clang 17.0.2, build 10087095, and a 30-project build manifest. The
+manifest pins Android's LLVM tree and the matching Android build scripts.
+[Runtime and source receipts](../manifests/clang17-ubsan-source.json)
+
+The 14,059-entry source companion carries the pinned compiler-rt, libc++,
+libc++abi, libunwind, PSTL and Android toolchain build trees. It includes
+the prebuilt's verbatim NOTICE, Android version record, source notes and
+CI manifest. Each source subtree matched its published Git tree. The
+libc++ test symlink resolves within the archive to the matching PSTL tests.
+The privacy check traced its only address match to the exact public compiler-rt
+test fixture. [Android LLVM source](https://android.googlesource.com/toolchain/llvm-project/+/d9f89f4d16663d5012e5c09495f3b30ece3d2362/compiler-rt/) ·
+[Android toolchain build scripts](https://android.googlesource.com/toolchain/llvm_android/+/8443a75fcd5c80245b194f6510b98a11098fe7fe/)
+
+For an equivalent export, use the recorded Git trees and the four prebuilt
+metadata files. Use sorted member paths, Git file modes and link targets,
+zero owners and timestamps, and PAX tar with gzip level 9 and an empty
+gzip filename. Both normalized copies matched. A fresh build of the
+runtime and readback from the final signed ROM remain pending.
+
 ### Source candidates for three VNDK libraries
 
 The [source candidate receipt](../manifests/neutral-r2-vndk-source-candidates.json)

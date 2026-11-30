@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-30 — Android Clang 17 runtime provenance
+
+- Matched the VNDK UBSan runtime in both archived ROMs, the local stock
+  package and the published Clang prebuilt. Reconstructed six Git tree
+  hashes from the original toolchain manifest and reproduced the
+  14,059-entry notice and source companion twice.
+- Added the source companion to the private delivery and verified all 48
+  staged files against the refreshed receipt. Exact CTS shim provenance
+  remains limited to the matching public prebuilt and its CI drop record.
+  [Runtime source receipt](../manifests/clang17-ubsan-source.json)
+
 ## 2026-11-30 — Native signing input handoff
 
 - Added a host-only verifier that binds the native and prepared target-files

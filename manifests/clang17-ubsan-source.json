@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "toolchain_prebuilt_revision": "7154d3eddcb62ff7909a6ae2bf0c03e445e65bc4",
+  "toolchain_ci_build_id": 10087095,
+  "runtime_sha256": "218ddcf774a0a81db29e1083b00d8f6467fc8f7b4d6769a801d6421fec51734b",
+  "metadata": {
+    "AndroidVersion.txt": {
+      "bytes": 112,
+      "sha256": "283135b2148b627ec8d7d564c3dee9bd3c4d3303e25006cd88a2617eec3e3ba7"
+    },
+    "NOTICE": {
+      "bytes": 130424,
+      "sha256": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1"
+    },
+    "clang_source_info.md": {
+      "bytes": 8217,
+      "sha256": "cf47e5730ddd154ebd2115f84272733080c8e25df4e656b0fdb7bbaead820363"
+    },
+    "manifest_10087095.xml": {
+      "bytes": 4922,
+      "sha256": "de574a9a4e03f46ad8ad83fbe3bdc7ade5a8599d1031481bb1dc1d4e3bf9de92"
+    }
+  },
+  "source_git_trees": {
+    "compiler-rt": {
+      "revision": "d9f89f4d16663d5012e5c09495f3b30ece3d2362",
+      "git_tree": "eb89e586d11d1c5ace3c4d786c5c5e2f6418a192",
+      "files": 4118,
+      "source_payload_bytes": 37938348,
+      "gitiles_archive_sha256": "bd043a24042671b35e71c8c7686560ff3b92d1a0b9a791608e08e3b988c666f0",
+      "gitiles_tree_response_sha256": "93a6c698b72f48384ecaea66e4217071f8e8467c8cdd5fe0984f159385bacfba",
+      "binary_signatures": {}
+    },
+    "libcxx": {
+      "revision": "d9f89f4d16663d5012e5c09495f3b30ece3d2362",
+      "git_tree": "f7508fc8a0d1a344c07ae85bf1355d877c0bb6f3",
+      "files": 9431,
+      "source_payload_bytes": 46021532,
+      "gitiles_archive_sha256": "e0888d14fec646b24631051deaa27fddc0a3bb1a9b89a49834786f9fc971d5c2",
+      "gitiles_tree_response_sha256": "aa308469320bc22a0fb1e29e7582c2848a587cd1d3ebb0b74f0fb2bd14c9f858",
+      "binary_signatures": {}
+    },
+    "libcxxabi": {
+      "revision": "d9f89f4d16663d5012e5c09495f3b30ece3d2362",
+      "git_tree": "cdd2079bb1d58623b80c58e8b0159af13cae45e7",
+      "files": 145,
+      "source_payload_bytes": 6424322,
+      "gitiles_archive_sha256": "8b63f532900c26c01cf43df65c8a3ba1a20975772dda04fef85c126705d43c65",
+      "gitiles_tree_response_sha256": "c0b7e4852ca531f15ae52b7f20e85d28c9fe01d4c83d70791b6c3c17579619d7",
+      "binary_signatures": {}
+    },
+    "libunwind": {
+      "revision": "d9f89f4d16663d5012e5c09495f3b30ece3d2362",
+      "git_tree": "ba75182e39381c158adac088cf3e9cd82ab531b3",
+      "files": 66,
+      "source_payload_bytes": 779243,
+      "gitiles_archive_sha256": "4a550df5fcaa549a3dccf89b3751ca84bd16d3656f46e7f4eb508c14a3119a7b",
+      "gitiles_tree_response_sha256": "253152a9bb214235215b77adeeee2b6e83b72ee139e0d34a48b639413bf06ed0",
+      "binary_signatures": {}
+    },
+    "llvm_android": {
+      "revision": "8443a75fcd5c80245b194f6510b98a11098fe7fe",
+      "git_tree": "a2f0efd25fd93b51d305e36421236177d208fbff",
+      "files": 180,
+      "source_payload_bytes": 2624183,
+      "gitiles_archive_sha256": "19724f4b18496763ad3fbda1f93d3d0d57d0e21597b85edff153ee1108753584",
+      "gitiles_tree_response_sha256": "19c4fd028c741b188c0ce22654b38a0803c4e162ff30c3deb12bc186b27537ea",
+      "binary_signatures": {}
+    },
+    "pstl": {
+      "revision": "d9f89f4d16663d5012e5c09495f3b30ece3d2362",
+      "git_tree": "d4f28885a9a2aebd9b759bc83833bf0fab1ea5d6",
+      "files": 115,
+      "source_payload_bytes": 897705,
+      "gitiles_archive_sha256": "8ba477a20e4935704fc65d73da474d664a93d66f7fa915504224d4f8d11abafe",
+      "gitiles_tree_response_sha256": "f5177601485fe38979c3824b290429b6c91addae9177e80dbaf6aee9ecbc2890",
+      "binary_signatures": {}
+    }
+  },
+  "source_companion": {
+    "name": "jarvis2-clang17-ubsan-source.tar.gz",
+    "bytes": 11251817,
+    "sha256": "fac7ecb714f2d28c6841b85397956709bdb728d5db0ebf9896545d942e773e1a",
+    "files": 14059,
+    "repeated_archives_match": true
+  },
+  "private_key_markers_found": false,
+  "runtime_binary_included": false,
+  "native_runtime_recompiled": false,
+  "final_signed_rom_verified": false,
+  "scope": "Source and notice companion for the shipped ARM32 Clang 17 UBSan runtime in the archived 148a63d VNDK APEX",
+  "runtime_build_id": "b2a9bf9af47d4c90c9a483b8d4b4e13f6ec19781",
+  "runtime_bytes": 567124,
+  "runtime_shared_dependencies": [
+    "libc.so",
+    "libdl.so",
+    "liblog.so"
+  ],
+  "stock_vndk_apex_sha256": "02fc9f03720deae2e9b9eefed828394bab72fe3466f3c2ca596aeaeb355839d0",
+  "source_manifest_projects": 30,
+  "source_provenance_sha256": "d0422548db716e36e16508581d07373b30f70bc3751eb3e16d2f7ca80b0095eb",
+  "source_scan": {
+    "archive_entries_reviewed": 14059,
+    "one_internal_symlink": "libcxx/test/std/pstl",
+    "known_upstream_example": {
+      "git_blob_sha1": "e3ad9bf63c88a451bdc0066e06812f666d5d3a7e",
+      "line_number": 2385,
+      "matched_public_commit": true,
+      "matching_category": "device-address",
+      "path": "compiler-rt/lib/msan/tests/msan_test.cpp",
+      "sha256": "2a063f5c4a46447c5912f848f4a91c3cd164572e20ca7d69e8cf4e5ae6190b70",
+      "test_case": "TEST(MemorySanitizer, ether)"
+    },
+    "unreviewed_matches": 0
+  },
+  "delivery": {
+    "archive": {
+      "bytes": 11251817,
+      "file": "jarvis2-clang17-ubsan-source.tar.gz",
+      "role": "clang17-ubsan-source-build-inputs-and-notices",
+      "sha256": "fac7ecb714f2d28c6841b85397956709bdb728d5db0ebf9896545d942e773e1a"
+    },
+    "device_contacted": false,
+    "downloads_verified": 48,
+    "format": 1,
+    "paired_roms": {
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip": {
+        "system_ext_image_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814"
+      },
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip": {
+        "system_ext_image_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135"
+      }
+    },
+    "parent_receipt_sha256": "fa9e2ce84f8dfb251ee2268421ee5d318c4f668199956903841c0dd6f495d2f4",
+    "prior_receipt_refused": true,
+    "public_binary_released": false,
+    "receipt_sha256": "b0749df076e12534f2b62359a31f1e1c75309275e7b05b7b0c80a4f7f6c8aa8f",
+    "source_audit_sha256": "ab0cfcb53e5c3d6a79cca00d0a62e683e7cd250a5a27cc0dc2228ff0a503f02a",
+    "unchanged_inherited_assets": 45,
+    "verified_runtime_sha256": "218ddcf774a0a81db29e1083b00d8f6467fc8f7b4d6769a801d6421fec51734b",
+    "vndk_apex_sha256": "26d8daa284b4eb457ab8c067b1ca417814a9aa2cf593a03624dbd618f0083ebe",
+    "evidence_sha256": "eb6ff4203e338e1ffd27237cad28679ee2c9fcd8ac982dfe60ccd6d96c637f2e"
+  },
+  "other_public_prebuilt": {
+    "name": "com.android.apex.cts.shim.v1.apex",
+    "stock_and_archived_rom_sha256": "ed96d5d7c1172de6069cb76ddeae5ed4e9b3016c66058f53bd3d0b84e704bfb5",
+    "public_aosp_revision": "62e364d816a2c8cc8c0ffee1f03c2c6eab96e623",
+    "android_ci_build_id": 10093150,
+    "prebuilt_info_sha256": "3e5f65a700c57f20fc61f39708f970911bcb633204a2d551f7b988e479a0ad15",
+    "exact_historical_ci_manifest_retrieved": false
+  }
+}

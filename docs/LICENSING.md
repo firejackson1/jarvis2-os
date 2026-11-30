@@ -84,6 +84,14 @@ The audit compares whole files and members by SHA-256. Transformed
 code, partial matches, and full corresponding-source and redistribution
 review remain open.
 
+Android's Clang 17 prebuilt includes the original toolchain CI manifest.
+The verified UBSan companion carries six exact source trees and the
+prebuilt's NOTICE. It matches the runtime found in both archived ROM
+variants. The CTS shim metadata identifies Android CI build 10093150.
+The historical source manifest for that build was unavailable from both
+checked CI targets, so the exact build-to-source match remains open.
+[Clang 17 runtime and CTS shim evidence](../manifests/clang17-ubsan-source.json)
+
 ## Component-specific exclusions
 
 The lossless upstream kernel helper has a GPL-2.0 declaration, but that does not

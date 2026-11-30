@@ -87,6 +87,10 @@ apply independently.
 - [x] Trace all 120 r2 VNDK libraries to their byte-identical public snapshot
   imports, identify the module licensing rules and compare the local stock
   OTA's VNDK payload. [VNDK import history](USERSPACE_NOTICES.md#vndk-v34-import-history)
+- [x] Stage the original Android Clang 17 UBSan runtime sources and notices.
+  Match the runtime in both archived ROMs and stock.
+  [Runtime source evidence](../manifests/clang17-ubsan-source.json)
+- [ ] Repeat the UBSan runtime and notice readback on the final signed ROM.
 - [x] Match 281 VNDK headers to three pinned candidate source trees and
   verify their staged source archives. Exact CI source correspondence and
   rebuilt library byte equality remain open.
