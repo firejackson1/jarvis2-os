@@ -27,6 +27,24 @@
     "two_clean_builds_match": true,
     "host_python_tests_passed": 84
   },
+  "portable_recovery_rebuild": {
+    "fresh_public_source_checkout": true,
+    "checksum_verified_host_tool_sources": 4,
+    "lz4_version": "1.10.0",
+    "stock_vendor_boot_sha256": "c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a",
+    "vendor_boot_bytes": 67108864,
+    "vendor_boot_sha256": "cba3c4d61ce21418ff5f6c0962927a5f574d3b8a8b95c4678ecab5e18733dc5b",
+    "unchanged_recovery_cpio_records": 481,
+    "materializer_receipt_sha256": "ef9f571218e283d36633a7530b916bcbede52e032d2e81201ccc7daf76b987ab",
+    "old_plugin_rejected_at_input_digest": true,
+    "old_plugin_with_its_own_digest_rejected_at_output_digest": true,
+    "rejected_runs_created_output": false,
+    "byte_identical_to_temporary_key_avb_rehearsal": true,
+    "temporary_key_avb_receipt_sha256": "a14253fe7e680fd5c46ac5217de2dfeeba7e92517e9b9ae2c7543e45b29bb70c",
+    "unrelated_root_descriptors_unchanged": 28,
+    "total_root_descriptors": 29,
+    "release_signing_key_used": false
+  },
   "runs": {
     "missing_group": {
       "guest_initramfs_sha256": "281da9f14fc0e7209a54564ded8c8dad41c77ea7180859ec53a53380852e95fb",

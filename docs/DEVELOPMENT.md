@@ -9,6 +9,13 @@
   Reusing one virtual device passed 17 cycles after the recreate path
   reached minui's event-registration limit.
   [UHID and menu evidence](../manifests/148a63d-recovery-bluetooth-uhid-guest.json)
+- A fresh public Recovery checkout and four checksum-pinned host tools
+  reproduced the 64 MiB `vendor_boot` byte for byte from the patched plug-in
+  and local stock image. The previous plug-in failed the expected plug-in
+  digest. With its own valid digest, it still failed the expected image
+  digest. The separately verified temporary-key AVB rehearsal changed only
+  the root descriptor for `vendor_boot`. Physical pairing, the updated
+  plug-in notice companion and release signing remain open.
 
 ## 2026-11-30 — Recovery Bluetooth RTL8852BS firmware transfer
 
