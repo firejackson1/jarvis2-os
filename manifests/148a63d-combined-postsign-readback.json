@@ -1,0 +1,26 @@
+{
+  "build_variant": "userdebug",
+  "device_contacted": false,
+  "format": 1,
+  "installation_authorized": false,
+  "prepared_archive_sha256": "9928fef06bc8abf416104108ac33562a9d789e4b03195c31dd7c2e423d0cee67",
+  "private_keys_accessed": false,
+  "public_inventory_sha256": "045d814089a724256f788e01cd524d0ebbdcb8badb20c087d8bd2a3450319fb5",
+  "release_ota_certificate_sha256": "121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46",
+  "reports_sha256": {
+    "apex_filesystems": "cef5b9a521def61ad5fe9676f016279021306eaec030050a17d886684b2facc7",
+    "installed_images": "d9e5f1fc91adef86fcd618a211bc47b900c12f3c8e225a98e3e0c5aacd945d88",
+    "packages": "8c7f1461e93ea4887c731910b222d6719c0cf396b081a9bc924fa78130e952a6"
+  },
+  "scope": "Combined public-key, APEX and installed EROFS readback of one signed archive",
+  "signed_archive_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+  "tracked_feature_members": 21,
+  "verified_apex_filesystems": 31,
+  "verified_embedded_apks": 23,
+  "verified_ero_fs_images": 3,
+  "verified_installed_packages_by_suffix": {
+    ".apex": 12,
+    ".apk": 103,
+    ".capex": 19
+  }
+}

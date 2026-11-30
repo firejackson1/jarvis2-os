@@ -3904,3 +3904,12 @@ without private scripts, server access or an AI operator.
   forward case. The complete rollback matched the original file hash after
   restoring the displaced bytes too.
   [Replay evidence](../manifests/148a63d-slot-b-compact-metadata-model.json)
+
+## 2026-11-30 — combined post-sign verification
+
+- Ran package signature, APEX filesystem and installed image verification
+  against the same pinned historical archive. The combined receipt binds
+  all three reports, the public key inventory and the OTA certificate.
+- Confirmed a mismatched signed-archive pin fails before creating output.
+  The production `user` build still needs its own final readback.
+  [Combined readback](../manifests/148a63d-combined-postsign-readback.json)

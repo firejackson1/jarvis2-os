@@ -339,6 +339,24 @@ Both promoted commands were executed against the private rehearsal under 1 GiB
 RAM, 3 GiB swap and one CPU. The package command also passed with an invalid
 inherited JAVA_HOME. No private key or device operation was required.
 
+### Check the same signed archive through final image readback
+
+Run the package and APEX checks against the same pinned prepared and signed
+archives. After those checks pass, extract `IMAGES/system.img`,
+`IMAGES/system_ext.img` and `IMAGES/product.img` from that signed archive and
+use the [image inspector](BUILD.md#inspect-the-generated-images-themselves).
+Pass the same signed archive digest, the expected build variant, the
+independently pinned OTA certificate fingerprint and `--verify-release-features`.
+Compare the installed APK and APEX counts with the signed-package report.
+
+The combined rehearsal matched all three EROFS filesystems to the same
+signed archive used for the package and filesystem checks. It verified
+103 installed APKs, 31 APEX containers, 23 embedded APKs, 21 tracked feature
+files and the OTA certificate. Pairing the prepared archive with the signed
+archive pin failed at intake. The rehearsal used the archived `userdebug`
+artifact. Repeat on the signed production `user` build.
+[Combined readback](../manifests/148a63d-combined-postsign-readback.json)
+
 ## Replace development OTA trust
 
 Apply `patches/ReleaseTools/series` to the pinned build/make project and rebuild
