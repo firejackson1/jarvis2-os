@@ -3785,3 +3785,15 @@ without private scripts, server access or an AI operator.
   payloads. Order, attributes and metadata match.
   [Public-manifest group digests](../manifests/148a63d-public-manifest-target-files-groups.json).
   The corrected source build remains in progress.
+
+## 2026-11-30 — patched LCARS format 4 content readback
+
+- Verified the exact 22 ZIP members and all eight prepared output digests.
+  All three local-only images were absent from the ZIP.
+- Extracted both sets of userspace EROFS filesystems. Paths, types, modes,
+  symlink targets and 5,348 regular file contents matched. Replayed the seven
+  changed policy and checksum files with the tracked staging tool. Verified
+  each new filesystem payload against the strict-policy build receipt.
+- Checked the archived bytes against the known stock image and GApps
+  inputs. The membership and digest checks refused extra Vendor and renamed
+  Vendor and GApps fixtures. [Readback](../manifests/148a63d-format4-content-boundary.json)

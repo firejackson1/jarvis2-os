@@ -89,6 +89,27 @@ The verified UBSan companion carries six exact source trees and the
 prebuilt's NOTICE. It matches the runtime found in both archived ROM
 variants. [Clang 17 runtime evidence](../manifests/clang17-ubsan-source.json)
 
+### Format 4 rehearsal boundary
+
+The [format 4 content receipt](../manifests/148a63d-format4-content-boundary.json)
+checks all 22 members of the patched LCARS rehearsal ZIP. The five partition
+members are System, System Ext, Product, and the two AVB metadata images.
+The Recovery plug-in and its seven-file notice archive are separate members.
+The manifest pins the stock inputs and expected outputs for local Vendor
+and Recovery reconstruction. The three prepared Vendor, init_boot and vendor_boot
+images are absent from the ZIP. The digest comparison covered 17 stock
+partition images and all 27 files in the optional GApps recipe.
+
+All 5,355 installed regular files were compared with the earlier audited
+archive. Seven files changed, all four SELinux policy files and their three
+checksums. The reviewed policy staging command reproduced all seven,
+and the three EROFS payloads matched the prior strict-policy image rehearsal
+before AVB metadata. The scopes of the earlier APK and APEX comparisons
+carry forward because every installed package matched exactly.
+
+These are offline checks of the temporary-key archive. Production signing,
+device validation and redistribution review are tracked separately.
+
 ### CTS shim prebuilt and source replay
 
 The May 2023 Android import of build 10093150 matches the CTS shim in stock

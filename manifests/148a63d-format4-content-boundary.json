@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "scope": "Exact archived format 4 contents and filesystem policy replay",
+  "source_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "recovery_source_revision": "a7e6e8cea212220eb3282c3ae245485f6347ec6d",
+  "baseline_archive_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814",
+  "archive": {
+    "bytes": 547468687,
+    "sha256": "3ff493b7655e4bddc7588d196f892cbea61bc8be6236fad6d7367daddc988309"
+  },
+  "recipient_receipt_sha256": "eb20e3f7f47baf53484dd653a978b660d3cc7c12107d03eb2d059b7cb2301edc",
+  "temporary_avb_root_sha256": "1ffbc00ade59a5ae1bf7222fd0afc3439bdb57841b416cc8bc78ff0266527605",
+  "archive_member_count": 22,
+  "archive_images": {
+    "images/product.img": {
+      "bytes": 541949952,
+      "sha256": "db3d2969b689b55b6949978d2f7e419f45dfeedbc10eb2cd84ac7969f3b89647"
+    },
+    "images/system.img": {
+      "bytes": 483131392,
+      "sha256": "e4b17077baac26224de6215767de85f413149c42327c5efd0a7b3c71d99f9858"
+    },
+    "images/system_ext.img": {
+      "bytes": 96161792,
+      "sha256": "c312a40a5d48e3a96d129ea116c744df4b3874a16aa2972b05d5a0cc22349e33"
+    },
+    "images/vbmeta.img": {
+      "bytes": 2097152,
+      "sha256": "c0ec7762b759ec20dcd68f03f4b8f8b81af3975faf72ca4423f4d5e6491e2764"
+    },
+    "images/vbmeta_system.img": {
+      "bytes": 2097152,
+      "sha256": "7f0b2554ec2028df82f2fb51e3eb7e8308ef7b54d575e9f13aab349c52652386"
+    }
+  },
+  "changed_outer_members_excluding_manifest": [
+    "README.txt",
+    "images/product.img",
+    "images/system.img",
+    "images/system_ext.img",
+    "images/vbmeta.img",
+    "images/vbmeta_system.img",
+    "recovery/jarvis2-lcars-arm32-notices.tar.gz",
+    "recovery/librecovery_ui_ext.so"
+  ],
+  "notice_members": {
+    "AOSP-Recovery-NOTICE": {
+      "bytes": 10695,
+      "sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a"
+    },
+    "Bionic-libc-NOTICE": {
+      "bytes": 258037,
+      "sha256": "afd048b0be532381b2e071f6361dbd68965620c50acb3a2d592cad5f8e69274a"
+    },
+    "Clang-r510928-NOTICE": {
+      "bytes": 130424,
+      "sha256": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1"
+    },
+    "Jarvis2-LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "compiler-inputs.json": {
+      "bytes": 26284,
+      "sha256": "3f58ed7b8836363e0d4e66722bac4f8a9c3fe66a8f31be4e385eec7465778a1b"
+    },
+    "libcxx-LICENSE.TXT": {
+      "bytes": 3493,
+      "sha256": "c1938c0e9e90639d1e8f5a7f6bebaab83a3642e0ee44295a4c69934686d0bda8"
+    },
+    "manifest.json": {
+      "bytes": 1418,
+      "sha256": "7ea6bb1ad4af308cb081dc6ce63b892451a866ad8ee38cc05b6948aa4d70a513"
+    }
+  },
+  "locally_prepared_images_excluded_from_archive": {
+    "images/vendor.img": {
+      "bytes": 81158144,
+      "sha256": "d81e6dc336458a8222ebf994b94d74477342c330dd0eed1f1c5a372c17990c83"
+    },
+    "transition-images/init_boot.img": {
+      "bytes": 8388608,
+      "sha256": "2bda4f31dd2fae6afef022e845c3e0ac0ac99a0dbccba78a00735b1a3986bf30"
+    },
+    "transition-images/vendor_boot.img": {
+      "bytes": 67108864,
+      "sha256": "cba3c4d61ce21418ff5f6c0962927a5f574d3b8a8b95c4678ecab5e18733dc5b"
+    }
+  },
+  "comparison_counts": {
+    "stock_images": 17,
+    "stock_regular_files_compared_to_changed_policy": 3223,
+    "gapps_input_archive": 1,
+    "gapps_recipe_files": 27,
+    "gapps_recipe_apks": 16
+  },
+  "filesystems": {
+    "system": {
+      "pre_avb_payload": {
+        "bytes": 440881152,
+        "sha256": "b69e6366c8bcf10c2e4767242872d52ec1f2d529b05c71ad67929047e5e9df2d"
+      },
+      "nodes": 2596,
+      "regular_files": 2079,
+      "unchanged_regular_files": 2076,
+      "changes": {
+        "system/etc/selinux/mapping/34.0.cil": {
+          "baseline": {
+            "bytes": 156200,
+            "sha256": "988b6aa579718fad8eaffb366c93e36f41d9f76cce431ef76fd6d7c45cdae3b6"
+          },
+          "rehearsal": {
+            "bytes": 156182,
+            "sha256": "1ff6ec6b8a7ea75c15416c2d26cd7552876ff9a956e242d1739fc014a9ea244f"
+          }
+        },
+        "system/etc/selinux/plat_sepolicy.cil": {
+          "baseline": {
+            "bytes": 2302144,
+            "sha256": "da5f03ff09ecb2779fbc96db84cb24dcc2d3c63e850eab2dedf23c41efb1d0d9"
+          },
+          "rehearsal": {
+            "bytes": 2212836,
+            "sha256": "49fb1bc4f230e53567a157e62efbdc651b571afe500af750e8c9b9aff18aa595"
+          }
+        },
+        "system/etc/selinux/plat_sepolicy_and_mapping.sha256": {
+          "baseline": {
+            "bytes": 65,
+            "sha256": "f8a32275f94baa24380d39b2ba9f330c20da970c2722858ce3063baf660e8196"
+          },
+          "rehearsal": {
+            "bytes": 65,
+            "sha256": "164b092675d569a1f0aeadbe372d5b08da36df32dac0bee9f36ec1b7b7d4dc25"
+          }
+        }
+      }
+    },
+    "system_ext": {
+      "pre_avb_payload": {
+        "bytes": 62091264,
+        "sha256": "8756611edd996bf0d1bc6082d96f86eb13e7c1c3739622529ef9ad812df2c51a"
+      },
+      "nodes": 3234,
+      "regular_files": 3154,
+      "unchanged_regular_files": 3152,
+      "changes": {
+        "etc/selinux/system_ext_sepolicy.cil": {
+          "baseline": {
+            "bytes": 96986,
+            "sha256": "95a22e6135148b34658d914354dbbb262afea140ac3844f95ec3ee4a8db69344"
+          },
+          "rehearsal": {
+            "bytes": 96445,
+            "sha256": "e0fec130368447bff829d9196bfa764408cc2be2a5c2c1241f9ae9e1f0be7bf0"
+          }
+        },
+        "etc/selinux/system_ext_sepolicy_and_mapping.sha256": {
+          "baseline": {
+            "bytes": 65,
+            "sha256": "b3440d4df66ed5a9c0eb6cbe7bedb5c71aafd3dcc89ea1aca1f2d96c60ff8867"
+          },
+          "rehearsal": {
+            "bytes": 65,
+            "sha256": "38b39215a6b51fe58d81fed09159d93f10c004d616ccebb81de0b4cdebed5cc1"
+          }
+        }
+      }
+    },
+    "product": {
+      "pre_avb_payload": {
+        "bytes": 109985792,
+        "sha256": "9a26278c63863d8237089e2dd16bb4380941424d5162bd26d931410449cf068d"
+      },
+      "nodes": 197,
+      "regular_files": 122,
+      "unchanged_regular_files": 120,
+      "changes": {
+        "etc/selinux/product_sepolicy.cil": {
+          "baseline": {
+            "bytes": 129,
+            "sha256": "89eeff5cbabfb592996bf45fe3d8a12206a9b1091d9dc5ab2ffd8e35b24c5292"
+          },
+          "rehearsal": {
+            "bytes": 69,
+            "sha256": "681a2ea1da07092555e7e55686becdbffe8127e6d767a6703cadd1694d0304de"
+          }
+        },
+        "etc/selinux/product_sepolicy_and_mapping.sha256": {
+          "baseline": {
+            "bytes": 65,
+            "sha256": "4ffce50c3423bf41bd4603c85a88bf13e127a6d397c270ce4b54ccf481df1859"
+          },
+          "rehearsal": {
+            "bytes": 65,
+            "sha256": "e109c6bdd5e65e256f43f6c1ab54fc7531296df0fcfd4829299969012b521aa5"
+          }
+        }
+      }
+    }
+  },
+  "strict_policy_overlay": {
+    "bytes": 221686,
+    "sha256": "e8c90272e38441d58110d8dd75cca51ad1e543b397234176fe9a7c309cef8791"
+  },
+  "recovery_plugin": {
+    "bytes": 28744,
+    "sha256": "0f4413906db1e96ccc8d3af844cca6668a45c6b8c76a830cddc6487c602ee0dd"
+  },
+  "recovery_notices_archive": {
+    "bytes": 31768,
+    "sha256": "f293f5d8201a8f8c5d3bc62b4812f9f1f5994de0b1b3f2e945e0dae4f0aad641"
+  },
+  "negative_controls_refused": [
+    "added_vendor_image_member",
+    "renamed_local_vendor_digest",
+    "renamed_gapps_digest"
+  ],
+  "device_contacted": false,
+  "production_rom_used": false,
+  "distribution_rights_verified": false,
+  "binary_released": false
+}
