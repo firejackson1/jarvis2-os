@@ -557,10 +557,13 @@ namespace, with the interpreter providing `ld-android.so`. Of those shared
 libraries, 55 came from the same signed userspace archive. Substituting the
 Recovery Binder library reproduced a missing-symbol error.
 
-The probe timed out in userspace emulation before reaching its interface
-report. Initialization under Recovery init, pairing, and HID report delivery
+The probe timed out in userspace emulation. In two diskless boots with the
+stock kernel and enforcing Recovery init, the same probe reported that the
+core, LE bonding and HID Host interfaces were available and exited with
+status zero. Fastboot AIDL started in both runs. The Bluetooth audio provider
+was absent in the guest. Stack initialization, pairing and HID report delivery
 still need verification.
-[Native dependency readback](../manifests/148a63d-recovery-native-bluetooth-link.json)
+[Native dependency and guest readback](../manifests/148a63d-recovery-native-bluetooth-link.json)
 
 ### Recovery remote input through UHID
 

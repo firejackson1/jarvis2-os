@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "scope": "Link and dependency verification of an ARM32 native Bluetooth interface probe in isolated userspace emulation",
+  "scope": "Link and interface availability checks of an ARM32 native Bluetooth probe",
   "android_bluetooth_source_commit": "68c10e675632ac57b1d4d807c38dbd470b73e49e",
   "archived_link_response_sha256": "f48b37ba29a464553025c0fff0d3ca4e2a69e8fba136fbdde5a8a7c2d32d3228",
   "archived_userspace_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
@@ -17,8 +17,43 @@
     "mixed_recovery_and_archived_libraries": "android::binder::os::trace_begin",
     "substitute_recovery_libbinder_only": "android::Parcel::isServiceFuzzing"
   },
-  "runtime_probe_completed": false,
-  "runtime_probe_note": "Full user-mode emulation timed out before the interface report.",
   "bluetooth_pairing_or_hid_verified": false,
-  "hardware_contacted": false
+  "hardware_contacted": false,
+  "user_mode_probe_completed": false,
+  "user_mode_probe_note": "Full user-mode emulation timed out before the interface report.",
+  "enforcing_recovery_guest": {
+    "stock_gki_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444",
+    "baseline_initramfs_sha256": "a0f17e074952d5743e057e153ee9475f70d23a0213bd4728ee8bc161903e2247",
+    "probe_initramfs_sha256": "200fce2e6681b8fc91b2075a4b576840b5b83d442d1c062dc964ba693202aeeb",
+    "modified_fixture_records": [
+      "plat_file_contexts",
+      "system/etc/init/hw/init.rc",
+      "system/etc/ld.config.txt",
+      "system/system_ext/bin/hci-client"
+    ],
+    "added_probe_records": 63,
+    "unchanged_records": 540,
+    "selinux_mode": "enforcing",
+    "policy_binary_unchanged": true,
+    "guest_has_disk_or_network": false,
+    "runs": {
+      "beercan-primary": {
+        "log_sha256": "cbd8c5af8c4224980df53d002963cf91e5f7bc9b625333f8f62e347d5245d8de",
+        "interface_report": true,
+        "exit_status": 0,
+        "fastboot_aidl_started": true
+      },
+      "beercan-repeat": {
+        "log_sha256": "5a33ef75d4182df7e6cdda9afdfc5011206719572c01d2c273c834fe22b863d5",
+        "interface_report": true,
+        "exit_status": 0,
+        "fastboot_aidl_started": true
+      }
+    },
+    "core_interface_available": true,
+    "le_bond_entry_point_available": true,
+    "hid_host_interface_available": true,
+    "audio_provider_available": false,
+    "bluetooth_stack_initialized": false
+  }
 }

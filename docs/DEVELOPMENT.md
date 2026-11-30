@@ -133,6 +133,11 @@
   older Binder library reproduced a missing-symbol failure. Full execution
   in userspace emulation timed out before the test reported its result.
   [Link evidence](../manifests/148a63d-recovery-native-bluetooth-link.json)
+- Ran the same probe under enforcing Recovery init in two diskless guests
+  with the stock kernel. Both reported the core, LE bond and HID Host
+  interfaces and exited successfully. Fastboot AIDL started in both boots.
+  The probe checks the interface entries. Stack initialization and pairing
+  remain open.
 
 ## 2026-11-30 — Recovery Bluetooth LE scan transport
 

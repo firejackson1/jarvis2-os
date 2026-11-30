@@ -899,6 +899,9 @@ publication by this policy decision alone.
   Recovery guest. Verify delivery of one synthetic HID advertisement and
   compare against the no-advertisement control.
   [Scan transport evidence](PERSISTENT_FEATURES.md#recovery-bluetooth-le-scan-transport)
+- [x] Verify the native Android Bluetooth core, LE bonding and HID Host
+  interface entries in the enforcing, diskless Recovery guest.
+  [Native probe readback](PERSISTENT_FEATURES.md#native-bluetooth-pairing-and-hid-host-dependencies)
 - [x] Pass synthetic Consumer Control HID events through stock-kernel
   UHID and minui. Replay the rebuilt LCARS menu against those events and
   retain one virtual device through the reconnect-limit control.
