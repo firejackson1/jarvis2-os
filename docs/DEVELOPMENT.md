@@ -116,6 +116,16 @@
   The imported AVB verifier now leaves preflight stdout available for JSON.
   [Rehearsal evidence](../manifests/148a63d-recovery-bluetooth-uhid-guest.json)
 
+## 2026-11-30 — Recovery Bluetooth LE scan transport
+
+- Exercised the unmodified stock HAL from an ARM32 HIDL client in the
+  enforcing, diskless guest. Raw H5 UART readback verified both scan commands
+  and their completions. The positive run delivered one exact synthetic HID
+  advertisement. The control delivered zero. Both stopped scanning and
+  retained Fastboot AIDL and HAL responsiveness. Physical scanning and
+  pairing remain open.
+  [Scan transport evidence](../manifests/148a63d-recovery-bluetooth-le-scan-guest.json)
+
 ## 2026-11-30 — Recovery Bluetooth RTL8852BS firmware transfer
 
 - Replayed the stock HAL with a simulated controller, the exact stock

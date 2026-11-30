@@ -530,6 +530,24 @@ remote pairing still need verification.
 [Firmware transfer inputs and evidence](../manifests/148a63d-recovery-bluetooth-firmware-guest.json)
 · [Linux Realtek firmware transfer implementation](https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/%2B/1f7267d8043e394933b0ed06070bfa7921d7c830/drivers/bluetooth/btrtl.c)
 
+### Recovery Bluetooth LE scan transport
+
+An ARM32 HIDL test client started and stopped a passive Bluetooth LE scan
+through the unmodified stock HAL in an enforcing, diskless Recovery guest.
+The only changed ramdisk member was the test client. The simulated controller
+answered the vendor startup commands and sent one synthetic HID service
+advertisement over H5 UART. The client received the exact report bytes. A
+second run omitted the advertisement and delivered zero reports. Both runs
+acknowledged scan disable, closed the HAL session, passed a follow-up HAL
+ping and started Fastboot AIDL.
+
+The client requested a 10 ms scan interval and window. UART readback showed a
+50 ms interval and the same 10 ms window. The fixture checked the values on
+the wire. Recovery still needs hardware radio validation, remote pairing and
+HID delivery in the same session.
+[Scan transport receipt](../manifests/148a63d-recovery-bluetooth-le-scan-guest.json)
+· [Bluetooth HCI specification](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/out/en/host-controller-interface/host-controller-interface-functional-specification.html)
+
 ### Recovery remote input through UHID
 
 A diskless guest with the stock kernel and enforcing test policy started

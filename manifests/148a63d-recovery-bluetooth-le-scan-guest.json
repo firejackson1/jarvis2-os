@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "scope": "Legacy Bluetooth LE discovery transport in an enforcing diskless Recovery guest with simulated UART controller",
+  "stock_gki_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444",
+  "baseline_initramfs_sha256": "a0f17e074952d5743e057e153ee9475f70d23a0213bd4728ee8bc161903e2247",
+  "fixture_initramfs_sha256": "f011a097eccd8c586815b44d4c80e74f3bb03c8452f90e48c672d8b0eeebfe63",
+  "fixture_client_sha256": "0ac1b78fec7e93e765a8d2bdb124c8312da92c1437cf4b1ab3f2b5862d67e749",
+  "fixture_client_source_sha256": "958d52c661236415ab8e8ed62588710471eaf62854aacf2fae5af8045a5a7cb5",
+  "fixture_peer_source_sha256": "2fd50f54141be569267d6115c6d0ef0604c548c7e39592fe9aedee0e04217d06",
+  "unchanged_initramfs_members": 543,
+  "initramfs_changed_member": "system/system_ext/bin/hci-client",
+  "hci_commands_in_order": [
+    "010c080000000000000020",
+    "0120080200000000000000",
+    "0b200700500010000000",
+    "0c20020100",
+    "0c20020000"
+  ],
+  "synthetic_hci_le_advertising_report": "3e13020100010102030405c60702010603031218c8",
+  "runs": {
+    "no-advertisement": {
+      "exact_hci_advertisements_sent_and_received": 0,
+      "scan_enable_and_disable_acked": true,
+      "hal_close_and_ping_succeeded": true,
+      "fastboot_aidl_started": true,
+      "uart_rx_sha256": "c3641102c6dd3c9af6b4f4364833092ba9f1484352ff86289794c9d493c3b4f5",
+      "uart_tx_sha256": "5760643698b4ec1b9d324521ec47f8b2e6e424c2cf0c4c1a3afeddb238cb74de",
+      "guest_log_sha256": "0c8b4b3487d7bdf2c17b348af9618e4371e3a0a7c8a43161ce6dd4e9e83b7fcd"
+    },
+    "advertisement": {
+      "exact_hci_advertisements_sent_and_received": 1,
+      "scan_enable_and_disable_acked": true,
+      "hal_close_and_ping_succeeded": true,
+      "fastboot_aidl_started": true,
+      "uart_rx_sha256": "0461c4679c9bf790a5e74f65b89bbdc8ee41620fc05af5d722d96ebcbf7a4c1f",
+      "uart_tx_sha256": "db615025a3b506b97c84eb4a0215fa2337251e4ceb7f255280e3ff5ab540efd8",
+      "guest_log_sha256": "adf36e30e9623e5976cb3c399e7828187e60c5825e1e0d29e5c5ef76b2764a32"
+    }
+  },
+  "physical_device_contacted": false,
+  "real_radio_scanning_verified": false,
+  "pairing_or_hid_delivery_verified": false,
+  "production_policy_modified": false
+}

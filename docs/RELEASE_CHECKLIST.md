@@ -895,6 +895,10 @@ publication by this policy decision alone.
   inputs and verify HIDL initialization with the unmodified vendor library.
   Actual controller initialization remains open.
   [Firmware transfer evidence](PERSISTENT_FEATURES.md#recovery-bluetooth-rtl8852bs-firmware-transfer)
+- [x] Start and stop a passive LE scan using the stock HAL in the enforcing
+  Recovery guest. Verify delivery of one synthetic HID advertisement and
+  compare against the no-advertisement control.
+  [Scan transport evidence](PERSISTENT_FEATURES.md#recovery-bluetooth-le-scan-transport)
 - [x] Pass synthetic Consumer Control HID events through stock-kernel
   UHID and minui. Replay the rebuilt LCARS menu against those events and
   retain one virtual device through the reconnect-limit control.
