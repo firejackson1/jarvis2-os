@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "archive": "jarvis2-lcars-operator-tools-c2dcc10.tar.gz",
+  "bytes": 130237,
+  "sha256": "b962444cfc81ed82ac0056719beea67b94e4463b5909b1c8470da6310b77508a",
+  "source_revision": "c2dcc10fa893108066ae8832f15647ed652ece43",
+  "source_tree": "8dcab953d0442b83115af1cb01f77a4e91616d20",
+  "source_path_inventory": "148a63d-operator-source-replay.json",
+  "files_verified_against_git": 39,
+  "changed_files_since_previous_companion": [
+    "docs/CANDIDATE_INSTALLATION.md",
+    "tests/test_recovery_capture.py",
+    "tools/capture-recovery.py"
+  ],
+  "repeated_export_matches": true,
+  "extracted_archive_python_tests_passed": 110,
+  "offline_replay": {
+    "distribution": "Debian 12.15 amd64",
+    "python": "3.11.2",
+    "network_isolated": true,
+    "inputs_read_only": true,
+    "block_devices_in_chroot": false,
+    "matching_preflight_sha256": "6cde952efaf384a3d97f25c53e0371054bc1eea4e52e7db1e4268039fae27b09",
+    "matching_candidate_images": 8,
+    "standalone_slot_a_restore_files_verified": 8,
+    "saved_super_prefix_verified": true,
+    "slot_b_vendor_backup_refused": true,
+    "temporary_key_rehearsal_refused_by_writer": true,
+    "readback_receipt_sha256": "c7de4b86b262fdba0c1c5863f5363cd0f9e2587fa6c69be91ae2af7d8e56855f",
+    "hardware_contacted": false,
+    "installation_authorized": false
+  }
+}

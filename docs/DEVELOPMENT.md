@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-30 — current standalone operator companion
+
+- Exported the same 39-file bundle twice from `c2dcc10`. Both compressed
+  archives matched, and every extracted file matched its Git blob and mode.
+  The extracted bundle passed 110 Python tests with the pinned AVB fixture.
+- In an isolated Debian 12 rehearsal, the extracted backup command verified
+  eight saved slot A files and the super prefix, then refused slot B.
+  The same extracted tools reproduced the earlier preflight receipt and
+  eight candidate images. Writer staging refused the temporary-key candidate.
+  [Operator backup replay](../manifests/148a63d-operator-backup-replay.json)
+
 ## 2026-11-30 — independent APEX and notice readback
 
 - All 31 unsigned APEX packages in the earlier independent nine-patch image

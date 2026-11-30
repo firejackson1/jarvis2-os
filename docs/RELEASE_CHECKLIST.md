@@ -557,6 +557,10 @@ publication by this policy decision alone.
   built EROFS tools. Verify all eight candidate and restore files against
   the file-backed slot A capture. Hardware restore remains open.
   [Debian 12 Vendor receipt](../manifests/148a63d-vendor-bookworm-preflight.json)
+- [x] Reproduce the operator companion with standalone backup verification.
+  Verify its saved slot A backup and repeat the eight-image Vendor preflight
+  from the extracted bundle on Debian 12.
+  [Operator backup replay](../manifests/148a63d-operator-backup-replay.json)
 - [ ] Review final hosted release contents for personal data and keys.
 - [ ] Publish the developer preview under the owner’s existing release authorization after the required installation/recovery, rights and final-artifact gates pass.
 - [ ] Require repeatable installation/recovery and resolved critical stability issues before calling it stable.

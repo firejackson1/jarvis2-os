@@ -373,6 +373,22 @@ slot A fit and restore files, and refused to stage writer inputs for the
 temporary-key rehearsal. Installed Recovery and live rollback remain
 separate qualification steps.
 
+### Build the operator companion with offline backup verification
+
+Use the same 39 paths and archive command above with revision
+`c2dcc10fa893108066ae8832f15647ed652ece43` and operator name
+`jarvis2-lcars-operator-tools-c2dcc10`. Use the new archive hash for the
+final checksum comparison.
+[Updated operator receipt](../manifests/148a63d-operator-backup-replay.json)
+
+The extracted bundle passed 110 host tests. In an isolated Debian 12 replay,
+the offline backup command verified all eight saved slot A images and the
+super prefix. It refused the same Vendor backup for slot B. The format 4
+preflight recreated the same eight candidate images. The live writer
+continues to require a separately qualified production input and hardware
+session. The private delivery receipts still refer to their pinned original
+operator archives.
+
 ### Recreate the historical trial operator source archive
 
 Use a Git checkout with access to the pinned source commit and this
