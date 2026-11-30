@@ -55,5 +55,34 @@
     "hid_host_interface_available": true,
     "audio_provider_available": false,
     "bluetooth_stack_initialized": false
+  },
+  "initialization_trials": {
+    "probe_sha256": "2a715b8753cb5fa820c2287c4345b12451dc33aa58d7ed5c61b422b9a40e3824",
+    "default_initramfs_sha256": "590566b93f9197bb1c7428fbf7fe20dca064cc341776a2b58726d7e66d7bfb90",
+    "rtprio_initramfs_sha256": "797ea038228a0c88e8d134de43964c165e765fb8f6e54690c7fe7b280bd98fad",
+    "guest_config_delta": "Launcher-local soft and hard RLIMIT_RTPRIO set to 1",
+    "selinux_policy_binary_unchanged": true,
+    "reports": {
+      "default": {
+        "guest_log_sha256": "c641921b95e9d410bcbd99e263daa3af4ee131afa99d727a6902deeb1006b56b",
+        "real_time_priority_denied": true,
+        "system_suspend_missing_after_thread_start": false,
+        "child_signal": 6
+      },
+      "rtprio": {
+        "guest_log_sha256": "41de20f89ad91d51af7542dbda45aebf06f0c6375a8fc17d6d2bf38522aeb25c",
+        "real_time_priority_denied": false,
+        "system_suspend_missing_after_thread_start": true,
+        "child_signal": 6
+      },
+      "rtprio-repeat": {
+        "guest_log_sha256": "451c7e39863a31571e8bbf8c25f79916ec2c4a69b24ae6bcf4e32de163d7eb60",
+        "real_time_priority_denied": false,
+        "system_suspend_missing_after_thread_start": true,
+        "child_signal": 6
+      }
+    },
+    "stack_initialization_completed": false,
+    "adapter_enabled": false
   }
 }

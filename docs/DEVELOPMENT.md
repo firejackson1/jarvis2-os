@@ -138,6 +138,11 @@
   interfaces and exited successfully. Fastboot AIDL started in both boots.
   The probe checks the interface entries. Stack initialization and pairing
   remain open.
+- Called `init` through the native Android Bluetooth interface. The default
+  guest denied the stack thread's real-time priority. A launcher-local
+  priority limit of 1 let the thread start in both repeat boots. Each stopped
+  at the missing `ISystemSuspend` wake-lock service, with enforcing SELinux
+  and the same policy binary.
 
 ## 2026-11-30 — Recovery Bluetooth LE scan transport
 

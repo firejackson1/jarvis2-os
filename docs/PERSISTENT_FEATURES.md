@@ -565,6 +565,15 @@ was absent in the guest. Stack initialization, pairing and HID report delivery
 still need verification.
 [Native dependency and guest readback](../manifests/148a63d-recovery-native-bluetooth-link.json)
 
+A separate probe called the native stack's `init` entry point. The default
+Recovery process limits caused its main thread's priority-1 `SCHED_FIFO`
+request to fail. Setting the test launcher's soft and hard `RLIMIT_RTPRIO`
+to 1 let the thread start in two independent guest runs. Both then stopped
+while looking up the Android `ISystemSuspend` service for wake locks. The
+SELinux policy binary was identical across the three runs. The adapter
+was never enabled.
+[Initialization evidence](../manifests/148a63d-recovery-native-bluetooth-link.json)
+
 ### Recovery remote input through UHID
 
 A diskless guest with the stock kernel and enforcing test policy started
