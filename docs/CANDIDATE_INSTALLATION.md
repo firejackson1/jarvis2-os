@@ -270,8 +270,11 @@ AVB chain with the expected root key and emits the eight prepared images
 and their hashes. The optional saved-layout check supports slot A for this
 format. It requires all eight restore files, including the original
 `vendor.img` whose hash matches the saved `vendor_a` capture. The fit
-receipt reports on the saved geometry and local files. The live writer
-continues to accept only its existing five- and seven-image sets.
+receipt reports on the saved geometry and local files. A production receipt
+can stage the separately pinned six-image candidate and two-image bootstrap
+proofs for slot A. Host tests cover the eight-image install and restore path.
+Physical installation with the Vendor image and recovery re-entry still
+require qualification.
 
 An isolated Debian 12 replay from the extracted
 [operator source companion](CANDIDATE_PACKAGING.md#build-the-refreshed-operator-source-companion)
@@ -573,7 +576,7 @@ Capture is JSON with these fields:
 | `physical` | Complete inventory listed below; each record adds `sha256` to the super record shape |
 | `metadata_prefix` | Exact `bytes` and `sha256`; sector-aligned, at most16MiB, covering both LP views and their backups |
 | `logical_sha256` | Full hashes for every allocated logical partition in the native LP views; zero-extent entries omitted |
-| `old_files` | Five or seven restore-image records for the live writer, or eight for slot A offline fit verification. Each contains positive integer `bytes` and lowercase `sha256`. |
+| `old_files` | Five standard restore images, seven with a bootstrap transition, or eight for the reconstructed Vendor route on slot A. Each contains positive integer `bytes` and lowercase `sha256`. |
 | `dmctl` | Qualified recovery executable `path` and SHA256 |
 
 The physical inventory is both A and B for `bootloader`, `boot`, `init_boot`, `vendor_boot`,
@@ -582,7 +585,7 @@ is a real physical partition path and exact full hash/size, not a symlink or an
 inferred slot alias. Capture after the recovery and read-only metadata state are
 established: older Android-time metadata/misc hashes may legitimately differ and
 must not be silently accepted. Preserve a complete independently verified restore
-set externally; this tool only consumes the five/seven images it is allowed to write.
+set externally. Supply the writer with exactly the restore files for its reviewed targets.
 Bootloader partitions are protected by identity/size/geometry/hash checks only;
 bootloader write or restore images are never accepted. On this model `dt_a` and
 `dt_b` both alias `/dev/dtb`, a character/pseudodevice rather than distinct GPT
@@ -621,6 +624,12 @@ using `candidate_proof_sha256`, and literally declare `passed`,
 route changes target-slot recovery; the old custom recovery transport does not
 qualify the replacement stock recovery or its USB restoration route.
 
+The format 4 Vendor route is restricted to slot A. The candidate proof includes
+`vendor.img` and `vendor_policy_reconstructed: true`. Both proofs must bind
+the same pinned preflight and review. The exact bootstrap transition and all
+eight restore images are required. The writer verifies the original Vendor
+hash against the capture and rejects a mounted alias of the target.
+
 ### Stage writer inputs from a pinned review
 
 For an exact production LCARS preflight with the saved-fit option, the host
@@ -654,7 +663,7 @@ python3 tools/stage-lcars-writer-inputs.py \
   --output /private/fresh-writer-inputs
 ```
 
-The command rehashes all seven images and reruns the native saved-fit and
+The command rehashes all seven or eight images and reruns the native saved-fit and
 backup checks against the reviewed receipt. A successful result writes
 `candidate-proof.json`, `transition-proof.json` and `writer-inputs.json` to
 the fresh output. The last file supplies both hashes needed by the writer.
@@ -684,8 +693,9 @@ fsync and full-target hash readback it records `verified`. Recovery `/tmp` and e
 rootfs/ramfs/tmpfs mount, with no symlink redirection; regular RAM leftovers may
 be replaced on resume, while other object types fail closed. Data is RAM-staged,
 hashed, then written with explicit4096-byte block count bounded to the exact
-partition size. The sequence is three userspaces, optional two bootstrap files,
-then vbmeta_system and vbmeta. Protected prefix, physical partitions and every
+partition size. The sequence is System, System Ext and Product, followed by
+Vendor on the reviewed slot A route, then any bootstrap transition and the
+two vbmeta images. Protected prefix, physical partitions and every
 non-target allocated logical partition are checked before writes and at completion.
 No automatic boot follows success or failure.
 

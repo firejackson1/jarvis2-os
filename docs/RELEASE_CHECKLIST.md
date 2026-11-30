@@ -373,9 +373,13 @@ publication by this policy decision alone.
   [Image rehearsal](../manifests/148a63d-strict-policy-image-rehearsal.json)
 - [x] Rehearse all 256 whole-image states and one interrupted write per
   target for the archived eight-target policy candidate. Verify the private
-  restore set and check that the live installer rejects the added vendor
-  target before transport. Hardware recovery re-entry remains open.
+  restore set. The writer at that revision rejected the added Vendor target.
   [Rollback rehearsal](../manifests/148a63d-strict-policy-eight-target-rollback.json)
+- [x] Stage the exact production format 4 Vendor inputs for slot A and exercise
+  the eight-target writer using a file-backed transport. Cover zero-write dry
+  run, full install and restore, and interrupted Vendor rollback. Physical
+  installation and recovery re-entry remain open.
+  [Writer test coverage](RESTORE_PLAN.md#slot-a-vendor-writer-tests)
 - [x] Stage all seven strict userspace policy replacements from pinned native
   inputs. Match each replacement to the image rehearsal and verify repeatable
   output and strict compilation.

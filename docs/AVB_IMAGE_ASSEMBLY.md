@@ -278,8 +278,9 @@ the stock leaf parameters to reproduce the 81,158,144-byte image with the
 reviewed hashtree and FEC. The independently signed root vbmeta authenticates
 the matching Vendor descriptor. Verify the full chain with its expected root
 key before using the result in any installer review. This command runs on a
-host and produces a local file. The existing live writer still covers seven
-targets.
+host and produces a local file. A production preflight can then stage the
+[eight-image slot A writer inputs](CANDIDATE_INSTALLATION.md#stage-writer-inputs-from-a-pinned-review).
+The eight-image path has file-backed test coverage. Its hardware trial is pending.
 
 ### Build the pinned EROFS tools on Debian 12
 

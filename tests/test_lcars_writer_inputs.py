@@ -75,6 +75,44 @@ class WriterInputTests(unittest.TestCase):
         self.assertEqual(status['transition_proof_sha256'], pin(second))
         self.assertFalse(status['installation_authorized'])
 
+    def make_vendor_fit(self, slot='a'):
+        self.make_files()
+        vendor = self.prepared / 'images/vendor.img'
+        vendor.write_bytes(b'v' * 4096)
+        record = {'bytes': 4096, 'sha256': pin(vendor)}
+        self.receipt['files']['images/vendor.img'] = record
+        self.receipt['vendor_policy_reconstructed'] = True
+        self.fit.update(target_slot=slot, candidate_images_fit=8, restore_images_verified=8)
+        self.receipt_path.write_text(json.dumps(self.receipt))
+        approval = json.loads(self.approval.read_text())
+        approval.update(target_slot=slot, preflight_sha256=pin(self.receipt_path))
+        self.approval.write_text(json.dumps(approval))
+        return record
+
+    def test_stages_preflight_with_pinned_reconstructed_vendor(self):
+        record = self.make_vendor_fit()
+        with patch.object(self.tool.PACK, 'vendor_policy_record', return_value={'image': record}):
+            status = self.invoke()
+        candidate = json.loads((self.output / 'candidate-proof.json').read_text())
+        transition = json.loads((self.output / 'transition-proof.json').read_text())
+        self.assertTrue(candidate['vendor_policy_reconstructed'])
+        self.assertEqual(record, candidate['files']['vendor.img'])
+        self.assertEqual(6, len(candidate['files']))
+        self.assertEqual({'init_boot.img', 'vendor_boot.img'}, set(transition['files']))
+        self.assertFalse(status['installation_authorized'])
+
+    def test_vendor_fit_refuses_unreviewed_image_or_slot_b(self):
+        for slot, image_matches, reason in [('a', False, 'Vendor'), ('b', True, 'slot A')]:
+            with self.subTest(slot=slot, image_matches=image_matches), tempfile.TemporaryDirectory() as scratch:
+                self.root = Path(scratch)
+                self.prepared = self.root / 'preflight'
+                record = self.make_vendor_fit(slot)
+                expected = record if image_matches else {**record, 'sha256': '0' * 64}
+                with patch.object(self.tool.PACK, 'vendor_policy_record', return_value={'image': expected}):
+                    with self.assertRaisesRegex(ValueError, reason):
+                        self.invoke()
+                self.assertFalse(self.output.exists())
+
     def test_changed_image_fails_before_outputs(self):
         self.make_files()
         (self.prepared / 'images/system.img').write_bytes(b'x' * 4096)

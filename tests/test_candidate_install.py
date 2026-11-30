@@ -312,6 +312,110 @@ class InstallerTests(unittest.TestCase):
    self.assertFalse(adb.writes);args.transition_proof.write_text(json.dumps(approved));args.transition_proof_sha256=m.digest(args.transition_proof)
    result=self.invoke(args,adb,views);self.assertEqual(7,len(result['classifications']));self.assertEqual(7,len(adb.writes));self.assertEqual(payload('transition:vendor_boot'),adb.data(adb.capture['physical']['vendor_boot_a']['path']))
    args.resume=True;args.restore=True;self.invoke(args,adb,views);self.assertEqual(payload('physical:vendor_boot_a'),adb.data(adb.capture['physical']['vendor_boot_a']['path']))
+ def vendor_fixture(self,root,slot='a'):
+  args,adb,views=self.fixture(root,slot=slot)
+  folder=root/'transition';folder.mkdir()
+  transition_files={}
+  proof=json.loads(args.candidate_proof.read_text())
+  for part in ('vendor','init_boot','vendor_boot'):
+   name=part+'.img'
+   if part=='vendor':
+    old=payload('logical:vendor_'+slot)
+    destination=args.images
+    records=proof['files']
+   else:
+    old=adb.data(adb.capture['physical'][part+'_'+slot]['path'])
+    destination=folder
+    records=transition_files
+   new=payload('reviewed:'+part)
+   (args.old_images/name).write_bytes(old)
+   (destination/name).write_bytes(new)
+   adb.capture['old_files'][name]={'bytes':4096,'sha256':sha(old)}
+   records[name]={'bytes':4096,'sha256':sha(new)}
+  args.capture.write_text(json.dumps(adb.capture))
+  args.capture_sha256=m.digest(args.capture)
+  shared={'preflight_sha256':'1'*64,'transition_review_sha256':'2'*64,
+          'capture_sha256':args.capture_sha256,'target_slot':slot}
+  proof.update(shared,vendor_policy_reconstructed=True)
+  args.candidate_proof.write_text(json.dumps(proof))
+  args.candidate_proof_sha256=m.digest(args.candidate_proof)
+  args.transition_images=folder
+  args.transition_proof=root/'transition.json'
+  transition={**shared,'passed':True,'foundation_compatible':True,
+              'recovery_transition_reviewed':True,'candidate_proof_sha256':args.candidate_proof_sha256,
+              'files':transition_files}
+  args.transition_proof.write_text(json.dumps(transition))
+  args.transition_proof_sha256=m.digest(args.transition_proof)
+  return args,adb,views
+
+ def test_reconstructed_vendor_dry_run_and_partial_write_rollback(self):
+  with tempfile.TemporaryDirectory() as t:
+   args,adb,views=self.vendor_fixture(Path(t))
+   before={path:adb.data(path) for path in adb.devices}
+   result=self.invoke(args,adb,views)
+   self.assertEqual(8,len(result['classifications']))
+   self.assertFalse(adb.writes)
+   args.execute=True;args.resume=True
+   adb.fail_part='vendor';adb.partial=True
+   with self.assertRaisesRegex(RuntimeError,'injected disconnect'):
+    self.invoke(args,adb,views)
+   last=json.loads(args.journal.read_text().splitlines()[-1])
+   self.assertEqual(('before_write','vendor_a'),(last['event'],last['partition']))
+   args.restore=True
+   self.assertEqual('old',self.invoke(args,adb,views)['final_set'])
+   self.assertEqual(before,{path:adb.data(path) for path in adb.devices})
+
+ def test_reconstructed_vendor_install_and_complete_restore(self):
+  with tempfile.TemporaryDirectory() as t:
+   args,adb,views=self.vendor_fixture(Path(t))
+   before={path:adb.data(path) for path in adb.devices}
+   args.execute=True
+   result=self.invoke(args,adb,views)
+   self.assertEqual('new',result['final_set'])
+   self.assertEqual(8,len(adb.writes))
+   records=[json.loads(line) for line in args.journal.read_text().splitlines()]
+   self.assertEqual(['system_a','system_ext_a','product_a','vendor_a','init_boot_a',
+                     'vendor_boot_a','vbmeta_system_a','vbmeta_a'],
+                    [record['partition'] for record in records if record['event']=='verified'])
+   allowed={'system_a','system_ext_a','product_a','vendor_a'}
+   super_path=adb.capture['super']['path']
+   for name,extents in views[0]['layout']['partitions'].items():
+    if name not in allowed:
+     for extent in extents:
+      start=extent['target_data']*512
+      end=start+extent['num_sectors']*512
+      self.assertEqual(before[super_path][start:end],adb.data(super_path)[start:end])
+   for name,device in adb.capture['physical'].items():
+    if name not in {'init_boot_a','vendor_boot_a','vbmeta_system_a','vbmeta_a'}:
+     self.assertEqual(before[device['path']],adb.data(device['path']))
+   args.resume=True;args.restore=True
+   self.assertEqual('old',self.invoke(args,adb,views)['final_set'])
+   self.assertEqual(before,{path:adb.data(path) for path in adb.devices})
+
+ def test_reconstructed_vendor_rejects_mounted_target_alias(self):
+  with tempfile.TemporaryDirectory() as t:
+   args,adb,views=self.vendor_fixture(Path(t))
+   extent=views[0]['layout']['partitions']['vendor_a'][0]
+   adb.maps['vendor_a']={'path':'/dev/block/dm-0',
+                         'table':[(0,extent['num_sectors'],extent['target_data'])]}
+   adb.mounted=True
+   args.execute=True
+   with self.assertRaisesRegex(ValueError,'mounted alias'):
+    self.invoke(args,adb,views)
+   self.assertFalse(adb.writes)
+
+ def test_reconstructed_vendor_refuses_slot_b_or_mismatched_review_before_usb(self):
+  for slot,reason in [('b','slot A'),('a','same reviewed preflight')]:
+   with self.subTest(slot=slot),tempfile.TemporaryDirectory() as t:
+    args,adb,views=self.vendor_fixture(Path(t),slot)
+    transition=json.loads(args.transition_proof.read_text())
+    transition['transition_review_sha256']='3'*64
+    args.transition_proof.write_text(json.dumps(transition))
+    args.transition_proof_sha256=m.digest(args.transition_proof)
+    with self.assertRaisesRegex(ValueError,reason):
+     self.invoke(args,adb,views)
+    self.assertFalse(adb.commands)
+
  def test_bounded_dd_and_no_forbidden_persistent_apis(self):
   with tempfile.TemporaryDirectory() as t:
    args,adb,views=self.fixture(Path(t));args.execute=True;self.invoke(args,adb,views)

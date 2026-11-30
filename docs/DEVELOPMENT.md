@@ -1,5 +1,18 @@
 # Development ledger
 
+## 2026-11-30 — eight-image slot A writer
+
+- Bound reconstructed Vendor to the pinned production preflight, the reviewed
+  capture and the explicit two-image bootstrap transition. Preserved the
+  five- and seven-image paths. File-backed tests showed zero persistent writes
+  on dry run and byte-identical restore after a full install or an interrupted
+  Vendor write. The writer rejected slot B for this route, mismatched review
+  pins and a mounted Vendor alias. The stager refused an unpinned Vendor image.
+  All 273 Python tests and eight Java host checks passed with the pinned AOSP
+  AVB tool fixture. The production Vendor route still needs a physical install
+  and recovery re-entry trial.
+  [Writer test coverage](RESTORE_PLAN.md#slot-a-vendor-writer-tests)
+
 ## 2026-11-30 — public-only signer preflight
 
 - Checked 77 package-signing roles against the reviewed prepared archive.

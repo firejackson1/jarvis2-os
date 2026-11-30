@@ -54,11 +54,11 @@ def device(value,hashed=True):
  if hashed:pin(value['sha256'])
 
 
-def image_files(folder,records):
+def image_files(folder,records,*,include_vendor=False):
  folder=Path(folder)
  if folder.is_symlink() or not folder.is_dir() or {p.name for p in folder.iterdir()}!=set(records):raise ValueError('Image directory must contain exactly the declared regular raw files')
  for name,info in records.items():
-  if not re.fullmatch(r'(system|system_ext|product|vbmeta|vbmeta_system|init_boot|vendor_boot)\.img',name):raise ValueError('Unknown image identity')
+  if not (include_vendor and name=='vendor.img') and not re.fullmatch(r'(system|system_ext|product|vbmeta|vbmeta_system|init_boot|vendor_boot)\.img',name):raise ValueError('Unknown image identity')
   record(info);path=regular(folder/name)
   if path.stat().st_size!=info['bytes'] or digest(path)!=info['sha256']:raise ValueError('Pinned image bytes differ')
   with path.open('rb') as f:
@@ -165,8 +165,13 @@ def install(args,transport=None,view_loader=None):
  capture=pinned(args.capture,args.capture_sha256);proof=pinned(args.candidate_proof,args.candidate_proof_sha256)
  if capture.get('format')!=1 or type(capture.get('format')) is not int or capture.get('current_slot') not in ('a','b') or not re.fullmatch('[A-Za-z0-9_-]{1,128}',capture.get('serial','')):raise ValueError('Invalid capture identity')
  if args.slot not in ('a','b') or proof.get('target_slot')!=args.slot or proof.get('capture_sha256')!=args.capture_sha256 or any(proof.get(k) is not True for k in ['passed','avb_offline_verified','foundation_compatible']):raise ValueError('Candidate proof must bind slot/current capture and reviewed AVB/foundation')
- expected={p+'.img' for p in PLAN.PARTS}
- if not isinstance(proof.get('files'),dict) or set(proof['files'])!=expected:raise ValueError('Expected five candidate images')
+ vendor_policy=proof.get('vendor_policy_reconstructed') is True
+ if vendor_policy and args.slot!='a':raise ValueError('Reconstructed Vendor requires slot A')
+ parts=PLAN.VENDOR_PARTS if vendor_policy else PLAN.PARTS
+ logical_parts=parts[:-len(PLAN.AVB_PARTS)]
+ expected={p+'.img' for p in parts}
+ if not isinstance(proof.get('files'),dict) or set(proof['files'])!=expected:
+  raise ValueError('Expected six candidate images with reconstructed Vendor' if vendor_policy else 'Expected five candidate images')
  if set(capture.get('physical',{}))!=set(REQUIRED_PHYSICAL):raise ValueError('Complete protected physical inventory required')
  device(capture['super'],False)
  for item in capture['physical'].values():device(item)
@@ -177,15 +182,20 @@ def install(args,transport=None,view_loader=None):
  dmctl=capture['dmctl'];pin(dmctl['sha256'])
  if not re.fullmatch(r'/(tmp|sbin|system/bin)/[A-Za-z0-9_.-]+',dmctl['path']):raise ValueError('Unsupported operator-staged dmctl path')
  transition=getattr(args,'transition_proof',None);transition_pin=getattr(args,'transition_proof_sha256',None);extra={}
- if any(bool(x) for x in [transition,transition_pin,getattr(args,'transition_images',None)]):
+ if vendor_policy or any(bool(x) for x in [transition,transition_pin,getattr(args,'transition_images',None)]):
   if not all([transition,transition_pin,args.transition_images]):raise ValueError('Explicit pinned transition proof/images required together')
   t=pinned(transition,transition_pin)
   if any(t.get(k) is not True for k in ['passed','foundation_compatible','recovery_transition_reviewed']) or t.get('target_slot')!=args.slot or t.get('capture_sha256')!=args.capture_sha256 or t.get('candidate_proof_sha256')!=args.candidate_proof_sha256 or set(t.get('files',{}))!={'init_boot.img','vendor_boot.img'}:raise ValueError('Invalid explicit bootstrap transition proof')
+  if vendor_policy:
+   for key in ('preflight_sha256','transition_review_sha256'):
+    pin(proof.get(key))
+    if proof[key]!=t.get(key):raise ValueError('Vendor and bootstrap proofs must bind the same reviewed preflight')
   extra=t['files'];image_files(args.transition_images,extra)
  all_new=dict(proof['files'],**extra);old=capture.get('old_files')
  changed={name[:-4]+'_'+args.slot for name in all_new}
  if not isinstance(old,dict) or set(old)!=set(all_new):raise ValueError('Complete pinned old restore images required')
- image_files(args.images,proof['files']);image_files(args.old_images,old)
+ image_files(args.images,proof['files'],include_vendor=vendor_policy)
+ image_files(args.old_images,old,include_vendor=vendor_policy)
  for name in all_new:
   record(all_new[name]);record(old[name])
   if all_new[name]['bytes']%4096 or all_new[name]['bytes']!=old[name]['bytes']:raise ValueError('Exact sizes must stay unchanged')
@@ -263,15 +273,15 @@ def install(args,transport=None,view_loader=None):
  with tempfile.TemporaryDirectory(prefix='jarvis2-plan-') as work:
   metadata=Path(work)/'super-prefix.img';metadata.write_bytes(read_prefix());physical_sizes={p:physical[p]['bytes'] for p in PLAN.PHYSICAL}
   views=(view_loader or PLAN.load_views)(str(args.lpdump),str(metadata),physical_sizes)
- manifest={'avb_offline_verified':True,'files':proof['files']};result=PLAN.plan(args.slot,manifest,views);PLAN.validate_images(Path(args.images),result)
+ manifest={'avb_offline_verified':True,'files':proof['files']};result=PLAN.plan(args.slot,manifest,views,include_vendor=vendor_policy);PLAN.validate_images(Path(args.images),result)
  layout=views[0]['layout'];superdev=layout['block_devices'][0]
  if superdev['size']!=capture['super']['bytes'] or prefix['bytes']<12288+2*layout['metadata_max_size']*layout['metadata_slot_count']:raise ValueError('Fresh metadata geometry does not match live backing/prefix')
- for part in ['system','system_ext','product']:
+ for part in logical_parts:
   if any(e['target_data']*512<prefix['bytes'] for e in layout['partitions'][part+'_'+args.slot]):raise ValueError('Target overlaps protected captured prefix')
  logical={n:e for n,e in layout['partitions'].items() if e}
  if set(capture.get('logical_sha256',{}))!=set(logical):raise ValueError('Complete allocated logical hash inventory required')
  for value in capture['logical_sha256'].values():pin(value)
- for part in ['system','system_ext','product']:
+ for part in logical_parts:
   name=part+'_'+args.slot
   if old[part+'.img']['sha256']!=capture['logical_sha256'][name]:raise ValueError('Restore image differs from captured logical image')
  journal_path=Path(args.journal).absolute()
@@ -294,6 +304,7 @@ def install(args,transport=None,view_loader=None):
   path=shell(dmctl['path'],'getpath',name)
   if not re.fullmatch('/dev/block/dm-[0-9]+',path):raise ValueError('Unknown RAM mapping path')
   return path
+ target_logical={p+'_'+args.slot for p in logical_parts}
  def inspect_maps(mounts):
   target_ids={(physical[p+'_'+args.slot]['major'],physical[p+'_'+args.slot]['minor']) for p in ['vbmeta','vbmeta_system']+(['init_boot','vendor_boot'] if extra else [])};target_ids.add((capture['super']['major'],capture['super']['minor']))
   for sysdev in shell('find','/sys/block','-maxdepth','1','-name','dm-*','-print').splitlines():
@@ -303,7 +314,7 @@ def install(args,transport=None,view_loader=None):
    path=mapped_path(name)
    if size(path)!=views[0]['sizes'][part]:raise ValueError('RAM mapping size differs')
    if name.startswith(tag):maps[part]=path
-   if part in [p+'_'+args.slot for p in ['system','system_ext','product']]:target_ids.add(identity(path))
+   if part in target_logical:target_ids.add(identity(path))
   if any(tuple(int(x) for x in mt[0].split(':')) in target_ids for mt in mounts):raise ValueError('Target or mounted alias is in use')
  inspect_maps(mounts)
  for part,entries in tables.items():
@@ -340,7 +351,7 @@ def install(args,transport=None,view_loader=None):
   return states
  protected_guard();classifications=classify_all(initial=True)
  desired=old if args.restore else all_new
- order=['system','system_ext','product']+(['init_boot','vendor_boot'] if extra else [])+['vbmeta_system','vbmeta']
+ order=[*logical_parts,*(['init_boot','vendor_boot'] if extra else []),*PLAN.AVB_PARTS]
  if args.execute:
   for base in order:
    name=base+'.img';part=base+'_'+args.slot;dest=target(part);wanted=desired[name]

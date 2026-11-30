@@ -230,6 +230,16 @@ other stock logical regions and the metadata prefix retained their hashes
 through every test. The rehearsal used regular host files. A physical
 install and recovery re-entry remain separate checks. [Populated slot B rehearsal](../manifests/148a63d-populated-slot-b-rehearsal.json)
 
+### Slot A Vendor writer tests
+
+The production writer was exercised against file-backed devices with six
+candidate images and the two separately pinned bootstrap images. The tests
+covered a dry run with zero writes, a successful install and restore, and
+a partial Vendor write followed by restore. All fixture devices matched
+their original bytes after restore. The tests also refused a mounted Vendor
+alias, an eight-image plan aimed at slot B, and mismatched preflight review
+pins. Hardware install and recovery re-entry for this route remain pending.
+
 ### Archived bootloader transport evidence
 
 On the unlocked slot A development unit, installed Recovery enumerated over

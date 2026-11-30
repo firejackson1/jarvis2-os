@@ -3,7 +3,10 @@
 """Produce a read-only A/B install plan; never flash, resize, activate or wipe."""
 import argparse,hashlib,json,os,re,stat,subprocess
 from pathlib import Path
-PARTS=('system','system_ext','product','vbmeta_system','vbmeta')
+LOGICAL_PARTS=('system','system_ext','product')
+AVB_PARTS=('vbmeta_system','vbmeta')
+PARTS=(*LOGICAL_PARTS,*AVB_PARTS)
+VENDOR_PARTS=(*LOGICAL_PARTS,'vendor',*AVB_PARTS)
 FOUNDATION=('system','system_ext','product','vendor','odm','system_dlkm','vendor_dlkm','odm_dlkm')
 SECTOR_SIZE=512
 PHYSICAL={part+'_'+slot for part in ('vbmeta','vbmeta_system') for slot in ('a','b')}
@@ -123,14 +126,16 @@ def validate_layout(view):
     for previous,current in zip(intervals,intervals[1:]):
         if current[0]<previous[1]:raise ValueError('Logical partition extents overlap: '+previous[2]+' / '+current[2])
 
-def plan(slot,manifest,views):
+def plan(slot,manifest,views,*,include_vendor=False):
     if slot not in ('a','b'):raise ValueError('An explicit a or b target is required')
+    if include_vendor and slot!='a':raise ValueError('Reconstructed Vendor requires slot A')
+    parts=VENDOR_PARTS if include_vendor else PARTS
     if not isinstance(manifest,dict) or manifest.get('avb_offline_verified') is not True:raise ValueError('Complete offline AVB verification is required')
     if len(views)!=2 or views[0]['canonical']!=views[1]['canonical']:
         raise ValueError('Shared metadata views differ; stock fastbootd would overwrite the other view')
     files=manifest.get('files')
     if not isinstance(files,dict):raise ValueError('Manifest files must be an object')
-    for part in PARTS:
+    for part in parts:
         info=files.get(part+'.img')
         if not isinstance(info,dict) or type(info.get('bytes')) is not int or info['bytes']<=0:
             raise ValueError('Manifest image size must be a positive integer: '+part)
@@ -145,7 +150,7 @@ def plan(slot,manifest,views):
     if any(sizes.get(part+'_'+slot,0)<=0 for part in FOUNDATION):
         raise ValueError('Target has an unallocated/incomplete logical OS foundation; full provisioning is required')
     writes=[]
-    for part in PARTS:
+    for part in parts:
         name=part+'_'+slot;info=manifest['files'][part+'.img']
         if info['bytes']<=0 or sizes.get(name)!=info['bytes']:
             raise ValueError('Partition/image size mismatch for '+name+'; automatic resize is forbidden')

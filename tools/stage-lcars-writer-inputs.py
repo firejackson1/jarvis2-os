@@ -49,11 +49,18 @@ def stage(preflight, preflight_pin, capture, approval, approval_pin, lpdump, out
         raise ValueError('A verified production LCARS preflight with the pinned stock profile is required')
     for name in ('archive_sha256', 'root_public_key_sha256'):
         PACK.sha256_value(receipt.get(name))
+    vendor_policy = receipt.get('vendor_policy_reconstructed') is True
+    candidate_names = (*PACK.IMAGE_NAMES, 'vendor.img') if vendor_policy else PACK.IMAGE_NAMES
+    transition_names = ('init_boot.img', 'vendor_boot.img')
+    expected_count = len(candidate_names) + len(transition_names)
     fit = receipt.get('saved_capture_fit')
     if (not isinstance(fit, dict) or fit.get('target_slot') not in ('a', 'b') or
-        fit.get('restore_images_verified') != 7 or fit.get('candidate_images_fit') != 7):
-        raise ValueError('A saved fit for all seven image and restore files is required')
+        any(type(fit.get(field)) is not int or fit[field] != expected_count
+            for field in ('restore_images_verified', 'candidate_images_fit'))):
+        raise ValueError(f'A saved fit for all {expected_count} candidate and restore images is required')
     slot = fit['target_slot']
+    if vendor_policy and slot != 'a':
+        raise ValueError('Reconstructed Vendor requires slot A')
     capture_pin = fit.get('capture_sha256')
     PACK.sha256_value(capture_pin)
     expected_review = {'format': 1, 'kind': 'jarvis2-reviewed-lcars-transition',
@@ -61,18 +68,18 @@ def stage(preflight, preflight_pin, capture, approval, approval_pin, lpdump, out
     if type(reviewed.get('format')) is not int or reviewed != expected_review:
         raise ValueError('The review must bind the exact preflight receipt, capture and target slot')
 
-    five_names = PACK.IMAGE_NAMES
-    transition_names = ('init_boot.img', 'vendor_boot.img')
-    parts = {'images': five_names, 'transition-images': transition_names}
+    parts = {'images': candidate_names, 'transition-images': transition_names}
     records = receipt.get('files')
     if not isinstance(records, dict) or set(records) != {
         f'{folder}/{name}' for folder, names in parts.items() for name in names
     }:
-        raise ValueError('Expected the exact seven preflight records')
+        raise ValueError(f'Expected the exact {expected_count} preflight records')
+    if vendor_policy and records['images/vendor.img'] != PACK.vendor_policy_record()['image']:
+        raise ValueError('Vendor image differs from the pinned reconstruction')
     groups = {folder: {name: records[f'{folder}/{name}'] for name in names}
               for folder, names in parts.items()}
     for folder, files in groups.items():
-        WRITER.image_files(preflight / folder, files)
+        WRITER.image_files(preflight / folder, files, include_vendor=vendor_policy and folder == 'images')
 
     profile = json.loads(profile_path.read_bytes())
     actual_fit = PREFLIGHT.verify_saved_fit(records, profile, slot=slot, inputs=capture,
@@ -84,6 +91,8 @@ def stage(preflight, preflight_pin, capture, approval, approval_pin, lpdump, out
               'capture_sha256': capture_pin, 'preflight_sha256': preflight_pin,
               'transition_review_sha256': approval_pin}
     candidate = {**shared, 'avb_offline_verified': True, 'files': groups['images']}
+    if vendor_policy:
+        candidate['vendor_policy_reconstructed'] = True
     with TemporaryDirectory(prefix='jarvis2-writer-inputs-', dir=output.parent) as scratch:
         bundle = Path(scratch) / 'inputs'
         bundle.mkdir(mode=0o700)
