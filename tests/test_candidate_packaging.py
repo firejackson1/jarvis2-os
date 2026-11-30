@@ -232,4 +232,18 @@ class CandidatePackagingTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError, 'notice provenance'):
    m.reviewed_recovery({'recovery': recovery})
 
+ def test_patched_lcars_uses_its_own_compiler_notice_archive(self):
+  provenance = json.loads((ROOT/'manifests/lcars-notice-provenance.json').read_text())
+  revision = 'a7e6e8cea212220eb3282c3ae245485f6347ec6d'
+  updated = provenance['additional_revisions'][revision]
+  recovery = {'source_revision': revision, 'plugin_sha256': updated['plugin_sha256'],
+              'stock_vendor_boot_sha256': m.STOCK_VENDOR_BOOT, 'vendor_boot_sha256': 'c'*64,
+              'notices_sha256': updated['companion_archive']['sha256']}
+  self.assertEqual(m.reviewed_recovery({'recovery': recovery}), recovery)
+  for limits in ({'notices_sha256': provenance['companion_archive']['sha256']},
+                 {'source_revision': provenance['source_revisions']['jarvis2']},
+                 {'source_revision': '0'*40}):
+   with self.subTest(limits=limits), self.assertRaisesRegex(ValueError, 'notice provenance'):
+    m.reviewed_recovery({'recovery': {**recovery, **limits}})
+
 if __name__=='__main__':unittest.main()

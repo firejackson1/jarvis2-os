@@ -59,5 +59,70 @@
     "clang-prebuilts": 4,
     "jarvis2": 3,
     "libcxx": 62
+  },
+  "additional_revisions": {
+    "a7e6e8cea212220eb3282c3ae245485f6347ec6d": {
+      "format": 1,
+      "scope": "Notices and exact compiler input index for the ARM32 LCARS plug-in",
+      "plugin_sha256": "0f4413906db1e96ccc8d3af844cca6668a45c6b8c76a830cddc6487c602ee0dd",
+      "source_revisions": {
+        "jarvis2": "a7e6e8cea212220eb3282c3ae245485f6347ec6d",
+        "aosp-recovery": "2e6ff7bc40063d38fc5478389a47c0fafba20bfd",
+        "bionic": "442faf6e7583037dfffdd49425f8659f6a3e3694",
+        "libcxx": "106fdb332fcd4cab59bf694cf8272e71a67e7845",
+        "clang-prebuilts": "7154d3eddcb62ff7909a6ae2bf0c03e445e65bc4"
+      },
+      "files": {
+        "AOSP-Recovery-NOTICE": {
+          "bytes": 10695,
+          "sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a"
+        },
+        "Bionic-libc-NOTICE": {
+          "bytes": 258037,
+          "sha256": "afd048b0be532381b2e071f6361dbd68965620c50acb3a2d592cad5f8e69274a"
+        },
+        "Clang-r510928-NOTICE": {
+          "bytes": 130424,
+          "sha256": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1"
+        },
+        "Jarvis2-LICENSE": {
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "compiler-inputs.json": {
+          "bytes": 26284,
+          "sha256": "3f58ed7b8836363e0d4e66722bac4f8a9c3fe66a8f31be4e385eec7465778a1b"
+        },
+        "libcxx-LICENSE.TXT": {
+          "bytes": 3493,
+          "sha256": "c1938c0e9e90639d1e8f5a7f6bebaab83a3642e0ee44295a4c69934686d0bda8"
+        }
+      },
+      "stock_payloads_included": false,
+      "companion_archive": {
+        "archive": "jarvis2-lcars-arm32-notices.tar.gz",
+        "bytes": 31768,
+        "sha256": "f293f5d8201a8f8c5d3bc62b4812f9f1f5994de0b1b3f2e945e0dae4f0aad641",
+        "member_count": 7,
+        "all_members_read_back": true,
+        "independently_reproduced": true
+      },
+      "linkage": {
+        "compiler_runtime_archive_members": 0,
+        "dynamic_stock_dependencies": [
+          "librecovery_ui.so",
+          "libdl.so",
+          "libc++.so",
+          "libc.so"
+        ]
+      },
+      "compiler_input_counts": {
+        "aosp-recovery": 4,
+        "bionic": 83,
+        "clang-prebuilts": 4,
+        "jarvis2": 3,
+        "libcxx": 62
+      }
+    }
   }
 }

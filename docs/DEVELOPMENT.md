@@ -14,8 +14,15 @@
   and local stock image. The previous plug-in failed the expected plug-in
   digest. With its own valid digest, it still failed the expected image
   digest. The separately verified temporary-key AVB rehearsal changed only
-  the root descriptor for `vendor_boot`. Physical pairing, the updated
-  plug-in notice companion and release signing remain open.
+  the root descriptor for `vendor_boot`. Physical pairing and release
+  signing remain open.
+- Rebuilt the patched plug-in twice with compiler dependency and linker
+  archive extraction records. All 156 compiler input paths matched the
+  previous build, and only the two Jarvis2 source hashes changed. No
+  compiler-runtime archive members were extracted. Both builds produced
+  the same seven-member notice companion, and every member passed readback.
+  Packaging and preflight verify the plug-in and companion against their
+  exact Recovery revision. [Notice receipts](../manifests/lcars-notice-provenance.json)
 
 ## 2026-11-30 — Recovery Bluetooth RTL8852BS firmware transfer
 

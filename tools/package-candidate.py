@@ -77,6 +77,8 @@ def reviewed_recovery(proof):
   sha256_value(recovery['notices_sha256'])
   provenance = json.loads((ROOT / 'manifests/lcars-notice-provenance.json').read_bytes(),
                           object_pairs_hook=unique_object)
+  if revision != provenance['source_revisions']['jarvis2']:
+   provenance = provenance.get('additional_revisions', {}).get(revision, provenance)
   if (recovery['plugin_sha256'] != provenance['plugin_sha256'] or
       revision != provenance['source_revisions']['jarvis2'] or
       recovery['notices_sha256'] != provenance['companion_archive']['sha256']):

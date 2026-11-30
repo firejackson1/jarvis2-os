@@ -114,8 +114,9 @@ creating the proof. Set `rehearsal_only:true` for a temporary-key rehearsal.
 Stage the reviewed plug-in at `recovery/librecovery_ui_ext.so` in the metadata
 directory. For the reviewed ARM32 build, pin `notices_sha256` in the same
 proof object and place the archive at
-`recovery/jarvis2-lcars-arm32-notices.tar.gz`. The packager checks the notice
-archive, plug-in and source revision against
+`recovery/jarvis2-lcars-arm32-notices.tar.gz`. The packager and recipient
+preflight check the notice archive and plug-in against the reviewed entry for
+the exact Recovery source revision in
 [the notice provenance manifest](../manifests/lcars-notice-provenance.json).
 Generate the README with
 `candidate_readme(revision, reviewed['recovery'], reviewed.get('rehearsal_only', False))`,
