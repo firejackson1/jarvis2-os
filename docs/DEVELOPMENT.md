@@ -148,6 +148,10 @@
   restored Fastboot. Recovery still denied relabeling the executable, and
   assigning the expected label before init returned `EOPNOTSUPP` from the
   ramdisk filesystem. The wake-lock provider remained unavailable.
+- Mounted a labeled EROFS service fixture read-only from the guest ramdisk.
+  The init service appeared to start and immediately stopped. The kernel
+  exec trace still lacked a suspend-provider execution after removing its
+  requested `BLOCK_SUSPEND` capability. Fastboot AIDL started throughout.
 
 ## 2026-11-30 — Recovery Bluetooth LE scan transport
 

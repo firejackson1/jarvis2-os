@@ -118,5 +118,54 @@
         "early_security_xattr_errno": "EOPNOTSUPP"
       }
     }
+  },
+  "erofs_suspend_service_trials": {
+    "scope": "Suspend provider executable and library placement in a read-only loop-backed EROFS inside the diskless Recovery guest",
+    "provider_executable_sha256": "976ed911da3556d5dd31e01152ba39cdcb9f9900a2aca403dbf511d05864404c",
+    "selinux_policy_binary_unchanged": true,
+    "guest_has_external_disk_or_network": false,
+    "stock_config_virtio_block_available": false,
+    "observations": {
+      "executable_only": {
+        "initramfs_sha256": "3412a0212b345748d5437db247f3dcbacc8ab1aae6ee272401bc08bf184f144e",
+        "log_sha256": "bba0601d6eaae2fc9412d42f240ca4f6087f7f9402b14e7b4f3ab109e5d0673a",
+        "embedded_erofs_sha256": "301f5966886e546b87b7afdb3fca0c486c470304e2f34dda05a01ad0ebf81ef1",
+        "readonly_bind_succeeded": true,
+        "init_running_and_stopped_observed": true,
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false
+      },
+      "provider_and_libraries": {
+        "initramfs_sha256": "06fada5c8e1a03077468ce08a778140be2aeee753b922add126631ca9eef5207",
+        "log_sha256": "665feab940f201a08eeb835f2b4a7157f71978115a477a0441a9f1784f2c59ad",
+        "embedded_erofs_sha256": "35317f3a79afdc5628e43254493805daf8ae93044d66cf8fffabb213512069e7",
+        "readonly_bind_succeeded": true,
+        "init_running_and_stopped_observed": true,
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false
+      },
+      "trace": {
+        "initramfs_sha256": "1d65e9c841a9e2aabe402f3604befcee434ff4a46dd9e4052062533af3599c19",
+        "log_sha256": "ee07da179bd40533088bd26605c24dda206146f5d1adc07d01ac2140f9dfbc24",
+        "embedded_erofs_sha256": "35317f3a79afdc5628e43254493805daf8ae93044d66cf8fffabb213512069e7",
+        "readonly_bind_succeeded": true,
+        "init_running_and_stopped_observed": true,
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false,
+        "successful_provider_exec_observed": false
+      },
+      "trace_without_block_suspend": {
+        "initramfs_sha256": "d65825ab370de673f3aac8152286d0aa05edfb8aee6b49888d0f9c5bba8f352b",
+        "log_sha256": "4ca02904ab5cc4365fa0169042250698ad328c876bea4fbb548b96dc65559826",
+        "embedded_erofs_sha256": "35317f3a79afdc5628e43254493805daf8ae93044d66cf8fffabb213512069e7",
+        "readonly_bind_succeeded": true,
+        "init_running_and_stopped_observed": true,
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false,
+        "successful_provider_exec_observed": false
+      }
+    },
+    "service_start_failure_cause_proven": false,
+    "physical_device_contacted": false
   }
 }

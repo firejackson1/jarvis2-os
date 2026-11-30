@@ -583,6 +583,15 @@ ramdisk filesystem. The service binary and enforcing policy stayed identical
 across these tests, and the native stack still could not obtain `ISystemSuspend`.
 [Suspend provider trials](../manifests/148a63d-recovery-native-bluetooth-link.json)
 
+An embedded read-only EROFS image let the same guest mount the provider files
+with filesystem labels. Fastboot started, and Android init reported the
+suspend service as running and then stopped. Kernel tracing showed no
+successful execution of the service binary in either of two runs, including
+the control without the `BLOCK_SUSPEND` capability. Bluetooth still received
+no `ISystemSuspend` service. The guest's enforcing policy was identical to
+the earlier trials.
+[Read-only provider and trace evidence](../manifests/148a63d-recovery-native-bluetooth-link.json)
+
 ### Recovery remote input through UHID
 
 A diskless guest with the stock kernel and enforcing test policy started
