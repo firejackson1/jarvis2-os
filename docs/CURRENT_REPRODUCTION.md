@@ -36,6 +36,15 @@ preparation instructions below also support an EROFS-capable distribution
 tool. The producing tree independently matched all 18 checksums and all
 282 package versions.
 
+For a chroot build with a read-only root, give the build user a private,
+writable, executable `/tmp` mount. Jar Jar creates temporary files there
+and the Room annotation processor loads its SQLite library from there.
+The pinned JDK still used `/tmp` when the shell set `TMPDIR` to a
+different writable path. An isolated replay reproduced both failures
+on the read-only mount and passed a Java temp-file check and a native
+SQLite query after mounting the build's private scratch directory at
+`/tmp`. The source mount stayed read-only.
+
 ## Source and inputs
 
 Initialize Repo in a new Android source directory. This uses the manifest from

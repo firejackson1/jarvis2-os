@@ -1,5 +1,16 @@
 # Development ledger
 
+## 2026-11-30 — JVM temporary directory in the isolated build
+
+- The full source replay reached Java compilation and matched both
+  generated ProtoLog source archives. Jar Jar and Room then failed
+  because the isolated root exposed read-only `/tmp`.
+- With the pinned JDK and SQLite driver, a short control reproduced
+  the read-only error, then passed Java temp-file creation and a
+  native SQLite query using a private writable and executable mount.
+  The retry reuses the existing output overlay and Ninja log.
+  [Build host prerequisites](CURRENT_REPRODUCTION.md#build-host-and-input-inventory)
+
 ## 2026-11-30 — current standalone operator companion
 
 - Exported the same 39-file bundle twice from `c2dcc10`. Both compressed
