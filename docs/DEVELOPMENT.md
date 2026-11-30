@@ -3846,3 +3846,14 @@ without private scripts, server access or an AI operator.
   match the shipped ELF outside the GNU build ID. Verified 127 compiler
   dependencies and the zlib license and build definition.
   [Source and binary evidence](../manifests/148a63d-vndk-zlib-rebuild.json)
+
+## 2026-11-30 — native build chroot file descriptors
+
+- The native user rebuild stopped in the libchrome JNI registration
+  generator because the chroot's private `/dev` lacked `/dev/fd`.
+  The repaired chroot reused the existing build output directory.
+- Replayed the exact Soong generation command twice, redirecting its
+  output to scratch. Both 16,351-byte headers had SHA-256
+  `1fa2f9187502d8854356154a66d0b27f762551c04578d65f2eb8209669fe9553`.
+  A fresh private `/dev` without the link failed on `/dev/fd/63`.
+  [Build-root check](CURRENT_REPRODUCTION.md#build-host-and-input-inventory)

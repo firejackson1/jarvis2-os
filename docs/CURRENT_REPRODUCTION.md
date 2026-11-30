@@ -47,6 +47,25 @@ on the read-only mount and passed a Java temp-file check and a native
 SQLite query after mounting the build's private scratch directory at
 `/tmp`. The source mount stayed read-only.
 
+If the chroot has a private `/dev`, mount procfs at `/proc` inside the
+build's PID namespace and provide `/dev/fd` as a symlink to
+`/proc/self/fd` before starting the build. Run this check in a Bash shell
+as the build user inside that namespace.
+
+```bash
+test -d /proc/self/fd
+python3 -c 'import sys; assert open(sys.argv[1]).read() == "jarvis2-fd\n"' \
+  <(printf 'jarvis2-fd\n')
+```
+
+Use the host Python from the build root for this check, before sourcing
+Android's build environment. The libchrome JNI generator also uses Bash
+process substitution. With a private `/dev` missing the link, its Soong
+sandbox stopped with `FileNotFoundError` on `/dev/fd/63`. After adding
+the link, two isolated runs with the original generator and Ninja `PATH`
+produced byte-identical `libmojo_jni_registrations.h` files. A control
+with the link removed in a separate mount namespace reproduced the error.
+
 ## Source and inputs
 
 Initialize Repo in a new Android source directory. This uses the manifest from
