@@ -164,6 +164,24 @@
   the signed archive cleared that error. The provider reached its Binder
   and kernel power interfaces, then aborted before the Bluetooth probe
   could obtain the service. The guest policy remained enforcing.
+- Captured the provider's fatal log and the service manager's Binder
+  reply. The `suspend_control` request arrived with the Android `SYST`
+  parcel header. Recovery expected `RECO` and returned `BAD_TYPE`.
+  Substituting the stock Recovery Binder libraries failed earlier on
+  a missing provider symbol. Fastboot AIDL started in both guests.
+- Relinked the archived Binder library with Recovery's parcel flag in
+  the parcel translation unit. The default compile reproduced the
+  original object hash, and both links exported identical symbols.
+  Used each library in both the provider and the probe in matched guest
+  runs. The Recovery-flag run reached the suspend provider. The next
+  abort followed a denied `CLOCK_BOOTTIME_ALARM` timer request, confirmed
+  by the kernel trace with enforcing SELinux.
+- Rebuilt the two Bluetooth timer translation units for the probe with
+  `CLOCK_BOOTTIME`. Both original object replays matched their archived
+  object hashes. Exactly one guest archive member changed, the probe.
+  All three traced Bluetooth timer opens succeeded. The stock HCI HAL
+  then attempted its controller UART and the probe aborted with no
+  controller peer in that guest. Fastboot AIDL started.
 
 ## 2026-11-30 — Recovery Bluetooth LE scan transport
 

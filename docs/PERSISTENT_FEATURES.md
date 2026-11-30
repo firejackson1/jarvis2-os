@@ -606,6 +606,25 @@ its own libraries. Tracing the loader's standard error identified
 bootstrap library let the service open Binder and the kernel power
 interfaces. It then terminated with `SIGABRT` before the Bluetooth stack
 could get `ISystemSuspend`. Fastboot AIDL started in both guest runs.
+
+The provider abort occurred while adding its `suspend_control` Binder
+service. The service manager received the request and returned
+`BAD_TYPE` after finding Android's `SYST` parcel header where Recovery
+requires `RECO`. A control using the stock Recovery Binder libraries
+failed to load the provider because they lack its
+`android::binder::os::trace_begin` symbol.
+
+Rebuilding the archived Binder parcel code with the existing Recovery
+flag let the provider register its services and the native Bluetooth
+probe call the suspend provider. The same relink with the Android flag
+reproduced the original error. The probe then stopped because the
+enforcing guest denied its `CLOCK_BOOTTIME_ALARM` timer request.
+
+Building the test probe's two timer implementations with `CLOCK_BOOTTIME`
+let all three timer requests succeed with the same SELinux policy. The
+probe then reached the stock HCI HAL, which attempted to open its UART.
+This fixture supplied no controller peer. Stack initialization, pairing
+and HID delivery together remain open.
 [Execution and filesystem evidence](../manifests/148a63d-recovery-native-bluetooth-link.json)
 
 ### Recovery remote input through UHID

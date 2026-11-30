@@ -218,6 +218,75 @@
         "provider_exit_signal": "SIGABRT",
         "fastboot_aidl_started": true,
         "system_suspend_available_to_stack": false
+      },
+      "binder_service_manager_reply": {
+        "initramfs_sha256": "fffba3782afce10745f2fc5fef6eb831ce951a19f184055517d24c1b6ad32fa8",
+        "log_sha256": "343458050862d2a171a4d87a9c24664b5a76249a7bcf6e3ce93eb15e24c619ae",
+        "failed_registration": "suspend_control",
+        "provider_exception_code": -129,
+        "provider_exception": "EX_TRANSACTION_FAILED",
+        "service_manager_status_code": -2147483647,
+        "service_manager_status": "BAD_TYPE",
+        "expected_header": "RECO",
+        "received_header": "SYST",
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false
+      },
+      "stock_binder_library_control": {
+        "initramfs_sha256": "ab17ca9abea618147a0897b7e893ef42a4f9390950d2bc6f5ccf56bb03e3beef",
+        "log_sha256": "81adef8ceb8439fa3575e45c35e48b4ab6a0688e02904a5d5bad55b073b5fc10",
+        "missing_symbol": "android::binder::os::trace_begin",
+        "fastboot_aidl_started": true,
+        "system_suspend_available_to_stack": false
+      },
+      "matched_binder_relink": {
+        "default_parcel_object_sha256": "e924f48f82682a238aedd73ebb9cabb9d3a24f0154c61b8b70eda5d6baf6fae7",
+        "default_parcel_object_matches_archived_object": true,
+        "exported_symbols_match_between_relinks": true,
+        "recovery_parcel_object_sha256": "b21edb51e88682655cf4fa2beffa6ecd487c4e179ecca815337d52c30c8158cb",
+        "control": {
+          "initramfs_sha256": "cab083a8355e77dc50fefd8e491f0fee37f4c18d917221202f7f8ca4b65d2142",
+          "log_sha256": "bbda420086b9beb89a8d481e1680b56ec885ee9d1ad73d13b803bb30861ab4cd",
+          "binder_sha256": "ea564b98f8b2a4659da3a5f62929fc07121f7eda3259323c250d8f650b4ac33f",
+          "system_suspend_available_to_stack": false,
+          "fastboot_aidl_started": true
+        },
+        "recovery_parcel_flag": {
+          "initramfs_sha256": "2e2be269e003a18a1dc6d9346c0db6ffc18e6af42ba15fe8770e221249b1bafb",
+          "log_sha256": "4222bdc1bde976c33e1a916e416945bb35b58ecd156352d74911a2707c885e58",
+          "binder_sha256": "1c6c07dbd0d360ec1c3b2f9a3c100b6908056b37c3e5fcd74d7ace288c60a887",
+          "provider_registration_requests_accepted": 3,
+          "system_suspend_available_to_stack": true,
+          "stack_initialization_completed": false,
+          "fastboot_aidl_started": true
+        },
+        "timer_trace": {
+          "initramfs_sha256": "612b7ae84ccacc0a54eb33083a0dff3ff6564e2d4c63bc79a56898a094747768",
+          "log_sha256": "3c837759d31548aee9d849717c1a2789f000484fa663d430533f94b0ac20b7d4",
+          "clock": "CLOCK_BOOTTIME_ALARM",
+          "timerfd_create_errno": "EPERM",
+          "selinux_capable_errno": "EACCES",
+          "eventfd_opened": true,
+          "stack_initialization_completed": false
+        },
+        "non_wakeup_timer_probe": {
+          "original_repeating_alarm_object_sha256": "dfb52f95443f62ac4d2668b7efbe22445379441099c5ff47c95962c5f08a0e10",
+          "original_alarm_object_sha256": "23db5e724cda00cc932eb70d7dc72a0c7a0200151c21932e1dba8fbe59092e15",
+          "original_object_replays_match": true,
+          "changed_repeating_alarm_object_sha256": "8ca0e989c4560fb0dbd0f67912200168b0eec88f4678cfbf32fc28c9b7779653",
+          "changed_alarm_object_sha256": "5edd5881173c3d01bd70d274eff9b3e7615dc088ddaddd6d69591f8dbb4c7ef7",
+          "probe_sha256": "1f2f39b7c28ef03bd871dfd3b7e807581033fa7602637d8c7eb3117c22bbda08",
+          "initramfs_sha256": "d6ffad3472e8d4bf165c4281a90a87a75e8eca7dc9d77ab6e1128c0a01cc9839",
+          "log_sha256": "d9b0ca70996b44bae51c689cbb66e629b1c9ab4379ef6ee2cc553015574819a7",
+          "repeat_log_sha256": "abf84b42c12cc1424f8a3d8f0a89ee454eede6109934c07125b8f477797d1e09",
+          "changed_initramfs_member": "recovery-stack-probe/bin/probe",
+          "clock": "CLOCK_BOOTTIME",
+          "successful_bluetooth_timer_opens": 3,
+          "stock_hci_hal_reached_uart_open": true,
+          "guest_controller_peer_attached": false,
+          "stack_initialization_completed": false,
+          "fastboot_aidl_started": true
+        }
       }
     },
     "physical_device_contacted": false
