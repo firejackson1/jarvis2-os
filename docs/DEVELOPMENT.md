@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — Recovery Bluetooth stock UART configuration
+
+- Traced the guest HAL's missing and unreadable configuration failures to
+  USB probing and an invalid transport response. The exact stock configuration
+  allowed the enforcing guest to exchange H5 Configuration messages and send
+  the first reliable Realtek controller-register read. A mock transport
+  acknowledgment stopped retransmission. The hardware controller and remote
+  remain unverified.
+  [Guest inputs and results](../manifests/148a63d-recovery-bluetooth-stock-config-guest.json)
+
 ## 2026-11-30 — eight-image slot A writer
 
 - Bound reconstructed Vendor to the pinned production preflight, the reviewed

@@ -839,6 +839,11 @@ publication by this policy decision alone.
   and confirm that a complete mock reply reaches the guest UART receive
   register. Link configuration and physical pairing remain open.
   [Virtual UART evidence](../manifests/148a63d-recovery-bluetooth-virtual-uart.json)
+- [x] Test the exact stock Bluetooth configuration in the enforcing guest.
+  Verify that an unreadable file reproduces the failure, and that a readable
+  file permits H5 setup and delivery of a reliable controller command to the
+  emulated peer. Physical initialization remains open.
+  [Stock configuration and H5 evidence](PERSISTENT_FEATURES.md#recovery-bluetooth-stock-uart-configuration)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

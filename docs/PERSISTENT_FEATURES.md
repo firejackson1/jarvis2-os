@@ -457,3 +457,28 @@ through the guest driver. The HAL's handling of the response and its physical
 radio, pairing and HID paths remain unverified.
 [Virtual UART evidence](../manifests/148a63d-recovery-bluetooth-virtual-uart.json)
 · [Linux H5 link-control implementation](https://github.com/torvalds/linux/blob/v5.15/drivers/bluetooth/hci_h5.c)
+
+### Recovery Bluetooth stock UART configuration
+
+A logger in the diskless guest showed that an absent or unreadable stock
+Bluetooth configuration left the HAL probing for a USB controller node.
+The first H5 Sync Response still reached the virtual UART in that state.
+Changing the response delay to 80 ms left the earlier failure unchanged.
+
+Adding the exact stock configuration and making it readable under enforcing
+SELinux changed the result. The same mock peer exchanged H5 Sync and
+Configuration messages with the HAL. The next reliable HCI frame was a
+Realtek controller-register read at opcode `0xfc61`. A transport-only
+acknowledgment reduced the command to one transmission. The unmodified
+vendor library reproduced the exact H5 and command transcript. The guest
+still required a controller response to complete initialization. Fastboot
+AIDL started in the test boots.
+[Guest comparison and input hashes](../manifests/148a63d-recovery-bluetooth-stock-config-guest.json)
+· [Bluetooth SIG H5 link establishment](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/out/en/host-controller-interface/three-wire-uart-transport-layer.html)
+· [Linux Realtek command handling](https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/%2B/1f7267d8043e394933b0ed06070bfa7921d7c830/drivers/bluetooth/btrtl.c)
+
+The guest copied its configuration from independently verified stock Vendor.
+Its file labels and trace library were confined to the isolated test. A
+release implementation still needs a scoped file-access rule or qualified
+read-only access to the stock Vendor configuration. Physical controller
+identification, firmware initialization and remote pairing remain open.
