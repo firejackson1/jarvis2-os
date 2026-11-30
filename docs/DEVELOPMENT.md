@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — native libraries in APEX APKs
+
+- Read three ARM32 libraries from the signed MediaProvider and ExtServices
+  APKs and matched the producing Soong outputs. Fresh source-archive
+  extracts reproduced all 23 rebuilt objects, the libfuse shared
+  library and the Marisa static archive. Staged a deterministic four-file
+  notice supplement with the exact license texts and APK path map.
+  Production readback remains open.
+  [Embedded library source and notice receipt](../manifests/148a63d-apex-embedded-native-sources.json)
+
 ## 2026-11-30 — Tethering APEX ethtool and libmnl
 
 - Verified the signed `148a63d` Tethering APEX against the installed

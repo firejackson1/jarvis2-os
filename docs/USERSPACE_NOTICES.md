@@ -244,6 +244,36 @@ Check the digest against the receipt and keep the source archive and
 notices with the corresponding preview. Repeat the binary and notice
 readback on the signed production Tethering APEX.
 
+### libfuse and Marisa inside APEX APKs
+
+The signed target-files archive and installed `148a63d` System image
+contain matching MediaProvider and ExtServices APEXes. The ARM32
+`libfuse.so` and `libfuse_jni.so` are inside MediaProvider.apk. The
+JNI library loads `libfuse.so` directly. ExtServices packages
+`libtextclassifier.so`, whose link uses the Marisa static archive. The
+retained unstripped link output defines 62 Marisa symbols. The three
+shipped libraries match their retained and independent Soong outputs.
+[APK library and source receipt](../manifests/148a63d-apex-embedded-native-sources.json)
+
+A fresh compile from each packaged source tree reproduced every one of
+the 14 libfuse and nine Marisa objects and both resulting library files.
+The replay used the pinned platform toolchain and existing Android link
+inputs. The deterministic source archives preserve all 43 libfuse and
+125 Marisa Git entries, including license symlinks and build rules. To
+reproduce either archive, use its pinned revision and recorded prefix
+with the same `git -c tar.umask=0022 archive --format=tar` and
+`gzip -n -9` command used for ethtool.
+
+The staged APEX notices contain the full LGPL text used by libfuse.
+The APEX and three partition notice indexes lack the libfuse license
+summary and the Marisa dual-license notice. The supplemental notice
+archive provides their verbatim texts and maps them to the corresponding
+APK paths. Keep it with the two source archives and repeat the notice
+and package readback on the signed production images.
+[libfuse license summary](../notices/userspace/libfuse-LICENSE) ·
+[libfuse LGPL text](../notices/userspace/libfuse-LGPL2.txt) ·
+[Marisa terms](../notices/userspace/marisa-trie-COPYING.md)
+
 ## APEX source and license inventory for neutral r2
 
 The [APEX source receipt](../manifests/neutral-r2-apex-sources.json) binds all

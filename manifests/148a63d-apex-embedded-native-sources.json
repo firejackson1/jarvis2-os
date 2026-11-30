@@ -1,0 +1,256 @@
+{
+  "candidate_revision": "148a63dfe989245d725b7a56e660e35faa5c9998",
+  "format": 1,
+  "hardware_contacted": false,
+  "libraries": {
+    "libfuse": {
+      "apex": {
+        "apk_path": "priv-app/MediaProvider@AP2A.240905.003/MediaProvider.apk",
+        "apk_sha256": "c545e046e324fe4c19220de31bf9abaad8199b0d4bc241ac8673c7b244f91487",
+        "capex_sha256": "92cfe2b63cfe5bc6eac88c52954972786c1c839edd5c867e6e669df9bef49ea7",
+        "installed_libraries": {
+          "libfuse.so": {
+            "apk_path": "lib/armeabi-v7a/libfuse.so",
+            "bytes": 170144,
+            "sha256": "f61a8042570330044c8e90a5612cccbeb8ad48dca1ff11771e3b145994e1326b"
+          },
+          "libfuse_jni.so": {
+            "apk_path": "lib/armeabi-v7a/libfuse_jni.so",
+            "bytes": 704480,
+            "sha256": "1d8a2f3d61e29b9cbacba67d32914d5ee9c2745391c6b0c508386e91a790e633"
+          }
+        },
+        "name": "com.android.mediaprovider",
+        "payload_sha256": "7fed6e5f0a7a5347ad2c4367266e3a2b83e293e9d4d3c7d50915a1b20926285c"
+      },
+      "compiled_archive_or_shared_library": {
+        "compile_arguments_sha256": "d37f02f970035d74b51b1845356a3bc9a1bdbc07ad31e04f5365bdadc480fda0",
+        "dependency_paths": [
+          "include/cuse_lowlevel.h",
+          "include/fuse.h",
+          "include/fuse_common.h",
+          "include/fuse_kernel.h",
+          "include/fuse_log.h",
+          "include/fuse_lowlevel.h",
+          "include/fuse_opt.h",
+          "lib/android_config.h",
+          "lib/buffer.c",
+          "lib/config.h",
+          "lib/cuse_lowlevel.c",
+          "lib/fuse.c",
+          "lib/fuse_i.h",
+          "lib/fuse_log.c",
+          "lib/fuse_loop.c",
+          "lib/fuse_loop_mt.c",
+          "lib/fuse_lowlevel.c",
+          "lib/fuse_misc.h",
+          "lib/fuse_opt.c",
+          "lib/fuse_signals.c",
+          "lib/helper.c",
+          "lib/modules/iconv.c",
+          "lib/modules/subdir.c",
+          "lib/mount.c",
+          "lib/mount_util.c",
+          "lib/mount_util.h"
+        ],
+        "existing_platform_toolchain_and_link_inputs_reused": true,
+        "installed_sha256": "f61a8042570330044c8e90a5612cccbeb8ad48dca1ff11771e3b145994e1326b",
+        "objects": 14,
+        "original_installed_sha256": "f61a8042570330044c8e90a5612cccbeb8ad48dca1ff11771e3b145994e1326b",
+        "original_link_response_sha256": "7c0fd4dce3704affd9728fbb6da9d60ed2a9ae1be691f590874b3a3fc2dcf199",
+        "original_unstripped_sha256": "00ae709f64cbf9539e23d13a535875f6354ad6f79d3d33ce3d392cfa8582ba23",
+        "unstripped_sha256": "00ae709f64cbf9539e23d13a535875f6354ad6f79d3d33ce3d392cfa8582ba23"
+      },
+      "fresh_extraction_replay_receipt_sha256": "c0dffa132356996f4cc33742a25b947bc58ec62a51291ae84d3d37fc075b8b9a",
+      "license_texts": {
+        "LGPL2.txt": {
+          "matching_module_xml_paths": [],
+          "partition_xml": {
+            "product": {
+              "contains_decoded_license": false,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "abd39bb0c2a84a0535b73ff717eb32a222e923c62dc767f813794a64b959fd0e"
+            },
+            "system": {
+              "contains_decoded_license": true,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "b3efa2d94cc94b58bb4505d532c7a866f18b1d3365676e8a0aa98e82dfe252df"
+            },
+            "system_ext": {
+              "contains_decoded_license": false,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "3c3ec00a7ce9ea91e429950db0d6e96f718d10751999850f175262e9732fa12c"
+            }
+          },
+          "repository_notice_path": "notices/userspace/libfuse-LGPL2.txt",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "text_contains_exact_license": true,
+          "xml_contains_decoded_license": true
+        },
+        "LICENSE": {
+          "matching_module_xml_paths": [],
+          "partition_xml": {
+            "product": {
+              "contains_decoded_license": false,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "abd39bb0c2a84a0535b73ff717eb32a222e923c62dc767f813794a64b959fd0e"
+            },
+            "system": {
+              "contains_decoded_license": false,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "b3efa2d94cc94b58bb4505d532c7a866f18b1d3365676e8a0aa98e82dfe252df"
+            },
+            "system_ext": {
+              "contains_decoded_license": false,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "3c3ec00a7ce9ea91e429950db0d6e96f718d10751999850f175262e9732fa12c"
+            }
+          },
+          "repository_notice_path": "notices/userspace/libfuse-LICENSE",
+          "sha256": "b8832d9caaa075bbbd2aef24efa09f8b7ab66a832812d88c602da0c7b4397fad",
+          "text_contains_exact_license": false,
+          "xml_contains_decoded_license": false
+        }
+      },
+      "link_response_sha256": "cd671b79529cbf10a953ba33a2dffa6aa4f58c0d42a46879cc2977d5ceed69d5",
+      "linked_dependency_sha256": "f61a8042570330044c8e90a5612cccbeb8ad48dca1ff11771e3b145994e1326b",
+      "source_archive": {
+        "bytes": 137713,
+        "files": 43,
+        "name": "jarvis2-148a63d-libfuse-source.tar.gz",
+        "prefix": "libfuse-d2280b483662/",
+        "sha256": "551466d781aada0f23264f26f319d06fbf85fa259176b528087d729acba2fb33"
+      },
+      "source_archive_reproduced_byte_for_byte": true,
+      "source_git_tree": "c8e6c0ebc1200dee589f546814fb4ea13f720478",
+      "source_revision": "d2280b4836627d79349434874e8b856141a104a1"
+    },
+    "marisa-trie": {
+      "apex": {
+        "apk_path": "priv-app/ExtServices-sminus@AP2A.240905.003/ExtServices-sminus.apk",
+        "apk_sha256": "a67b870d96bde5151bcc63f5cf6aa1f51f6ede04b0d1dd0a2b42e02b7e9d9d78",
+        "capex_sha256": "36eddbb710ede300919494da589c4b5086b79f819a65b6c74764798a1b6271dc",
+        "installed_libraries": {
+          "libtextclassifier.so": {
+            "apk_path": "lib/armeabi-v7a/libtextclassifier.so",
+            "bytes": 2781668,
+            "sha256": "0d9ff9c72d81c4bec05c4f915828c9f012a4a6262de7ef0a82e10b0e30813120"
+          }
+        },
+        "name": "com.android.extservices",
+        "payload_sha256": "f4c6fee936f8055e470c048d335ec982e7be8504abec3a6b930c63a2e7c16fd1"
+      },
+      "compiled_archive_or_shared_library": {
+        "compile_arguments_sha256": "f75704f634e88ce78240bd4d06b65ac5d3185cdb2c3777d88859b35078241e3e",
+        "dependency_paths": [
+          "include/marisa/agent.h",
+          "include/marisa/base.h",
+          "include/marisa/exception.h",
+          "include/marisa/iostream.h",
+          "include/marisa/key.h",
+          "include/marisa/keyset.h",
+          "include/marisa/query.h",
+          "include/marisa/scoped-array.h",
+          "include/marisa/scoped-ptr.h",
+          "include/marisa/stdio.h",
+          "include/marisa/trie.h",
+          "lib/marisa/agent.cc",
+          "lib/marisa/grimoire/algorithm.h",
+          "lib/marisa/grimoire/algorithm/sort.h",
+          "lib/marisa/grimoire/intrin.h",
+          "lib/marisa/grimoire/io.h",
+          "lib/marisa/grimoire/io/mapper.cc",
+          "lib/marisa/grimoire/io/mapper.h",
+          "lib/marisa/grimoire/io/reader.cc",
+          "lib/marisa/grimoire/io/reader.h",
+          "lib/marisa/grimoire/io/writer.cc",
+          "lib/marisa/grimoire/io/writer.h",
+          "lib/marisa/grimoire/trie.h",
+          "lib/marisa/grimoire/trie/cache.h",
+          "lib/marisa/grimoire/trie/config.h",
+          "lib/marisa/grimoire/trie/entry.h",
+          "lib/marisa/grimoire/trie/header.h",
+          "lib/marisa/grimoire/trie/history.h",
+          "lib/marisa/grimoire/trie/key.h",
+          "lib/marisa/grimoire/trie/louds-trie.cc",
+          "lib/marisa/grimoire/trie/louds-trie.h",
+          "lib/marisa/grimoire/trie/range.h",
+          "lib/marisa/grimoire/trie/state.h",
+          "lib/marisa/grimoire/trie/tail.cc",
+          "lib/marisa/grimoire/trie/tail.h",
+          "lib/marisa/grimoire/vector.h",
+          "lib/marisa/grimoire/vector/bit-vector.cc",
+          "lib/marisa/grimoire/vector/bit-vector.h",
+          "lib/marisa/grimoire/vector/flat-vector.h",
+          "lib/marisa/grimoire/vector/pop-count.h",
+          "lib/marisa/grimoire/vector/rank-index.h",
+          "lib/marisa/grimoire/vector/vector.h",
+          "lib/marisa/keyset.cc",
+          "lib/marisa/trie.cc"
+        ],
+        "existing_platform_toolchain_and_link_inputs_reused": true,
+        "objects": 9,
+        "original_archive_response_sha256": "76432a5c198839f0043c05dbfaca702dca4dfc65515e4e84ead906e316f03c1e",
+        "original_archive_sha256": "8fd521f1f3c965d99973e9801e470ce10d57a7b9d9c91ebee52ff3c9f8cf7f7b",
+        "replayed_archive_sha256": "8fd521f1f3c965d99973e9801e470ce10d57a7b9d9c91ebee52ff3c9f8cf7f7b"
+      },
+      "defined_marisa_symbols_in_retained_unstripped_consumer": 62,
+      "fresh_extraction_replay_receipt_sha256": "666bf9b751a1077d55cf0d9fba6de0709517afb02d5d7bea53f817f51cba9623",
+      "license_texts": {
+        "COPYING.md": {
+          "matching_module_xml_paths": [],
+          "partition_xml": {
+            "product": {
+              "contains_decoded_license": false,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "abd39bb0c2a84a0535b73ff717eb32a222e923c62dc767f813794a64b959fd0e"
+            },
+            "system": {
+              "contains_decoded_license": false,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "b3efa2d94cc94b58bb4505d532c7a866f18b1d3365676e8a0aa98e82dfe252df"
+            },
+            "system_ext": {
+              "contains_decoded_license": false,
+              "matching_module_xml_paths": [],
+              "notice_xml_gz_sha256": "3c3ec00a7ce9ea91e429950db0d6e96f718d10751999850f175262e9732fa12c"
+            }
+          },
+          "repository_notice_path": "notices/userspace/marisa-trie-COPYING.md",
+          "sha256": "c0e214362b4dcf118371b02c87321f64a4d8317112d732b6d768167a635f383a",
+          "text_contains_exact_license": false,
+          "xml_contains_decoded_license": false
+        }
+      },
+      "link_response_sha256": "8dcf227459500d30cee947243cbf95ea51400789b2f8a5f75d025fb57ca52157",
+      "linked_dependency_sha256": "8fd521f1f3c965d99973e9801e470ce10d57a7b9d9c91ebee52ff3c9f8cf7f7b",
+      "source_archive": {
+        "bytes": 167723,
+        "files": 125,
+        "name": "jarvis2-148a63d-marisa-trie-source.tar.gz",
+        "prefix": "marisa-trie-c90fe3d1e4f6/",
+        "sha256": "512556ac67560ec0f03d9e15265a89842db6d6f8a3a1472c017940e09e91cdca"
+      },
+      "source_archive_reproduced_byte_for_byte": true,
+      "source_git_tree": "f36e0f9da5855a1abb42f107a4e0733d79080e65",
+      "source_revision": "c90fe3d1e4f69b3aebd24764868797e76f12dba4"
+    }
+  },
+  "notice_companion_sha256": "29924be5e85c28e4cf85f0f2b93958edef5417bc65513165b27831ce993c0210",
+  "production_user_image_verified": false,
+  "scope": "Native libfuse and Marisa inputs actually shipped inside signed 148a63d APEX APKs",
+  "signed_target_files_sha256": "2d361d523166ad4e04353e4891cd4bcf93f4b591c4d74e5f66ad98ac1cbfbe44",
+  "supplemental_notices": {
+    "bytes": 11094,
+    "members": {
+      "libfuse/LGPL2.txt": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "libfuse/LICENSE": "b8832d9caaa075bbbd2aef24efa09f8b7ab66a832812d88c602da0c7b4397fad",
+      "library-notices.json": "eec3f77ce871a1266770749e086f757a73d0a23f9ef22ed5e5d0107c1a32ca9e",
+      "marisa-trie/COPYING.md": "c0e214362b4dcf118371b02c87321f64a4d8317112d732b6d768167a635f383a"
+    },
+    "name": "jarvis2-148a63d-embedded-apk-notices.tar.gz",
+    "reproduced_byte_for_byte": true,
+    "sha256": "2b9566426bcc78d3c4b5882d3e8c752545bd60e16a0021ab5daa385af533ce80"
+  },
+  "system_erofs_sha256": "6e965afab453be72c004052a216e6861b7bff123a74dbb6cf0a91ee0de60a722"
+}

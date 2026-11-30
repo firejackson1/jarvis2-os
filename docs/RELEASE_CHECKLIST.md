@@ -77,6 +77,11 @@ apply independently.
   193-file Android source archive and verify the resulting executable
   and license texts. Repeat the readback on the final signed build.
   [Tethering source evidence](USERSPACE_NOTICES.md#ethtool-and-libmnl-in-the-tethering-apex)
+- [x] Verify the signed `148a63d` MediaProvider and ExtServices APK
+  native payloads. Reproduce the libfuse and Marisa outputs from both
+  source archives and supply the verbatim notices with path attribution.
+  Repeat the readback on the signed production images.
+  [Embedded APEX APK source evidence](USERSPACE_NOTICES.md#libfuse-and-marisa-inside-apex-apks)
 - [ ] Verify the exact source revisions of the historic VNDK v34 builds and
   complete the APEX corresponding-source and redistribution review.
 - [x] Trace all 120 r2 VNDK libraries to their byte-identical public snapshot
