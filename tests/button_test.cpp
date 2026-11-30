@@ -6,6 +6,11 @@
 int main() {
   using jarvis2::BoxAction;
   using jarvis2::BoxButton;
+  using jarvis2::IsBackKey;
+  for (int key : {KEY_BACK, KEY_BACKSPACE, KEY_ESC}) assert(IsBackKey(key));
+  for (int key : {KEY_ENTER, KEY_OK, KEY_SELECT, KEY_POWER, KEY_UP, KEY_DOWN}) {
+    assert(!IsBackKey(key));
+  }
   assert(BoxButton(KEY_POWER, false, true) == BoxAction::Next);
   assert(BoxButton(KEY_POWER, true, true) == BoxAction::Select);
   assert(BoxButton(KEY_POWER, false, false) == BoxAction::Reveal);

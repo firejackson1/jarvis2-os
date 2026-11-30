@@ -70,3 +70,18 @@ hardware use. With the reviewed prototype plug-in, the portable tool kit and
 Linux `lz4` 1.10.0 reproduced the private footer-wrapped image with SHA-256
 `c9cc31121ee165b5cc45adc85af500589d34cf9cbb4a7b6bed499e3212c7d65e`.
 The temporary root key from that AVB rehearsal is for offline testing only.
+
+## Remote Back in the stock menu
+
+The stock menu on the tested firmware treats Linux `KEY_BACK` as item
+activation. The LCARS wrapper consumes Back, Escape and Backspace as no
+action at the menu-dispatch boundary. Up, Down, explicit Select and the box
+button keep their existing paths. To cancel a confirmation in this stock
+menu, highlight its cancel entry and select it.
+
+The updated unsigned prototype builds from the same pinned inputs above.
+Two clean builds produced the same plug-in SHA-256
+`0f4413906db1e96ccc8d3af844cca6668a45c6b8c76a830cddc6487c602ee0dd` and
+`vendor_boot` SHA-256
+`10b9c85c7db2d1c98541c2f5cb6db2a43a5b92cae9215201f410811e3e14f975`.
+The output hashes in the earlier table identify the original prototype.

@@ -172,7 +172,11 @@ class StockActionDevice final : public Device {
   }
   void StartFastboot() override { stock_->StartFastboot(); }
 
-  int HandleMenuKey(int key, bool visible) override { return stock_->HandleMenuKey(key, visible); }
+  int HandleMenuKey(int key, bool visible) override {
+    // Stock Recovery can use Back to activate the highlighted action.
+    if (jarvis2::IsBackKey(key)) return kNoAction;
+    return stock_->HandleMenuKey(key, visible);
+  }
   const std::vector<std::string>& GetMenuItems() override { return stock_->GetMenuItems(); }
   BuiltinAction InvokeMenuItem(size_t position) override { return stock_->InvokeMenuItem(position); }
   void RemoveMenuItemForAction(BuiltinAction action) override {
