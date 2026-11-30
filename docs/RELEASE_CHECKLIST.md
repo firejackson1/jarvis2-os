@@ -72,6 +72,11 @@ apply independently.
   and stage all 53 FLAC source, build and notice inputs. Record the three
   Software Codec paths missing FLAC associations in the older XML.
   [FLAC source and notice evidence](USERSPACE_NOTICES.md#flac-in-the-media-apex-packages)
+- [x] Trace `ethtool` and its bundled libmnl to the signed `148a63d`
+  Tethering APEX. Recompile all 78 objects from a fresh extraction of the
+  193-file Android source archive and verify the resulting executable
+  and license texts. Repeat the readback on the final signed build.
+  [Tethering source evidence](USERSPACE_NOTICES.md#ethtool-and-libmnl-in-the-tethering-apex)
 - [ ] Verify the exact source revisions of the historic VNDK v34 builds and
   complete the APEX corresponding-source and redistribution review.
 - [x] Trace all 120 r2 VNDK libraries to their byte-identical public snapshot

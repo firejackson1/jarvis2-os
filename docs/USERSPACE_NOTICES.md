@@ -209,6 +209,41 @@ sha256sum jarvis2-148a63d-libflac-source.tar.gz
 Compare the result with `source_archive.sha256` in the receipt. Repeat the
 readback against the exact signed production Media APEX packages.
 
+### ethtool and libmnl in the Tethering APEX
+
+The signed `148a63d` System image and signed target-files archive carry
+the same Tethering APEX. Extracting `bin/ethtool` from its payload yielded
+the pinned ARM32 executable. Fresh compilation from the Android source
+tree and a second compile from a fresh extraction of the source archive
+each reproduced all 78 objects, the linked ELF and the stripped executable
+byte for byte. Both used the pinned Android compiler, startup objects and
+link stubs. [Tethering source and build receipt](../manifests/148a63d-apex-ethtool-source.json)
+
+Four of the compiled objects come from the bundled libmnl. The APEX text
+notice includes ethtool's GPLv2 terms and libmnl's LGPL 2.1 terms. The XML
+retains those texts and associates the ethtool notices with
+`bin/ethtool`. The source receipt explicitly associates the bundled
+libmnl notice with that binary too. The source archive carries all 193
+files from the pinned Android project with original Git modes and
+bytes, including its build file and the complete libmnl subtree.
+[Android ethtool source](https://android.googlesource.com/platform/external/ethtool/+/62a7551d5eb0a441031ffd800ffddff97e527564)
+· [Upstream ethtool releases](https://www.kernel.org/pub/software/network/ethtool/)
+
+From the pinned Android `external/ethtool` checkout, reproduce the
+companion source archive.
+
+```bash
+set -o pipefail
+git -c tar.umask=0022 archive --format=tar --prefix=ethtool-62a7551d5eb0/ \
+  62a7551d5eb0a441031ffd800ffddff97e527564 \
+  | gzip -n -9 > jarvis2-148a63d-ethtool-source.tar.gz
+sha256sum jarvis2-148a63d-ethtool-source.tar.gz
+```
+
+Check the digest against the receipt and keep the source archive and
+notices with the corresponding preview. Repeat the binary and notice
+readback on the signed production Tethering APEX.
+
 ## APEX source and license inventory for neutral r2
 
 The [APEX source receipt](../manifests/neutral-r2-apex-sources.json) binds all

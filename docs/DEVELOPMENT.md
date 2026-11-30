@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — Tethering APEX ethtool and libmnl
+
+- Verified the signed `148a63d` Tethering APEX against the installed
+  System image. Two fresh ARM32 compiles matched 78 objects and the
+  linked and stripped executable. One compile read from a fresh
+  extraction of the staged 193-file source archive. Its notice review
+  maps the bundled libmnl LGPL text to the installed path. Production
+  readback remains open.
+  [Tethering source and build receipt](../manifests/148a63d-apex-ethtool-source.json)
+
 ## 2026-11-30 — signed Media APEX FLAC source review
 
 - Matched five ARM32 library paths in the two signed `148a63d` Media
