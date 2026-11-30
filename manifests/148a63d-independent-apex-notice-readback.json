@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "scope": "Independent nine-patch unsigned image readback, expected public-manifest archive and supplemental BufferQueue notice packet",
+  "reference_inventory": "neutral-r2-apex-sources.json",
+  "independent": {
+    "archive_sha256": "668c81c994a5102690e32812b932d86033287829fc2af16022dbe0db3e9e1705",
+    "system_ext_bytes": 61980672,
+    "system_ext_sha256": "b864a6a74385725eca98d10c4622e2d896b2a85c9f01c4071c26ea1ade224e83",
+    "previously_extracted_apexes_verified": 31,
+    "apex_readback_receipt_sha256": "ad4560a430a5003a05f2d945d90eae972124cb374e0ed44a4efbb9de807c652c"
+  },
+  "projection": {
+    "archive_sha256": "686e91f94774c718beecd2d1f539e91db3e0d4dce43b0a33a3d35c3401866752",
+    "system_ext_bytes": 61980672,
+    "system_ext_sha256": "ceeaa2cb5a488eba65f8aecb650abb7b8157d723a8552c9e6092a9b25db6ab00",
+    "archive_apexes_verified": 31
+  },
+  "vndk": {
+    "archive_member": "SYSTEM_EXT/apex/com.android.vndk.v34.apex",
+    "unsigned_apex_sha256": "60ccfc88c231f81fc3bd4b89eabfe0b86b76d8644bef496252a1b8c8b7007b7f",
+    "ext4_payload_sha256": "80af368d1fd259a29bd1ef6675d80ff2f5a652b523aba1e36cf0150c62f61846",
+    "same_bytes_from_both_system_ext_images": true,
+    "arm_libraries_verified": 120,
+    "bufferqueue_sha256": "96a5ccc2e1a3856437df445963769c6537f03fb67c5135f1679d3d903ffa5a85"
+  },
+  "notice_packet": {
+    "file": "jarvis2-apex-vndk-notices.tar.gz",
+    "sha256": "29924be5e85c28e4cf85f0f2b93958edef5417bc65513165b27831ce993c0210",
+    "members_verified": 7,
+    "framework_notice_sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+  },
+  "fsck_erofs_sha256": "843f772efacd981222f393a98a6488ed6699f70307748f52daa572dad51450d2",
+  "debugfs_sha256": "deb37b9515718738f369dfe0546a50a74fdd7d5837046adac272ef6a3381ccee",
+  "image_and_notice_receipt_sha256": "62598322a648c477933337f379bf6004f71084aaf1fedd6a16f201cd1c807c87",
+  "exact_historical_vndk_source_manifest_recovered": false,
+  "corrected_source_build_verified": false,
+  "final_signed_candidate_verified": false,
+  "hardware_tested": false
+}

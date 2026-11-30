@@ -92,6 +92,11 @@ apply independently.
   source blobs and check the archived ARM library. Rebuild the companion with
   its verbatim framework notice and source record. The final native image
   still needs readback. [BufferQueue notice](USERSPACE_NOTICES.md#supplemental-vndk-bufferqueue-notice)
+- [x] Verify the 31 unsigned APEX payloads in the independent rebuild and
+  expected public-manifest archive. Match the 120 VNDK ARM libraries and
+  the seven members of the supplemental notice packet. Repeat the readback
+  on the final signed candidate.
+  [APEX and notice readback](../manifests/148a63d-independent-apex-notice-readback.json)
 - [x] Check out Chromium at the pinned r2 commit, replay every documented
   WebView patch against its exact inputs, and compare the prebuilt with the
   staged r2 APK. [WebView rebuild evidence](WEBVIEW_REBUILD.md)

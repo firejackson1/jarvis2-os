@@ -1,5 +1,17 @@
 # Development ledger
 
+## 2026-11-30 — independent APEX and notice readback
+
+- All 31 unsigned APEX packages in the earlier independent nine-patch image
+  extraction and the expected public-manifest archive matched the earlier
+  source inventory. Read the VNDK APEX from two distinct pinned SystemExt
+  images and matched its 120 ARM libraries and the seven supplemental
+  notice packet members. The corrected source build, exact historical
+  VNDK source and final signed image still need separate verification.
+  [APEX and notice receipt](../manifests/148a63d-independent-apex-notice-readback.json)
+- `tools/test-host.sh` passed 267 Python cases, the source audit and eight
+  Java suites with the pinned AVB fixture.
+
 ## 2026-11-30 — offline rollback backup verification
 
 - Verified the recorded super prefix and all seven raw slot A restore

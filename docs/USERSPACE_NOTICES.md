@@ -389,8 +389,16 @@ and exact binary build are still pending. [Source and ELF record](../manifests/n
 The older companion already contains the original framework notice text.
 Its helper path is associated with the generic Apache license text. The
 updated companion adds a named, verbatim BufferQueue notice and the source
-record, and retains all five earlier members. Check the final image's
-library hash before using this record for the release. [Notice packet receipt](../manifests/neutral-r2-vndk-bufferqueue-notice-packet.json)
+record, and retains all five earlier members. [Notice packet receipt](../manifests/neutral-r2-vndk-bufferqueue-notice-packet.json)
+
+The independent nine-patch build and the expected public-manifest archive
+preserve all 31 unsigned APEX payload hashes. The VNDK APEX extracted from
+their two different SystemExt images is byte-identical. Its ext4 payload
+contains the same 120 ARM libraries recorded in the source inventory,
+including BufferQueue. All seven supplemental packet members matched,
+including the verbatim framework notice and the BufferQueue source record.
+Repeat the image readback on the final signed candidate.
+[APEX and notice readback](../manifests/148a63d-independent-apex-notice-readback.json)
 
 Source rules are available in the pinned Android trees.
 [Media BufferQueue recipe](https://android.googlesource.com/platform/frameworks/av/+/402dbe885fd58af75e4c1d7e790fbf4bb22f29f9/media/module/bqhelper/Android.bp) ·
