@@ -398,6 +398,11 @@ publication by this policy decision alone.
 - [x] Verify the package audit's image regeneration mode with an image-free
   historical preparation and its reviewed signed archive. Match the prior
   APK and APEX verification results. [Archive and package verification](../manifests/148a63d-regenerated-image-signing-audit.json)
+- [x] Exercise the built signer's certificate replacement functions with
+  the public export and reviewed prepared archive. Verify the 77 role
+  mappings and reject both stale-signer controls. Repeat on the production
+  archive before signing.
+  [Built signer preflight](RELEASE_SIGNING.md#check-the-built-signer-before-using-private-keys)
 - [ ] Evaluate the full `user` variant, repeat the policy check on its exact
   images and review the strict assertion failures before hardware validation.
 - [ ] Ensure first-run setup uses each user's own accounts, Bluetooth devices and Smart Home provider.

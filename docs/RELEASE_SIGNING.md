@@ -385,6 +385,22 @@ host path, so the artifact was rejected. The corrected run pins the installed
 executable and prioritizes its host directory. Do not promote any output until
 its actual certificate archives and final image contents pass independent checks.
 
+### Check the built signer before using private keys
+
+A public-key rehearsal checked all 77 signing roles used by the prepared
+archive's 126 APK metadata rows and 31 APEX entries. It also exercised
+the OTA certificate functions from the built signer's embedded Python
+bytecode, using ordinary ZIP I/O and the pinned public certificate. The
+prepared archive's System trust path and the explicit and empty OTA key
+list controls each produced one `releasekey.x509.pem` member with the
+expected DER fingerprint. The stale signer bytecode failed both controls.
+[Built signer preflight](../manifests/148a63d-built-signer-public-preflight.json)
+
+Repeat this check against the exact production host signer and prepared
+archive before signing. Verify the final OTA trust archives again inside
+the signed target files and the regenerated images. The preflight
+exercises the certificate replacement functions and public role mapping.
+
 For assembling the three verified raw EROFS payloads into the existing AVB graph,
 see [raw image assembly](AVB_IMAGE_ASSEMBLY.md). This does not inspect whether
 changed application content or filesystem metadata is intended; package,

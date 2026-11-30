@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — public-only signer preflight
+
+- Checked 77 package-signing roles against the reviewed prepared archive.
+  Tested the built signer's OTA certificate functions using its embedded
+  bytecode and the pinned public certificate. The empty and explicit key
+  lists both produced a canonical System certificate entry with the
+  expected fingerprint. Stale bytecode failed the two controls. The
+  production preflight waits for the exact native signing preparation.
+  [Built signer preflight](../manifests/148a63d-built-signer-public-preflight.json)
+
 ## 2026-11-30 — private APEX source and notice staging
 
 - Added the four verified source archives and APK notice supplement

@@ -1,0 +1,30 @@
+{
+  "apex_rows": 31,
+  "apk_metadata_rows": 126,
+  "canonical_single_system_certificate_verified": true,
+  "device_contacted": false,
+  "format": 1,
+  "host_signer_binary": {
+    "bytes": 33394726,
+    "sha256": "34b2eb02df3ae3ad6257877efe57426c5148d87dc0b71d362e27655c3de93d53"
+  },
+  "host_signer_pyc_sha256": "fdcd2c84a31730612b4b7d40e0054acc907aba8e442ba8c2a69c3460fa26fbb9",
+  "mode": "fixture",
+  "ota_key_identities_mapped": 2,
+  "ota_public_certificate_der_sha256": "121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46",
+  "package_signatures_generated": false,
+  "package_signing_roles_mapped": 77,
+  "prepared_target_files": {
+    "bytes": 1191585491,
+    "sha256": "bf7fd591dbdb25bb30a5a854034074431d3de59908ae3352bc93800821fbe80c"
+  },
+  "presigned_apexes": 1,
+  "private_keys_accessed": false,
+  "public_export_sha256": "5909b7d5d9d64856d9558682088349a3d78a19a444f6875edefaa2547900f4c8",
+  "public_inventory_sha256": "045d814089a724256f788e01cd524d0ebbdcb8badb20c087d8bd2a3450319fb5",
+  "public_package_role_map_sha256": "063f4dcdc633e54c5378b1edf5d9ce4be8a1631892274f6ba12f23e47d95c7c8",
+  "stale_signer_path_and_keylist_controls_refused": true,
+  "standalone_apks": 103,
+  "standalone_presigned_apks": 1,
+  "synthetic_explicit_and_empty_keylist_controls_passed": true
+}
