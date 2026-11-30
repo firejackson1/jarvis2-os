@@ -1,0 +1,54 @@
+{
+  "boot_slot_views_agree_on_lpdump_geometry": true,
+  "boot_slot_views_only_free_bytes": 2131501056,
+  "boot_slot_views_only_largest_free_extent_bytes": 1414529024,
+  "capacity_shortfall_with_all_captured_extents_reserved_bytes": 314482688,
+  "capacity_with_all_captured_extents_reserved_bytes": 908410880,
+  "captured_manifest_sha256": "16daac581376c15562f5a7ef5d02a1919a323e95aa321e61e79e13a9a0ea3643",
+  "device_contacted": false,
+  "exact_slot_a_sized_b_foundation": {
+    "odm_b": 512000,
+    "odm_dlkm_b": 348160,
+    "product_b": 541949952,
+    "system_b": 483131392,
+    "system_dlkm_b": 757760,
+    "system_ext_b": 96161792,
+    "vendor_b": 81158144,
+    "vendor_dlkm_b": 18874368
+  },
+  "format": 1,
+  "lpdump_sha256": "9f49ac0a597c91eaa23541486e5de10f5e555755b18fb37e4a4ae522903f39e5",
+  "metadata_records": [
+    {
+      "alignment": 512,
+      "full_region_sha256": "3e8c9eea9d961f071df60c30e3368c46ffd0125ecd59a280d6b544e9984116ad",
+      "metadata_record_bytes": 1488,
+      "metadata_record_sha256": "5279becd72b1c52a8ee74f11908cbaf8d6aad4aee97cf99a49414ff82c55ec38"
+    },
+    {
+      "alignment": 512,
+      "full_region_sha256": "61a1e577871d7652104f23eabdae447e9931786404227f6b98268e56e95725f5",
+      "metadata_record_bytes": 1488,
+      "metadata_record_sha256": "5279becd72b1c52a8ee74f11908cbaf8d6aad4aee97cf99a49414ff82c55ec38"
+    },
+    {
+      "alignment": 1048576,
+      "full_region_sha256": "7c66dd95f84a98361530439a3a14eadc5383c90010bda44c1ec1761965d186a6",
+      "metadata_record_bytes": 1488,
+      "metadata_record_sha256": "3b2cf5bc7e881bc6b0eb7cc31c54d58585eb5285162d309f7496d4e7ee025899"
+    }
+  ],
+  "metadata_slots": 3,
+  "metadata_written": false,
+  "primary_backup_pairs_match": true,
+  "required_b_foundation_bytes": 1222893568,
+  "reserved_prefix_bytes": 1048576,
+  "scope": "Read-only capacity of archived Jarvis2 super metadata",
+  "slot_b_currently_allocated_bytes": 0,
+  "slot_b_group_limit_bytes": 3344957440,
+  "super_prefix_sha256": "7b95938c4be8ee0d5e0d888571b285441b76030d6d844cc1ef0c73d00ccfb63b",
+  "super_size_bytes": 3355443200,
+  "third_view_a_bytes_overlapping_boot_slot_views": 0,
+  "third_view_oem_use_verified": false,
+  "third_view_slot_a_bytes": 1223090176
+}

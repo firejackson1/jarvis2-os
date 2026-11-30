@@ -1,0 +1,53 @@
+{
+  "all_signed_parent_images_unchanged": true,
+  "device_contacted": false,
+  "format": 1,
+  "input_image_hashes_reverified": 16,
+  "metadata_written": false,
+  "reduced_images": {
+    "product": {
+      "bytes": 111833088,
+      "original_data_tree_fec_and_vbmeta_prefix_bytes": 111738880,
+      "prefix_sha256": "b35e7fad6cffba0a31f4e0541a137a2f58387fefb3fd5fb1fc6580e93f2b77c0",
+      "previous_bytes": 541949952,
+      "sha256": "a1d5adf0c9c70fb40e91f29866b8df00a2ed053894f89407ea2cbf7a36e9c91c"
+    },
+    "system": {
+      "bytes": 448036864,
+      "original_data_tree_fec_and_vbmeta_prefix_bytes": 447877120,
+      "prefix_sha256": "c027d94e210060337e00e66ecec576da115acfbaff5f3f43d71745d9dbac97c6",
+      "previous_bytes": 483131392,
+      "sha256": "25dcb8246c09d9d2ef46da0a43c92febc07ad5df336d5e3295e99ee8ddcca437"
+    },
+    "system_ext": {
+      "bytes": 63164416,
+      "original_data_tree_fec_and_vbmeta_prefix_bytes": 63086592,
+      "prefix_sha256": "8781aeb146914b67bea031fd2f8a5bff284df1b1a4f172a17668df5c750d97d0",
+      "previous_bytes": 96161792,
+      "sha256": "936a72e055f613954b3ee33cd0ce4481a4c728493643060806977cd55a8d4495"
+    }
+  },
+  "reduced_slot_b_fit_sha256": "801f04ff3545182d6625494e8b6c391ff9d12095bf5408745c829e0467937fe3",
+  "rehearsal_avb_root_sha256": "1ffbc00ade59a5ae1bf7222fd0afc3439bdb57841b416cc8bc78ff0266527605",
+  "scope": "Verify the exact format 4 files with reduced partition padding",
+  "signing_performed": false,
+  "slot_b_provisioned": false,
+  "too_small_partition_controls_refused": 3,
+  "unchanged_signed_chain_sha256": "950ec1effd95439f4375dbda4b7123a8367a1b9b7b481a3fb74c9375f02dd73b",
+  "uses_rehearsal_keys": true,
+  "verified_partitions": [
+    "boot",
+    "dtbo",
+    "init_boot",
+    "odm",
+    "odm_dlkm",
+    "oem",
+    "product",
+    "system",
+    "system_dlkm",
+    "system_ext",
+    "vendor",
+    "vendor_boot",
+    "vendor_dlkm"
+  ]
+}

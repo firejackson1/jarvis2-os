@@ -1,0 +1,86 @@
+{
+  "avb_geometry": {
+    "product": {
+      "calculated_payload_limit": 109985792,
+      "fec_roots": 2,
+      "hash_algorithm": "sha256",
+      "minimum_budget_bytes": 111833088,
+      "one_block_smaller_payload_limit": 109981696,
+      "verified_payload_bytes": 109985792
+    },
+    "system": {
+      "calculated_payload_limit": 440881152,
+      "fec_roots": 2,
+      "hash_algorithm": "sha256",
+      "minimum_budget_bytes": 448036864,
+      "one_block_smaller_payload_limit": 440877056,
+      "verified_payload_bytes": 440881152
+    },
+    "system_ext": {
+      "calculated_payload_limit": 62091264,
+      "fec_roots": 2,
+      "hash_algorithm": "sha256",
+      "minimum_budget_bytes": 63164416,
+      "one_block_smaller_payload_limit": 62087168,
+      "verified_payload_bytes": 62091264
+    }
+  },
+  "avbtool_source_sha256": "f8e82d9eb64093972cc2e04fbcec5c86a10cb2cac9f871c7a55490bb3b6f48eb",
+  "capacity_receipt_sha256": "4a00a079c52fa00802dd39dfa0c3595c1a35debf86c53973d951b0cdb334ea99",
+  "complete_slot_b_budgets": {
+    "odm_b": 512000,
+    "odm_dlkm_b": 348160,
+    "product_b": 111833088,
+    "system_b": 448036864,
+    "system_dlkm_b": 757760,
+    "system_ext_b": 63164416,
+    "vendor_b": 81158144,
+    "vendor_dlkm_b": 18874368
+  },
+  "device_contacted": false,
+  "format": 1,
+  "format4_content_receipt_sha256": "bf680966fb982842049f42cbf5eac565d3aa217c2409fa62255296e002889a7d",
+  "format4_slot_a_archive_fits_reduced_b_budgets": false,
+  "leaf_images_rebuilt": false,
+  "metadata_written": false,
+  "modeled_partition_extents_512_byte_sectors": {
+    "odm_b": [
+      1102192,
+      1103192
+    ],
+    "odm_dlkm_b": [
+      1103192,
+      1103872
+    ],
+    "product_b": [
+      2396840,
+      2615264
+    ],
+    "system_b": [
+      5157544,
+      6032616
+    ],
+    "system_dlkm_b": [
+      936272,
+      937752
+    ],
+    "system_ext_b": [
+      2615264,
+      2738632
+    ],
+    "vendor_b": [
+      6032616,
+      6191128
+    ],
+    "vendor_dlkm_b": [
+      6191128,
+      6227992
+    ]
+  },
+  "required_slot_b_bytes": 724684800,
+  "scope": "Read-only size and extent feasibility for the exact format 4 rehearsal payloads",
+  "signed_for_slot_b": false,
+  "super_prefix_sha256": "7b95938c4be8ee0d5e0d888571b285441b76030d6d844cc1ef0c73d00ccfb63b",
+  "total_free_bytes_preserving_all_three_views": 908410880,
+  "unallocated_bytes_after_modeled_fit": 183726080
+}

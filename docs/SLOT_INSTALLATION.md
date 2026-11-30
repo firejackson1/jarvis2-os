@@ -87,6 +87,34 @@ Either-slot release support remains incomplete until that path and the actual
 writer are verified. Do not present this planning tool or the private raw ZIP as
 a universal installer.
 
+### Slot B capacity on the archived layout
+
+The saved super prefix has three metadata records and matching backup copies.
+The first two records agree with native `lpdump`. Both describe the current A
+extents and an unallocated B. The third record describes a different A layout
+whose extents do not overlap the first two. The pinned Android `lpadd` source
+considers this extra record unused and writes only the first two. OEM use of
+the third record is unverified. The capacity check reserves all captured
+extents. [Capture analysis](../manifests/148a63d-slot-b-capacity.json) ·
+[Pinned Android lpadd](https://github.com/LineageOS/android_system_extras/blob/994315964c73b871ae882fcbc3f1d0ae57084647/partition_tools/lpadd.cc)
+
+That leaves 908,410,880 bytes free. Duplicating the exact A partition sizes
+would need 1,222,893,568 bytes. Using the existing format 4 filesystems and
+smaller AVB padding on System, System Ext and Product reduces the eight-image
+logical foundation to 724,684,800 bytes. The modeled 4 KiB-aligned extents leave
+183,726,080 bytes free without moving any captured extent. Vendor, ODM and the
+three DLKM image sizes stay unchanged.
+[Size and extent check](../manifests/148a63d-slot-b-reduced-fit.json)
+
+On host copies, the pinned Android `avbtool resize_image` moved each footer
+while preserving the EROFS payload, hashtree, FEC and embedded vbmeta. The
+same signed parents verified all 13 image bindings, and three undersized
+output controls were refused. This verifies the exact temporary-key rehearsal
+images at the modeled sizes. The A archive still contains A-sized files.
+Recovery provisioning, physical partition compatibility and interrupted
+metadata commit recovery remain open for B.
+[Resized image verification](../manifests/148a63d-slot-b-reduced-avb.json)
+
 ## Experimental raw writer checkpoint
 
 [Recovery raw writer](CANDIDATE_INSTALLATION.md) documents the new offline-only

@@ -3876,3 +3876,13 @@ without private scripts, server access or an AI operator.
   Debian 12 preflight reproduced all eight images and the 13 verified AVB
   bindings using the existing pinned stock extraction.
   [Fresh recipient evidence](../manifests/148a63d-format4-fresh-recipient.json)
+
+## 2026-11-30 — archived slot B capacity
+
+- Validated the three metadata records and backup copies in the archived
+  super prefix. Reserving extents from all three leaves 908,410,880 bytes,
+  which is 314,482,688 bytes short of the current A-sized foundation.
+- Fit the full rehearsal foundation in 724,684,800 bytes by reducing
+  padding on three AVB images. Verified all 13 bindings against the same
+  signed parents. The capacity proof used files and the saved capture.
+  [Slot B evidence](SLOT_INSTALLATION.md#slot-b-capacity-on-the-archived-layout)
