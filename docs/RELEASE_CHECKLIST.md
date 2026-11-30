@@ -849,6 +849,10 @@ publication by this policy decision alone.
   inputs and verify HIDL initialization with the unmodified vendor library.
   Actual controller initialization remains open.
   [Firmware transfer evidence](PERSISTENT_FEATURES.md#recovery-bluetooth-rtl8852bs-firmware-transfer)
+- [x] Pass synthetic Consumer Control HID events through stock-kernel
+  UHID and minui. Replay the rebuilt LCARS menu against those events and
+  retain one virtual device through the reconnect-limit control.
+  [UHID and menu evidence](PERSISTENT_FEATURES.md#recovery-remote-input-through-uhid)
 - [ ] Implement and verify recovery-owned Bluetooth discovery/pairing/HID input
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact

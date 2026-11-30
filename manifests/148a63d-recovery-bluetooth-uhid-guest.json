@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "scope": "Late UHID Consumer Control input and the stock LCARS menu adapter in an enforcing diskless QEMU Recovery guest",
+  "stock_gki_sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444",
+  "guest_policy_sha256": "e420244f83372995e1f0ba8c9cedfc424eb9ac208841215faebbbed768a73580",
+  "minui_source_revision": "8d9befac75660d6c62817dc16389c876f73e8f48",
+  "minui_events_source_sha256": "c4c480f722f9076316b411dff589629f3445da456375971bf905cd35bd8a8ca0",
+  "required_supplementary_gid": 3011,
+  "stock_ueventd_node_mode": "0660",
+  "remote_bus_kind": "BUS_BLUETOOTH",
+  "linux_keys": [
+    "KEY_UP",
+    "KEY_DOWN",
+    "KEY_LEFT",
+    "KEY_RIGHT",
+    "KEY_SELECT",
+    "KEY_ESC",
+    "KEY_BACK"
+  ],
+  "original_stock_lcars_plugin_sha256": "8d14f4ea2d191fce4424eab196690dc646080f82484d107bd89f77e340ca3f3c",
+  "rebuilt_stock_lcars": {
+    "source_revision": "a7e6e8cea212220eb3282c3ae245485f6347ec6d",
+    "source_tree": "aeacdf74904ba80c3149364b0d066df064d0732a",
+    "plugin_sha256": "0f4413906db1e96ccc8d3af844cca6668a45c6b8c76a830cddc6487c602ee0dd",
+    "unsigned_vendor_boot_sha256": "10b9c85c7db2d1c98541c2f5cb6db2a43a5b92cae9215201f410811e3e14f975",
+    "native_build_report_sha256": "dc1dc90c5847e4743851b665b38f0faefed601998ab2bfc0bf5dd8a2a52bac7b",
+    "two_clean_builds_match": true,
+    "host_python_tests_passed": 84
+  },
+  "runs": {
+    "missing_group": {
+      "guest_initramfs_sha256": "281da9f14fc0e7209a54564ded8c8dad41c77ea7180859ec53a53380852e95fb",
+      "guest_log_sha256": "73a4917102226094a863d982ed593a12b2daaf9fcf7f0c8d93f5e7ffccff385a",
+      "writer_log_sha256": "ec6002587262d48ac0abd41a79ef68a58df862b6ac03a326f0236388b5db7752",
+      "minui_ready_before_first_hid_device": true,
+      "completed_writer_cycles": 0,
+      "bluetooth_hidl_readback_verified": true,
+      "fastboot_aidl_started": true,
+      "uhid_access_denied_without_supplementary_group": true,
+      "observed_input_events": 0,
+      "expected_input_events": 28
+    },
+    "hotplug": {
+      "guest_initramfs_sha256": "bc413bf46b310dbe7c89ad68a023097b9e1210791679ac47904c1bacd6ea848f",
+      "guest_log_sha256": "2025a29ebb424d43e6d5abd5937748103952f83ce4ffe6889c56454e0cf4ba89",
+      "writer_log_sha256": "77b63ac91718c5d8d1b1a63ba3d11e51619911f42704e56132936340ba3658d0",
+      "minui_ready_before_first_hid_device": true,
+      "completed_writer_cycles": 2,
+      "bluetooth_hidl_readback_verified": true,
+      "fastboot_aidl_started": true,
+      "observed_input_events": 28,
+      "expected_input_events": 28
+    },
+    "old_menu": {
+      "guest_initramfs_sha256": "dfd89180f506169aa7e215b51291521d2e71faf532a74fdf1be269b0cd11b604",
+      "guest_log_sha256": "49675e9b3698316091b5c7993e94cd28f6739eb55433546cc1f6894f7d554d97",
+      "writer_log_sha256": "77b63ac91718c5d8d1b1a63ba3d11e51619911f42704e56132936340ba3658d0",
+      "minui_ready_before_first_hid_device": true,
+      "completed_writer_cycles": 2,
+      "bluetooth_hidl_readback_verified": true,
+      "fastboot_aidl_started": true,
+      "observed_input_events": 28,
+      "expected_input_events": 28,
+      "reported_menu_actions": {
+        "invoked": 2,
+        "up": 2,
+        "down": 2,
+        "left_action": -3,
+        "right_action": -3,
+        "escape_action": -3,
+        "back_action": -4
+      }
+    },
+    "patched_menu": {
+      "guest_initramfs_sha256": "8a8df323d17ae4dec8c713ae1e8ebf1666bda36a231a6c113ffc76927ff2c848",
+      "guest_log_sha256": "eb4f1e47ec40c37033943afbf9d0c33e7358c226c4ae64add6956d141185aa21",
+      "writer_log_sha256": "77b63ac91718c5d8d1b1a63ba3d11e51619911f42704e56132936340ba3658d0",
+      "minui_ready_before_first_hid_device": true,
+      "completed_writer_cycles": 2,
+      "bluetooth_hidl_readback_verified": true,
+      "fastboot_aidl_started": true,
+      "observed_input_events": 28,
+      "expected_input_events": 28,
+      "reported_menu_actions": {
+        "invoked": 2,
+        "up": 2,
+        "down": 2,
+        "left_action": -3,
+        "right_action": -3,
+        "escape_action": -1,
+        "back_action": -1,
+        "backspace_action": -1
+      }
+    },
+    "recreate_devices": {
+      "guest_initramfs_sha256": "882a92148b5dfaf68279213ec045683de8964b75074a02fa097b9905b3327b45",
+      "guest_log_sha256": "5374c03a1e9478ae2e47083c246209bbe82d388715559b57da93a0c491cd0ea7",
+      "writer_log_sha256": "11faa96b0b26da4ec21639382620e1fbe1ab9df97a465564e3e92cccd708a6de",
+      "minui_ready_before_first_hid_device": true,
+      "completed_writer_cycles": 17,
+      "bluetooth_hidl_readback_verified": true,
+      "fastboot_aidl_started": true,
+      "observed_input_events": 210,
+      "expected_input_events": 238
+    },
+    "retain_device": {
+      "guest_initramfs_sha256": "9691d8022a9884c9c495b04e79208a930d3987960baf8253981082df2e65c584",
+      "guest_log_sha256": "367d6c4253bb4de22619a402d5d695d4d8a91d044eb27f61e0a76d258edd8e26",
+      "writer_log_sha256": "11faa96b0b26da4ec21639382620e1fbe1ab9df97a465564e3e92cccd708a6de",
+      "minui_ready_before_first_hid_device": true,
+      "completed_writer_cycles": 17,
+      "bluetooth_hidl_readback_verified": true,
+      "fastboot_aidl_started": true,
+      "observed_input_events": 238,
+      "expected_input_events": 238
+    }
+  },
+  "synthetic_hid_reports": true,
+  "menu_actions_executed": false,
+  "real_bluetooth_pairing_verified": false,
+  "physical_controller_tested": false,
+  "device_contacted": false
+}

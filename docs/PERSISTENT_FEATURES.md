@@ -506,3 +506,26 @@ Physical controller startup, the release Recovery implementation and
 remote pairing still need verification.
 [Firmware transfer inputs and evidence](../manifests/148a63d-recovery-bluetooth-firmware-guest.json)
 · [Linux Realtek firmware transfer implementation](https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/%2B/1f7267d8043e394933b0ed06070bfa7921d7c830/drivers/bluetooth/btrtl.c)
+
+### Recovery remote input through UHID
+
+A diskless guest with the stock kernel and enforcing test policy started
+minui before creating a Bluetooth-bus UHID device. The unprivileged
+writer needed Android's existing supplemental UHID group to open the
+stock-named device node. With the group present, minui read the seven
+Consumer Control keys and releases across both connection cycles. The
+same boot completed the Bluetooth HIDL readback and started Fastboot AIDL.
+
+The current minui source retains an event registration for each newly
+created device. Recreating the descriptor for 17 simulated reconnects
+delivered 210 of 238 expected key events. Keeping one virtual device for
+the same report descriptor delivered all 238 in the comparison run.
+A Recovery remote service can retain its virtual device throughout
+the session and release keys when the Bluetooth link drops.
+
+The exact older LCARS plug-in mapped Consumer Back to the stock menu's
+item-activation action. The new wrapper consumes Back, Escape and
+Backspace in the stock menu. This is a menu safety change. The fixture
+still supplies synthetic reports while physical pairing and report
+delivery remain open.
+[Input test and prototype build evidence](../manifests/148a63d-recovery-bluetooth-uhid-guest.json)

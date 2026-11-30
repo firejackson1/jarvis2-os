@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — Recovery UHID remote controls
+
+- Passed D-pad and Select events from a synthetic Consumer Control HID
+  device through the stock kernel and minui. Verified the stock menu's
+  Back-to-activation behavior and rebuilt the LCARS wrapper with Back,
+  Escape and Backspace ignored. The binary replay kept intentional Select.
+  Reusing one virtual device passed 17 cycles after the recreate path
+  reached minui's event-registration limit.
+  [UHID and menu evidence](../manifests/148a63d-recovery-bluetooth-uhid-guest.json)
+
 ## 2026-11-30 — Recovery Bluetooth RTL8852BS firmware transfer
 
 - Replayed the stock HAL with a simulated controller, the exact stock
