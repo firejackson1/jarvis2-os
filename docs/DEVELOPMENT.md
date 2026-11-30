@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — Native signing input handoff
+
+- Added a host-only verifier that binds the native and prepared target-files
+  archives and the built signer to six independent reviews. The fit review
+  must reference the exact image report and match the three image records.
+  Tested rejection of mixed archive reports, a stale fit binding, a fixture
+  signer report and changed signer bytes. The production check waits for
+  the build and five reviewers to finish successfully.
+  [Signing handoff](RELEASE_SIGNING.md#bind-the-native-signing-inputs)
+
 ## 2026-11-30 — Patched LCARS and locally rebuilt Vendor
 
 - Replaced the Recovery binding in the verified archived format 4 chain

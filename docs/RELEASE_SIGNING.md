@@ -401,6 +401,27 @@ archive before signing. Verify the final OTA trust archives again inside
 the signed target files and the regenerated images. The preflight
 exercises the certificate replacement functions and public role mapping.
 
+### Bind the native signing inputs
+
+Use the reports from the independently verified build, image readback, AVB fit,
+target-files preparation, strict policy replay and public signer checks.
+Authenticate the report producers before using the handoff. The verifier
+rehashes the actual archives and signer, checks the shared archive identities
+and exact fit-to-image report binding, and records all six review hashes.
+
+```bash
+python3 tools/verify-native-signing-handoff.py \
+  --native-target-files "$native_archive" --prepared-target-files "$prepared_archive" \
+  --host-signer "$native_signer" --build-review "$build_receipt" \
+  --preparation-review "$preparation_receipt" --image-review "$image_receipt" \
+  --fit-review "$fit_receipt" --policy-review "$policy_receipt" \
+  --public-signer-review "$signer_receipt" --output "$work/signing-handoff.json"
+```
+
+Recheck the handoff digests at signing time. The prepared archive requires
+image regeneration after package signing. Signed images, hardware trust,
+installation and restoration need their own checks.
+
 For assembling the three verified raw EROFS payloads into the existing AVB graph,
 see [raw image assembly](AVB_IMAGE_ASSEMBLY.md). This does not inspect whether
 changed application content or filesystem metadata is intended; package,
