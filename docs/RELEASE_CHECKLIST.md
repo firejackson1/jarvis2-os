@@ -101,6 +101,10 @@ apply independently.
   `userdebug` archive and its extracted images. The 31 APEX payloads, 120
   VNDK ARM libraries and seven notice files match their pins.
   [Native readback](../manifests/148a63d-corrected-native-apex-notice-readback.json)
+- [x] Verify the three native `userdebug` EROFS payload sizes against the
+  stock AVB hashtree and FEC budgets and the archived slot A layout.
+  Repeat for the production archive and the exact signed images.
+  [Native fit receipt](../manifests/148a63d-corrected-native-avb-fit.json)
 - [x] Check out Chromium at the pinned r2 commit, replay every documented
   WebView patch against its exact inputs, and compare the prebuilt with the
   staged r2 APK. [WebView rebuild evidence](WEBVIEW_REBUILD.md)

@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-11-30 — native userspace AVB fit
+
+- Rehashed the three native unsigned `userdebug` images and matched each
+  EROFS block count to its file length. Verified the stock AVB template
+  signatures and child key. The conservative hashtree and FEC limits
+  leave 33.1 MiB for System, 31.1 MiB for SystemExt and 403.8 MiB for
+  Product under the archived slot A budgets. Production signing and live
+  layout checks remain pending.
+  [Native fit receipt](../manifests/148a63d-corrected-native-avb-fit.json)
+
 ## 2026-11-30 — completed native APEX and notice readback
 
 - Rehashed the complete native `userdebug` archive before and after

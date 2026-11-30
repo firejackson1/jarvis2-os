@@ -122,9 +122,31 @@ The profile's stock root public-key-blob SHA256 is
 `17361044c25d76ae666a73c8e0249833d447c913980388fa667f21d037b72ec7`.
 A separately reviewed layout/profile is needed for different inputs or budgets.
 
-The stock profile outputs system483131392, system_ext96161792,
-product541949952 and two2097152-byte vbmeta images. These are explicit supported
-layout budgets, not a measurement or allocation of the caller's device.
+The stock profile uses the following userspace budgets and two 2,097,152-byte
+vbmeta partitions. The three userspace budgets agree with the saved slot A
+layout. A fresh device preflight must verify the current layout.
+
+| Partition | Budget (bytes) | Maximum EROFS payload (bytes) | Native `userdebug` payload (bytes) | Space left (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| System | 483,131,392 | 475,418,624 | 440,680,448 | 33.1 |
+| SystemExt | 96,161,792 | 94,560,256 | 61,980,672 | 31.1 |
+| Product | 541,949,952 | 533,315,584 | 109,912,064 | 403.8 |
+
+The stock templates bind SHA-256 hashtrees, 4,096-byte blocks and two FEC
+roots for all three partitions. After checking the template signatures and
+the parent-to-child key, reproduce each limit using the pinned Android AVB
+tool and the partition's budget in bytes. Round the result down to a
+4,096-byte boundary.
+
+```sh
+avbtool add_hashtree_footer --partition_size "$budget" --algorithm NONE \
+  --block_size 4096 --hash_algorithm sha256 --fec_num_roots 2 --calc_max_image_size
+```
+
+Each complete native unsigned image matched its readback SHA-256. Its
+file length matched its EROFS block geometry. Repeat the fit check on the
+production build and the regenerated signed images.
+[Native fit receipt](../manifests/148a63d-corrected-native-avb-fit.json)
 
 Stock-template verification checks both signatures, the root pin, child key
 bindings, and unchanged reference descriptors before any signing. Every one of

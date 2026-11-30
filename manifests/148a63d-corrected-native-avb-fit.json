@@ -1,0 +1,67 @@
+{
+  "all_fit_supported_budgets": true,
+  "checked_images": {
+    "product": {
+      "aligned_headroom_bytes": 423403520,
+      "avb_max_payload_aligned_bytes": 533315584,
+      "data_block_size": 4096,
+      "erofs_payload_bytes": 109912064,
+      "fec_num_roots": 2,
+      "fits_supported_budget": true,
+      "generated_image": {
+        "bytes": 109912064,
+        "sha256": "83c626efcf16ce693ab723c4bdb0a348149a58d76104509a5eedaea5b2a6c049"
+      },
+      "hash_algorithm": "sha256",
+      "supported_partition_bytes": 541949952,
+      "trailing_bytes_to_normalize_before_assembly": 0
+    },
+    "system": {
+      "aligned_headroom_bytes": 34738176,
+      "avb_max_payload_aligned_bytes": 475418624,
+      "data_block_size": 4096,
+      "erofs_payload_bytes": 440680448,
+      "fec_num_roots": 2,
+      "fits_supported_budget": true,
+      "generated_image": {
+        "bytes": 440680448,
+        "sha256": "d49dd774a7d92501dfcc4503e00fd31fbac2739df34906d0aa8b2fe3eb6bb2ba"
+      },
+      "hash_algorithm": "sha256",
+      "supported_partition_bytes": 483131392,
+      "trailing_bytes_to_normalize_before_assembly": 0
+    },
+    "system_ext": {
+      "aligned_headroom_bytes": 32579584,
+      "avb_max_payload_aligned_bytes": 94560256,
+      "data_block_size": 4096,
+      "erofs_payload_bytes": 61980672,
+      "fec_num_roots": 2,
+      "fits_supported_budget": true,
+      "generated_image": {
+        "bytes": 61980672,
+        "sha256": "ceeaa2cb5a488eba65f8aecb650abb7b8157d723a8552c9e6092a9b25db6ab00"
+      },
+      "hash_algorithm": "sha256",
+      "supported_partition_bytes": 96161792,
+      "trailing_bytes_to_normalize_before_assembly": 0
+    }
+  },
+  "device_contacted": false,
+  "format": 1,
+  "image_readback_sha256": "6fa3a438bdf55b80fbe6fe8dd7d68b19a7b6e43d8d275387770b1409e9b599d6",
+  "input_archive": {
+    "bytes": 1219565240,
+    "sha256": "686e91f94774c718beecd2d1f539e91db3e0d4dce43b0a33a3d35c3401866752"
+  },
+  "live_layout_checked": false,
+  "one_block_over_budget_refused": true,
+  "saved_slot_a_layout_receipt_sha256": "003f1869c3114c458afb74971e3acd0528fffc1d05ce663fb348390bfbd02acc",
+  "saved_slot_a_sizes_match_stock_profile": true,
+  "scope": "Native unsigned userspace EROFS fit with stock AVB hashtree and FEC allowances",
+  "signed_images_checked": false,
+  "stock_profile_sha256": "181bbbb4b9e8f7541c574dcc2e461e071f8d61fefa3d9f2f3f544d17688b53e0",
+  "stock_template_root_public_key_sha256": "17361044c25d76ae666a73c8e0249833d447c913980388fa667f21d037b72ec7",
+  "stock_template_signatures_and_chain_verified": true,
+  "variant": "userdebug"
+}
