@@ -3815,3 +3815,12 @@ without private scripts, server access or an AI operator.
   All four stock menu actions and 30 key cases passed. The old plug-in
   failed the visible Back case. Repeating the patched test produced the
   same log. [Exact-image readback](../manifests/148a63d-format4-recovery-menu.json)
+
+## 2026-11-30 — packaged Recovery Fastboot service
+
+- The full candidate and stock ramdisk stacks hit the same Amlogic
+  secure monitor call on QEMU's generic machine.
+- The exact Recovery fragment booted enforcing and started the Fastboot
+  AIDL service. A guest-only trigger started Fastbootd. FunctionFS readiness
+  and host USB communication remain unverified.
+  [Guest readback](../manifests/148a63d-format4-recovery-fastboot-guest.json)

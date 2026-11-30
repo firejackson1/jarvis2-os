@@ -299,6 +299,19 @@ on two runs. The probe returned menu action codes without dispatching them.
 [Format 4 menu readback](../manifests/148a63d-format4-recovery-menu.json) ·
 [ARM32 probe source](../tests/fixtures/lcars-stock-menu-probe.cpp)
 
+The exact format 4 Recovery ramdisk reached Android init under enforcing
+SELinux in a diskless ARM guest and started the stock Fastboot AIDL service.
+A guest-only init trigger requested Fastboot and init reported Fastbootd
+running on two boots. The guest had no USB device controller and never
+reported FunctionFS ready. HDMI, USB enumeration and entering Fastboot
+through the menu still require a device test.
+
+Both the full format 4 ramdisk stack and the stock control panicked on the
+same Amlogic secure monitor call on QEMU's generic ARM machine. The
+successful userspace cases supplied the exact Recovery fragment and omitted
+the platform and first-stage ramdisk layers.
+[Diskless guest readback](../manifests/148a63d-format4-recovery-fastboot-guest.json)
+
 ### Recovery Bluetooth transport dependencies
 
 The pinned stock vendor image declares an ARM32 Bluetooth service on HIDL

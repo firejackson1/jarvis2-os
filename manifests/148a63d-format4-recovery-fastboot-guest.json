@@ -1,0 +1,180 @@
+{
+  "binary_released": false,
+  "board_platform_ramdisk_omitted_in_userspace_cases": true,
+  "case_results": {
+    "fastboot-observe": {
+      "board_smc_panic": false,
+      "enforcing_init": true,
+      "fastboot_aidl_started": true,
+      "fastbootd_service_running": true,
+      "functionfs_ready_signal": false,
+      "guest_usb_state_fastboot": false,
+      "missing_misc_partition": true,
+      "qemu_exit_code": 124,
+      "second_stage_init": true,
+      "serial_log": {
+        "bytes": 73322,
+        "sha256": "298862b775872b4f7811ab2b6d807827e9939f38e9204445243a1c81a24f679c"
+      }
+    },
+    "fastboot-probe": {
+      "board_smc_panic": false,
+      "enforcing_init": true,
+      "fastboot_aidl_started": true,
+      "fastbootd_service_running": true,
+      "functionfs_ready_signal": false,
+      "guest_usb_state_fastboot": false,
+      "missing_misc_partition": true,
+      "qemu_exit_code": 124,
+      "second_stage_init": true,
+      "serial_log": {
+        "bytes": 71541,
+        "sha256": "508b0450fab7aead53e6d4a4ae4f67aff544ebcb126f25596a33971ddc92edd1"
+      }
+    },
+    "original": {
+      "board_smc_panic": true,
+      "enforcing_init": false,
+      "fastboot_aidl_started": false,
+      "fastbootd_service_running": false,
+      "functionfs_ready_signal": false,
+      "guest_usb_state_fastboot": false,
+      "missing_misc_partition": false,
+      "qemu_exit_code": 0,
+      "second_stage_init": false,
+      "serial_log": {
+        "bytes": 20835,
+        "sha256": "81363770feed39eb19c61505ae41e30125ac1a5763fd713f3e1ed5e9f9daf3e3"
+      }
+    },
+    "recovery-only": {
+      "board_smc_panic": false,
+      "enforcing_init": true,
+      "fastboot_aidl_started": true,
+      "fastbootd_service_running": false,
+      "functionfs_ready_signal": false,
+      "guest_usb_state_fastboot": false,
+      "missing_misc_partition": true,
+      "qemu_exit_code": 124,
+      "second_stage_init": true,
+      "serial_log": {
+        "bytes": 30904,
+        "sha256": "3c17ee30e0d9d51af545989f3c4dc181d0f29bb134d1aabb8dd5c4313db1e4ed"
+      }
+    },
+    "recovery_entry": {
+      "board_smc_panic": true,
+      "enforcing_init": false,
+      "fastboot_aidl_started": false,
+      "fastbootd_service_running": false,
+      "functionfs_ready_signal": false,
+      "guest_usb_state_fastboot": false,
+      "missing_misc_partition": false,
+      "qemu_exit_code": 0,
+      "second_stage_init": false,
+      "serial_log": {
+        "bytes": 20870,
+        "sha256": "f397755407299144e7c02b71553a331cb403a9fa8b10fa5357135ab7c2d1957d"
+      }
+    },
+    "stock-only": {
+      "board_smc_panic": true,
+      "enforcing_init": false,
+      "fastboot_aidl_started": false,
+      "fastbootd_service_running": false,
+      "functionfs_ready_signal": false,
+      "guest_usb_state_fastboot": false,
+      "missing_misc_partition": false,
+      "qemu_exit_code": 0,
+      "second_stage_init": false,
+      "serial_log": {
+        "bytes": 20835,
+        "sha256": "9bd58434a316ebf4174a68c025f36a4e9e2956e3510c08e512ac8377775fb8b2"
+      }
+    }
+  },
+  "emulator": "QEMU emulator version 11.1.3 (pve-qemu-kvm_11.1.3-2)",
+  "emulator_machine": "virt/cortex-a57/tcg",
+  "exact_recovery_fragment": {
+    "bytes": 26243584,
+    "sha256": "584cbb0a7d9ee349ac9f27aafd183e69701f31a900d5ceab07371f1e2ccb0136"
+  },
+  "exact_recovery_fragment_members": {
+    "sepolicy": {
+      "bytes": 741670,
+      "sha256": "4ee48e2831f4e2efda2192249a0cbf7750bc1290b953410158ff0d15bf62bcd5"
+    },
+    "system/bin/fastbootd": {
+      "bytes": 1161328,
+      "sha256": "156a64a7f73ecba0f780ca31ac5ddbc6ccce3ceab0fb969fa2a24891b5ae9d34"
+    },
+    "system/bin/hw/android.hardware.fastboot-service.amlogic_recovery": {
+      "bytes": 87548,
+      "sha256": "70cfc266091cbe00eed79ae2d00892876214fe9f9d5e9aa8f7630d689279fa7e"
+    },
+    "system/bin/recovery": {
+      "bytes": 1610160,
+      "sha256": "f00298bd52b06740ed46ba04e81bd8aa8d12bbb2e29d22c059c630a76667242c"
+    },
+    "system/etc/init/hw/init.rc": {
+      "bytes": 6572,
+      "sha256": "4fc1aa07617985184663607cf58e635db6d0c5c8a9c11145201382eaab3c5a35"
+    }
+  },
+  "format": 1,
+  "format4_rehearsal_zip_sha256": "3ff493b7655e4bddc7588d196f892cbea61bc8be6236fad6d7367daddc988309",
+  "guest_has_disk_usb_controller_or_nic": false,
+  "guest_initramfs_pins": {
+    "combined": {
+      "bytes": 24688405,
+      "sha256": "ebe1ee190ab98ebf8dccfd7a68a08fa46f9439057fe1050c677fb4e79c74c494"
+    },
+    "fastboot-observe": {
+      "bytes": 13352056,
+      "sha256": "2fc6fba39d21acb4fa5e3d71c44ab53d5d187ad19a8b156d3b6a23fa8fa1f30d"
+    },
+    "fastboot-probe": {
+      "bytes": 13351999,
+      "sha256": "6ba5468b2296f22e75bb141c2e1e740f6d167f497423d73544d6829d2609b4a1"
+    },
+    "recovery-only": {
+      "bytes": 13351797,
+      "sha256": "9774dbf8d53a3b9af9cb597e74dc4e8208bea3d95b925b37d216c3a9c6012ffc"
+    },
+    "stock-only": {
+      "bytes": 24679490,
+      "sha256": "68bcfdafd169ff61e4ed63105912f0394c027b91edbb950c3e7d5f1cb71feda8"
+    }
+  },
+  "hardware_menu_entry_tested": false,
+  "host_preflight_sha256": "eb20e3f7f47baf53484dd653a978b660d3cc7c12107d03eb2d059b7cb2301edc",
+  "image_pins": {
+    "format4_vendor_boot": {
+      "bytes": 67108864,
+      "sha256": "cba3c4d61ce21418ff5f6c0962927a5f574d3b8a8b95c4678ecab5e18733dc5b"
+    },
+    "init_boot": {
+      "bytes": 8388608,
+      "sha256": "2bda4f31dd2fae6afef022e845c3e0ac0ac99a0dbccba78a00735b1a3986bf30"
+    },
+    "stock_kernel": {
+      "bytes": 43559424,
+      "sha256": "fa0e41460aee03c8c16ad4e21e94b90587286327f5ed32f35f7597066c279444"
+    },
+    "stock_vendor_boot": {
+      "bytes": 67108864,
+      "sha256": "c017791c8e52678595a03b902237dcb15a4e8adeb3d35fdb2232838750e4233a"
+    }
+  },
+  "init_boot_omitted_in_userspace_cases": true,
+  "original_recovery_executables_and_policy_unchanged_in_userspace_cases": true,
+  "physical_device_contacted": false,
+  "production_keys_used": false,
+  "recovery_source_revision": "a7e6e8cea212220eb3282c3ae245485f6347ec6d",
+  "scope": "Diskless QEMU check of the pinned format 4 Recovery startup and stock Fastboot services",
+  "test_only_observer": {
+    "bytes": 575,
+    "sha256": "83ea2cbfff75ef7a6e249f6784672be1698a89d614f40e9c19553452b89aca74"
+  },
+  "usb_transport_tested": false
+}
