@@ -1,0 +1,232 @@
+{
+  "delivery": {
+    "archive": {
+      "bytes": 1423106,
+      "file": "jarvis2-bufferqueue-source-inputs-and-notices.tar.gz",
+      "role": "bufferqueue-vndk-and-software-codec-source-inputs-and-notices",
+      "sha256": "25e703a7f0b7236a3eb386b18bb5b85a11e38cd17d4aeb5bb161bbba04d97ca9"
+    },
+    "archived_roms": {
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-offline-candidate.zip": {
+        "system_ext_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "system_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+        "zip_sha256": "1173eb8e29cbdf6591932a71c2007a523aa4a8459a7d756e670d768976093814"
+      },
+      "jarvis2-lineage-21-UNOFFICIAL-148a63d-lcars-shell-trial-offline-candidate.zip": {
+        "system_ext_sha256": "822e58866fc9bdc974b7367ef262c132e5dde204c4e5a63ca07f0f9eb0122ed3",
+        "system_sha256": "cea72b2cb03e46ed7594148631270c73ab8d420a4a484cacfd2bce901f9f2c5e",
+        "zip_sha256": "fa49315db78f9d9bcca64ff57722c3dfcbcaac184c0ed55076f89691e402b135"
+      }
+    },
+    "files_verified": 52,
+    "inherited_assets_unchanged": 49,
+    "previous_receipt_refused": true,
+    "previous_receipt_sha256": "6b78742a7b71475f9bc4d83b05efb6bf0381fbea5449c37b5e295c69c12001c4",
+    "public_binaries_uploaded": false,
+    "receipt_sha256": "9405d0cb7fb84eeb22e61d2c915b4a704f33ed1a9e3b0ed18bf590a2bc457ed2",
+    "release_qualification_checked": false
+  },
+  "device_contacted": false,
+  "final_signed_user_build_verified": false,
+  "format": 1,
+  "historical": {
+    "all_translation_units": 27,
+    "apex_sha256": "26d8daa284b4eb457ab8c067b1ca417814a9aa2cf593a03624dbd618f0083ebe",
+    "bytes": 210388,
+    "cfi_enabled": false,
+    "companion_and_original_sources_identical": true,
+    "elf_with_zeroed_build_id_sha256": "f1e11662052634dab22c1981e90d31125646d4e90f61dab97861b8f0a9471d7d",
+    "full_original_ci_manifest_recovered": false,
+    "gnu_build_id_descriptor_bytes": 16,
+    "gnu_build_id_descriptor_offset": 412,
+    "matches_archived_elf_except_build_id": true,
+    "member": "lib/libstagefright_bufferqueue_helper.so",
+    "original_gnu_build_id": "4d583fbd56cf8a9581949c0c5361d68a",
+    "other_bytes_matched": 210372,
+    "recompiled_gnu_build_id": "d9adf5f7aadf81b6db065147cf036433",
+    "recompiled_sha256": "30863e7affa642e30e70a53d9711e9ae177bde04b20ab8fce7c943c2d403b36b",
+    "runtime_integer_sanitizer": true,
+    "shipped_sha256": "96a5ccc2e1a3856437df445963769c6537f03fb67c5135f1679d3d903ffa5a85",
+    "static_translation_units": 24,
+    "trap_flag_restricted_to_graphic_buffer_source": true,
+    "uses_clang_17": true,
+    "vendor_dependency_order": [
+      "libbase.so",
+      "libcutils.so",
+      "libhidlbase.so",
+      "libhidlmemory.so",
+      "liblog.so",
+      "libstagefright_foundation.so",
+      "libui.so",
+      "libutils.so",
+      "android.hardware.graphics.bufferqueue@1.0.so",
+      "android.hardware.graphics.bufferqueue@2.0.so",
+      "android.hidl.token@1.0-utils.so",
+      "libEGL.so",
+      "libnativewindow.so",
+      "libvndksupport.so",
+      "libc++.so",
+      "libc.so",
+      "libm.so",
+      "libdl.so"
+    ],
+    "without_trap_flag_same_source_differs": true
+  },
+  "modern": {
+    "all_translation_units": 28,
+    "bytes": 247256,
+    "capex_sha256": "9a1af4f92cfd4807a3615b9fe08e1652e1ba0d1c59c6039d946545d3acf967e6",
+    "companion_matches_except_build_id": true,
+    "companion_rebuild_sha256": "6b82a4944b5ebfcb11257703033d7a7ac39a12d0038b8289b0eb1912098ef2ad",
+    "elf_with_zeroed_build_id_sha256": "3651e97ef3d096bf4e9707839e53df38a6532252f44a3d2d312802a70853210f",
+    "exact_retained_and_shipped_elf": true,
+    "gnu_build_id_descriptor_bytes": 16,
+    "gnu_build_id_descriptor_offset": 436,
+    "member": "lib/libstagefright_bufferqueue_helper_novndk.so",
+    "original_gnu_build_id": "a8ccddde7ac1ad0733b353c2e1c8cb5a",
+    "other_bytes_matched": 247240,
+    "recompiled_gnu_build_id": "6a4cdb9e100071938c21708cea776744",
+    "shipped_sha256": "65ba41b5c86d1606d86f4c8f7708050dfa8edd0a6fb80b4ed883780dbd76f425",
+    "signed_inner_apex_sha256": "618a6b13fa48598a228290a5f974627670ae4efddf21b118d28a39e210817a55",
+    "static_gui_archive_exact": true,
+    "static_gui_archive_sha256": "d8b3d1953bfe8a38748663ab387cbff33fff7dff997399fede76133cb6b29462",
+    "static_translation_units": 25
+  },
+  "scope": "ARM BufferQueue source and static-link replay for the two archived ROM components",
+  "source_companion": {
+    "bytes": 1423106,
+    "file": "jarvis2-bufferqueue-source-inputs-and-notices.tar.gz",
+    "files": 653,
+    "generated_text_inputs": 37,
+    "replay_dependency_counts": {
+      "control": 487,
+      "vendor-trap": 479
+    },
+    "reproduced_twice": true,
+    "sha256": "25e703a7f0b7236a3eb386b18bb5b85a11e38cd17d4aeb5bb161bbba04d97ca9",
+    "source_index_sha256": "db962f1e59c7d66a6e849f416b8877314843d60f1136f892b095a5f1a34be87d",
+    "source_project_pins": {
+      "android14/frameworks/av": {
+        "files_verified": 19,
+        "git_tree": "47afb7c267e8b538f3811db3ab273163e85e662b",
+        "notice_sha256": {
+          "NOTICE": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        "revision": "402dbe885fd58af75e4c1d7e790fbf4bb22f29f9"
+      },
+      "android14/frameworks/native": {
+        "files_verified": 91,
+        "git_tree": "c62535b156aa8b8ee2f521fd8dae0bb27fc90c91",
+        "notice_sha256": {
+          "NOTICE": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        "revision": "bfcf75076e562945bae131a4929f29a90d0d2481"
+      },
+      "android14/system/core": {
+        "files_verified": 40,
+        "git_tree": "5380c104eed464a1b2d495ca517fdd9a4fd5965e",
+        "notice_sha256": {},
+        "revision": "b8e07c25c4190f4338a6ce0394497925128d2609"
+      },
+      "release-source/bionic": {
+        "files_verified": 119,
+        "git_tree": "cc29009262c9a3d86c3aaeec21695d795fd45f75",
+        "notice_sha256": {},
+        "revision": "442faf6e7583037dfffdd49425f8659f6a3e3694"
+      },
+      "release-source/external/compiler-rt": {
+        "files_verified": 3,
+        "git_tree": "5959a162b274485db3738733c58a4bd8122f4f82",
+        "notice_sha256": {
+          "LICENSE.TXT": "415ec2b15961f8b34859a50af386663f552bb62b9fffd69e8eb676c792ea022e",
+          "NOTICE": "ea8dc0b8122a4b33e9aaa87eb39842e4b8eb25056e0abe54d4815412664f195f"
+        },
+        "revision": "27d3250ad1ac7cf8f34a77d3ef5bc46b56153869"
+      },
+      "release-source/external/libcxx": {
+        "files_verified": 94,
+        "git_tree": "780cb395ef89699a4788c0b8d8c60402f3713526",
+        "notice_sha256": {
+          "LICENSE.TXT": "c1938c0e9e90639d1e8f5a7f6bebaab83a3642e0ee44295a4c69934686d0bda8"
+        },
+        "revision": "106fdb332fcd4cab59bf694cf8272e71a67e7845"
+      },
+      "release-source/frameworks/av": {
+        "files_verified": 18,
+        "git_tree": "535a8da88996cc3103d923e8b1a49601e7fc3920",
+        "notice_sha256": {
+          "NOTICE": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        "revision": "12ad72ed9cb8caeb16fc93069921ef2078f45fa8"
+      },
+      "release-source/frameworks/native": {
+        "files_verified": 143,
+        "git_tree": "141f2cc25df50997de7ad88e6a86768b76ca17c2",
+        "notice_sha256": {
+          "NOTICE": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc"
+        },
+        "revision": "9cb036fcafd5cf46ccafbb642f967993ad39393c"
+      },
+      "release-source/hardware/libhardware": {
+        "files_verified": 4,
+        "git_tree": "c8ee5e748c9b0c90e97f014aee01050e55251c1c",
+        "notice_sha256": {
+          "NOTICE": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a"
+        },
+        "revision": "b923f817e9a095748f7ee86600586c9ff1c56c01"
+      },
+      "release-source/prebuilts/clang/host/linux-x86": {
+        "files_verified": 13,
+        "git_tree": "41e2a0ba0a8e00fe319ef181ff2ee20a043cdb93",
+        "notice_sha256": {},
+        "revision": "7154d3eddcb62ff7909a6ae2bf0c03e445e65bc4"
+      },
+      "release-source/system/core": {
+        "files_verified": 40,
+        "git_tree": "4bf033f3d5320004f84d0e9a3bcbe940fac38ac7",
+        "notice_sha256": {},
+        "revision": "ec299bf6da55702b7b9675d60a0faf2815f0dc6d"
+      },
+      "release-source/system/libbase": {
+        "files_verified": 9,
+        "git_tree": "cc97b388d1b365a4315c6d3d1ffcade1bf6bd49b",
+        "notice_sha256": {
+          "NOTICE": "e0afbb47be661ce2076d21a1d4dc02caa58b7c215ab7ff9d151b6724be341f77"
+        },
+        "revision": "2427e370cf5016d9c36d3ff2840d7f1e5bd0e157"
+      },
+      "release-source/system/libfmq": {
+        "files_verified": 1,
+        "git_tree": "af4ed35dbbbda9cf115292b10ce7f1073e28dc02",
+        "notice_sha256": {},
+        "revision": "fc9fa2767900dbb5f0c30e4ca85e76bf86213ca2"
+      },
+      "release-source/system/libhidl": {
+        "files_verified": 6,
+        "git_tree": "aa8eb105cf6e766dc3e23486365a2fcb72dd203f",
+        "notice_sha256": {
+          "NOTICE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "revision": "0ca22f22769ecc8ddf4ef34d8e0b5fff3d0429e5"
+      },
+      "release-source/system/libhwbinder": {
+        "files_verified": 7,
+        "git_tree": "bfb8d3d09eb179fc3dc92e109d46104adc7f3a5e",
+        "notice_sha256": {
+          "NOTICE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "revision": "f2a1ea3202192ac2c0ac89d95f03567dccc6ca50"
+      },
+      "release-source/system/logging": {
+        "files_verified": 8,
+        "git_tree": "583a56a272fc38fee841ac22a01cfee085ec078e",
+        "notice_sha256": {},
+        "revision": "6ee74f7fc9b399fae4acf0dd394a7cfed2811a5d"
+      }
+    }
+  },
+  "source_privacy_scan": {
+    "entries": 653,
+    "findings": 0
+  }
+}

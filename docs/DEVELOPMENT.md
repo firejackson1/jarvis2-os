@@ -1,5 +1,14 @@
 # Development ledger
 
+## 2026-11-30 — BufferQueue source and static-link replay
+
+- Rebuilt the Software Codec shared ELF and its static GUI archive byte
+  for byte. Rebuilt the older VNDK ELF outside its GNU build ID using
+  the original vendor dependencies and minimal integer overflow runtime.
+- Verified both builds from the source companion, which carries 653
+  entries covering the exact consumed inputs and notices. The private
+  52-file delivery passed readback. [Rebuild and delivery evidence](../manifests/148a63d-bufferqueue-source-rebuild.json)
+
 ## 2026-11-30 — Stable AIDL snapshot rebuild
 
 - Rebuilt ten archived ARM VNDK interfaces from 119 generated C++ files.

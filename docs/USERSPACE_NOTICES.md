@@ -566,7 +566,7 @@ schemas and the LibGuiProperties sysprop. The Binder thread-state dependency
 exports a header and declares no source files in this revision. The review
 matched 30 source and schema files to their Android 14 r1 Git blobs and
 checked eight build definitions or notice files. The historical CI manifest
-and exact binary build are still pending. [Source and ELF record](../manifests/neutral-r2-vndk-bufferqueue-sources.json)
+remains open. [Source and ELF record](../manifests/neutral-r2-vndk-bufferqueue-sources.json)
 
 The older companion already contains the original framework notice text.
 Its helper path is associated with the generic Apache license text. The
@@ -591,6 +591,28 @@ Source rules are available in the pinned Android trees.
 [Media BufferQueue recipe](https://android.googlesource.com/platform/frameworks/av/+/402dbe885fd58af75e4c1d7e790fbf4bb22f29f9/media/module/bqhelper/Android.bp) ·
 [Native GUI recipe](https://android.googlesource.com/platform/frameworks/native/+/bfcf75076e562945bae131a4929f29a90d0d2481/libs/gui/Android.bp) ·
 [Original framework notice](https://android.googlesource.com/platform/frameworks/native/+/bfcf75076e562945bae131a4929f29a90d0d2481/NOTICE)
+
+#### Rebuild the shipped BufferQueue libraries
+
+The current Software Codec build reproduced its 25-object static GUI
+archive and the complete signed-ROM shared library. The VNDK replay rebuilt
+24 static units and three direct units. Its ELF matches the archived
+VNDK library outside the 16-byte GNU build ID. Fresh inputs from the
+653-file source companion reproduced both shared libraries outside their
+build IDs. The companion carries the verified source and headers, generated
+inputs and notices for both compile plans. [Rebuild and delivery evidence](../manifests/148a63d-bufferqueue-source-rebuild.json)
+
+For the Software Codec variant, replay the retained ARMv7
+`libstagefright_bufferqueue_helper_novndk` response and compiler commands
+including CFI and integer sanitizers. For the archived VNDK variant,
+use the recorded older GUI, Media and System Core sources with Clang
+r487747c and the 64 KiB link layout. Compile as the vendor variant,
+retain the minimal integer-overflow runtime, omit CFI and LTO, and
+drop the newer `FrameRateUtils.cpp` object. Match the old shared
+dependency order. Apply `-ftrap-function=abort` to `GraphicBufferSource.cpp`
+only. The other compilation units retain their original trap lowering.
+
+The production-signed ROM still needs its own readback.
 
 #### Rebuild the notice companion
 

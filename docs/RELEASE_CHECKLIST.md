@@ -124,6 +124,10 @@ apply independently.
   source blobs and check the archived ARM library. Rebuild the companion with
   its verbatim framework notice and source record. The final native image
   still needs readback. [BufferQueue notice](USERSPACE_NOTICES.md#supplemental-vndk-bufferqueue-notice)
+- [x] Rebuild the BufferQueue static archive and Software Codec helper
+  byte for byte, and the archived VNDK helper outside its build ID.
+  Verify both from the staged compiler inputs and notice companion.
+  [BufferQueue source rebuild](USERSPACE_NOTICES.md#rebuild-the-shipped-bufferqueue-libraries)
 - [x] Verify the 31 unsigned APEX payloads in the independent rebuild and
   expected public-manifest archive. Match the 120 VNDK ARM libraries and
   the seven members of the supplemental notice packet. Repeat the readback
