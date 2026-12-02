@@ -14,4 +14,6 @@ Sideloading requires a running recovery that trusts the project key. The recover
 
 The candidate LCARS recovery key store passed offline whole-file signature verification for the official US stock OTA (SHA-256 `7d8eeb206b0712db71fc0559ce66e1f9b9e97d7cd7dd9b821880c387d9aa70b2`). Recovery also checks the security patch level before installation. The signed stock `metadata.pb` declares `2026-06-01` and leaves both `downgrade` and `spl_downgrade` false. The preview declares `2026-11-01`. A recovery running the checked LineageOS 21 installer code and reporting that November level rejects the June OTA as a downgrade.
 
+The preview’s `vendor_boot.img` (SHA-256 `c188e956c813c042ba9c9ce1eaa6a49f4e1fa6933a2ba1492214f8e41956066e`) contains a recovery ramdisk whose `prop.default` sets `ro.build.version.security_patch=2026-06-01` and `ro.build.date.utc=1781485397`. These match the stock OTA. If recovery uses those values at runtime, the June-to-June comparison passes this check. Read both properties in the actual recovery session when qualifying rollback. Android Home reports the installed system’s properties.
+
 A return to stock after installing this candidate still requires a hardware-tested procedure. Keep an independent recovery path available during development.
