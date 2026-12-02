@@ -1,6 +1,6 @@
 # Reproduce the vanilla A/B payload
 
-Run on the Linux signing host using Bash, OpenSSL, Python 3.11+, and the LineageOS 21 host delta_generator. Start in the sideload-packaging directory of this branch. Set IMAGES to the directory containing the sixteen candidate images, GENERATOR to the built delta_generator executable, and SIGNING_KEY to the release PKCS#8 DER key on the signing host. Keep the key on that host. Exact reproduction uses the original signing key.
+Use Bash, Python 3.11+ and the LineageOS 21 host `delta_generator` on Linux. Start in `sideload-packaging` on this branch. Set `IMAGES` to the directory containing the sixteen locally assembled candidate images and `GENERATOR` to the built executable. The commands below reconstruct the exact vanilla developer candidate with its published signatures.
 
 ```bash
 set -euo pipefail
@@ -8,7 +8,6 @@ umask 077
 recipe=$PWD
 images=$(realpath "$IMAGES")
 generator=$(realpath "$GENERATOR")
-key=$(realpath "$SIGNING_KEY")
 work=$(mktemp -d)
 cd "$work"
 python3 - "$recipe/partition-hashes.json" "$images" <<'PY'
@@ -30,18 +29,9 @@ join_colons() { local IFS=:; printf '%s' "$*"; }
   --partition_names="$(join_colons "${parts[@]}")" --new_partitions="$(join_colons "${paths[@]}")" \
   --max_threads=2 --compressor_types=bz2 --dynamic_partition_info_file="$recipe/dynamic-partitions.txt" \
   --out_file=unsigned.bin
-"$generator" --in_file=unsigned.bin --signature_size=512 \
-  --out_hash_file=payload.hash --out_metadata_hash_file=metadata.hash
-for section in metadata payload; do
-  openssl pkeyutl -sign -keyform DER -inkey "$key" -pkeyopt digest:sha256 \
-    -in "$section.hash" -out "$section.sig"
-done
-"$generator" --in_file=unsigned.bin --signature_size=512 --payload_signature_file=payload.sig \
-  --metadata_signature_file=metadata.sig --out_file=payload.bin
-openssl x509 -in "$recipe/../sideload-verification/release-cert.pem" -noout -pubkey > public.pem
-"$generator" --in_file=payload.bin --public_key=public.pem
-echo 'd5ae29eb00ed9ad92fbf4731c345506e86a37672b914ea5d7c00f82e582a116a  payload.bin' | sha256sum -c -
-printf 'Verified payload: %s/payload.bin\n' "$work"
+python3 "$recipe/../tools/reconstruct-vanilla-sideload.py" "$generator" unsigned.bin jarvis2-vanilla-sideload.zip
+echo 'e3358d9afb7fe940dfeb2f634ee5169437fe92de49c07e88b0922265dcc83b14  jarvis2-vanilla-sideload.zip' | sha256sum -c -
+printf 'Verified ZIP: %s/jarvis2-vanilla-sideload.zip\n' "$work"
 ```
 
-Use this payload as the first argument to package.py. The replay covers image-to-payload generation and signing. Hardware installation and rollback qualification remain pending.
+The signature data applies only to the exact pinned image set. Changed images require a separate signing and recovery trust configuration. Hardware installation and rollback qualification of this candidate remain pending.
