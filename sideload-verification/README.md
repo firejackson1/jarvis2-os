@@ -27,3 +27,14 @@ Both signed OTA manifests enable Virtual A/B snapshots. When the pinned update e
 The staged rebuild starts from device revision `148a63dfe989245d725b7a56e660e35faa5c9998` with the `device.mk` change from `eed4c051c071a7a72fc07d60b65d1267cb19449a`. In a clean checkout of the first revision, fetch the latter commit and run `git restore --source=eed4c051c071a7a72fc07d60b65d1267cb19449a -- device.mk`. Verify that `sha256sum device.mk` gives `60748f123818c038bfb79653f3d504cf1c874cc43919ae6b45bcb79aa72ec5d4`.
 
 Use the existing pinned Android checkout and stock inputs. The replacement sets `BUILD_NUMBER=jarvis2.148a63dfe989.ota1`, retains `BUILD_DATETIME=1795601128`, `SOURCE_DATE_EPOCH=1795601128` and `LINEAGE_BUILD_DATE=20261128`, and builds `lineage_jarvis2-ap2a-user`. New image hashes, a signed ZIP and hardware results are pending. The previous package hashes apply only to the withdrawn candidate.
+
+## First-boot care map
+
+For each flavor, use its final raw EROFS partition images, including their AVB footers. Run the [care-map input tool](https://github.com/firejackson1/jarvis2-os/blob/9a8eb31c57bb39947b565151f720dcbbb0b3ef02/tools/care-map-inputs.py) with `dump.erofs` installed, then run the Android host tool `care_map_generator` from the pinned checkout.
+
+```sh
+python3 tools/care-map-inputs.py "$IMAGE_DIR" > care_map.txt &&
+  care_map_generator care_map.txt care_map.pb
+```
+
+For the pinned June US stock OTA, the generated protobuf should match the ZIP entry `care_map.pb` exactly (982 bytes, SHA-256 `f39cfc58689ebdc7e93f4fb91ddf6590e2d0ee3955d04604eff88cbfc675cf35`). The withdrawn preview ZIP omits this entry. Include the newly generated map in the replacement OTA before signing. During hardware qualification, confirm the first-boot verifier reads the corresponding map from `/data/ota_package/care_map.pb` after recovery sideload and any intended factory reset.
