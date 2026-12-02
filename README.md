@@ -1,5 +1,7 @@
 # Unofficial Jarvis2 developer preview
 
+**Installation hold.** The November vanilla candidate below is for offline verification. Its Android system image omits `update_engine` and `update_verifier`, which are needed for first-boot A/B verification and snapshot cleanup. The [device-tree fix](https://github.com/firejackson1/jarvis2-os/commit/eed4c051c071a7a72fc07d60b65d1267cb19449a) needs a rebuilt ZIP and a hardware merge test before installation can be recommended.
+
 The Android TV ROM candidate for the 2026 onn 4K Pro (`jarvis2`) is based on LineageOS 21 and Android 14. Developers with the sixteen matching partition images can [reconstruct the signed vanilla sideload ZIP](sideload-packaging/PAYLOAD.md) and [verify it offline](sideload-verification/README.md). The expected ZIP SHA-256 is `5060d8b8338c3e1ec53f97837ed20e8a8bb84b2c5bbeb7fe2cdb36d326b26d3d`. Both the outer ZIP and the signed update payload declare the November 1, 2026 security patch level.
 
 Offline checks cover the package signature and all sixteen extracted partition images. A clean source-to-image rebuild, sideload of this exact candidate on Jarvis2, first boot and physical rollback are pending. The candidate uses the [stock-compatible LCARS recovery](docs/STOCK_LCARS.md).
