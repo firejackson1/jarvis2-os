@@ -24,6 +24,10 @@ system = properties(subprocess.check_output(
     text=True,
 ))
 for ota_key, property_key in (
+    ("pre-device", "ro.product.system.device"),
+    ("post-sdk-level", "ro.build.version.sdk"),
+    ("post-security-patch-level", "ro.build.version.security_patch"),
+    ("post-timestamp", "ro.system.build.date.utc"),
     ("post-build", "ro.system.build.fingerprint"),
     ("post-build-incremental", "ro.system.build.version.incremental"),
 ):
