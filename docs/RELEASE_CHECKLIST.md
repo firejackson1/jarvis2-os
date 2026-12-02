@@ -910,3 +910,10 @@ publication by this policy decision alone.
   for the onn remote; Android pairing and an input-only UI are insufficient.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact
   package containing that custom recovery.
+
+## First boot after a recovery sideload
+
+- [ ] Record the exact OTA SHA-256, target slot and whether the installation included a factory reset. Exercise the same procedure documented for recipients. A host-side ADB push of the care map changes the test.
+- [ ] Capture the first boot's `update_verifier` logs before another reboot. Record the boot ID, slot suffix and `ro.boot.veritymode` alongside them. With authorized ADB, use `adb logcat -b all -d -s update_verifier` and `adb shell getprop ro.boot.slot_suffix`. Preserve UART output if ADB becomes available too late.
+- [ ] Verify the first boot actually checked partition data. Look for `Partitions verified by snapuserd daemon`, or compare the partitions in `Finished reading blocks on partition` messages with the exact release care map. Investigate skipped partitions, fingerprint mismatches and missing care-map messages. In the pinned verifier, a missing or unreadable care map can still lead to a successful boot flag.
+- [ ] Record the slot-successful result and snapshot merge completion separately. Recheck the other slot's boot flags after the merge before making any rollback claim.
