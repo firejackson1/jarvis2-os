@@ -17,3 +17,7 @@ The candidate LCARS recovery key store passed offline whole-file signature verif
 The preview’s `vendor_boot.img` (SHA-256 `c188e956c813c042ba9c9ce1eaa6a49f4e1fa6933a2ba1492214f8e41956066e`) contains a recovery ramdisk whose `prop.default` sets `ro.build.version.security_patch=2026-06-01` and `ro.build.date.utc=1781485397`. These match the stock OTA. If recovery uses those values at runtime, the June-to-June comparison passes this check. Read both properties in the actual recovery session when qualifying rollback. Android Home reports the installed system’s properties.
 
 A return to stock after installing this candidate still requires a hardware-tested procedure. Keep an independent recovery path available during development.
+
+## Slot state after a snapshot merge
+
+Both signed OTA manifests enable Virtual A/B snapshots. When the pinned update engine handles `MergeCompleted`, it asks boot control to mark the other slot unbootable. Record the slot flags before sideload and after merge completion. An old slot cannot serve as the sole rollback plan. The recovery sideload binary contains the completion log message, but the end-to-end first-boot merge on the preview still needs hardware qualification. [Update engine implementation](https://github.com/LineageOS/android_system_update_engine/blob/e2094a19397a14d378c0404e72dad74d98a45632/aosp/cleanup_previous_update_action.cc#L360-L364)
