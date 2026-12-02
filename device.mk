@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 
+# Verify the new slot and process snapshot merges after recovery sideload.
+PRODUCT_PACKAGES += update_engine update_verifier
+
 PRODUCT_SHIPPING_API_LEVEL := 34
 PRODUCT_CHARACTERISTICS := tv
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
