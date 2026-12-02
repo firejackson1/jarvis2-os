@@ -1,4 +1,11 @@
-# Jarvis2 recovery bring-up for Android 17
+# Unofficial Jarvis2 developer preview
+
+The Android TV ROM candidate for the 2026 onn 4K Pro (`jarvis2`) is based on LineageOS 21 and Android 14. Developers with the sixteen matching partition images can [reconstruct the signed vanilla sideload ZIP](sideload-packaging/PAYLOAD.md) and [verify it offline](sideload-verification/README.md). The expected ZIP SHA-256 is `5060d8b8338c3e1ec53f97837ed20e8a8bb84b2c5bbeb7fe2cdb36d326b26d3d`. Both the outer ZIP and the signed update payload declare the November 1, 2026 security patch level.
+
+Offline checks cover the package signature and all sixteen extracted partition images. A clean source-to-image rebuild, sideload of this exact candidate on Jarvis2, first boot and physical rollback are pending. The candidate uses the [stock-compatible LCARS recovery](docs/STOCK_LCARS.md).
+
+## Experimental Android 17 recovery bring-up
+
 
 Separate experimental source tree for LineageOS 24 recovery on the onn Jarvis2
 (S905X5M). The first full ARM64 recovery ramdisk now builds. It has not booted
