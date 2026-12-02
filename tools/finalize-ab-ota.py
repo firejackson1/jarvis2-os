@@ -43,7 +43,12 @@ with ZipFile(args.staging_zip) as archive:
         if entry.compress_type != ZIP_STORED or not entry.file_size:
             parser.error(f"Expected a nonempty stored entry for {name}")
 
-ota_utils.OPTIONS.search_path = str(args.host_tools.resolve())
+host_tools = args.host_tools.resolve()
+zip2zip = host_tools / "bin" / "zip2zip"
+if not zip2zip.is_file() or not os.access(zip2zip, os.X_OK):
+    parser.error(f"Missing executable {zip2zip}")
+os.environ["PATH"] = str(zip2zip.parent) + os.pathsep + os.environ.get("PATH", os.defpath)
+ota_utils.OPTIONS.search_path = str(host_tools)
 with TemporaryDirectory(dir=args.output.parent) as tmp:
     staged = str(Path(tmp) / "stage.zip")
     final = str(Path(tmp) / "final.zip")
