@@ -1,1 +1,9 @@
-Reproduce the final vanilla candidate ZIP with Python 3.11+, a built LineageOS 21 host tool tree, the verified payload, and access to the original release signing key. Run `python3 package.py PAYLOAD ANDROID_TREE PUBLIC_CERT PRIVATE_KEY OUTPUT_ZIP` on the signing host. Use a fresh output filename on a filesystem with room for two copies of the ZIP. The script checks both the payload and final ZIP against the candidate hashes. The three Base64 entries preserve the exact binary and text metadata bytes. The repository contains no private key. This step covers final packaging only.
+# Reconstruct the vanilla Jarvis2 sideload ZIP
+
+Start with the [payload and ZIP reconstruction guide](PAYLOAD.md). It checks the sixteen locally assembled partition images, generates the unsigned Android A/B payload, and reproduces the signed ZIP using the published signatures. Use Python 3.11 or newer and the pinned LineageOS 21 host tools on Linux.
+
+The expected ZIP SHA-256 is `e3358d9afb7fe940dfeb2f634ee5169437fe92de49c07e88b0922265dcc83b14`. A match establishes byte-for-byte reconstruction. Hardware sideload, first boot and rollback of this candidate are pending.
+
+## Maintainer signing procedure
+
+For an independent check of the outer signature, a maintainer with the original release key can run `python3 package.py PAYLOAD ANDROID_TREE PUBLIC_CERT PRIVATE_KEY OUTPUT_ZIP` on the signing host. This takes the verified signed payload and a fresh output filename. Allow room for two copies of the ZIP. The tool checks both the payload and final ZIP hashes.
