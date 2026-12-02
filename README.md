@@ -4,6 +4,10 @@ The Android TV ROM candidate for the 2026 onn 4K Pro (`jarvis2`) is based on Lin
 
 Offline checks cover the package signature and all sixteen extracted partition images. A clean source-to-image rebuild, sideload of this exact candidate on Jarvis2, first boot and physical rollback are pending. The candidate uses the [stock-compatible LCARS recovery](docs/STOCK_LCARS.md).
 
+### Android 14 build inputs
+
+The candidate uses [device tree revision 148a63d](https://github.com/firejackson1/jarvis2-os/tree/148a63dfe989245d725b7a56e660e35faa5c9998). Start with its [build instructions](https://github.com/firejackson1/jarvis2-os/blob/148a63dfe989245d725b7a56e660e35faa5c9998/docs/BUILD.md) for the LineageOS checkout. The [local stock foundation instructions](https://github.com/firejackson1/jarvis2-os/blob/148a63dfe989245d725b7a56e660e35faa5c9998/docs/STOCK_FOUNDATION.md) identify the US firmware and its checksum. The [packaging manifest](sideload-packaging/partition-hashes.json) lists the sixteen final image sizes and hashes used for the sideload ZIP.
+
 ## Experimental Android 17 recovery bring-up
 
 
