@@ -9,3 +9,9 @@ The tool checks the pinned ZIP identity, whole-file signature and embedded paylo
 An offline test with Android’s recovery verifier rejected the exact candidate ZIP with the stock Jarvis2 OTA certificate store. The same verifier accepted it with the candidate LCARS recovery store, which contains both the stock and project certificates. The project signing certificate’s SHA-256 fingerprint is `121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46`.
 
 Sideloading requires a running recovery that trusts the project key. The recovery image inside the ZIP takes effect only after installation. Bootstrapping that recovery from stock and installing this exact ZIP still require hardware qualification.
+
+## Returning to stock
+
+The candidate LCARS recovery key store passed offline whole-file signature verification for the official US stock OTA (SHA-256 `7d8eeb206b0712db71fc0559ce66e1f9b9e97d7cd7dd9b821880c387d9aa70b2`). Recovery also checks the security patch level before installation. The signed stock `metadata.pb` declares `2026-06-01` and leaves both `downgrade` and `spl_downgrade` false. The preview declares `2026-11-01`. A recovery running the checked LineageOS 21 installer code and reporting that November level rejects the June OTA as a downgrade.
+
+A return to stock after installing this candidate still requires a hardware-tested procedure. Keep an independent recovery path available during development.
