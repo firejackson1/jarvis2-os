@@ -21,7 +21,7 @@ for name, record in records.items():
     if image.stat().st_size != record["bytes"] or digest != record["sha256"]:
         raise SystemExit(f"Input mismatch: {name}")
 PY
-parts=(boot dtbo init_boot odm odm_dlkm odm_ext oem product system system_dlkm system_ext vbmeta vbmeta_system vendor vendor_boot vendor_dlkm)
+parts=(boot dtbo init_boot odm_dlkm odm_ext odm oem product system_dlkm system_ext system vbmeta vbmeta_system vendor_boot vendor_dlkm vendor)
 paths=()
 for name in "${parts[@]}"; do paths+=("$images/$name.img"); done
 join_colons() { local IFS=:; printf '%s' "$*"; }
