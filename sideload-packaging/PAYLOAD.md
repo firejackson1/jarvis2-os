@@ -25,12 +25,12 @@ parts=(boot dtbo init_boot odm odm_dlkm odm_ext oem product system system_dlkm s
 paths=()
 for name in "${parts[@]}"; do paths+=("$images/$name.img"); done
 join_colons() { local IFS=:; printf '%s' "$*"; }
-"$generator" --major_version=2 --is_partial_update=false --max_timestamp=1795601128 \
+"$generator" --major_version=2 --is_partial_update=false --security_patch_level=2026-11-01 --max_timestamp=1795601128 \
   --partition_names="$(join_colons "${parts[@]}")" --new_partitions="$(join_colons "${paths[@]}")" \
   --max_threads=2 --compressor_types=bz2 --dynamic_partition_info_file="$recipe/dynamic-partitions.txt" \
   --out_file=unsigned.bin
 python3 "$recipe/../tools/reconstruct-vanilla-sideload.py" "$generator" unsigned.bin jarvis2-vanilla-sideload.zip
-echo 'e3358d9afb7fe940dfeb2f634ee5169437fe92de49c07e88b0922265dcc83b14  jarvis2-vanilla-sideload.zip' | sha256sum -c -
+echo '5060d8b8338c3e1ec53f97837ed20e8a8bb84b2c5bbeb7fe2cdb36d326b26d3d  jarvis2-vanilla-sideload.zip' | sha256sum -c -
 printf 'Verified ZIP: %s/jarvis2-vanilla-sideload.zip\n' "$work"
 ```
 

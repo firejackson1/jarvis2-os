@@ -13,7 +13,7 @@ parser.add_argument('archive', type=Path)
 args = parser.parse_args()
 here = Path(__file__).resolve().parent
 cert = here / 'release-cert.pem'
-expected_zip = 'e3358d9afb7fe940dfeb2f634ee5169437fe92de49c07e88b0922265dcc83b14'
+expected_zip = '5060d8b8338c3e1ec53f97837ed20e8a8bb84b2c5bbeb7fe2cdb36d326b26d3d'
 expected_cert = '121abf966a99cf77d1fc44ff725fb06cbb39d5e12bccd09d0b576566091bfe46'
 
 def require(ok, message):

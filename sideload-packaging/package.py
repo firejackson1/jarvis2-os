@@ -18,7 +18,7 @@ def digest(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
-if digest(args.payload) != 'd5ae29eb00ed9ad92fbf4731c345506e86a37672b914ea5d7c00f82e582a116a':
+if digest(args.payload) != 'd63c15b3d64b2469a71c4a1d054397b0e006295be71b3f12ecfa6fe54b3e9376':
     parser.error('Expected the verified vanilla payload')
 host = args.android_tree / 'out/host/linux-x86'
 java = args.android_tree / 'prebuilts/jdk/jdk17/linux-x86/bin/java'
@@ -34,15 +34,12 @@ with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
                            (args.payload, 'payload.bin'),
                            (root/'payload_properties.txt', 'payload_properties.txt'),
                            (root/'metadata.pb', 'META-INF/com/android/metadata.pb')]:
-            times = {'metadata': (12, 0, 22), 'payload.bin': (11, 59, 0),
-                     'payload_properties.txt': (11, 59, 2), 'metadata.pb': (12, 0, 56)}
-            entry = ZipInfo(name, (2026, 12, 2, *times[Path(name).name]))
-            entry.external_attr = 0o100600 << 16
+            entry = ZipInfo(name, (2026, 12, 2, 12, 0, 0))
             with path.open('rb') as src, archive.open(entry, 'w') as dst:
                 shutil.copyfileobj(src, dst)
     subprocess.run([java, '-Xmx768m', f'-Djava.library.path={host}/lib64', '-jar',
                     host/'framework/signapk.jar', '-w', args.certificate,
                     args.private_key, unsigned, signed], check=True)
-    if digest(signed) != 'e3358d9afb7fe940dfeb2f634ee5169437fe92de49c07e88b0922265dcc83b14':
+    if digest(signed) != '5060d8b8338c3e1ec53f97837ed20e8a8bb84b2c5bbeb7fe2cdb36d326b26d3d':
         raise ValueError('Signed archive differs from the candidate')
     args.output.hardlink_to(signed)
