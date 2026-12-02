@@ -21,3 +21,9 @@ A return to stock after installing this candidate still requires a hardware-test
 ## Slot state after a snapshot merge
 
 Both signed OTA manifests enable Virtual A/B snapshots. When the pinned update engine handles `MergeCompleted`, it asks boot control to mark the other slot unbootable. Record the slot flags before sideload and after merge completion. An old slot cannot serve as the sole rollback plan. The recovery sideload binary contains the completion log message, but the end-to-end first-boot merge on the preview still needs hardware qualification. [Update engine implementation](https://github.com/LineageOS/android_system_update_engine/blob/e2094a19397a14d378c0404e72dad74d98a45632/aosp/cleanup_previous_update_action.cc#L360-L364)
+
+## Replacement build inputs (ota1)
+
+The staged rebuild starts from device revision `148a63dfe989245d725b7a56e660e35faa5c9998` with the `device.mk` change from `eed4c051c071a7a72fc07d60b65d1267cb19449a`. In a clean checkout of the first revision, fetch the latter commit and run `git restore --source=eed4c051c071a7a72fc07d60b65d1267cb19449a -- device.mk`. Verify that `sha256sum device.mk` gives `60748f123818c038bfb79653f3d504cf1c874cc43919ae6b45bcb79aa72ec5d4`.
+
+Use the existing pinned Android checkout and stock inputs. The replacement sets `BUILD_NUMBER=jarvis2.148a63dfe989.ota1`, retains `BUILD_DATETIME=1795601128`, `SOURCE_DATE_EPOCH=1795601128` and `LINEAGE_BUILD_DATE=20261128`, and builds `lineage_jarvis2-ap2a-user`. New image hashes, a signed ZIP and hardware results are pending. The previous package hashes apply only to the withdrawn candidate.
