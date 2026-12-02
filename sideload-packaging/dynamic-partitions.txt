@@ -1,0 +1,7 @@
+super_partition_groups=amlogic_dynamic_partitions
+super_amlogic_dynamic_partitions_group_size=3344957440
+super_amlogic_dynamic_partitions_partition_list=system vendor product odm system_ext vendor_dlkm system_dlkm odm_dlkm
+virtual_ab=true
+virtual_ab_compression=true
+virtual_ab_compression_method=gz
+virtual_ab_cow_version=2
