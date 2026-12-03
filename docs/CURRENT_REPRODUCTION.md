@@ -4,6 +4,27 @@ The recipe below reproduces the earlier neutral build. The replacement OTA candi
 
 For the `ota1` device checkout, start from the device revision below and use `device.mk` from commit `37bb0f4f0dca74a20b36945c3cb8f87b9e21ee7d`. Its Git blob ID is `488e8f81fe815f17494827837b463e490a9f820a`. The staged build supplies the custom animation separately at `prebuilts/bootanimation.zip`. Its SHA-256 is `87e2aa9ceda3fc1fdbf787dad06687eedc12efeca6a0046d3a76a68f6d03ad50`. These identifiers let you check both inputs independently of the finished ROM.
 
+### Compile the ota1 target files and packaging tools
+
+After preparing the pinned and patched checkout, staging the device configuration and animation above, and selecting fresh output and Go cache directories, run this from the Android checkout in Bash. The producing host used eight jobs.
+
+```bash
+set -e
+export GOMAXPROCS=8 GOMEMLIMIT=12GiB
+export BUILD_NUMBER=jarvis2.148a63dfe989.ota1
+export BUILD_DATETIME=1795601128 SOURCE_DATE_EPOCH=1795601128
+export BUILD_USERNAME=jarvis2 BUILD_HOSTNAME=builder LINEAGE_BUILDTYPE=UNOFFICIAL
+export LINEAGE_BUILD_DATE=20261128 LC_ALL=C TZ=UTC
+source build/envsetup.sh
+lunch lineage_jarvis2-ap2a-user
+test "$TARGET_BUILD_VARIANT" = user
+test "$TARGET_PRODUCT" = lineage_jarvis2
+test "$(get_build_var LINEAGE_VERSION)" = 21.0-20261128-UNOFFICIAL-jarvis2
+m -j8 sign_target_files_apks ota_from_target_files care_map_generator zip2zip delta_generator target-files-package
+```
+
+Compare the unsigned target-files archive against the first digest below before signing. See [full OTA packaging](FULL_OTA_PACKAGING.md) for payload generation and outer ZIP signing. Repeating outer ZIP signing from the same staged inputs and project keys reproduced both final ZIPs byte for byte.
+
 ## Private OTA candidate verification
 
 | Artifact | SHA-256 |
