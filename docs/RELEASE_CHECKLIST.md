@@ -913,7 +913,7 @@ publication by this policy decision alone.
 
 ## Snapshot space before installation
 
-- [ ] From the exact release payload, record each dynamic partition's COW estimate. For the pinned snapuserd path, add 2 MiB per partition and round each result up to 4 KiB before summing. The reference build measured 696,242,176 bytes. Recalculate for each release.
+- [ ] From the exact release payload, record each dynamic partition's COW estimate. For the pinned snapuserd path, add 2 MiB per partition and round each result up to 4 KiB before summing. The vanilla reference measured 696,242,176 bytes across eight dynamic partitions. The private GApps reference measured 941,703,168 bytes for the same eight. Recalculate from each final signed payload and compare with space available to snapshots on the target device.
 - [ ] For read-only preflight, record current slot flags, snapshot/merge state, logical partition extents and available userdata space. Report the allocation result as unknown until an installation test actually reserves space.
 - [ ] Reserve `update_engine_client --allocate` for an authorized installation test. In the pinned Android source, `AllocateSpaceForPayload` prepares the target partitions and the Virtual A/B path can call `BeginUpdate` and `CreateUpdateSnapshots`. The command can change persistent update state.
 
