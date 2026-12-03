@@ -15,6 +15,8 @@ For the `ota1` device checkout, start from the device revision below and use `de
 
 Both ZIPs passed whole-file signature verification with the project certificate. Independent extraction recovered all 16 expected images from each ZIP. Their sizes and hashes matched the corresponding assemblies, including the LCARS recovery image. Each extracted system supplied the certificate that verified its payload. Both extracted builds matched the OTA identity, contained the two OTA services and their init declarations, and reproduced the packaged care map.
 
+For a first installation from stock build `15640252`, the recovery that receives the sideload must already trust the project release certificate. In a host test, Android’s recovery verifier rejected both final ZIPs with the OEM-only certificate store extracted from stock recovery and accepted both with the certificate store from the bundled LCARS ramdisk. The recovery carried inside an OTA takes effect after the receiving recovery verifies the package. Launching a trusted recovery and completing that first installation on hardware remain open tests.
+
 The package audit covered 103 standalone APKs, 23 embedded APKs and 31 APEX modules in the signed base. Recovery installation, first boot, snapshot merge and rollback on hardware remain pending for these exact ZIPs. Binary publication and independent reproduction of this candidate remain open.
 
 ## Earlier neutral build
