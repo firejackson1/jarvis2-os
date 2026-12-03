@@ -25,6 +25,8 @@ the tests that still need a real device.
 - Main Settings categories and source patches for native Bluetooth integration.
 - Offline build tools, source privacy checks and host tests.
 
+On a fresh test installation, open **Settings → Remote & controller buttons → Enable remote shortcuts** and enable **Jarvis2 Remote Settings** in Accessibility. Hold the remote’s Settings button for Bluetooth or double-press it for widgets. [Remote shortcut setup](docs/PERSISTENT_FEATURES.md#remote-shortcuts-on-a-new-installation)
+
 Optional launcher choices are FLauncher, LTvLauncher and the owner's Bridge
 Console TV. These APKs are not bundled here. Android TV Home is proprietary and
 is not included as a publicly redistributable component.
