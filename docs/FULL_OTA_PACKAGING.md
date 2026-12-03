@@ -4,6 +4,16 @@ This host-side procedure starts with the audited final 16-image assembly. The na
 
 Use Bash, OpenSSL, dump.erofs, the pinned Android host tools, and a Python environment containing protobuf and the generated ota_metadata_pb2 module. Set PYTHONPATH to include that module and the pinned build/make/tools/releasetools directory. The Android checkout's prebuilts/build-tools/linux-x86/bin/py3-cmd runs the finalizer with Python 3.11. Put the checkout's JDK bin directory on PATH.
 
+From the pinned Android checkout, after selecting the Jarvis2 lunch target, build the packaging tools and locate their output. Keep the same build environment and `OUT_DIR` used for the ROM.
+
+```bash
+m sign_target_files_apks ota_from_target_files care_map_generator zip2zip delta_generator
+HOST=$(realpath -e "$(get_build_var HOST_OUT)")
+DELTA="$HOST/bin/delta_generator"
+test -x "$DELTA" && test -x "$HOST/bin/zip2zip" && test -x "$HOST/bin/care_map_generator"
+test -s "$HOST/framework/signapk.jar" && test -s "$HOST/lib64/libconscrypt_openjdk_jni.so"
+```
+
 Set these shell variables to absolute paths first.
 
 - REPO points to this repository.
