@@ -1,5 +1,7 @@
 # Build the neutral Jarvis2 developer preview
 
+The recipe below reproduces the earlier neutral build. The replacement OTA candidate uses build number `jarvis2.148a63dfe989.ota1`, the `lineage_jarvis2-ap2a-user` target, and the same pinned timestamp `1795601128`. It also adds `update_engine`, `update_verifier`, and custom boot artwork. The earlier build's archive hashes apply only to its original inputs. Reproducibility of the replacement remains open until its full inputs and artifact comparison are available.
+
 Use device source `148a63dfe989245d725b7a56e660e35faa5c9998` for the
 `jarvis2.148a63dfe989` build. The producing build reused the prepared output
 tree from `cb9334e` and regenerated the three userspace partitions. The recipe
