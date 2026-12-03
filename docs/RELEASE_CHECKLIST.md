@@ -9,6 +9,7 @@ Updated December 3, 2026.
 - [x] Extract the three audited MediaProvider and ExtServices native libraries from each final system image and match them byte for byte to the OTA1 compiler outputs. Compared with the earlier binaries, the two libfuse libraries differ only in the GNU build ID among file-backed ELF sections. The text-classifier code also differs. Its earlier build enabled the debuggable configuration, which enables additional logging.
 - [x] Rebuild the unsigned target files from empty output under the same release settings. The entire archive, all three audited native libraries, and the userspace SELinux policy archive matched the first build byte for byte. [Reproduction guide](CURRENT_REPRODUCTION.md)
 - [ ] Verify the full rebuild from a separately synced source checkout.
+- [x] Capture the current 16 slot A partition images from read-only RAM Recovery and verify the off-host copy. Installed Recovery on the test unit trusts only the OEM key. [Hardware preflight](DEVELOPMENT.md#2026-12-03--ota1-hardware-preflight)
 - [ ] Demonstrate first installation through a Recovery that trusts the project key, then verify boot, snapshot merge and restoration on hardware.
 - [ ] Resolve binary redistribution for both variants before attaching public downloads.
 

@@ -1,5 +1,11 @@
 # Development ledger
 
+## 2026-12-03 — OTA1 hardware preflight
+
+Installed Recovery exposed a single OEM certificate in its OTA trust store. The candidate requires the matching project recovery for sideload.
+
+The guarded RAM recovery reported active slot A and read-only eMMC. The snapshot directory was empty. Read the eight physical and eight logical slot A partitions, using read-only linear mappings derived from slot 0 super metadata. Each copy matched the device size and SHA-256 digest. The off-host copy passed checksum verification for all 16 images, the 4 MiB super metadata prefix and the decoded layout. Android subsequently reported completed boot on A. Hardware restoration and installation of OTA1 remain pending.
+
 ## 2026-11-30 — Standard descriptor links in the release build
 
 - Reproduced the native `user` build's Cronet `FileNotFoundError` with the
