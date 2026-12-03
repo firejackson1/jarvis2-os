@@ -4,6 +4,21 @@ The recipe below reproduces the earlier neutral build. The replacement OTA candi
 
 For the `ota1` device checkout, start from the device revision below and use `device.mk` from commit `37bb0f4f0dca74a20b36945c3cb8f87b9e21ee7d`. Its Git blob ID is `488e8f81fe815f17494827837b463e490a9f820a`. The staged build supplies the custom animation separately at `prebuilts/bootanimation.zip`. Its SHA-256 is `87e2aa9ceda3fc1fdbf787dad06687eedc12efeca6a0046d3a76a68f6d03ad50`. These identifiers let you check both inputs independently of the finished ROM.
 
+## Private OTA candidate verification
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Unsigned native target files | `8538097464c47db78d691802a9504e37854eff5b2a9b17487f274ff68b12ed4c` |
+| Signed target files | `1e4aec26d035bcafff32dfeaf297fad8702530a8a3cf25fd106bdc6a196edbf8` |
+| Vanilla full OTA ZIP | `10836db9ed2c1f1d8d1aeb3849f4a89f566f7dd27e57887c97eb071e9a282f44` |
+| GApps full OTA ZIP | `12a21ef7240038e1ed160bd050ded547c62949b889bee853ecbac7bc27576f3c` |
+
+Both ZIPs passed whole-file signature verification with the project certificate. Independent extraction recovered all 16 expected images from each ZIP. Their sizes and hashes matched the corresponding assemblies, including the LCARS recovery image. Each extracted system supplied the certificate that verified its payload. Both extracted builds matched the OTA identity, contained the two OTA services and their init declarations, and reproduced the packaged care map.
+
+The package audit covered 103 standalone APKs, 23 embedded APKs and 31 APEX modules in the signed base. Recovery installation, first boot, snapshot merge and rollback on hardware remain pending for these exact ZIPs. Binary publication and independent reproduction of this candidate remain open.
+
+## Earlier neutral build
+
 Use device source `148a63dfe989245d725b7a56e660e35faa5c9998` for the
 `jarvis2.148a63dfe989` build. The producing build reused the prepared output
 tree from `cb9334e` and regenerated the three userspace partitions. The recipe
