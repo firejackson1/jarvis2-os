@@ -27,6 +27,15 @@ The captured root key is existing development trust, not a production release ke
 
 ## Required before an installation request
 
+Check the inactive slot's logical partitions before relying on it for rollback.
+From an authorized Android shell, `lpdump --slot=0` and `lpdump --slot=1` read
+the two metadata copies. Inspect the extents for each required partition in
+both reports. A partition name with an empty `Extents:` section has no blocks
+allocated. A group maximum describes capacity and says nothing about whether
+an Android image occupies it. If the inactive system partitions are empty,
+switching slots cannot restore Android. Verify the independent restore path
+before proceeding.
+
 1. Complete the new images and inspect their extracted contents, metadata and
    size against the intended device's actual slot-A layout.
 2. Build and verify an explicit complete candidate AVB chain, including unchanged
