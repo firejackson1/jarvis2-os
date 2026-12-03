@@ -1,6 +1,15 @@
 # Jarvis2 public release checklist
 
-Updated November 30, 2026.
+Updated December 3, 2026.
+
+## OTA1 developer preview
+
+- [x] Build and sign vanilla and GApps full OTAs. Independently extract and hash all 16 partition images in each ZIP. Verify the whole-file signatures and embedded payload signatures. [Build record](CURRENT_REPRODUCTION.md#private-ota-candidate-verification) · [Partition checksums](../manifests/ota1-extracted-partitions.sha256)
+- [x] Read back the Tethering APEX from both final system images. Both copies of `bin/ethtool` match the executable rebuilt from the [recorded source](../manifests/148a63d-apex-ethtool-source.json).
+- [x] Extract the three audited MediaProvider and ExtServices native libraries from each final system image and match them byte for byte to the OTA1 compiler outputs. Compared with the earlier binaries, the two libfuse libraries differ only in the GNU build ID among file-backed ELF sections. The text-classifier code also differs. Its earlier build enabled the debuggable configuration, which enables additional logging.
+- [ ] Rebuild from empty output and compare the candidate binaries under the same release settings.
+- [ ] Demonstrate first installation through a Recovery that trusts the project key, then verify boot, snapshot merge and restoration on hardware.
+- [ ] Resolve binary redistribution for both variants before attaching public downloads.
 
 ## Operating rules
 
