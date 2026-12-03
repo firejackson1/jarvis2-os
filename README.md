@@ -3,7 +3,20 @@
 An **unofficial LineageOS 21 / Android 14** TV build for the 2026 onn 4K Pro
 (`jarvis2`). This project is independent of LineageOS, onn, Google and Amlogic.
 
-**Public installation is on hold.** The November sideload candidates were withdrawn. The replacement vanilla and GApps ZIPs have been built and signed. Both passed offline signature and partition-image checks. Installing these exact ZIPs and restoring a device from Recovery still need hardware validation. Binary redistribution review is also open. See the [candidate build record](docs/CURRENT_REPRODUCTION.md) and [full OTA packaging guide](docs/FULL_OTA_PACKAGING.md).
+## Can I install it?
+
+**There is no public ROM ZIP yet.** The November sideload candidates were withdrawn. Replacement vanilla and GApps candidates passed offline signature and partition-image checks. Public release is pending hardware validation of the release ZIPs, a verified Recovery restore, and binary redistribution review. [GitHub Releases](https://github.com/firejackson1/jarvis2-os/releases) · [Candidate build record](docs/CURRENT_REPRODUCTION.md)
+
+## Latest device test (3 December 2026)
+
+| Build or mode | Result on the development box |
+| --- | --- |
+| OTA2 (installed) | Android Home booted on slot A. With network debugging persistence enabled, an authorized Ethernet ADB shell reconnected after a power cycle. |
+| Bootloader Fastboot | The computer reached Fastboot over USB-A and read the active slot using the same cable used for the Recovery test. |
+| LCARS Recovery and ADB sideload | Recovery displayed the sideload prompt, but the Linux host reported USB descriptor error `-71` before ADB connected. No ZIP was transferred. The cause is still under investigation. |
+| OTA4 (private USB-A test build) | The signed ZIP passed offline checks, including readback of all 16 partition images. Installation and simultaneous USB and Ethernet ADB through the Android Settings switch remain unverified. |
+
+On the tested device, slot A and slot B referenced the same physical sectors for their logical system partitions. Writing a raw `system_a` image can therefore overwrite data used by B. See the [slot layout and installation notes](docs/SLOT_INSTALLATION.md) before working with raw images.
 
 The experimental [raw-image installer](docs/CANDIDATE_INSTALLATION.md) is a separate development tool.
 The first private source build has booted slot A with existing data; Home and
