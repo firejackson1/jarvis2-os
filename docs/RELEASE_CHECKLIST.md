@@ -911,6 +911,12 @@ publication by this policy decision alone.
 - [ ] Recheck installer, recovery, Android return and rollback against the exact
   package containing that custom recovery.
 
+## Snapshot space before installation
+
+- [ ] From the exact release payload, record each dynamic partition's COW estimate. For the pinned snapuserd path, add 2 MiB per partition and round each result up to 4 KiB before summing. The reference build measured 696,242,176 bytes. Recalculate for each release.
+- [ ] For read-only preflight, record current slot flags, snapshot/merge state, logical partition extents and available userdata space. Report the allocation result as unknown until an installation test actually reserves space.
+- [ ] Reserve `update_engine_client --allocate` for an authorized installation test. In the pinned Android source, `AllocateSpaceForPayload` prepares the target partitions and the Virtual A/B path can call `BeginUpdate` and `CreateUpdateSnapshots`. The command can change persistent update state.
+
 ## First boot after a recovery sideload
 
 - [ ] Record the exact OTA SHA-256, target slot and whether the installation included a factory reset. Exercise the same procedure documented for recipients. A host-side ADB push of the care map changes the test.
