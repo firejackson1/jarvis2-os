@@ -1,5 +1,10 @@
 # Jarvis2 public release checklist
 
+## Version checks for every release
+
+- [ ] Check installed and available Jarvis2 OS versions and DD-MM-YYYY dates against the GitHub listing using [AGENTS.md](../AGENTS.md).
+- [ ] Match the feed timestamp to signed metadata and the stable ZIP checksum to the tested beta. Verify the same build is not offered again.
+
 Updated December 3, 2026.
 
 ## OTA1 developer preview
