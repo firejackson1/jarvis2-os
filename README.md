@@ -3,9 +3,9 @@
 An **unofficial LineageOS 21 / Android 14** TV build for the 2026 onn 4K Pro
 (`jarvis2`). This project is independent of LineageOS, onn, Google and Amlogic.
 
-**Not a public ROM release yet. Candidate ZIPs are raw images, not OTA installers.**
-The experimental [recovery raw writer](docs/CANDIDATE_INSTALLATION.md) is under
-offline qualification; do not execute it on hardware without a reviewed test plan.
+**Public installation is on hold.** The November sideload candidates were withdrawn. The replacement full OTA still needs a clean build, a hardware installation test, and a verified restoration procedure. Developers can follow the [full OTA packaging guide](docs/FULL_OTA_PACKAGING.md) to reproduce the offline packaging checks.
+
+The experimental [raw-image installer](docs/CANDIDATE_INSTALLATION.md) is a separate development tool.
 The first private source build has booted slot A with existing data; Home and
 remote navigation were human-verified and image readback matched. Advanced
 integration, clean-install behavior and restoration remain open gates. Shared
