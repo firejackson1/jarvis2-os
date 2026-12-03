@@ -9,6 +9,8 @@ from ota_metadata_pb2 import OtaMetadata
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("images", type=Path)
 parser.add_argument("output", type=Path)
+parser.add_argument("--print-delta-flags", action="store_true",
+                    help="Print one delta_generator timestamp argument per line")
 args = parser.parse_args()
 metadata = OtaMetadata(type=OtaMetadata.AB)
 metadata.precondition.device.append("jarvis2")
@@ -37,3 +39,7 @@ for name in ("odm", "odm_dlkm", "product", "system", "system_dlkm", "system_ext"
         post.security_patch_level = props["ro.build.version.security_patch"]
 with args.output.open("xb") as stream:
     stream.write(metadata.SerializeToString(deterministic=True))
+if args.print_delta_flags:
+    print(f"--max_timestamp={post.timestamp}")
+    versions = ",".join(f"{state.partition_name}:{state.version}" for state in post.partition_state)
+    print(f"--partition_timestamps={versions}")
