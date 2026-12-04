@@ -1,1 +1,15 @@
-{"response":[]}
+{
+  "response": [
+    {
+      "datetime": 1796348911,
+      "filename": "jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota17.zip",
+      "id": "2a8c39a2dc0b6e1ff604f6965fdbf3874206d1589d892f1087a9a651264d983f",
+      "romtype": "UNOFFICIAL",
+      "size": 275938,
+      "url": "https://github.com/firejackson1/jarvis2-os/releases/download/v1.0.0/jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota17.zip",
+      "version": "21.0",
+      "pre-build-incremental": "jarvis2.148a63dfe989.ota16",
+      "pre-build": "onn/lineage_jarvis2/jarvis2:14/AP2A.240905.003/jarvis2.148a63dfe989.ota16:user/release-keys"
+    }
+  ]
+}
