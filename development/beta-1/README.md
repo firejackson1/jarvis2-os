@@ -8,3 +8,5 @@ These source changes and checksums document the private vanilla test candidates.
 | OTA13 | `f9252994a10a4cc279e8d642c62c5877ba20339329facc01608fd713c080c83e` |
 
 Both ZIPs passed offline verification of all 16 partition images. These are development receipts. Public installation and binary redistribution review remain separate.
+
+OTA13 was sideloaded on the project test unit. Android completed boot on slot B with SELinux enforcing. Update engine reported the snapshot merge completed. The live Settings → System → About screen showed “Jarvis2 OS 1.0.0 Beta 1 · AP2A.240905.003” under Android TV OS build.
