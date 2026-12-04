@@ -17,7 +17,7 @@
 
 ## Jarvis2 release versioning
 
-- Start public stable releases at `1.0.0`. Use major.minor.patch for the Jarvis2 OS version. Number successive beta candidates for the same version `Beta 1`, `Beta 2`, and so on.
+- Start public stable releases at `1.0.0`. Use major.minor.patch for the Jarvis2 OS version. Keep internal testing instructions off the public installation page and release notes.
 - Show the Jarvis2 OS version and release date (DD-MM-YYYY) in the TV updater and GitHub release listing. The installed version and available download must be distinguishable. Keep LineageOS 21 as the platform version and OTA sequence numbers as internal build identifiers.
-- Use the signed build timestamp for update ordering and downgrade protection. A beta-to-stable promotion reuses the exact tested ZIP and SHA-256. Change the channel listing and display label at promotion; keep the signed build identity intact. A device already on that ZIP should report no new update.
+- Use the signed build timestamp for update ordering and downgrade protection. A stable promotion reuses the exact tested ZIP and SHA-256. Change the channel listing and display label at promotion; keep the signed build identity intact. A device already on that ZIP should report no new update.
 - Before publishing, check the displayed version, date, channel, signed timestamp and asset SHA-256 together. Record the evidence in the release checklist.
