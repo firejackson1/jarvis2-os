@@ -1,0 +1,18 @@
+diff --git a/Settings/src/com/android/tv/settings/about/AboutFragment.java b/Settings/src/com/android/tv/settings/about/AboutFragment.java
+index 2207468..623c118 100644
+--- a/Settings/src/com/android/tv/settings/about/AboutFragment.java
++++ b/Settings/src/com/android/tv/settings/about/AboutFragment.java
+@@ -191,7 +191,12 @@ public class AboutFragment extends SettingsPreferenceFragment {
+                 .setSummary(getSystemPropertySummary(PROPERTY_BUILD_DATE));
+ 
+         final Preference buildNumberPref = findPreference(KEY_BUILD_NUMBER);
+-        buildNumberPref.setSummary(Build.DISPLAY);
++        String beta = SystemProperties.get("ro.jarvis2.beta");
++        String version = SystemProperties.get("ro.jarvis2.version");
++        String prefix = "Jarvis2 OS " + version + " Beta " + beta + " · ";
++        String buildLabel = beta.isEmpty() || version.isEmpty() || Build.DISPLAY.startsWith(prefix)
++                ? Build.DISPLAY : prefix + Build.DISPLAY;
++        buildNumberPref.setSummary(buildLabel);
+         buildNumberPref.setEnabled(true);
+         findPreference(KEY_KERNEL_VERSION)
+                 .setSummary(DeviceInfoUtils.getFormattedKernelVersion(getContext()));

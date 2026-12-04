@@ -1,0 +1,158 @@
+diff --git a/app/src/main/java/org/lineageos/updater/UpdatesActivity.java b/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
+index 25ca0b8..d30eb5b 100644
+--- a/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
++++ b/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
+@@ -95,6 +95,26 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+     private RotateAnimation mRefreshAnimation;
+ 
+     private boolean mIsTV;
++    private int mRefreshPresses;
++    private long mLastRefreshPress;
++
++    private void onRefreshPress() {
++        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
++        if (prefs.getBoolean(Utils.TEST_CHANNEL_UNLOCKED, false)) {
++            downloadUpdatesList(true);
++            return;
++        }
++        long now = android.os.SystemClock.elapsedRealtime();
++        if (now - mLastRefreshPress > 3000) mRefreshPresses = 0;
++        mLastRefreshPress = now;
++        if (++mRefreshPresses == 1) {
++            downloadUpdatesList(true);
++        } else if (mRefreshPresses == 10) {
++            mRefreshPresses = 0;
++            prefs.edit().putBoolean(Utils.TEST_CHANNEL_UNLOCKED, true).apply();
++            showPreferencesDialog();
++        }
++    }
+ 
+     private UpdateInfo mToBeExported = null;
+     private final ActivityResultLauncher<Intent> mExportUpdate = registerForActivityResult(
+@@ -223,8 +243,15 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+                 appBar.setExpanded(false);
+             }
+         } else {
+-            findViewById(R.id.refresh).setOnClickListener(v -> downloadUpdatesList(true));
+-            findViewById(R.id.preferences).setOnClickListener(v -> showPreferencesDialog());
++            View refresh = findViewById(R.id.refresh);
++            refresh.setOnClickListener(v -> onRefreshPress());
++            refresh.setOnFocusChangeListener((v, focused) -> {
++                if (!focused) mRefreshPresses = 0;
++            });
++            findViewById(R.id.preferences).setOnClickListener(v -> {
++                mRefreshPresses = 0;
++                showPreferencesDialog();
++            });
+         }
+     }
+ 
+@@ -256,6 +283,7 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+ 
+     @Override
+     public void onStop() {
++        mRefreshPresses = 0;
+         LocalBroadcastManager.getInstance(this).unregisterReceiver(mBroadcastReceiver);
+         if (mUpdaterService != null) {
+             unbindService(mConnection);
+@@ -465,6 +493,10 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+             public void onSuccess() {
+                 runOnUiThread(() -> {
+                     Log.d(TAG, "List downloaded");
++                    if (!url.equals(Utils.getServerURL(UpdatesActivity.this))) {
++                        jsonFileTmp.delete();
++                        return;
++                    }
+                     processNewJson(jsonFile, jsonFileTmp, manualRefresh);
+                     refreshAnimationStop();
+                 });
+@@ -591,6 +623,11 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+         }
+ 
+         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
++        SwitchCompat testing = view.findViewById(R.id.preferences_testing_updates);
++        testing.setVisibility(prefs.getBoolean(Utils.TEST_CHANNEL_UNLOCKED, false)
++                ? View.VISIBLE : View.GONE);
++        boolean wasTesting = Utils.usesTestingFeed(this);
++        testing.setChecked(wasTesting);
+         autoCheckInterval.setSelection(Utils.getUpdateCheckSetting(this));
+         autoDelete.setChecked(prefs.getBoolean(Constants.PREF_AUTO_DELETE_UPDATES, false));
+         meteredNetworkWarning.setChecked(prefs.getBoolean(Constants.PREF_METERED_NETWORK_WARNING,
+@@ -630,6 +667,7 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+                 .setView(view)
+                 .setOnDismissListener(dialogInterface -> {
+                     prefs.edit()
++                            .putBoolean(Utils.TEST_CHANNEL_ENABLED, testing.isChecked())
+                             .putInt(Constants.PREF_AUTO_UPDATES_CHECK_INTERVAL,
+                                     autoCheckInterval.getSelectedItemPosition())
+                             .putBoolean(Constants.PREF_AUTO_DELETE_UPDATES, autoDelete.isChecked())
+@@ -638,6 +676,8 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+                             .putBoolean(Constants.PREF_AB_PERF_MODE, abPerfMode.isChecked())
+                             .apply();
+ 
++                    if (wasTesting != testing.isChecked()) downloadUpdatesList(true);
++
+                     if (Utils.isUpdateCheckEnabled(this)) {
+                         UpdatesCheckReceiver.scheduleRepeatingUpdatesCheck(this);
+                     } else {
+diff --git a/app/src/main/java/org/lineageos/updater/misc/Utils.java b/app/src/main/java/org/lineageos/updater/misc/Utils.java
+index b7ba720..5f5918c 100644
+--- a/app/src/main/java/org/lineageos/updater/misc/Utils.java
++++ b/app/src/main/java/org/lineageos/updater/misc/Utils.java
+@@ -77,8 +77,17 @@ public class Utils {
+         return dir;
+     }
+ 
++    public static final String TEST_CHANNEL_UNLOCKED = "testing_updates_unlocked";
++    public static final String TEST_CHANNEL_ENABLED = "testing_updates_enabled";
++
++    public static boolean usesTestingFeed(Context context) {
++        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
++        return prefs.getBoolean(TEST_CHANNEL_UNLOCKED, false)
++                && prefs.getBoolean(TEST_CHANNEL_ENABLED, false);
++    }
++
+     public static File getCachedUpdateList(Context context) {
+-        return new File(context.getCacheDir(), "updates.json");
++        return new File(context.getCacheDir(), usesTestingFeed(context) ? "updates-beta.json" : "updates.json");
+     }
+ 
+     // This should really return an UpdateBaseInfo object, but currently this only
+@@ -162,6 +171,11 @@ public class Utils {
+             serverUrl = context.getString(R.string.updater_server_url);
+         }
+ 
++        if (usesTestingFeed(context)) {
++            String variant = serverUrl.endsWith("/gapps.json") ? "gapps" : "vanilla";
++            return "https://raw.githubusercontent.com/firejackson1/jarvis2-os-beta/main/updates/"
++                    + variant + ".json";
++        }
+         return serverUrl.replace("{device}", device)
+                 .replace("{type}", type)
+                 .replace("{incr}", incrementalVersion);
+diff --git a/app/src/main/res/layout/preferences_dialog.xml b/app/src/main/res/layout/preferences_dialog.xml
+index c1b4356..61e9f87 100644
+--- a/app/src/main/res/layout/preferences_dialog.xml
++++ b/app/src/main/res/layout/preferences_dialog.xml
+@@ -60,4 +60,11 @@
+         android:layout_marginBottom="16dp"
+         android:text="@string/menu_update_recovery"
+         android:textSize="16sp" />
++    <androidx.appcompat.widget.SwitchCompat
++        android:id="@+id/preferences_testing_updates"
++        android:layout_width="match_parent"
++        android:layout_height="wrap_content"
++        android:visibility="gone"
++        android:text="@string/menu_testing_updates"
++        android:textSize="16sp" />
+ </LinearLayout>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 744d46f..bd2e517 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -173,4 +173,5 @@
+     <string name="local_update_import_failure">Failed to import local update</string>
+     <string name="local_update_import_install">Install</string>
+     <string name="local_update_name">Local update</string>
++    <string name="menu_testing_updates">Use beta updates</string>
+ </resources>
