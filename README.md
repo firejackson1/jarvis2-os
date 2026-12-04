@@ -8,9 +8,9 @@ Open **Settings → System → Updater** on your TV and read the version at the 
 
 | What’s on your box now? | What to do |
 | --- | --- |
-| **Jarvis2 OS 1.0.0 Beta 4**, vanilla edition (OTA16) | Follow the steps below. Vanilla means you installed the ROM edition without bundled Google apps. |
+| **Jarvis2 OS 1.0.0 Beta 4** without bundled Google apps (OTA16) | Follow the steps below. |
 | **Jarvis2 OS 1.0.0 Beta 5** (OTA17) | You already have the exact build released as 1.0.0. The installed version will still say Beta 5. To get future stable releases, follow steps 1 and 2 below. |
-| **Factory Android, the GApps edition, another build, or an unknown version** | Stop here. The published ZIP can only update vanilla Beta 4. A full installer for a first installation has not been released. |
+| **Factory Android, the GApps edition, another build, or an unknown version** | Stop here. The published ZIP can only update Jarvis2 OS Beta 4 without bundled Google apps. A full installer for a first installation has not been released. |
 
 ## Update from the TV
 
@@ -20,6 +20,6 @@ Open **Settings → System → Updater** on your TV and read the version at the 
 4. After the download finishes, select **Install**, then **OK**. Keep the box powered while it installs.
 5. When the Updater offers **Reboot**, select it. After Android starts, reopen **Updater**. The installed header will say **Jarvis2 OS 1.0.0 Beta 5**. That label is expected for this release.
 
-If vanilla Beta 4 shows **No new updates found**, confirm that beta updates are off, wait a few minutes, and select **Refresh** again. On Beta 5, that message means you’re up to date.
+If you’re on Beta 4 without bundled Google apps and the Updater shows **No new updates found**, confirm that beta updates are off, wait a few minutes, and select **Refresh** again. On Beta 5, that message means you’re up to date.
 
 [Official download for this project on GitHub](https://github.com/firejackson1/jarvis2-os/releases/tag/v1.0.0)
