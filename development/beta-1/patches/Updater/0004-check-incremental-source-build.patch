@@ -1,0 +1,21 @@
+diff -urN old/app/src/main/java/org/lineageos/updater/misc/Utils.java new/app/src/main/java/org/lineageos/updater/misc/Utils.java
+--- old/app/src/main/java/org/lineageos/updater/misc/Utils.java	2026-12-04 01:45:31.973543982 +0000
++++ new/app/src/main/java/org/lineageos/updater/misc/Utils.java	2026-12-04 01:45:32.002096087 +0000
+@@ -146,7 +146,16 @@
+                 continue;
+             }
+             try {
+-                UpdateInfo update = parseJsonUpdate(updatesList.getJSONObject(i));
++                JSONObject entry = updatesList.getJSONObject(i);
++                if (entry.has("pre-build-incremental") || entry.has("pre-build")) {
++                    String incremental = SystemProperties.get(Constants.PROP_BUILD_VERSION_INCREMENTAL);
++                    if (incremental.isEmpty()
++                            || !incremental.equals(entry.optString("pre-build-incremental"))
++                            || !android.os.Build.FINGERPRINT.equals(entry.optString("pre-build"))) {
++                        continue;
++                    }
++                }
++                UpdateInfo update = parseJsonUpdate(entry);
+                 if (!compatibleOnly || isCompatible(update)) {
+                     updates.add(update);
+                 } else {
