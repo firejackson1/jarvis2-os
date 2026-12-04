@@ -1,4 +1,4 @@
-name: Promote Jarvis2 OS 1.0.0
+name: Maintain Jarvis2 OS 1.0.0 release notes
 on:
   workflow_dispatch:
   push:
@@ -7,15 +7,11 @@ on:
 permissions:
   contents: write
 jobs:
-  promote:
+  update-notes:
     runs-on: ubuntu-latest
     steps:
-      - name: Publish the verified vanilla incremental
+      - name: Clarify supported installations
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          file=jarvis2-03-12-2026-vanilla-jarvis2.148a63dfe989.ota17.zip
-          gh release download v1.0.0-beta.5 -R firejackson1/jarvis2-os-beta -p "$file"
-          echo "2a8c39a2dc0b6e1ff604f6965fdbf3874206d1589d892f1087a9a651264d983f  $file" | sha256sum -c -
-          gh release create v1.0.0 "$file" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Jarvis2 OS 1.0.0 · 03-12-2026' --notes 'Unofficial LineageOS 21 / Android 14 for Jarvis2. This vanilla incremental requires vanilla 1.0.0 Beta 4 (OTA16). It cannot install from stock, GApps, or an older beta. It is the exact signed Beta 5 (OTA17) package tested through the TV Updater. Devices already on Beta 5 need no download and retain the embedded Beta 5 label. No full first-install package is included.'
+          gh release edit v1.0.0 -R "$GITHUB_REPOSITORY" --notes 'Unofficial Jarvis2 OS 1.0.0 for the 2026 onn 4K Pro (Android 14). The attached ZIP updates an existing Jarvis2 OS installation without bundled Google apps from build OTA16 to OTA17. If your box already runs OTA17, it is up to date. For a first installation from factory Android, wait for the full installer. See the installation instructions in the repository README.'
