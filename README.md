@@ -5,7 +5,7 @@ An **unofficial LineageOS 21 / Android 14** TV build for the 2026 onn 4K Pro
 
 ## Can I install it?
 
-**There is no public ROM ZIP yet.** The November sideload candidates were withdrawn. Replacement vanilla and GApps candidates passed offline signature and partition-image checks. Public release is pending hardware validation of the release ZIPs, a verified Recovery restore, and binary redistribution review. [GitHub Releases](https://github.com/firejackson1/jarvis2-os/releases) · [Candidate build record](docs/CURRENT_REPRODUCTION.md)
+**Jarvis2 OS 1.0.0 is available as a vanilla incremental OTA for Beta 4 (OTA16).** Use the TV Updater with beta updates turned off. Devices already running Beta 5 have the identical signed build. For a first install from stock or a GApps installation, a compatible full installer is still needed. [Stable release and download](https://github.com/firejackson1/jarvis2-os/releases/tag/v1.0.0) · [Device verification](https://github.com/firejackson1/jarvis2-os-beta/blob/main/verification/v1.0.0-beta.5.md)
 
 ## Latest device test (3 December 2026)
 
