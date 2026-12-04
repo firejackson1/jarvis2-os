@@ -67,4 +67,9 @@ if any(row["datetime"] >= timestamp and row["id"] != digest for row in rows):
     parser.error("New OTA must have a newer signed build timestamp")
 row = dict(datetime=timestamp, filename=name, id=digest, romtype="UNOFFICIAL", size=asset["size"],
            url=asset["browser_download_url"], version="21.0")
+if "pre-build-incremental" in metadata or "pre-build" in metadata:
+    for field in ("pre-build-incremental", "pre-build"):
+        if not metadata.get(field) or "|" in metadata[field]:
+            parser.error("Expected one exact source fingerprint and incremental build ID")
+        row[field] = metadata[field]
 feed.write_text(json.dumps({"response": [row]}, indent=2) + "\n")
