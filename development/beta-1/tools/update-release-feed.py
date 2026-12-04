@@ -30,6 +30,11 @@ if args.beta_checkout is not None:
     if (checkout == Path(__file__).resolve().parents[1] or origin.returncode
             or origin.stdout.strip().removesuffix(".git") not in urls):
         parser.error("Beta feed requires a separate checkout of the beta repository")
+tag_pattern = r"v?[0-9]+[.][0-9]+[.][0-9]+"
+if args.beta_checkout is not None:
+    tag_pattern += r"-beta[.][1-9][0-9]*"
+if not re.fullmatch(tag_pattern, args.tag):
+    parser.error("Use a versioned release tag, such as v1.0.0 or v1.0.0-beta.1 for beta")
 name = args.zip.name
 match = re.fullmatch(r"jarvis2-(\d{2}-\d{2}-\d{4})-(vanilla|gapps)-([\w.-]+)\.zip", name)
 if not match:

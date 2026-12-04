@@ -1,0 +1,80 @@
+diff --git a/app/src/main/java/org/lineageos/updater/UpdatesActivity.java b/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
+index d30eb5b..a1e4c02 100644
+--- a/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
++++ b/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
+@@ -213,6 +213,17 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+         headerBuildDate.setText(StringGenerator.getDateLocalizedUTC(this,
+                 DateFormat.LONG, BuildInfoUtils.getBuildDateTimestamp()));
+ 
++        if (mIsTV) {
++            String version = SystemProperties.get("ro.jarvis2.version");
++            if (!version.isEmpty()) {
++                String beta = SystemProperties.get("ro.jarvis2.beta");
++                headerTitle.setText("Jarvis2 OS " + version + (beta.isEmpty() ? "" : " Beta " + beta));
++                headerBuildVersion.setText("LineageOS " + Utils.getDisplayVersion(BuildInfoUtils.getBuildVersion())
++                        + " · " + getString(R.string.header_android_version, Build.VERSION.RELEASE));
++                headerBuildDate.setText(Utils.jarvisBuildDate(BuildInfoUtils.getBuildDateTimestamp()));
++            }
++        }
++
+         if (!mIsTV) {
+             // Switch between header title and appbar title minimizing overlaps
+             final CollapsingToolbarLayout collapsingToolbar = findViewById(R.id.collapsing_toolbar);
+diff --git a/app/src/main/java/org/lineageos/updater/UpdatesListAdapter.java b/app/src/main/java/org/lineageos/updater/UpdatesListAdapter.java
+index 3014470..8d511c8 100644
+--- a/app/src/main/java/org/lineageos/updater/UpdatesListAdapter.java
++++ b/app/src/main/java/org/lineageos/updater/UpdatesListAdapter.java
+@@ -281,6 +281,12 @@ public class UpdatesListAdapter extends RecyclerView.Adapter<UpdatesListAdapter.
+                 DateFormat.LONG, update.getTimestamp());
+         String buildVersion = mActivity.getString(R.string.list_build_version,
+                 Utils.getDisplayVersion(update.getVersion()));
++        java.util.regex.Matcher release = Utils.jarvisReleaseAsset(update.getDownloadUrl());
++        if (release != null) {
++            buildVersion = "Jarvis2 OS " + release.group(2)
++                    + (release.group(3) == null ? "" : " Beta " + release.group(3));
++            buildDate = release.group(4);
++        }
+         viewHolder.mBuildDate.setText(buildDate);
+         viewHolder.mBuildVersion.setText(buildVersion);
+         viewHolder.mBuildVersion.setCompoundDrawables(null, null, null, null);
+diff --git a/app/src/main/java/org/lineageos/updater/misc/Utils.java b/app/src/main/java/org/lineageos/updater/misc/Utils.java
+index 5f5918c..ba241b3 100644
+--- a/app/src/main/java/org/lineageos/updater/misc/Utils.java
++++ b/app/src/main/java/org/lineageos/updater/misc/Utils.java
+@@ -428,6 +428,23 @@ public class Utils {
+         return new File(Constants.UPDATE_RECOVERY_EXEC).exists();
+     }
+ 
++    private static final java.util.regex.Pattern RELEASE_ASSET = java.util.regex.Pattern.compile(
++            "https://github[.]com/firejackson1/jarvis2-os(-beta)?/releases/download/v?"
++                    + "([0-9]+[.][0-9]+[.][0-9]+)(?:-beta[.]([1-9][0-9]*))?/"
++                    + "jarvis2-([0-9]{2}-[0-9]{2}-[0-9]{4})-(?:vanilla|gapps)-[^/]+[.]zip");
++
++    public static java.util.regex.Matcher jarvisReleaseAsset(String url) {
++        java.util.regex.Matcher match = RELEASE_ASSET.matcher(url == null ? "" : url);
++        return match.matches() && ((match.group(1) == null) == (match.group(3) == null))
++                ? match : null;
++    }
++
++    public static String jarvisBuildDate(long timestamp) {
++        return java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ROOT)
++                .withZone(java.time.ZoneId.of("America/Detroit"))
++                .format(java.time.Instant.ofEpochSecond(timestamp));
++    }
++
+     public static String getDisplayVersion(String version) {
+         float floatVersion = 0;
+         try {
+diff --git a/app/src/main/res/layout-television/activity_updates.xml b/app/src/main/res/layout-television/activity_updates.xml
+index efabfea..f1f5023 100644
+--- a/app/src/main/res/layout-television/activity_updates.xml
++++ b/app/src/main/res/layout-television/activity_updates.xml
+@@ -31,7 +31,7 @@
+                 android:fontFamily="sans-serif-light"
+                 android:paddingBottom="16dp"
+                 android:textColor="?android:attr/textColorPrimary"
+-                android:textSize="56sp"
++                android:textSize="32sp"
+                 tools:text="LineageOS\n20" />
+ 
+             <TextView

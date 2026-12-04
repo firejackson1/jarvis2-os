@@ -32,11 +32,11 @@ class BetaReleaseFeedTests(unittest.TestCase):
                            "pre-device=jarvis2\nota-type=AB\npost-build-incremental=first\npost-timestamp=1")
             asset = dict(name=name, digest="sha256:" + hashlib.sha256(package.read_bytes()).hexdigest(),
                          size=package.stat().st_size, browser_download_url=
-                         "https://github.com/firejackson1/jarvis2-os-beta/releases/download/first/" + name)
+                         "https://github.com/firejackson1/jarvis2-os-beta/releases/download/v1.0.0-beta.1/" + name)
             release = dict(draft=False, prerelease=True, published_at="2026-12-03T15:00:00Z", assets=[asset])
 
             def run(*options):
-                with patch("sys.argv", [str(tool), str(package), "first", *map(str, options)]), patch(
+                with patch("sys.argv", [str(tool), str(package), "v1.0.0-beta.1", *map(str, options)]), patch(
                     "urllib.request.urlopen", return_value=io.BytesIO(json.dumps(release).encode())
                 ) as get:
                     runpy.run_path(str(tool), run_name="__main__")
