@@ -1,25 +1,9 @@
-# Install Jarvis2 OS 1.0.0
+# Install Jarvis2 OS
 
 Jarvis2 OS is an unofficial LineageOS 21 (Android 14) build for the **2026 onn 4K Pro** (`jarvis2`).
 
-## Check your starting version
+## Installing for the first time
 
-Open **Settings → System → Updater** on your TV and read the version at the top of the screen. If your Settings menu has an **About** section, look there for **System update**.
+**A first-install package is not available yet.** If your box is running the Android software it came with, keep using it until a release includes a full installer for your model. The 1.0.0 update ZIP requires a specific internal test build and cannot install Jarvis2 OS on a factory device.
 
-| What’s on your box now? | What to do |
-| --- | --- |
-| **Jarvis2 OS 1.0.0 Beta 4** without bundled Google apps (OTA16) | Follow the steps below. |
-| **Jarvis2 OS 1.0.0 Beta 5** (OTA17) | You already have the exact build released as 1.0.0. The installed version will still say Beta 5. To get future stable releases, follow steps 1 and 2 below. |
-| **Factory Android, the GApps edition, another build, or an unknown version** | Stop here. The published ZIP can only update Jarvis2 OS Beta 4 without bundled Google apps. A full installer for a first installation has not been released. |
-
-## Update from the TV
-
-1. Connect the box to the internet, keep it plugged into power, and open **Updater**.
-2. Open **Preferences**. If **Use beta updates** is visible, turn it **off**. If the switch is hidden, leave the defaults as they are. Return to the Updater screen.
-3. Select **Refresh**. When **Jarvis2 OS 1.0.0** appears, select **Download**.
-4. After the download finishes, select **Install**, then **OK**. Keep the box powered while it installs.
-5. When the Updater offers **Reboot**, select it. After Android starts, reopen **Updater**. The installed header will say **Jarvis2 OS 1.0.0 Beta 5**. That label is expected for this release.
-
-If you’re on Beta 4 without bundled Google apps and the Updater shows **No new updates found**, confirm that beta updates are off, wait a few minutes, and select **Refresh** again. On Beta 5, that message means you’re up to date.
-
-[Official download for this project on GitHub](https://github.com/firejackson1/jarvis2-os/releases/tag/v1.0.0)
+When the full installer is available, this page will include the download and step-by-step instructions. Public installers and stable updates will be listed on the [GitHub Releases page](https://github.com/firejackson1/jarvis2-os/releases).
