@@ -1,0 +1,136 @@
+diff -urN old/app/src/main/java/org/lineageos/updater/UpdatesDbHelper.java new/app/src/main/java/org/lineageos/updater/UpdatesDbHelper.java
+--- old/app/src/main/java/org/lineageos/updater/UpdatesDbHelper.java	2026-12-04 01:07:21.401435108 +0000
++++ new/app/src/main/java/org/lineageos/updater/UpdatesDbHelper.java	2026-12-04 01:07:47.387284326 +0000
+@@ -30,12 +30,13 @@
+ 
+ public class UpdatesDbHelper extends SQLiteOpenHelper {
+ 
+-    public static final int DATABASE_VERSION = 1;
++    public static final int DATABASE_VERSION = 2;
+     public static final String DATABASE_NAME = "updates.db";
+ 
+     public static class UpdateEntry implements BaseColumns {
+         public static final String TABLE_NAME = "updates";
+         public static final String COLUMN_NAME_STATUS = "status";
++        public static final String COLUMN_NAME_URL = "download_url";
+         public static final String COLUMN_NAME_PATH = "path";
+         public static final String COLUMN_NAME_DOWNLOAD_ID = "download_id";
+         public static final String COLUMN_NAME_TIMESTAMP = "timestamp";
+@@ -48,6 +49,7 @@
+             "CREATE TABLE " + UpdateEntry.TABLE_NAME + " (" +
+                     UpdateEntry._ID + " INTEGER PRIMARY KEY," +
+                     UpdateEntry.COLUMN_NAME_STATUS + " INTEGER," +
++                    UpdateEntry.COLUMN_NAME_URL + " TEXT," +
+                     UpdateEntry.COLUMN_NAME_PATH + " TEXT," +
+                     UpdateEntry.COLUMN_NAME_DOWNLOAD_ID + " TEXT NOT NULL UNIQUE," +
+                     UpdateEntry.COLUMN_NAME_TIMESTAMP + " INTEGER," +
+@@ -67,12 +69,14 @@
+     }
+ 
+     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+-        db.execSQL(SQL_DELETE_ENTRIES);
+-        onCreate(db);
++        if (oldVersion < 2) {
++            db.execSQL("ALTER TABLE updates ADD COLUMN download_url TEXT");
++        }
+     }
+ 
+     public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+-        onUpgrade(db, oldVersion, newVersion);
++        db.execSQL(SQL_DELETE_ENTRIES);
++        onCreate(db);
+     }
+ 
+     public void addUpdateWithOnConflict(Update update, int conflictAlgorithm) {
+@@ -84,6 +88,7 @@
+ 
+     private static void fillContentValues(Update update, ContentValues values) {
+         values.put(UpdateEntry.COLUMN_NAME_STATUS, update.getPersistentStatus());
++        values.put(UpdateEntry.COLUMN_NAME_URL, update.getDownloadUrl());
+         values.put(UpdateEntry.COLUMN_NAME_PATH, update.getFile().getAbsolutePath());
+         values.put(UpdateEntry.COLUMN_NAME_DOWNLOAD_ID, update.getDownloadId());
+         values.put(UpdateEntry.COLUMN_NAME_TIMESTAMP, update.getTimestamp());
+@@ -120,6 +125,7 @@
+     public List<Update> getUpdates(String selection, String[] selectionArgs) {
+         SQLiteDatabase db = getReadableDatabase();
+         String[] projection = {
++                UpdateEntry.COLUMN_NAME_URL,
+                 UpdateEntry.COLUMN_NAME_PATH,
+                 UpdateEntry.COLUMN_NAME_DOWNLOAD_ID,
+                 UpdateEntry.COLUMN_NAME_TIMESTAMP,
+@@ -135,6 +141,7 @@
+         if (cursor != null) {
+             while (cursor.moveToNext()) {
+                 Update update = new Update();
++                update.setDownloadUrl(cursor.getString(cursor.getColumnIndexOrThrow(UpdateEntry.COLUMN_NAME_URL)));
+                 int index = cursor.getColumnIndex(UpdateEntry.COLUMN_NAME_PATH);
+                 update.setFile(new File(cursor.getString(index)));
+                 update.setName(update.getFile().getName());
+diff -urN old/app/src/main/java/org/lineageos/updater/UpdatesListAdapter.java new/app/src/main/java/org/lineageos/updater/UpdatesListAdapter.java
+--- old/app/src/main/java/org/lineageos/updater/UpdatesListAdapter.java	2026-12-04 01:07:21.696437821 +0000
++++ new/app/src/main/java/org/lineageos/updater/UpdatesListAdapter.java	2026-12-04 01:07:47.387551479 +0000
+@@ -277,18 +277,9 @@
+                 throw new RuntimeException("Unknown update status");
+         }
+ 
+-        String buildDate = StringGenerator.getDateLocalizedUTC(mActivity,
+-                DateFormat.LONG, update.getTimestamp());
+-        String buildVersion = mActivity.getString(R.string.list_build_version,
+-                Utils.getDisplayVersion(update.getVersion()));
+-        java.util.regex.Matcher release = Utils.jarvisReleaseAsset(update.getDownloadUrl());
+-        if (release != null) {
+-            buildVersion = "Jarvis2 OS " + release.group(2)
+-                    + (release.group(3) == null ? "" : " Beta " + release.group(3));
+-            buildDate = release.group(4);
+-        }
+-        viewHolder.mBuildDate.setText(buildDate);
+-        viewHolder.mBuildVersion.setText(buildVersion);
++        String[] label = releaseLabel(update);
++        viewHolder.mBuildDate.setText(label[1]);
++        viewHolder.mBuildVersion.setText(label[0]);
+         viewHolder.mBuildVersion.setCompoundDrawables(null, null, null, null);
+ 
+         if (activeLayout) {
+@@ -332,6 +323,29 @@
+         notifyItemRangeChanged(position, getItemCount());
+     }
+ 
++    private String[] releaseLabel(UpdateInfo update) {
++        java.util.regex.Matcher asset = Utils.jarvisReleaseAsset(update.getDownloadUrl());
++        if (asset != null) {
++            String beta = asset.group(3);
++            return new String[]{"Jarvis2 OS " + asset.group(2)
++                    + (beta == null ? "" : " Beta " + beta), asset.group(4)};
++        }
++        // Older database rows lack the URL. Use installed properties only for
++        // a package whose build identifier and timestamp both match this OS.
++        String incremental = android.os.SystemProperties.get("ro.build.version.incremental");
++        String version = android.os.SystemProperties.get("ro.jarvis2.version");
++        if (!version.isEmpty() && !incremental.isEmpty() && update.getName() != null
++                && update.getName().endsWith("-" + incremental + ".zip")
++                && update.getTimestamp() == BuildInfoUtils.getBuildDateTimestamp()) {
++            String beta = android.os.SystemProperties.get("ro.jarvis2.beta");
++            return new String[]{"Jarvis2 OS " + version + (beta.isEmpty() ? "" : " Beta " + beta),
++                    Utils.jarvisBuildDate(update.getTimestamp())};
++        }
++        return new String[]{mActivity.getString(R.string.list_build_version,
++                Utils.getDisplayVersion(update.getVersion())), StringGenerator.getDateLocalizedUTC(
++                mActivity, DateFormat.LONG, update.getTimestamp())};
++    }
++
+     private void startDownloadWithWarning(final String downloadId) {
+         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(mActivity);
+         boolean warn = preferences.getBoolean(Constants.PREF_METERED_NETWORK_WARNING, true);
+@@ -503,10 +517,8 @@
+             return null;
+         }
+ 
+-        String buildDate = StringGenerator.getDateLocalizedUTC(mActivity,
+-                DateFormat.MEDIUM, update.getTimestamp());
+-        String buildInfoText = mActivity.getString(R.string.list_build_version_date,
+-                update.getVersion(), buildDate);
++        String[] label = releaseLabel(update);
++        String buildInfoText = label[0] + " · " + label[1];
+         return new AlertDialog.Builder(mActivity)
+                 .setTitle(R.string.apply_update_dialog_title)
+                 .setMessage(mActivity.getString(resId, buildInfoText,
