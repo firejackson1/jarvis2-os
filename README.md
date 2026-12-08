@@ -2,6 +2,10 @@
 
 Jarvis2 OS is an unofficial LineageOS 21 (Android 14) build for the **2026 onn 4K Pro** (`jarvis2`).
 
+**Flash at your own risk.** Installing this ROM can erase your data or brick your device. We take no responsibility for bricked devices. If something goes wrong, we’ll try to help, but we can’t promise a fix. [Get help on GitHub](https://github.com/firejackson1/jarvis2-os/issues)
+
+**Unsure about a step?** Give Codex, Claude Code, or Antigravity the [Jarvis2 OS repository link](https://github.com/firejackson1/jarvis2-os) and ask it to walk you through this README one step at a time. Before flashing, check that your model, stock build, and installer results match the guide. If anything differs, stop and ask for help.
+
 ## First install from stock · 1.1.0 Beta 1
 
 This procedure is for the **2026 onn 4K Pro (Jarvis2)** with an **already unlocked bootloader** and an unmodified, working **stock build 15640252** on its current slot. Allow for a factory reset: back up your data and have the remote available for setup. Have a verified stock restore set for this exact device before starting. The slots share storage; switching slots is not a rollback procedure.
