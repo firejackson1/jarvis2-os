@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check source candidates without printing sensitive matching content."""
 import argparse
+import hashlib
 from pathlib import Path
 import re
 import subprocess
@@ -14,6 +15,14 @@ PATTERNS = {
     'private-address': re.compile(rb'\b(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})\b'),
     'owner-path': re.compile(rb'/home/' + rb'jedi(?:/|\b)'),
     'trusted-adb-key': re.compile(rb'(?m)^\s*PRODUCT_ADB_KEYS\s*[:+?]?='),
+}
+
+# Public recovery verification inputs. The bundle adds source commit 7087d117.
+HISTORICAL_INPUTS = {
+    ('sideload-verification/release-cert.pem', 'forbidden-artifact'):
+        '7b65ffa173e1e48f15ec752b59f2f492c67fa6fd9e6fc9239c60533116cd106f',
+    ('source-bundles/jarvis2-recovery-extras.bundle', 'binary-content'):
+        '7f0454d102ee595f48d6027491dbf1b5037752a7dc93a86b362dd65b340da82b',
 }
 
 def check_file(path, data):
@@ -45,7 +54,10 @@ def audit(root, staged=False, history=False):
                 if mode not in (b'100644',b'100755') or kind!=b'blob':
                     problems.append((label,'unsupported-history-entry'));continue
                 data=subprocess.check_output(['git','-C',str(root),'cat-file','blob',oid.decode()])
-                for issue in check_file(Path(name.decode()),data):problems.append((label,issue))
+                for issue in check_file(Path(name.decode()), data):
+                    reviewed = HISTORICAL_INPUTS.get((name.decode(), issue))
+                    if reviewed is None or hashlib.sha256(data).hexdigest() != reviewed:
+                        problems.append((label, issue))
         return problems
     if staged:
         result=subprocess.run(['git','-C',str(root),'ls-files','--stage','-z'],check=True,stdout=subprocess.PIPE)
