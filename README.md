@@ -51,3 +51,5 @@ The full beta ZIP passed offline verification. This active-slot method reached A
    adb -s "$SERIAL" shell getprop ro.boot.slot_suffix
    adb -s "$SERIAL" shell getprop sys.boot_completed
    ```
+
+See the [documentation index](docs/README.md) for troubleshooting, stock restoration, and build guides.

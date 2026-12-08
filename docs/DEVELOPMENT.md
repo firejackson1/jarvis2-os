@@ -3996,3 +3996,7 @@ without private scripts, server access or an AI operator.
 - Confirmed a mismatched signed-archive pin fails before creating output.
   The production `user` build still needs its own final readback.
   [Combined readback](../manifests/148a63d-combined-postsign-readback.json)
+
+## Documentation organization
+
+The documentation index links were checked against the checkout. The host test suite reported 278 tests with six skipped. Four earlier design and planning documents moved to development/design-history.
