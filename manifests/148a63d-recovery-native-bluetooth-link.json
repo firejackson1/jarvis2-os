@@ -37,13 +37,13 @@
     "policy_binary_unchanged": true,
     "guest_has_disk_or_network": false,
     "runs": {
-      "beercan-primary": {
+      "primary-build": {
         "log_sha256": "cbd8c5af8c4224980df53d002963cf91e5f7bc9b625333f8f62e347d5245d8de",
         "interface_report": true,
         "exit_status": 0,
         "fastboot_aidl_started": true
       },
-      "beercan-repeat": {
+      "repeat-build": {
         "log_sha256": "5a33ef75d4182df7e6cdda9afdfc5011206719572c01d2c273c834fe22b863d5",
         "interface_report": true,
         "exit_status": 0,

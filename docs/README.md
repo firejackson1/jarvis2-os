@@ -7,4 +7,4 @@
 | Restore a device | [Restore plan](RESTORE_PLAN.md), [stock foundation](STOCK_FOUNDATION.md) |
 | Reproduce a build | [Current reproduction](CURRENT_REPRODUCTION.md), [build guide](BUILD.md) |
 | Package and sign an update | [Full OTA packaging](FULL_OTA_PACKAGING.md), [release signing](RELEASE_SIGNING.md), [release checklist](RELEASE_CHECKLIST.md) |
-| Trace a change or hardware test | [Development record](DEVELOPMENT.md), [design history](../development/design-history/), [Beta 1 changes](../development/beta-1/) |
+| Trace a change or hardware test | [Development record](DEVELOPMENT.md), [Beta 1 changes](../development/beta-1/) |
