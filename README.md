@@ -2,8 +2,52 @@
 
 Jarvis2 OS is an unofficial LineageOS 21 (Android 14) build for the **2026 onn 4K Pro** (`jarvis2`).
 
-## Installing for the first time
+## First install from stock · 1.1.0 Beta 1
 
-**A first-install package is not available yet.** If your box is running the Android software it came with, keep using it until a release includes a full installer for your model. The 1.0.0 update ZIP requires an existing Jarvis2 OS installation running build OTA16 and cannot install Jarvis2 OS on a factory device.
+This procedure is for the **2026 onn 4K Pro (Jarvis2)** with an **already unlocked bootloader** and an unmodified, working **stock build 15640252** on its current slot. Allow for a factory reset: back up your data and have the remote available for setup. Have a verified stock restore set for this exact device before starting. The slots share storage; switching slots is not a rollback procedure.
 
-When the full installer is available, this page will include the download and step-by-step instructions. Public installers and stable updates will be listed on the [GitHub Releases page](https://github.com/firejackson1/jarvis2-os/releases).
+The full beta ZIP passed offline verification. This active-slot method reached Android Home on hardware with OTA17 on B. A fresh OTA19 install from stock still needs hardware confirmation.
+
+1. **Prepare a Linux computer.** Install Python 3.11 or newer, Git, current Android SDK Platform-Tools (`adb` and `fastboot`), and [payload-dumper-go](https://github.com/ssut/payload-dumper-go/releases). Put the executables on your PATH. Allow at least 4 GiB of free temporary space. Clone the installer and download the **full vanilla beta** into the checkout.
+
+   ```sh
+   git clone https://github.com/firejackson1/jarvis2-os.git
+   cd jarvis2-os
+   ZIP=jarvis2-07-12-2026-vanilla-jarvis2.25701704941d.ota19.zip
+   curl -fL -o "$ZIP" "https://github.com/firejackson1/jarvis2-os-beta/releases/download/v1.1.0-beta.1/$ZIP"
+   echo "064764a724a229025cc0f693028661d6e60e4ce0b8e375be46c4deb25f4e7233  $ZIP" | sha256sum -c -
+   ```
+
+2. **Identify the box while stock Android is running.** Enable USB debugging in Developer options, connect a USB data cable, and approve the computer on the TV. Run `adb devices -l`. Set `SERIAL` below to your box’s USB serial. Confirm the three outputs are `jarvis2`, `15640252`, and either `_a` or `_b`. Stop if the model or build differs. The installer cannot establish the stock build from fastbootd alone.
+
+   ```sh
+   SERIAL=YOUR_USB_SERIAL
+   adb -s "$SERIAL" shell getprop ro.product.device
+   adb -s "$SERIAL" shell getprop ro.build.version.incremental
+   adb -s "$SERIAL" shell getprop ro.boot.slot_suffix
+   ```
+
+3. **Enter userspace fastboot and run the read-only check.** Wait for the fastbootd screen. Confirm the USB serial is listed, then run the installer without write mode. It checks the ZIP, all 16 extracted image hashes, the unlocked state, snapshot status and eight target sizes. The reported slot must match step 2.
+
+   ```sh
+   adb -s "$SERIAL" reboot fastboot
+   fastboot devices
+   python3 tools/first-install-active.py "$ZIP" --serial "$SERIAL"
+   ```
+
+4. **Write the beta to the current slot.** After preflight succeeds, run the command below. Wait for `Finished flashing slot`. If a write fails, leave the box in fastbootd and resolve the failure or restore the exact stock images before rebooting. Keep the bootloader unlocked.
+
+   ```sh
+   python3 tools/first-install-active.py "$ZIP" --serial "$SERIAL" --execute
+   fastboot -s "$SERIAL" reboot
+   ```
+
+5. **Complete first boot.** If LCARS Recovery reports that Android cannot load, choose **Factory data reset** only when ready to erase apps, accounts and remote pairing. Confirm the reset, then select **Reboot system now** if prompted. Pair the remote and complete TV setup until Home appears.
+
+6. **Verify the installed build.** If you enable USB debugging again and authorize the computer, run the commands below. Expect `jarvis2.25701704941d.ota19`, the slot recorded in step 2, and `1`.
+
+   ```sh
+   adb -s "$SERIAL" shell getprop ro.build.version.incremental
+   adb -s "$SERIAL" shell getprop ro.boot.slot_suffix
+   adb -s "$SERIAL" shell getprop sys.boot_completed
+   ```
