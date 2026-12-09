@@ -1,6 +1,10 @@
 package app.jarvis2.remote;
 public class HdmiCapsTest {
     public static void main(String[] args) {
+        if (HdmiCaps.fromAndroidEncodings(new int[]{2, 6, 18, 99}) != (HdmiCaps.EAC3 | HdmiCaps.JOC))
+            throw new AssertionError("Only reported Android surround formats should be enabled");
+        if (HdmiCaps.fromAndroidEncodings(new int[]{2}) != 0)
+            throw new AssertionError("PCM-only HDMI output must keep passthrough disabled");
         String tv="PCM, 2 ch, 32/44.1/48 kHz\nAC-3, 6 ch\nDTS, 6 ch\nDolby_Digital+, 8 ch, DepValue 0x0\n";
         int caps=HdmiCaps.parse(tv);
         if(caps!=(HdmiCaps.AC3|HdmiCaps.EAC3|HdmiCaps.DTS))throw new AssertionError("TV must not gain lossless formats");

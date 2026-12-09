@@ -392,7 +392,7 @@ public class Panel extends Activity {
         scroll.addView(content);
         body.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         Switch use = new Switch(this);
-        use.setText("Use HDMI bitstream");
+        use.setText("Use HDMI bitstream (experimental)");
         use.setTextSize(15);
         use.setTextColor(Color.WHITE);
         neutralSwitch(use);
@@ -416,7 +416,7 @@ public class Panel extends Activity {
         });
         syncRefresh = () -> {
             if (closed) return;
-            use.setEnabled(sync.canBitstream());
+            use.setEnabled(sync.passthrough() || sync.canBitstream());
             use.setChecked(sync.passthrough());
             support.setText(sync.losslessSupport());
             mode.setText(sync.losslessStatus());

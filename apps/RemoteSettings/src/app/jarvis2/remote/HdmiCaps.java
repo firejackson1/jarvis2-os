@@ -4,6 +4,19 @@ import java.util.Locale;
 
 final class HdmiCaps {
     static final int AC3=1, EAC3=2, DTS=4, DTSHD=8, TRUEHD=16, JOC=32, LOSSLESS=DTSHD|TRUEHD;
+    // Android AudioFormat encoding IDs in the same order as the capability bits above.
+    static final int[] ANDROID_ENCODINGS = {5, 6, 7, 8, 14, 18};
+
+    static int fromAndroidEncodings(int[] encodings) {
+        int caps = 0;
+        for (int encoding : encodings) {
+            for (int index = 0; index < ANDROID_ENCODINGS.length; index++) {
+                if (encoding == ANDROID_ENCODINGS[index]) caps |= 1 << index;
+            }
+        }
+        return caps;
+    }
+
     static int parse(String text) {
         int result=0;
         for(String line:text.toUpperCase(Locale.ROOT).split("\n")) {

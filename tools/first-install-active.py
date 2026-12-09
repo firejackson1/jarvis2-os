@@ -10,6 +10,7 @@ import tempfile
 import zipfile
 
 RELEASE_PINS = {
+    "7adc709a0d76e08010769c62a2006c94748d23487b76f8d837afe2f79677b67f": "ota20-first-install.sha256",
     "c227ccc59c41bc71b37105cd2d86dc24e088a19062a49fa12c31cbed6e9a5dfe": "ota17-first-install.sha256",
     "40670b7c2c32758a83f65507ed6ace79d06bba1b756c1e968cdf07764696a7b0": "ota18-first-install.sha256",
     "064764a724a229025cc0f693028661d6e60e4ce0b8e375be46c4deb25f4e7233": "ota19-first-install.sha256",

@@ -107,12 +107,12 @@ final class AudioSync {
         });
     }
     private void update() throws Exception {
-        lossless.refreshCaps(audio);
         AudioDeviceInfo hdmi = null, bluetooth = null;
         for (AudioDeviceInfo device : audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
             if (device.getType() == AudioDeviceInfo.TYPE_HDMI) hdmi = device;
             if (device.getType() == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) bluetooth = device;
         }
+        lossless.refreshCaps(audio, hdmi);
         String next = bluetooth == null ? "" : bluetooth.getAddress();
         if (!next.equals(address)) reported = -1;
         address = next;
@@ -130,13 +130,13 @@ final class AudioSync {
                     routeDirty = false;
                 }
                 lossless.apply(audio, true);
-                losslessStatus = "HDMI bitstream mode · headphones off";
+                losslessStatus = lossless.ready() ? "HDMI bitstream mode · headphones off" : "Automatic HDMI surround";
             }
             status = "TV + Bluetooth is off";
             return;
         }
+        if (passRouted || lossless.ready() || enabled()) lossless.apply(audio, false);
         passRouted = false;
-        if (lossless.ready() || enabled()) lossless.apply(audio, false);
         losslessStatus = "Decoded PCM · headphones supported";
         if (!enabled()) {
             if (owned || prefs.getBoolean("owned", false)) restore();
@@ -230,7 +230,7 @@ final class AudioSync {
         worker.execute(() -> {
             try {
                 if (owned || prefs.getBoolean("owned", false)) restore();
-                if (lossless.ready()) lossless.apply(audio, false);
+                if (passRouted || lossless.ready()) lossless.apply(audio, false);
                 passRouted = false;
                 preferOne(device);
                 status = "TV + Bluetooth is off";

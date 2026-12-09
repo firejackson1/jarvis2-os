@@ -23,7 +23,12 @@ final class LosslessAudio {
         } catch(Exception ignored) { }
         return false;
     }
-    void refreshCaps(AudioManager audio) {
+    void refreshCaps(AudioManager audio, android.media.AudioDeviceInfo hdmi) {
+        if (!ready()) {
+            readable = hdmi != null;
+            caps = readable ? HdmiCaps.fromAndroidEncodings(hdmi.getEncodings()) : 0;
+            return;
+        }
         try {
             caps=HdmiCaps.parse(new String(Files.readAllBytes(Paths.get("/sys/class/amhdmitx/amhdmitx0/aud_cap")),StandardCharsets.UTF_8));
             readable=true;
@@ -40,9 +45,8 @@ final class LosslessAudio {
     }
     int caps() { return caps; }
     String receiver() { return readable ? HdmiCaps.describe(caps) : "HDMI capabilities unavailable"; }
-    boolean canBitstream() { return ready() && readable && caps!=0; }
+    boolean canBitstream() { return readable && caps!=0; }
     String support() {
-        if(!ready())return "Audio support needs preparation after reboot";
         if(!readable)return "Cannot read receiver capabilities";
         return (caps&HdmiCaps.LOSSLESS)!=0 ? "Lossless formats reported by receiver" : "This display does not report lossless audio";
     }
@@ -51,8 +55,9 @@ final class LosslessAudio {
         if(passthrough&&!canBitstream())throw new IllegalStateException("No compatible HDMI receiver");
         String key=passthrough?"pass:"+caps:"decoded";
         if(key.equals(appliedMode))return;
-        if(passthrough) {
-            int[] formats={5,6,7,8,14,18};
+        boolean vendorMode = ready();
+        if(passthrough && vendorMode) {
+            int[] formats=HdmiCaps.ANDROID_ENCODINGS;
             for(int i=0;i<formats.length;i++) {
                 boolean accepted=(Boolean)AudioManager.class.getMethod("setSurroundFormatEnabled",int.class,boolean.class)
                         .invoke(audio,formats[i],(caps&(1<<i))!=0);
@@ -61,10 +66,12 @@ final class LosslessAudio {
         }
         // Public hidden API enum values are AUTO=0, NEVER=1, MANUAL=3 on API34.
         boolean accepted=(Boolean)AudioManager.class.getMethod("setEncodedSurroundMode",int.class)
-                .invoke(audio,passthrough?3:1);
+                .invoke(audio,passthrough ? (vendorMode ? 3 : 0) : 1);
         if(!accepted)throw new IllegalStateException("Could not set surround mode");
-        AudioManager.class.getMethod("setParameters",String.class)
-                .invoke(audio,"hdmi_format="+(passthrough?6:0));
+        if (vendorMode) {
+            AudioManager.class.getMethod("setParameters",String.class)
+                    .invoke(audio,"hdmi_format="+(passthrough?6:0));
+        }
         appliedMode=key;
         Log.i("JarvisLossless",passthrough?"HDMI bypass with EDID format mask "+caps:"Decoded PCM mode");
     }
