@@ -9,3 +9,4 @@
 - [ ] Test restoration with verified stock images. [Restore plan](RESTORE_PLAN.md)
 - [ ] Match the version, release date (DD-MM-YYYY), channel, signed timestamp and ZIP checksum across the Updater, feed and GitHub release. Promote the exact tested ZIP and verify an updated device is not offered the same build again.
 - [ ] Publish the supported device, installation instructions, verified results and [known issues](KNOWN_ISSUES.md).
+- [ ] Include a plain-text `## Changes` section in the GitHub release notes. Summarize changes since the previous release on that channel and label experimental features. Verify the TV Updater’s Release notes view against the published feed.

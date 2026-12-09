@@ -20,6 +20,8 @@ parser.add_argument("--beta-checkout", type=Path,
 args = parser.parse_args()
 repo = "firejackson1/jarvis2-os"
 checkout = Path(__file__).resolve().parents[1]
+if checkout.parent.name == "development":
+    checkout = checkout.parent.parent
 if args.beta_checkout is not None:
     repo += "-beta"
     checkout = args.beta_checkout.resolve()
@@ -72,4 +74,10 @@ if "pre-build-incremental" in metadata or "pre-build" in metadata:
         if not metadata.get(field) or "|" in metadata[field]:
             parser.error("Expected one exact source fingerprint and incremental build ID")
         row[field] = metadata[field]
-feed.write_text(json.dumps({"response": [row]}, indent=2) + "\n")
+# Keep the TV copy concise. Installation links and test receipts stay on GitHub.
+output = {"response": [row]}
+section = re.search(r"^## Changes[ \t]*\r?\n(.*?)(?=^#{1,2} |\Z)",
+                    release.get("body", ""), re.MULTILINE | re.DOTALL)
+if section and section[1].strip():
+    output["release_notes"] = f"Jarvis2 OS {args.tag.removeprefix('v')}\n\n{section[1].strip()}"
+feed.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n")

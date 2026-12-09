@@ -1,0 +1,108 @@
+diff --git a/app/src/main/java/org/lineageos/updater/UpdatesActivity.java b/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
+index a1e4c02..936b7cd 100644
+--- a/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
++++ b/app/src/main/java/org/lineageos/updater/UpdatesActivity.java
+@@ -254,6 +254,7 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+                 appBar.setExpanded(false);
+             }
+         } else {
++            findViewById(R.id.release_notes).setOnClickListener(v -> showReleaseNotes());
+             View refresh = findViewById(R.id.refresh);
+             refresh.setOnClickListener(v -> onRefreshPress());
+             refresh.setOnFocusChangeListener((v, focused) -> {
+@@ -318,6 +319,10 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+             showPreferencesDialog();
+             return true;
+         } else if (itemId == R.id.menu_show_changelog) {
++            if (mIsTV) {
++                showReleaseNotes();
++                return true;
++            }
+             Intent openUrl = new Intent(Intent.ACTION_VIEW,
+                     Uri.parse(Utils.getChangelogURL(this)));
+             startActivity(openUrl);
+@@ -329,6 +334,23 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
+         return super.onOptionsItemSelected(item);
+     }
+ 
++    private void showReleaseNotes() {
++        String notes = "";
++        File feed = Utils.getCachedUpdateList(this);
++        if (feed.exists()) {
++            try {
++                notes = Utils.readFeed(feed).optString("release_notes").trim();
++            } catch (IOException | JSONException e) {
++                Log.w(TAG, "Could not read cached release notes", e);
++            }
++        }
++        new AlertDialog.Builder(this)
++                .setTitle(R.string.jarvis_release_notes)
++                .setMessage(notes.isEmpty() ? getString(R.string.jarvis_no_release_notes) : notes)
++                .setPositiveButton(android.R.string.ok, null)
++                .show();
++    }
++
+     @Override
+     public boolean onSupportNavigateUp() {
+         onBackPressed();
+diff --git a/app/src/main/java/org/lineageos/updater/misc/Utils.java b/app/src/main/java/org/lineageos/updater/misc/Utils.java
+index ba241b3..ef6089c 100644
+--- a/app/src/main/java/org/lineageos/updater/misc/Utils.java
++++ b/app/src/main/java/org/lineageos/updater/misc/Utils.java
+@@ -128,10 +128,7 @@ public class Utils {
+                         SystemProperties.get(Constants.PROP_BUILD_VERSION));
+     }
+ 
+-    public static List<UpdateInfo> parseJson(File file, boolean compatibleOnly)
+-            throws IOException, JSONException {
+-        List<UpdateInfo> updates = new ArrayList<>();
+-
++    public static JSONObject readFeed(File file) throws IOException, JSONException {
+         StringBuilder json = new StringBuilder();
+         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+             for (String line; (line = br.readLine()) != null;) {
+@@ -139,7 +136,14 @@ public class Utils {
+             }
+         }
+ 
+-        JSONObject obj = new JSONObject(json.toString());
++        return new JSONObject(json.toString());
++    }
++
++    public static List<UpdateInfo> parseJson(File file, boolean compatibleOnly)
++            throws IOException, JSONException {
++        List<UpdateInfo> updates = new ArrayList<>();
++
++        JSONObject obj = readFeed(file);
+         JSONArray updatesList = obj.getJSONArray("response");
+         for (int i = 0; i < updatesList.length(); i++) {
+             if (updatesList.isNull(i)) {
+diff --git a/app/src/main/res/layout-television/activity_updates.xml b/app/src/main/res/layout-television/activity_updates.xml
+index f1f5023..3d3884e 100644
+--- a/app/src/main/res/layout-television/activity_updates.xml
++++ b/app/src/main/res/layout-television/activity_updates.xml
+@@ -58,6 +58,13 @@
+                 android:textSize="14sp"
+                 tools:text="Last checked: 1970-01-01"/>
+ 
++            <Button
++                android:id="@+id/release_notes"
++                android:layout_width="wrap_content"
++                android:layout_height="wrap_content"
++                android:text="@string/jarvis_release_notes"
++                style="@style/Widget.AppCompat.Button.Borderless.Colored"/>
++
+         </LinearLayout>
+         <LinearLayout
+             android:layout_width="match_parent"
+diff --git a/app/src/main/res/values/jarvis_release_notes.xml b/app/src/main/res/values/jarvis_release_notes.xml
+new file mode 100644
+index 0000000..3a8e0c7
+--- /dev/null
++++ b/app/src/main/res/values/jarvis_release_notes.xml
+@@ -0,0 +1,5 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="jarvis_release_notes">Release notes</string>
++    <string name="jarvis_no_release_notes">No release notes available for this channel. Refresh to check again.</string>
++</resources>
