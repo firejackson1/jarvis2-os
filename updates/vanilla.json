@@ -10,5 +10,5 @@
       "version": "21.0"
     }
   ],
-  "release_notes": "Jarvis2 OS 1.1.0 · Changes since 1.0.0\n\n• Open the stock-style slide-in settings menu and manage Bluetooth pairing from the panel.\n• Find Home Assistant controls under Smart Home in Android TV Settings.\n• Try experimental HDMI bitstream mode with a compatible receiver. PCM-only TVs keep the switch disabled.\n• Settings and Updater now show the correct installed version, Jarvis2 OS 1.1.0."
+  "release_notes": "Jarvis2 OS 1.1.0 · Changes since 1.0.0\n\n• Open the stock-style slide-in settings menu and manage Bluetooth pairing from the panel.\n• Customize the panel title and shortcuts. In edit mode, hold a shortcut and use the arrows to move it. Add widgets from the left-side panel.\n• Find Home Assistant controls under Smart Home in Android TV Settings.\n• Try experimental HDMI bitstream mode with a compatible receiver. PCM-only TVs keep the switch disabled.\n• Settings and Updater now show the correct installed version, Jarvis2 OS 1.1.0.\n\nMedia capabilities on 1.1.0\n• Android lists Dolby Vision, HEVC Main 10, AV1, H.264 and VP9 decoders. HEVC and AV1 advertise HDR10 and HDR10+ profiles. TV output remains unverified.\n• Audio decoders include Dolby Digital, DD+, AC-4, DTS, DTS-HD, AAC, FLAC and Opus. DD+ Atmos, TrueHD/Atmos and DTS:X passthrough still need receiver testing."
 }
