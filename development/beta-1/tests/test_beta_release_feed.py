@@ -33,10 +33,10 @@ class BetaReleaseFeedTests(unittest.TestCase):
             asset = dict(name=name, digest="sha256:" + hashlib.sha256(package.read_bytes()).hexdigest(),
                          size=package.stat().st_size, browser_download_url=
                          "https://github.com/firejackson1/jarvis2-os-beta/releases/download/v1.0.0-beta.1/" + name)
-            release = dict(draft=False, prerelease=True, published_at="2026-12-03T15:00:00Z", assets=[asset])
+            release = dict(body="## Changes\nRemote pairing improvements.\n\n## Verification\nTest receipt.", draft=False, prerelease=True, published_at="2026-12-03T15:00:00Z", assets=[asset])
 
-            def run(*options):
-                with patch("sys.argv", [str(tool), str(package), "v1.0.0-beta.1", *map(str, options)]), patch(
+            def run(*options, tag="v1.0.0-beta.1"):
+                with patch("sys.argv", [str(tool), str(package), tag, *map(str, options)]), patch(
                     "urllib.request.urlopen", return_value=io.BytesIO(json.dumps(release).encode())
                 ) as get:
                     runpy.run_path(str(tool), run_name="__main__")
@@ -50,3 +50,19 @@ class BetaReleaseFeedTests(unittest.TestCase):
             self.assertEqual(json.loads((stable / "updates/vanilla.json").read_text()), {"response": []})
             self.assertEqual(json.loads((beta / "updates/vanilla.json").read_text())["response"][0]["url"],
                              asset["browser_download_url"])
+            self.assertEqual(json.loads((beta / "updates/vanilla.json").read_text())["release_notes"],
+                             "Jarvis2 OS 1.0.0-beta.1\n\nRemote pairing improvements.")
+
+            for is_beta in (True, False):
+                release["prerelease"] = is_beta
+                tag = "v1.0.0-beta.1" if is_beta else "v1.0.0"
+                repo = "jarvis2-os-beta" if is_beta else "jarvis2-os"
+                asset["browser_download_url"] = f"https://github.com/firejackson1/{repo}/releases/download/{tag}/{name}"
+                dest = (beta if is_beta else stable) / "updates/vanilla.json"
+                previous = dest.read_bytes()
+                for missing in (None, "Installation instructions.", "## Changes\n \n## Verification\nPassed."):
+                    with self.subTest(tag=tag, body=missing):
+                        release["body"] = missing
+                        with self.assertRaises(SystemExit):
+                            run(*(["--beta-checkout", beta] if is_beta else []), tag=tag)
+                        self.assertEqual(dest.read_bytes(), previous)

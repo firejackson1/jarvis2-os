@@ -10,3 +10,5 @@
 | Stock recovery and rollback | The OEM recovery trust store contained the stock certificate. Sixteen slot A partition backups matched their recorded checksums. See the [restore plan](RESTORE_PLAN.md) before testing rollback. |
 
 For source revisions, build inputs and reproduction results, see the [reproduction guide](CURRENT_REPRODUCTION.md) and [verification manifests](../manifests/).
+
+The TV release-notes change replayed cleanly with all five Updater patches against the LineageOS 21 Updater source. The feed publisher regression checked that the release’s Changes section reaches the beta feed and excludes the verification section. TV rendering remains to be tested in a build containing the patch.
