@@ -12,6 +12,6 @@ For Jarvis2 OS 1.1.0 Beta 1 (OTA19), the following formats still need end-to-end
 
 For video tests, connect Jarvis2 directly to the TV. For audio passthrough tests, connect it directly to the receiver and enable passthrough in the player. Record the build, player, sample format, and reported output so results can be reproduced.
 
-## Experimental HDMI audio in 1.1.0 Beta 2
+## Experimental HDMI audio in 1.1.0
 
 The HDMI bitstream switch can use Android’s automatic surround mode when the connected HDMI output reports a supported encoded format. PCM-only outputs keep the switch disabled. End-to-end playback with a compatible receiver remains unverified.
