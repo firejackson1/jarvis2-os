@@ -2,7 +2,7 @@
 
 | Task | Start here |
 | --- | --- |
-| Install the public beta | [First install from stock](../README.md) |
+| Install Jarvis2 OS | [First install from stock](../README.md) |
 | Check device support or troubleshoot | [Device details](DEVICE.md), [known issues](KNOWN_ISSUES.md), [debugging](DEBUGGING.md) |
 | Check HDR, video decoding, or surround audio | [Media compatibility](MEDIA_COMPATIBILITY.md) |
 | Restore a device | [Restore plan](RESTORE_PLAN.md), [stock foundation](STOCK_FOUNDATION.md) |
