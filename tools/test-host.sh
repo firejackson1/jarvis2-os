@@ -3,6 +3,7 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$root"
 python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s development/beta-1/tests -p test_beta_release_feed.py -v
 python3 tools/release_audit.py
 classes=$(mktemp -d)
 trap 'rm -rf "$classes"' EXIT HUP INT TERM

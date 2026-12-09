@@ -76,8 +76,9 @@ if "pre-build-incremental" in metadata or "pre-build" in metadata:
         row[field] = metadata[field]
 # Keep the TV copy concise. Installation links and test receipts stay on GitHub.
 output = {"response": [row]}
-section = re.search(r"^## Changes[ \t]*\r?\n(.*?)(?=^#{1,2} |\Z)",
-                    release.get("body", ""), re.MULTILINE | re.DOTALL)
-if section and section[1].strip():
-    output["release_notes"] = f"Jarvis2 OS {args.tag.removeprefix('v')}\n\n{section[1].strip()}"
+section = re.search(r"^#{2,3} Changes[ \t]*\r?\n(.*?)(?=^#{1,3} |\Z)",
+                    release.get("body") or "", re.MULTILINE | re.DOTALL)
+if not section or not section[1].strip():
+    parser.error("Add a nonempty ## Changes section to this GitHub release before promoting it")
+output["release_notes"] = f"Jarvis2 OS {args.tag.removeprefix('v')}\n\n{section[1].strip()}"
 feed.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n")
