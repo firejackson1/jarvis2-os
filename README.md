@@ -56,4 +56,4 @@ The full beta ZIP passed offline verification. This active-slot method reached A
    adb -s "$SERIAL" shell getprop sys.boot_completed
    ```
 
-See the [documentation index](docs/README.md) for troubleshooting, stock restoration, and build guides.
+See [media compatibility](docs/MEDIA_COMPATIBILITY.md) for Dolby Vision, HDR, and surround audio status. See the [documentation index](docs/README.md) for troubleshooting, stock restoration, and build guides.
