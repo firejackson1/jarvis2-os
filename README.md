@@ -2,6 +2,15 @@
 
 Jarvis2 OS is an unofficial LineageOS 21 (Android 14) build for the **2026 onn 4K Pro** (`jarvis2`).
 
+## What’s new in 1.1.0
+
+- Pair Bluetooth accessories from the stock-style slide-in settings panel. Customize its title and shortcuts, hold a shortcut to move it with the arrow keys, and add widgets from the left panel.
+- Find Home Assistant controls under **Smart Home** in Android TV Settings.
+- Try **experimental HDMI bitstream mode** with a compatible receiver. The switch stays disabled on PCM-only TVs.
+- Settings and Updater now show the correct installed version.
+
+**Media capabilities.** Android reports Dolby Vision, HEVC Main 10, AV1, H.264, and VP9 decoders. HEVC and AV1 advertise HDR10 and HDR10+ profiles. Audio decoders include Dolby Digital, Dolby Digital Plus, AC-4, DTS, DTS-HD, AAC, FLAC, and Opus. HDR output on a TV and Atmos or DTS:X passthrough to a receiver still need playback tests. [Media compatibility](docs/MEDIA_COMPATIBILITY.md) · [Full 1.1.0 release notes](https://github.com/firejackson1/jarvis2-os/releases/tag/v1.1.0)
+
 **Flash at your own risk.** Installing this ROM can erase your data or brick your device. We take no responsibility for bricked devices. If something goes wrong, we’ll try to help, but we can’t promise a fix. [Get help on GitHub](https://github.com/firejackson1/jarvis2-os/issues)
 
 **Unsure about a step?** Give Codex, Claude Code, or Antigravity the [Jarvis2 OS repository link](https://github.com/firejackson1/jarvis2-os) and ask it to walk you through this README one step at a time. Before flashing, check that your model, stock build, and installer results match the guide. If anything differs, stop and ask for help.
