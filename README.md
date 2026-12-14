@@ -1,6 +1,6 @@
 # Install Jarvis2 OS
 
-Jarvis2 OS is an unofficial LineageOS 21 (Android 14) build for the **2026 onn 4K Pro** (`jarvis2`).
+Jarvis2 OS is an unofficial LineageOS 21 (Android 14) build for the **2026 onn 4K Pro** (`jarvis2`). [Credits and acknowledgments](#credits-and-acknowledgments)
 
 ## What’s new in 1.1.0
 
@@ -68,3 +68,13 @@ The signed 1.1.0 vanilla ZIP passed offline signature and partition verification
    ```
 
 See [media compatibility](docs/MEDIA_COMPATIBILITY.md) for Dolby Vision, HDR, and surround audio status. See the [documentation index](docs/README.md) for troubleshooting, stock restoration, and build guides.
+
+## Credits and acknowledgments
+
+- **Android TV** — Thanks to [AOSP](https://source.android.com/) and [LineageOS](https://lineageos.org/) contributors for the platform, TV Settings, recovery and Updater.
+- **Home screen** — [LeanBitLab’s LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher) builds on [osrosal’s fork](https://github.com/osrosal/flauncher) of [etienn01’s FLauncher](https://gitlab.com/flauncher/flauncher). It uses a subset of Google’s [Material Icons](CREDITS.md#material-icons).
+- **HDMI audio** — Spark-NV, kushmint and u/androiduser420 contributed the [passthrough work and documentation](docs/MEDIA_COMPATIBILITY.md#audio-passthrough-credits) that informed our experiments.
+- **AirPods** — [LibrePods](https://github.com/librepods-org/librepods) documented the ear-detection packets used as a reference for wear detection.
+- **Installation** — [ssut’s payload-dumper-go](https://github.com/ssut/payload-dumper-go) extracts partition images for the first-install tool.
+
+See [project credits, source links and license notices](CREDITS.md).
