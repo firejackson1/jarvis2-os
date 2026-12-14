@@ -2,6 +2,7 @@
 
 - [ ] Pin source revisions, tool versions and stock inputs. Rebuild from a clean checkout and record any differences. [Build guide](BUILD.md)
 - [ ] Check redistribution rights, notices and corresponding source for every bundled component. [Licensing](LICENSING.md)
+- [ ] For every stable and beta release, compare the final OTA and installer with [CREDITS.md](../CREDITS.md). Credit new contributors, tools and research in the [README](../README.md#credits-and-acknowledgments), verify source and license links, and record any changes to third-party assets. Link the reviewed credits and required source and notice files from the GitHub release.
 - [ ] Run `tools/test-host.sh`. Audit the public source and extracted images for credentials, debugging keys and device-specific data.
 - [ ] Verify the full OTA signature, payload signature, partition hashes and AVB chain. Record the ZIP SHA-256. [Packaging](FULL_OTA_PACKAGING.md) · [Signing](RELEASE_SIGNING.md)
 - [ ] Test installation from the documented stock build, fresh setup, Android Home after reboot, and recovery access. Record the tested slot and build. [Installation guide](../README.md)
