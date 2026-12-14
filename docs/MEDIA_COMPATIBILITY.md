@@ -16,3 +16,11 @@ On the OTA20 release build, Android’s `MediaCodecList.ALL_CODECS` reported the
 The Settings switch can use Android’s automatic surround negotiation when the connected HDMI output advertises a supported encoded format. PCM-only outputs keep the switch disabled. DD+ Atmos, TrueHD/Atmos and DTS-HD/DTS:X **passthrough remain unverified** on a receiver. [Capability parser](../apps/RemoteSettings/src/app/jarvis2/remote/HdmiCaps.java)
 
 For a video test, connect Jarvis2 directly to a compatible TV, play a sample of known profile, and check the TV’s signal display. For audio, enable passthrough in the player and check the receiver’s input format. Record the player, sample, and observed output with the result.
+
+## Audio passthrough credits
+
+We used [ONN4k-Lossless-Audio v2.1](https://github.com/kushmint/ONN4k-Lossless-Audio/blob/132a28b2c724eea05a8d5c5f436f672b2bcc7812/README.md#credits) in early Jarvis2 experiments. The 1.1.0 release uses [Android’s automatic surround mode](../apps/RemoteSettings/src/app/jarvis2/remote/LosslessAudio.java) and does not bundle the Magisk module.
+
+- [Spark-NV](https://github.com/Spark-NV/ONN4k-TrueHD) created the original TrueHD module, kernel helper and Settings overlay.
+- [kushmint](https://github.com/kushmint/ONN4k-Lossless-Audio) added DTS-HD MA and DTS:X passthrough, fixed TrueHD bypass and added support for US units.
+- [u/androiduser420](https://www.reddit.com/r/OnnStreamingTV/comments/1xzgyhi/magisk_module_onn_4k_pro_jarvis_v2_full_lossless/) shared the module and documented supported formats on US and Canadian units.
